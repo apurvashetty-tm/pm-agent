@@ -675,7 +675,7 @@ function decided(T) {
     { id: "d14", topic: "Keyboard", q: "Which keyboard type and autofill hint does the field use?", a: [CODE("Sign-in build", FILES.signInJs, /type: "tel", inputmode: "tel", autocomplete: "tel-national"/, "The field is a phone-number field with national-number autofill:")], refs: [] },
     { id: "d15", topic: "Keyboard", q: "What happens to the keyboard and the sign-up line when a server answer arrives or the keyboard is open?", a: [DEC("D-33", /^- \*\*Not registered:\*\*/), CODE("Sign-in build", FILES.signInCss, /\[data-keyboard="true"\] \.login-signup \{ visibility: hidden; \}/, "While the keyboard is open, the sign-up line is hidden (its space is kept):"), CODE("Sign-in build", FILES.signInJs, /input\.blur\(\);/, "On every server answer that stays on Sign-in, the keyboard closes:")], refs: ["D-33"] },
     { id: "d16", topic: "Offline", q: "What happens when the doctor taps Send OTP while offline?", a: [FM("signin.offline"), { src: "Message rules", text: `signin.offline: ${metadata["signin.offline"].trigger}; next: ${metadata["signin.offline"].next}; clears on ${metadata["signin.offline"].clear}; keeps the ${metadata["signin.offline"].retain}` }], refs: ["D-65", "D-66"] },
-    { id: "d17", topic: "Copy", q: "Where does every word on the screen come from? Can I change copy?", a: [{ src: "App logic", text: clean(lineOf("appLogic", /^All on-screen text comes from/)) }, DEC("D-47", /\*\*Titles never end with a full stop\*\*/), DEC("D-65", /A message says what happened/)], refs: ["D-47", "D-53", "D-65"] },
+    { id: "d17", topic: "Copy", q: "Where does every word on the screen come from? Can I change copy?", a: [{ src: "App logic", text: clean(lineOf("appLogic", /^All on-screen text is keyed in/)) }, DEC("D-47", /\*\*Titles never end with a full stop\*\*/), DEC("D-65", /A message says what happened/)], refs: ["D-47", "D-53", "D-65"] },
     { id: "d18", topic: "Copy", q: "Is it \"case\" or \"order\"?", a: [DEC("D-48", /\*\*Wording: "case", never "order",\*\*/)], refs: ["D-48"] },
     { id: "d19", topic: "Layout", q: "What are the logo size and the spacing at the top of the screen?", a: [RUL("8.13", /^13\. \*\*Logo lockup size and place/), RUL("L6", /^\| L6 \|/), RUL("8.2", /^2\. \*\*Side margin:\*\*/), RUL("8.3", /^3\. \*\*Spacing is measured on what the eye sees/)], refs: ["D-46", "D-61", "D-67"] },
     { id: "d20", topic: "Layout", q: "Which type sizes does the screen use?", a: [RUL("8.1", /^\s+\| L1 \| Screen title/), RUL("8.1", /^\s+\| L2 \| Key content/), RUL("8.1", /^\s+\| L3 \| Supporting text/), RUL("L4", /^\| L4 \|/), RUL("L5", /^\| L5 \|/)], refs: ["D-43", "D-46"] },
@@ -1218,14 +1218,17 @@ function dedupeRaw(list) {
 function changesMd(snap) {
   const v1 = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/kit-changes/v1.json"), "utf8"));
   const now = JSON.parse(fs.readFileSync(path.join(ROOT, "ui-screens/feedback/messages.json"), "utf8"));
-  const cell = (t) => String(t).replace(/\|/g, "\\|"), a = v1.messages, b = now;
+  const cell = (t) => String(t).replace(/\|/g, "\\|").replace(/\n/g, "<br>"), a = v1.messages, b = now;   // a line break would split the table row
   const words = [...Object.keys(b).filter((k) => a[k] !== b[k]).map((k) => `| \`${k}\` | ${k in a ? cell(a[k]) : "— (new)"} | ${cell(b[k])} |`), ...Object.keys(a).filter((k) => !(k in b)).map((k) => `| \`${k}\` | ${cell(a[k])} | — (removed) |`)];
-  const names = (o, p) => Object.keys(o).filter((k) => !(k in p)).map((k) => `\`${k}\``).join(", ") || "none";
+  const names = (o, p, keep = () => true) => Object.keys(o).filter((k) => !(k in p) && keep(k)).map((k) => `\`${k}\``).join(", ") || "none";
+  // The drawn sample prescription (rx-paper*) stands in for the customer's uploaded file: listed apart and never built (review 2026-11-29).
+  const sample = (k) => /^rx-paper/.test(k), real = (k) => !sample(k);
   const vals = Object.keys(snap.tokens).filter((k) => k in v1.snapshot.tokens && v1.snapshot.tokens[k] !== snap.tokens[k]);
   const text = [fs.readFileSync(path.join(ROOT, "scripts/kit-changes/since-v1.md"), "utf8").trimEnd(), "",
     "## Wording: every difference", "", "| Key | v1 | Now |", "|---|---|---|", ...words, "",
     "## Parts and values", "", `- Design values changed: ${vals.length ? vals.join(", ") : "none"}. Values used now that no screen used in v1: ${names(snap.tokens, v1.snapshot.tokens)}. No longer used: ${names(v1.snapshot.tokens, snap.tokens)}.`,
-    `- Building-block files in this kit that v1 didn't have: ${names(snap.blocks, v1.snapshot.blocks)}.`, `- In v1 and gone (replaced or renamed, see the screen's file): ${names(v1.snapshot.blocks, snap.blocks)}.`,
+    `- Building-block files in this kit that v1 didn't have: ${names(snap.blocks, v1.snapshot.blocks, real)}.`,
+    `- Sample prescription parts new in this kit (\`rx-paper*\`): the drawn stand-in for the customer's uploaded file. **Not built:** the app shows the uploaded image or PDF itself. ${names(snap.blocks, v1.snapshot.blocks, sample)}.`, `- In v1 and gone (replaced or renamed, see the screen's file): ${names(v1.snapshot.blocks, snap.blocks)}.`,
     `- States added: ${names(snap.screens, v1.snapshot.screens)}. Removed: ${names(v1.snapshot.screens, snap.screens)}.`, ""].join("\n");
   return { text, log: [], summary: `${words.length} wording differences since v1` };
 }

@@ -200,8 +200,8 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 - Home shows one card: time remaining, with Add time always on its line and always tappable (greyed only offline; if nothing more fits, the tap says why — D-115), and prescriptions written today (a count only, no earnings), which opens Profile. A case counts once its prescription is confirmed. After availability ends, the count shows as one row above the picker when it is above 0.
 - A request made before availability ends is honoured even if the case arrives after.
 - Ending availability with a request pending stops new requests; the pending one is honoured and any case it brings is finished first.
-- A Super Doctor can unassign a doctor's case only before Call patient, or while the call is stuck ("Still on the call?", or the result never arrived); at any other stage the request is refused. The case goes back to the pool for another doctor. The doctor goes back to Home, availability still running, with the notice "You’ve been unassigned from this case." until their next action.
-- A case left without activity for 10 minutes on the doctor's turn, before Confirm, is released to the pool for another doctor, also after a valid call: only the doctor who confirms can issue the prescription. Any touch in the case counts; the clock is held while a call is live or the app waits for the system. The doctor goes back to Home, availability still running, with the notice "This case was released because there was no activity." The rule runs on the server, so a closed app or a dead phone is covered.
+- A Super Doctor can unassign a doctor's case only before Call patient, or while the call is stuck ("Still on the call?", or the result never arrived); at any other stage the request is refused. The case goes back to the pool for another doctor. The doctor goes back to Home, availability still running, with the notice "You’ve been unassigned from your last case." until they tap Request a case or End availability (Set availability, if it ended meanwhile).
+- A case left without activity for 10 minutes on the doctor's turn, before Confirm, is released to the pool for another doctor, also after a valid call: only the doctor who confirms can issue the prescription. Any touch in the case counts; the clock is held while a call is live or the app waits for the system. The doctor goes back to Home, availability still running, with the notice "Your last case was released because there was no activity." The rule runs on the server, so a closed app or a dead phone is covered.
 - Availability that ends during a case never interrupts it; the case's ending says "Your availability has ended." and offers only Back to Home.
 - Help and the bell are on Home; the bell is never inside a case. In this release both open a blank placeholder (§9).
 - Profile is a page: name and role, prescriptions written today, today's earnings, User manual, Faster sign-in on/off, Log out. Log out asks first, and isn't available while a case is open.
@@ -220,7 +220,7 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 - Adding time → "Adding…"; done → "Time added"; failed → "Couldn’t add time."
 - End availability → confirmation sheet ("You won’t get new cases after this…"); with a request pending → "Finishing your last request. Availability ends after that."
 - Limits (D-115): the doctor can pick at most the smaller of 10 hours in total and, only when the backend sends shift hours, what is left of the shift. No shift hours sent → no shift limit (24×7). Nothing more fits → Add time says "You can be available for up to 10 hours at a time." or "Cases are assigned until {time}."; outside the shift, Set availability says "Cases are assigned from {time}." and starts nothing. Shifts may cross midnight.
-- Time runs out during Requesting… → no screen of its own: the Requesting… loader stays until the answer; a case opens as normal; no case → toast "No cases right now." then the ended Home (D-114).
+- Time runs out during Requesting… → no screen of its own: the Requesting… loader stays until the answer; a case opens as normal; no case, or the request failed → toast "No cases right now." then the ended Home (D-114).
 - Ended while idle → "Your availability ended." / "Set it again to get new cases."; ended by the doctor → "You ended your availability." / "Set it again to get new cases." (one sentence per line, D-113).
 - Profile during an open case → "You can log out after this case is closed."
 - Log out confirm → "You’ll stop getting cases until you sign in again." with Log out and Stay signed in.
@@ -424,7 +424,7 @@ The printed line is the schedule, then the duration, then food timing and instru
 - Offline, the doctor can keep reading; actions that need the server say so.
 - The focused field scrolls above the keyboard with its label; the pinned action bar hides while the keyboard is open.
 - Everything the doctor needs works on a 360-wide phone; the pinned bar never covers the last content.
-- Words: case for the doctor's unit of work (the customer's order ID stays as is); patient, never customer; Health Advisor in full, except on the Skip HA button. All text comes from one copy file and follows the copy standard (Annex B).
+- Words: case for the doctor's unit of work (the customer's order ID stays as is); patient, never customer; Health Advisor in full, except on the Skip HA button. Every word on screen, button labels and titles included, is sent by the backend under fixed keys; the copy file is the reference wording and follows the copy standard (Annex B). App-side only: offline messages, phone-number and OTP format errors, and one generic fallback, "Something went wrong. Try again." (D-120).
 - Help is on Home and the case page. In this release it opens a blank placeholder (§9); it is meant to become how a doctor reaches Doctor Ops.
 - The app uses the central Truemeds design system; the screens in `ui-screens/` are the reference.
 
@@ -440,6 +440,7 @@ Every value below is a starting value, set by its owner and changeable without a
 | No call result: when the app asks "Are you still on the call?" or checks for the record | 3 minutes after the tap, then every 3 minutes | Engineering `[working default, OQ-030]` |
 | Call-record wait time after a confirm without a result | `[NEED]` | Product + Engineering |
 | Patient unavailable: retry gaps and attempts, by failure reason | `[NEED]` | Doctor Ops + Engineering |
+| Case released after no activity (doctor's turn, before Confirm) | 10 minutes | Product + Engineering (backend) |
 | Minimum availability | 15 minutes | Product |
 | Maximum availability, in total (set + added time) | 10 hours | Product |
 | "Availability ends soon" shown when time left is under | `[NEED]` | Product |
@@ -563,7 +564,7 @@ These screens are designed and approved (`t11-calling-transfer`, `t12-transfer-r
 
 ## Annex B. Copy
 
-All on-screen text lives in one copy file (`ui-screens/feedback/messages.json`) and follows the copy standard (`docs/reviews/2026-11-03-copy-audit/COPY-RULES.md`). The copy fixes decided in review are already applied in the copy file and the pictures; the record of each change is `COPY-ANNEX.md` (in the project repository). Where this PRD quotes a message, the copy file wins.
+All on-screen text is keyed in one copy file (`ui-screens/feedback/messages.json`), the reference wording the backend sends (D-120), and follows the copy standard (`docs/reviews/2026-11-03-copy-audit/COPY-RULES.md`). The copy fixes decided in review are already applied in the copy file and the pictures; the record of each change is `COPY-ANNEX.md` (in the project repository). Where this PRD quotes a message, the copy file wins.
 
 ## Annex C. Change log
 

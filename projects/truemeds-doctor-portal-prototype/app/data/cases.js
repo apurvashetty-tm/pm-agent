@@ -66,12 +66,15 @@ export function caseFor(scenario = "cat4", kind = "normal") {
   }
   if (kind === "long-names") { c.patient = LONG_PATIENT; c.medicines[0].name = "Amoxicillin Clavulanate Dispersible"; c.medicines[0].strength = "625mg"; }
   if (kind === "empty") c.medicines = [];
-  // Two prescriptions (D-119) [MOCK ASSUMPTION]: the customer uploaded a PDF and a photo; each lists some of the case's medicines.
+  // Several prescriptions (D-119) [MOCK ASSUMPTION]: what customers usually upload — a clinic PDF, a phone photo of a handwritten
+  // prescription and a phone photo of a medicine strip. Each covers some of the case's medicines. All drawn, no real patient data.
   if (kind === "two-prescriptions") {
-    const ids = c.medicines.map((m) => m.id), half = Math.ceil(ids.length / 2);
-    c.rxDocs = [{ ...c.rx, format: "pdf", meds: ids.slice(0, half) },
-      { ...c.rx, format: "image", meds: ids.slice(half), clinic: "City Care Clinic", doctor: "Dr. Arjun Rao", quals: "MBBS, DNB (Family Medicine) · Reg. No. KA-30518",
-        address: ["12, MG Road, Bengaluru – 560001", "Mon–Sat: 9am–1pm · Tel: 080-4123-5566"], reg: "KA-30518" }];
+    // The strip is a tablet or capsule (a blister pack holds nothing else); the rest split between the PDF and the handwritten photo.
+    const solid = [...c.medicines].reverse().find((m) => ["tablet", "capsule"].includes(m.form)) || c.medicines[c.medicines.length - 1];
+    const rest = c.medicines.filter((m) => m !== solid).map((m) => m.id), half = Math.ceil(rest.length / 2);
+    c.rxDocs = [{ ...c.rx, format: "pdf", meds: rest.slice(0, half) },
+      { format: "image", look: "handwritten", meds: rest.slice(half), doctor: "Dr. R. Menon", signature: "R. Menon", quals: "MBBS · Reg. No. KL-22719", clinic: "Menon Clinic, Kochi" },
+      { format: "image", look: "strip", meds: solid ? [solid.id] : [], form: solid && solid.form === "capsule" ? "Capsules · Rx only" : "Tablets · Rx only", batch: "B.No. TM2411 · Mfg 09/2025 · Exp 08/2027" }];
   }
   return c;
 }

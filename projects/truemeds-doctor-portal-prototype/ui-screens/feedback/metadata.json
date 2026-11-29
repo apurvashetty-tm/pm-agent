@@ -360,9 +360,9 @@
     "trigger": "a Super Doctor unassigned the open case (only before Call patient or while the call is stuck)",
     "slot": "status slot",
     "next": "request a case",
-    "clear": "Request a case, Set availability or End availability",
+    "clear": "Request a case or End availability (Set availability if it ended meanwhile)",
     "retain": "availability (keeps running)",
-    "copy": "approved (Apurva, D-117, 2026-11-29); sent by the backend — the kit text is the reference",
+    "copy": "approved (Apurva, 2026-11-29: \"your last case\"; D-117, 2026-11-29); sent by the backend — the kit text is the reference",
     "placeholders": []
   },
   "home.releasedInactive": {
@@ -370,9 +370,9 @@
     "trigger": "the backend released the open case after 10 minutes without activity (doctor's turn only, before Confirm)",
     "slot": "status slot",
     "next": "request a case",
-    "clear": "Request a case, Set availability or End availability",
+    "clear": "Request a case or End availability (Set availability if it ended meanwhile)",
     "retain": "availability (keeps running)",
-    "copy": "approved (Apurva, D-118, 2026-11-29); sent by the backend — the kit text is the reference",
+    "copy": "approved (Apurva, 2026-11-29: \"your last case\"; D-118, 2026-11-29); sent by the backend — the kit text is the reference",
     "placeholders": []
   },
   "case.loadFailed": {
@@ -1380,6 +1380,16 @@
     "clear": "—",
     "retain": "—",
     "copy": "approved picture label (plan B6, run A1 2026-11-09)"
+  },
+  "common.fallback": {
+    "pattern": "none",
+    "trigger": "a message is missing or a call fails (demo and the installed app)",
+    "slot": "wherever the missing message would show",
+    "next": "try again",
+    "clear": "the next screen",
+    "retain": "none",
+    "copy": "approved (Apurva, D-120, 2026-11-29); app-side",
+    "placeholders": []
   },
   "home.notifications": {
     "pattern": "none",

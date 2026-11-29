@@ -34,7 +34,7 @@ const CB15 = { day: "today", time: "15:00" };   // the pictures' callback choice
 // the reviewer changes the Call simulator; scenario: the picture's case (capture only — review keeps the story's case).
 const CASE_FX = {
   "t01-ready": {}, "a-top": {}, "a-scrolled": { scroll: true }, "a-order-details": { expanded: true },
-  "a-rx-viewer": { overlay: "rx" }, "a-rx-viewer-several": { overlay: "rx", kind: "two-prescriptions" }, "d-rx-failed": { overlay: "rx", rxFailed: true },
+  "a-rx-viewer": { overlay: "rx" }, "a-rx-viewer-several": { overlay: "rx", kind: "two-prescriptions", rxAt: 1 }, "d-rx-failed": { overlay: "rx", rxFailed: true },
   "a-notes-typing": { typing: "symptoms", symptoms: TYPED.symptoms },
   "a-leave-sheet": { overlay: "leave" }, "s7e-leave-sheet": { overlay: "leave" }, "a-releasing": { overlay: "leave", releasing: true },
   "a-release-failed": { bar: "release-failed" }, "a-loading": { loading: true }, "a-load-failed": { loadFailed: true },
@@ -340,7 +340,7 @@ export function render(host, id, { mode, params = {} }) {
   }
   function overlayEl() {
     if (ui.overlay === "leave") return leaveSheet();
-    if (ui.overlay === "rx") return rxViewer(c, { mode, failed: ui.rxFailed, onClose: closeOverlay, onRetry: onRxRetry, later: life.later });
+    if (ui.overlay === "rx") return rxViewer(c, { mode, failed: ui.rxFailed, onClose: closeOverlay, onRetry: onRxRetry, later: life.later, start: live ? 0 : fx.rxAt || 0 });
     if (ui.overlay === "callback") return callbackSheet(ui.cb, { onDay: (x) => pickCb({ day: x }), onTime: (x) => pickCb({ time: x }), onConfirm: onCallbackConfirm, onClose: closeOverlay });
     if (ui.overlay === "unavailable") return unavailableSheet({ onReason: onUnavailableReason, onClose: closeOverlay });
     if (ui.overlay === "skip") return skipHaSheet({ onReason: onSkipReason, onClose: closeOverlay });
@@ -516,6 +516,7 @@ export function render(host, id, { mode, params = {} }) {
   }
   // One poll (B7): offline pauses it; a stage change redraws (Prescribe stays on top; the case redraws when it closes).
   function poll() {
+    if (checkUnassign()) return;
     if (!c.call || offline() || ui.confirming) return;
     const before = c.stage;
     let changed = false;
@@ -534,22 +535,28 @@ export function render(host, id, { mode, params = {} }) {
 
   // Super Doctor unassign (D-117, review story "Super Doctor unassigns"). The backend allows it only before Call patient (Ready,
   // no call yet) or while the call is stuck (7b "Still on the call?", 7d result not received); at any other stage it refuses.
-  // The case closes (any sheet with it); Home shows "You’ve been unassigned from this case." Offline: seen when the app is back.
+  // The case closes (any sheet with it); Home shows "You’ve been unassigned from your last case." Offline: seen when the app is back.
+  // An unassign accepted while the phone was offline (Codex review 2026-11-29) is remembered on the case and applied on
+  // reconnect before any late call result can move the case on (poll() checks it first).
   const openedAt = clock.now();
   function checkUnassign() {
-    if (offline() || closed() || ui.confirming || mode === "demo") return;
+    if (closed() || ui.confirming || mode === "demo") return false;
     const u = story().unassign;
     const beforeCall = u === "before-call" && c.stage === "ready" && !c.attempted && !c.call && clock.now() - openedAt >= v("unassignDelay");
     const stuck = u === "when-stuck" && ["still-on-call", "result-missing"].includes(c.stage);
-    if (!beforeCall && !stuck) return;
+    if ((beforeCall || stuck) && !c.unassignPending) { c.unassignPending = true; saveWork(); }
+    if (!c.unassignPending || offline()) return false;
     unassignCase(); resetNav(); push(null, { s: "home_active", live: true });
+    return true;
   }
 
   // Inactivity (D-118): before Confirm is sent, 10 minutes without activity on the doctor's turn → the backend releases the case to
-  // the pool; Home says "This case was released because there was no activity." Any touch, scroll or key in the case counts.
+  // the pool; Home says "Your last case was released because there was no activity." Any touch, scroll or key in the case counts.
   // The clock is held while a call is live or the app waits for the system (the doctor is on the phone, or nothing is theirs to do).
   // Server-side in production, so a closed app or a dead phone is covered; offline, the app learns it when it is back.
-  const HELD = ["calling", "live", "checking-ha", "transferring", "forwarded-live", "skip-ha-wait", "result-wait"];
+  // "Still on the call?" (7b) is held too (Apurva, 2026-11-29): the doctor may still be talking; the 3-minute question keeps
+  // them moving, and a truly stuck case is the Super Doctor's to unassign (D-117). Loading counts (phone Back offers Release).
+  const HELD = ["calling", "live", "still-on-call", "checking-ha", "transferring", "forwarded-live", "skip-ha-wait", "result-wait"];
   if (!c.lastActive) c.lastActive = c.openedAt || clock.now();
   let savedActive = 0, wasHeld = HELD.includes(c.stage);
   const touched = () => { c.lastActive = clock.now(); if (Date.now() - savedActive > 1000) { savedActive = Date.now(); saveWork(); } };

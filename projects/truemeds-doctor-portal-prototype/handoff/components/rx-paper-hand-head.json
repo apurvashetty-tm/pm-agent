@@ -1,8 +1,8 @@
 {
- "block": "rx-paper-stamp",
- "name": "RxPaperStamp",
- "rn": "<RxPaperStamp />",
- "web": ".rx-paper-stamp",
+ "block": "rx-paper-hand-head",
+ "name": "RxPaperHandHead",
+ "rn": "<RxPaperHandHead />",
+ "web": ".rx-paper-hand-head",
  "parts": {
   "container": {
    "states": {
@@ -10,38 +10,32 @@
      "seenIn": "a-rx-viewer-several",
      "styles": [
       {
-       "property": "margin-top",
+       "property": "border-bottom",
+       "value": "1.5px solid #1f2f6b",
+       "tokens": [],
+       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
+      },
+      {
+       "property": "padding-bottom",
+       "value": "6px",
+       "tokens": [],
+       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
+      },
+      {
+       "property": "margin-bottom",
        "value": "10px",
        "tokens": [],
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
       },
       {
-       "property": "padding",
-       "value": "6px 10px",
+       "property": "font-family",
+       "value": "Georgia, serif",
        "tokens": [],
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
       },
       {
-       "property": "border",
-       "value": "2px solid #1b69de",
-       "tokens": [],
-       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
-      },
-      {
-       "property": "border-radius",
-       "value": "4px",
-       "tokens": [],
-       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
-      },
-      {
-       "property": "text-align",
-       "value": "center",
-       "tokens": [],
-       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
-      },
-      {
-       "property": "display",
-       "value": "inline-block",
+       "property": "color",
+       "value": "#1a1a1a",
        "tokens": [],
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
       },
@@ -52,7 +46,7 @@
        "layout": true
       }
      ],
-     "size": "121.6×32.6"
+     "size": "249.8×57.7"
     }
    }
   }

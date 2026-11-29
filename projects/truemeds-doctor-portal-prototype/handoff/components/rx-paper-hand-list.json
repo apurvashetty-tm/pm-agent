@@ -1,8 +1,8 @@
 {
- "block": "rx-paper-signature",
- "name": "RxPaperSignature",
- "rn": "<RxPaperSignature />",
- "web": ".rx-paper-signature",
+ "block": "rx-paper-hand-list",
+ "name": "RxPaperHandList",
+ "rn": "<RxPaperHandList />",
+ "web": ".rx-paper-hand-list",
  "parts": {
   "container": {
    "states": {
@@ -10,8 +10,14 @@
      "seenIn": "a-rx-viewer-several",
      "styles": [
       {
-       "property": "text-align",
-       "value": "right",
+       "property": "margin",
+       "value": "0",
+       "tokens": [],
+       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
+      },
+      {
+       "property": "padding-left",
+       "value": "20px",
        "tokens": [],
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
       },
@@ -22,7 +28,7 @@
        "layout": true
       }
      ],
-     "size": "90×41.6"
+     "size": "252.3×114.7"
     }
    }
   }

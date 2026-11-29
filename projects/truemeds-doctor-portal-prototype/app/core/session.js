@@ -45,9 +45,14 @@ function endNow(why) { saveWork({ avail: null, ended: why, stopping: false }); r
 export function freshSignIn() { saveWork({ avail: null, ended: null, stopping: false, request: null, unassigned: false, inactive: false }); }
 // Shift hours (D-115): only when the backend sends them; none sent → no shift limit (24×7). "HH-HH" in 24 h; an end before the
 // start crosses midnight. Returns null (no shift) or { inShift, endsAt, startsAt } in app-clock ms (endsAt only while in shift).
-const SHIFTS = { "10am-10pm": [10, 22], "10pm-6am": [22, 6] };
+// Any "<h>am|pm-<h>am|pm" the backend sends is read (Codex review 2026-11-29); the review panel offers two of them.
+function parseShift(shift) {
+  const m = /^(\d{1,2})(am|pm)-(\d{1,2})(am|pm)$/.exec(shift || ""); if (!m) return null;
+  const hr = (h, ap) => (Number(h) % 12) + (ap === "pm" ? 12 : 0);
+  return [hr(m[1], m[2]), hr(m[3], m[4])];
+}
 export function shiftNow(shift, now = clock.now()) {
-  const s = SHIFTS[shift]; if (!s) return null;
+  const s = parseShift(shift); if (!s) return null;
   const [a, b] = s, d = new Date(now), day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), H = 3600000;
   for (const off of [-1, 0, 1]) {   // the shift that started yesterday, today or tomorrow
     const st = day + off * 24 * H + a * H, en = st + ((b - a + 24) % 24 || 24) * H;

@@ -1,8 +1,8 @@
 {
- "block": "rx-paper-sig-line",
- "name": "RxPaperSigLine",
- "rn": "<RxPaperSigLine />",
- "web": ".rx-paper-sig-line",
+ "block": "rx-paper-hand-quals",
+ "name": "RxPaperHandQuals",
+ "rn": "<RxPaperHandQuals />",
+ "web": ".rx-paper-hand-quals",
  "parts": {
   "container": {
    "states": {
@@ -10,26 +10,14 @@
      "seenIn": "a-rx-viewer-several",
      "styles": [
       {
-       "property": "width",
-       "value": "90px",
+       "property": "font-size",
+       "value": "10px",
        "tokens": [],
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
       },
       {
-       "property": "border-bottom",
-       "value": "1px solid #374151",
-       "tokens": [],
-       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
-      },
-      {
-       "property": "margin-bottom",
-       "value": "4px",
-       "tokens": [],
-       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
-      },
-      {
-       "property": "margin-left",
-       "value": "auto",
+       "property": "color",
+       "value": "#4b5563",
        "tokens": [],
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
       },
@@ -38,9 +26,28 @@
        "value": "none",
        "tokens": [],
        "layout": true
+      },
+      {
+       "property": "font-family",
+       "value": "Georgia, serif",
+       "tokens": [],
+       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built.",
+       "inherited": true
+      },
+      {
+       "property": "line-height",
+       "value": "var(--tm-font-lineheight-sm)",
+       "tokens": [
+        {
+         "native": "tokens.font.lineHeight.sm",
+         "web": "--tm-font-lineheight-sm",
+         "value": 20
+        }
+       ],
+       "inherited": true
       }
      ],
-     "size": "90×1"
+     "size": "248.6×30.8"
     }
    }
   }

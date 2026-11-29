@@ -1919,6 +1919,13 @@ window.TM_STATE_MAP = {
    "version": "B"
   },
   {
+   "id": "case.rx-several",
+   "kind": "behaviour",
+   "step": 3,
+   "picture": null,
+   "version": "B"
+  },
+  {
    "id": "rx.load-failed",
    "kind": "behaviour",
    "step": 3,

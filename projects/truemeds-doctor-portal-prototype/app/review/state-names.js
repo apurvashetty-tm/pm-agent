@@ -168,6 +168,7 @@ export const STATE_GROUPS = [
     "case.back-before-call": "Back before the first call releases the case (behaviour)",
     "case.closed": "Case closed (behaviour)",
     "case.closed-availability-ended": "Case closed, availability ended (behaviour)",
+    "case.rx-several": "Case · several prescriptions in one viewer (behaviour)",
     "case.reopened": "Case reopened (behaviour)",
     "rx.load-failed": "Rx couldn't load (behaviour)",
   } },

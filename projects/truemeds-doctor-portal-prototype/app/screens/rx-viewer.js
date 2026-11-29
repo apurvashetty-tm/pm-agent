@@ -3,20 +3,20 @@
 // header D-51). The paper is a mock document (mock data in app/data/cases.js; its look is the exempt mock Rx paper block).
 // Zoom / rotate / pan are applied with a zero-length Web Animation, so no inline style is written (step 1 quality rule).
 // Several prescriptions (D-119): one viewer for all of them, PDFs and images alike, in the order the customer uploaded them.
-// The title says "Prescription 1 of 2"; left / right arrows (and a swipe at 100 %) move between them; moving resets zoom,
+// The title says "Prescription 1 of 2"; Previous / Next in a bar under the document (and a swipe at 100 %) move between them; moving resets zoom,
 // rotation and position. One prescription: no arrows, title "Prescription".
 import { MSG } from "../core/msg.js";
 import { h } from "../core/dom.js";
 import { icon, btn, notice } from "./parts.js";
 import { value } from "../core/settings.js";
 
-export function rxViewer(c, { mode, failed = false, onClose, onRetry, later }) {
+export function rxViewer(c, { mode, failed = false, onClose, onRetry, later, start = 0 }) {
   const st = { zoom: 1, rot: 0, x: 0, y: 0 };
   const docs = c.rxDocs && c.rxDocs.length ? c.rxDocs : [c.rx];
-  let at = 0;
+  let at = Math.min(Math.max(0, start), docs.length - 1);
   const titleText = () => docs.length > 1 ? MSG("rx.titleOf", { n: at + 1, total: docs.length }) : MSG("rx.title");
   const label = h("span", { id: "rx-zoom-label", text: MSG("rx.zoom", { n: 100 }) });
-  const wrap = h("div", { id: "rx-doc-wrapper" }, paper(c, docs[0]));
+  const wrap = h("div", { id: "rx-doc-wrapper" }, paper(c, docs[at]));
   const apply = () => {
     wrap.getAnimations().forEach((a) => a.cancel());
     wrap.animate([{ transform: `translate(${st.x}px, ${st.y}px) rotate(${st.rot}deg) scale(${st.zoom})` }], { duration: 0, fill: "forwards" });
@@ -51,10 +51,12 @@ export function rxViewer(c, { mode, failed = false, onClose, onRetry, later }) {
   sync();
   // Gestures: drag to pan, pinch to zoom, double-tap to zoom (pointer events; no library). At 100 % a sideways swipe moves between
   // prescriptions (several only).
-  const pts = new Map(); let pinch = null, lastTap = 0, swipe = null;
+  const pts = new Map(); let pinch = null, lastTap = 0, swipe = null, down = null;
   bodyEl.addEventListener("pointerdown", (e) => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); bodyEl.setPointerCapture(e.pointerId);
     swipe = pts.size === 1 && st.zoom === 1 && docs.length > 1 ? { x: e.clientX, y: e.clientY } : null;
-    const now = Date.now(); if (pts.size === 1 && now - lastTap < value("doubleTapWindow", mode)) zoom(st.zoom >= 2 ? 1 - st.zoom : 1); lastTap = now; });
+    down = pts.size === 1 ? { x: e.clientX, y: e.clientY } : null;
+    // A double-tap needs a real tap first (a lift within 10 px), so two quick swipes never zoom.
+    const now = Date.now(); if (pts.size === 1 && now - lastTap < value("doubleTapWindow", mode)) { zoom(st.zoom >= 2 ? 1 - st.zoom : 1); lastTap = 0; } });
   bodyEl.addEventListener("pointermove", (e) => {
     const p = pts.get(e.pointerId); if (!p) return;
     if (pts.size === 2) {
@@ -70,7 +72,8 @@ export function rxViewer(c, { mode, failed = false, onClose, onRetry, later }) {
       const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
       if (Math.abs(dx) > 48 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
     }
-    swipe = null; pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+    if (e.type === "pointerup" && down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10) lastTap = Date.now();
+    swipe = null; down = null; pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
   };
   bodyEl.addEventListener("pointerup", up); bodyEl.addEventListener("pointercancel", up);
   return h("div", { id: "rx-overlay", class: "open", role: "dialog", "aria-modal": "true", "aria-labelledby": "rx-overlay-title" }, header, bodyEl, navBar);
@@ -78,7 +81,10 @@ export function rxViewer(c, { mode, failed = false, onClose, onRetry, later }) {
 
 // The mock prescription paper (synthetic letterhead, the case's medicines and their customer Rx lines).
 function paper(c, r = c.rx) {
-  const L = r.labels, meds = r.meds ? c.medicines.filter((m) => r.meds.includes(m.id)) : c.medicines;
+  const meds = r.meds ? c.medicines.filter((m) => r.meds.includes(m.id)) : c.medicines;
+  if (r.look === "handwritten") return handwritten(c, r, meds);
+  if (r.look === "strip") return strip(r, meds[0]);
+  const L = r.labels;
   return h("div", { class: "rx-paper" },
     h("div", { class: "rx-paper-letterhead" }, h("div", { class: "rx-paper-clinic", text: r.clinic }), h("div", { class: "rx-paper-doctor", text: r.doctor }),
       h("div", { class: "rx-paper-quals", text: r.quals }), h("div", { class: "rx-paper-address" }, r.address[0], h("br"), r.address[1])),
@@ -95,6 +101,25 @@ function paper(c, r = c.rx) {
         h("div", { class: "rx-paper-advice" }, h("div", { class: "rx-paper-advice-label", text: L.advice }), h("div", { class: "rx-paper-advice-text" }, r.advice[0], h("br"), r.advice[1]),
           h("div", { class: "rx-paper-stamp" }, h("div", { class: "rx-paper-stamp-text", text: r.stamp }))),
         h("div", { class: "rx-paper-signature" }, h("div", { class: "rx-paper-sig-line" }), h("div", { class: "rx-paper-sig-name", text: r.doctor }), h("div", { class: "rx-paper-sig-reg", text: r.reg })))));
+}
+// A phone photo of a handwritten prescription: a slightly tilted sheet on a table (mock, drawn; no real patient data).
+function handwritten(c, r, meds) {
+  return h("div", { class: "rx-paper rx-paper-photo rx-paper-photo--table" },
+    h("div", { class: "rx-paper-hand" },
+      h("div", { class: "rx-paper-hand-head" }, h("div", { class: "rx-paper-hand-doctor", text: r.doctor }), h("div", { class: "rx-paper-hand-quals", text: `${r.quals} · ${r.clinic}` })),
+      h("div", { class: "rx-paper-hand-patient", text: `${c.patient}, ${c.age}/${c.gender[0]} · ${rxDate()}` }),
+      h("div", { class: "rx-paper-hand-rx", text: "℞" }),
+      h("ol", { class: "rx-paper-hand-list" }, meds.map((m) => h("li", { class: "rx-paper-hand-med", text: `${m.name} ${m.strength} — ${m.rxLine}` }))),
+      h("div", { class: "rx-paper-hand-sign", text: r.signature })));
+}
+// A phone photo of a medicine strip (blister pack) with its printed name, as customers often upload instead of a prescription.
+function strip(r, m) {
+  return h("div", { class: "rx-paper rx-paper-photo rx-paper-photo--dark" },
+    h("div", { class: "rx-paper-strip" },
+      h("div", { class: "rx-paper-strip-name", text: m ? `${m.name} ${m.strength}` : "" }),
+      h("div", { class: "rx-paper-strip-form", text: r.form }),
+      h("div", { class: "rx-paper-strip-pockets" }, Array.from({ length: 10 }, () => h("span", { class: "rx-paper-strip-pocket" }))),
+      h("div", { class: "rx-paper-strip-batch", text: r.batch })));
 }
 // The paper's date: today, as the mock clinic would write it (dd Mon yyyy).
 function rxDate() { return new Date(globalThis.__tmNow ? globalThis.__tmNow() : Date.now()).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }); }

@@ -16,6 +16,7 @@
 | A2 | Sheets: the subtitle sits 8 under the title, inside the header. Header to content is a visible 16. | Looks |
 | A3 | The keyboard never covers the focused field or the main button: the field and button scroll into the space above it, the button at least 16 clear. | Must |
 | A4 | One band for sign-in, OTP, faster sign-in offer, unlock and Home: logo 16 from the top · logo to title 16 · title to subtitle 8 · subtitle to panel 32. | Looks |
+| A5 | **All wording comes from the backend (D-120).** Every word, button labels and titles included, is sent by the backend under the keys in `foundation/messages.ts`; that file is the reference wording, not text to hard-code. Build screens against the keys. App-side only: offline messages, phone-number and OTP format errors, and the generic fallback `common.fallback` ("Something went wrong. Try again.") for a missing message or a failed call. | Must |
 
 ## Sign-in
 
@@ -61,14 +62,14 @@
 | H4 | **Add time always shows and is always tappable** while available (greyed only offline). If less than 15 minutes fit, the tap opens no sheet; the bar says "You can be available for up to 10 hours at a time." (or, with shift hours, "Cases are assigned until {time}."). v1: only near the end. | Must |
 | H5 | Prescriptions written today opens Profile. | Must |
 | H6 | Add time sheet: title "Add time"; same picker; "Up to 10 hours in total"; "Add 9 h 45 min" from 60 minutes; the error is pinned, 16 above Add. | Must |
-| H7 | End sheet: "You won’t get new cases after this. A case already assigned to you stays with you."; title when time ran out with a request open: "Availability ended". | Must |
+| H7 | End sheet: "You won’t get new cases after this. A case already assigned to you stays with you.". | Must |
 | H8 | After availability ends: the count is one row above the picker, number on the label's line, so the whole wheel shows at 390 × 844. | Must |
 | H9 | Profile shows Prescriptions written today (read only). Cards to Log out 32. | Must |
 | H11 | Ended notices: "Your availability ended." / "You ended your availability." and, on its own line, **"Set it again to get new cases."** (was "You won’t get new cases."). **The "Availability ended" screen (`home_expired-pending`) is removed:** if time runs out during Requesting…, the Requesting… loader stays until the answer; a case opens as normal; no case (or the request failed) → toast **"No cases right now."** then the ended Home. Copy removed: "Your last request is still active.", the "Availability ended" title. | Must |
 | H12 | **Shift hours, only when the backend sends them.** None sent → no shift limit (24×7). Sent → setup and Add time stop at the smaller of the 10 hours and the shift end; outside the shift, Set availability starts nothing and the bar says "Cases are assigned from {time}." ("Available until" hidden). Shifts may cross midnight. New pictures: `home_limit-reached`, `home_outside-shift`. | Must |
 | H10 | **A new OTP sign-in opens a fresh Home** ("Start taking cases", no old notice). Availability, its "ended" notice and any case request left from an earlier session that was never logged out (app closed, sign-in expired) are cleared, and the backend ends that availability. Prescriptions written today stays; an open case still reopens first. Log out already ends availability. v1: not covered. | Must |
-| H13 | **Unassigned by a Super Doctor.** Allowed only before Call patient or while the call is stuck (“Still on the call?”, result not received); the backend refuses it otherwise. The case goes back to the pool for another doctor. On the phone the case closes; Home opens with availability still running and the grey notice "You’ve been unassigned from this case." until Request a case, Set or End availability (instead of an "ended" notice); offline → shown on reconnect. New picture: `home_unassigned`. New copy key `home.unassigned`. | Must |
-| H14 | **Released for inactivity.** Before Confirm, 10 minutes (backend setting) without activity on the doctor's turn → the backend releases the case to the pool (also after a valid call). Any touch, scroll or key counts; the clock is held while a call is live or the app waits for the system. Home: availability still running, grey notice "This case was released because there was no activity." (same clearing as H13). New picture: `home_released-inactive`. New copy key `home.releasedInactive`. | Must |
+| H13 | **Unassigned by a Super Doctor.** Allowed only before Call patient or while the call is stuck (“Still on the call?”, result not received); the backend refuses it otherwise. The case goes back to the pool for another doctor. On the phone the case closes; Home opens with availability still running and the grey notice "You’ve been unassigned from your last case." until Request a case, Set or End availability (instead of an "ended" notice); offline → shown on reconnect. New picture: `home_unassigned`. New copy key `home.unassigned`. | Must |
+| H14 | **Released for inactivity.** Before Confirm, 10 minutes (backend setting) without activity on the doctor's turn → the backend releases the case to the pool (also after a valid call). Any touch, scroll or key counts; the clock is held while a call is live or the app waits for the system. Home: availability still running, grey notice "Your last case was released because there was no activity." (same clearing as H13). New picture: `home_released-inactive`. New copy key `home.releasedInactive`. | Must |
 
 ## Case page and calling
 
@@ -82,7 +83,7 @@
 | C6 | Rx viewer: hint to paper 8; tools row 8 under the title row, ✕ keeps its whole tap area. | Looks |
 | C7 | A patient name on two lines grows the header; the age line stays 8 under it. | Looks |
 | C8 | Case loading: no Back button, but the **phone's back** (button or gesture) opens "Leave this case?" (Release case · Stay). | Must |
-| C9 | **Several prescriptions in one viewer.** PDFs and photos alike, as uploaded; title "Prescription 1 of 2"; Previous / Next in a bar under the document, disabled at the ends; sideways swipe at 100 % also moves; moving resets zoom, rotation, position. One prescription: unchanged. New picture: `a-rx-viewer-several`. New copy keys `rx.titleOf`, `rx.previous`, `rx.next`, `rx.previousShort`, `rx.nextShort`. | Must |
+| C9 | **Several prescriptions in one viewer.** PDFs and photos alike, as uploaded; title "Prescription 1 of 2"; Previous / Next in a bar under the document, disabled at the ends; sideways swipe at 100 % also moves; moving resets zoom, rotation, position. One prescription: unchanged. The viewer shows the customer's uploaded file as it is (PDF or photo); the drawn samples in the picture (`rx-paper*`) are not built. New picture: `a-rx-viewer-several` (2 of 3). New copy keys `rx.titleOf`, `rx.previous`, `rx.next`, `rx.previousShort`, `rx.nextShort`. | Must |
 
 ## Prescribe
 
@@ -104,18 +105,17 @@
 | `home.capReached` | — (new) | You can be available for up to 10 hours at a time. |
 | `home.shiftEnds` | — (new) | Cases are assigned until {time}. |
 | `home.shiftStarts` | — (new) | Cases are assigned from {time}. |
-| `home.idleExpired` | Your availability ended. You won’t get new cases. | Your availability ended.
-Set it again to get new cases. |
-| `home.manuallyEnded` | You ended your availability. You won’t get new cases. | You ended your availability.
-Set it again to get new cases. |
-| `home.unassigned` | — (new) | You’ve been unassigned from this case. |
-| `home.releasedInactive` | — (new) | This case was released because there was no activity. |
+| `home.idleExpired` | Your availability ended. You won’t get new cases. | Your availability ended.<br>Set it again to get new cases. |
+| `home.manuallyEnded` | You ended your availability. You won’t get new cases. | You ended your availability.<br>Set it again to get new cases. |
+| `home.unassigned` | — (new) | You’ve been unassigned from your last case. |
+| `home.releasedInactive` | — (new) | Your last case was released because there was no activity. |
 | `case.callbackFailed` | Couldn’t schedule the callback. Your time is kept. | Couldn’t schedule the callback. Your chosen time is kept. |
 | `offer.fingerprintPoint` | — (new) | Sign in with one touch |
 | `offer.faceIdPoint` | — (new) | Sign in with a glance |
 | `offer.screenLockPoint` | — (new) | Sign in with your PIN or pattern |
 | `offer.title` | Skip the OTP next time | Skip OTPs next time |
 | `offer.pointNoWait` | No more waiting for SMS codes | No SMS to wait for. |
+| `common.fallback` | — (new) | Something went wrong. Try again. |
 | `home.titleSetup` | Consult on your schedule | Start taking cases |
 | `home.subSetup` | Choose how long you’re available today. | You can add time or stop anytime. |
 | `home.titleActive` | You’re available for consultations | You can take cases |
@@ -152,6 +152,7 @@ Set it again to get new cases. |
 ## Parts and values
 
 - Design values changed: none. Values used now that no screen used in v1: none. No longer used: `tokens.font.lineHeight.xs`, `tokens.font.size.body.xs`.
-- Building-block files in this kit that v1 didn't have: `bar-caption`, `entry-band`, `entry-panel`, `group`, `hint`, `lbl`, `lbl-row`, `link`, `pt-txt`, `rx-paper-advice`, `rx-paper-advice-label`, `rx-paper-advice-text`, `rx-paper-footer`, `rx-paper-sig-line`, `rx-paper-sig-name`, `rx-paper-sig-reg`, `rx-paper-signature`, `rx-paper-stamp`, `rx-paper-stamp-text`, `srow`, `until`.
+- Building-block files in this kit that v1 didn't have: `bar-caption`, `entry-band`, `entry-panel`, `group`, `hint`, `lbl`, `lbl-row`, `link`, `pt-txt`, `srow`, `until`.
+- Sample prescription parts new in this kit (`rx-paper*`): the drawn stand-in for the customer's uploaded file. **Not built:** the app shows the uploaded image or PDF itself. `rx-paper-hand`, `rx-paper-hand-doctor`, `rx-paper-hand-head`, `rx-paper-hand-list`, `rx-paper-hand-med`, `rx-paper-hand-patient`, `rx-paper-hand-quals`, `rx-paper-hand-rx`, `rx-paper-hand-sign`.
 - In v1 and gone (replaced or renamed, see the screen's file): `adjust`, `adjust-row`, `band`, `grp`, `head`, `header`, `header-actions`, `helper`, `intro`, `lk`, `login-logo`, `logo`, `panel`, `rx`, `sub`, `timer-label`, `timer-row`, `top`.
 - States added: `home_limit-reached`, `home_outside-shift`, `home_released-inactive`, `home_unassigned`, `a-rx-viewer-several`. Removed: `home_expired-pending`.

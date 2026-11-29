@@ -53,7 +53,7 @@ export const VALUE_LABEL = {
   shift: { none: "Not sent (24×7)", "10am-10pm": "10 AM – 10 PM", "10pm-6am": "10 PM – 6 AM (overnight)" },
   request: { accepted: "Case arrives", failed: "Request fails", "no-cases": "No cases" },
   caseKind: { normal: "Normal", "ten-medicines": "10 medicines", "long-names": "Long names", empty: "No medicines",
-    "rx-failed": "Rx won't load", "release-refused": "Release refused", "two-prescriptions": "Two prescriptions (PDF + photo)" },
+    "rx-failed": "Rx won't load", "release-refused": "Release refused", "two-prescriptions": "Several prescriptions (PDF + photos)" },
   prescribe: { saved: "Saves", "pending-blocks-confirm": "Pending blocks confirm", "confirm-busy": "Confirming…",
     "confirm-failed": "Confirm fails", "dose-error": "Dose error", disabled: "Medicine disabled" },
   connected: { none: "Patient didn't answer", "under-gate": "Under the gate", "just-under-gate": "Just under the gate",

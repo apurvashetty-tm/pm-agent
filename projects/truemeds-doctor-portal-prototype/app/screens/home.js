@@ -343,7 +343,10 @@ export function render(host, id, { mode, params = {} }) {
     life.later(() => {
       ui.busy = null;
       if (offline()) { ui.bar = "setup-failed"; draw(); return; }   // known failure: the selection is kept (feedback-state-map home.setup-failed)
-      setAvailability(ui.duration * MIN); draw();
+      // The limit is checked again when the save lands (Codex review 2026-11-29): a shift end reached meanwhile still caps it.
+      const len = Math.min(ui.duration, Math.floor(maxFor("duration") / STEP) * STEP);
+      if (len < MIN_LEN) { showLimit("duration"); return; }
+      setAvailability(len * MIN); draw();
     });
   }
   function onRequest() {
@@ -380,6 +383,8 @@ export function render(host, id, { mode, params = {} }) {
     life.later(() => {
       ui.busy = null;
       if (offline()) { ui.addFailed = true; draw(); return; }   // home.add-failed: sheet and selection kept, deadline unchanged
+      // Availability ran out while the sheet was open: nothing to extend, so no "Time added"; the ended Home shows (Codex review).
+      if (availability().state === "none") { ui.sheet = null; draw(); return; }
       addTime(ui.addDuration * MIN); ui.sheet = null;
       ui.toastKey = "home.added"; ui.toastUntil = Date.now() + v("toastDuration");   // about 4 s (RULES §9.5 toast)
       draw();

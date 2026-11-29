@@ -1,8 +1,8 @@
 {
- "block": "rx-paper-stamp-text",
- "name": "RxPaperStampText",
- "rn": "<RxPaperStampText />",
- "web": ".rx-paper-stamp-text",
+ "block": "rx-paper-hand-doctor",
+ "name": "RxPaperHandDoctor",
+ "rn": "<RxPaperHandDoctor />",
+ "web": ".rx-paper-hand-doctor",
  "parts": {
   "container": {
    "states": {
@@ -11,7 +11,7 @@
      "styles": [
       {
        "property": "font-size",
-       "value": "9px",
+       "value": "15px",
        "tokens": [],
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
       },
@@ -22,33 +22,24 @@
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
       },
       {
-       "property": "color",
-       "value": "#1b69de",
-       "tokens": [],
-       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
-      },
-      {
-       "property": "font-family",
-       "value": "var(--tm-font)",
-       "tokens": [
-        {
-         "native": "tokens.font.family",
-         "web": "--tm-font",
-         "value": "Plus Jakarta Sans"
-        }
-       ]
-      },
-      {
-       "property": "letter-spacing",
-       "value": "0.05em",
-       "tokens": [],
-       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
-      },
-      {
        "property": "animation",
        "value": "none",
        "tokens": [],
        "layout": true
+      },
+      {
+       "property": "color",
+       "value": "#1a1a1a",
+       "tokens": [],
+       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built.",
+       "inherited": true
+      },
+      {
+       "property": "font-family",
+       "value": "Georgia, serif",
+       "tokens": [],
+       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built.",
+       "inherited": true
       },
       {
        "property": "line-height",
@@ -61,16 +52,9 @@
         }
        ],
        "inherited": true
-      },
-      {
-       "property": "text-align",
-       "value": "center",
-       "tokens": [],
-       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built.",
-       "inherited": true
       }
      ],
-     "size": "97.6×20"
+     "size": "248.6×30.7"
     }
    }
   }

@@ -30,7 +30,7 @@ Thanks for the kit change rules. We'll follow all eight for the next kit. It wil
   - Add time is always tappable;
   - shift hours apply only when the backend sends them;
   - no "Availability ended" screen;
-  - new notices: "You’ve been unassigned from this case." and "This case was released because there was no activity."
+  - new notices: "You’ve been unassigned from your last case." and "Your last case was released because there was no activity."
 - **Case:**
   - a Super Doctor can unassign only before Call patient or while the call is stuck;
   - an inactive case is released after 10 minutes;

@@ -1072,4 +1072,30 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - **Phone testing:** the preview was served on the Wi-Fi (`http://192.168.1.8:8080`) so the QR code works; switch it back to this Mac only when done.
 - **Not merged.** Waiting on:
   - the app team's details page (kit 2.0.0);
-  - Apurva's 11 Nov picture approval and the phone check.
+  - the phone check (11 Nov pictures approved, D-121).
+
+## 2026-11-29 (later) · Review round: Claude + Codex, fixes
+- **Reviews:** Codex correctness review (`docs/reviews/2026-11-29-since-kit-v1/codex-review.log`) and a Claude consistency review. All findings fixed except the kit's version / changes.json / old → new map, which is the kit release (waiting for the app team's layer list and DS2–DS16).
+- **Apurva's calls:**
+  - "Still on the call?" holds the 10-minute clock.
+  - A failed Confirm still counts toward the 10 minutes.
+  - Loading counts toward the 10 minutes.
+  - Notices read "your last case".
+  - The drawn sample-prescription parts are listed in the kit as not built.
+- **Code fixes:**
+  - An unassign accepted offline is applied before a late call result.
+  - Set availability is capped at the shift end when the save lands.
+  - No "Time added" after availability ran out.
+  - Any "Xam-Ypm" shift is read.
+  - No double-tap zoom from two swipes.
+  - A missing message shows the fallback (`common.fallback`) in demo and the installed app.
+- **Several prescriptions:** the review case now has three (clinic PDF, handwritten-prescription photo, medicine-strip photo), in every scenario; the picture shows 2 of 3.
+- **Docs:**
+  - D-120 is in the rules, PRD and kit (row A5).
+  - Stale H7 removed; counts fixed (153); wording table line breaks fixed.
+  - PRD has an inactivity setting row.
+  - Feedback map has a several-prescriptions row.
+  - The draft message to the app team is `docs/proposals/2026-11-29-kit-questions-for-app-team.md` (not sent).
+- **Checks:** all green.
+  - layout-app needed a Node server, as usual.
+- **Next:** send the app team message (Apurva); kit release once their lists arrive; phone check; merge when Apurva says.

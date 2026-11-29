@@ -1,8 +1,8 @@
 {
- "block": "rx-paper-sig-name",
- "name": "RxPaperSigName",
- "rn": "<RxPaperSigName />",
- "web": ".rx-paper-sig-name",
+ "block": "rx-paper-hand-med",
+ "name": "RxPaperHandMed",
+ "rn": "<RxPaperHandMed />",
+ "web": ".rx-paper-hand-med",
  "parts": {
   "container": {
    "states": {
@@ -10,33 +10,22 @@
      "seenIn": "a-rx-viewer-several",
      "styles": [
       {
+       "property": "text-wrap",
+       "value": "pretty",
+       "tokens": [],
+       "layout": true
+      },
+      {
        "property": "font-size",
-       "value": "10px",
+       "value": "15px",
        "tokens": [],
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
       },
       {
-       "property": "font-weight",
-       "value": "600",
+       "property": "line-height",
+       "value": "26px",
        "tokens": [],
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
-      },
-      {
-       "property": "color",
-       "value": "#374151",
-       "tokens": [],
-       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built."
-      },
-      {
-       "property": "font-family",
-       "value": "var(--tm-font)",
-       "tokens": [
-        {
-         "native": "tokens.font.family",
-         "web": "--tm-font",
-         "value": "Plus Jakarta Sans"
-        }
-       ]
       },
       {
        "property": "animation",
@@ -45,26 +34,21 @@
        "layout": true
       },
       {
-       "property": "line-height",
-       "value": "var(--tm-font-lineheight-sm)",
-       "tokens": [
-        {
-         "native": "tokens.font.lineHeight.sm",
-         "web": "--tm-font-lineheight-sm",
-         "value": 20
-        }
-       ],
+       "property": "color",
+       "value": "#1f2f6b",
+       "tokens": [],
+       "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built.",
        "inherited": true
       },
       {
-       "property": "text-align",
-       "value": "right",
+       "property": "font-family",
+       "value": "\"Bradley Hand\", \"Segoe Script\", \"Comic Sans MS\", cursive",
        "tokens": [],
        "exception": "Mock prescription paper (sample content standing in for the customer's prescription image). The app shows the image; nothing here is built.",
        "inherited": true
       }
      ],
-     "size": "90×20"
+     "size": "230×61.9"
     }
    }
   }

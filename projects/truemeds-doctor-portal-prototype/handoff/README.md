@@ -1,6 +1,6 @@
 # Truemeds doctor app — React Native hand-off kit
 
-This folder is everything the app team needs to build the doctor app's screens in React Native from the same design tokens, copy and product rules as the approved design: Sign-in, OTP, Faster sign-in offer, Returning unlock, Home (with Profile), the Case page, Prescribe and calling — 149 approved states.
+This folder is everything the app team needs to build the doctor app's screens in React Native from the same design tokens, copy and product rules as the approved design: Sign-in, OTP, Faster sign-in offer, Returning unlock, Home (with Profile), the Case page, Prescribe and calling — 153 approved states.
 
 ## Start here
 
