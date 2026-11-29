@@ -191,3 +191,6 @@ Brief: `docs/renders/2026-11-01-fix-round/TERMINAL-BRIEF.md` "Round 4"; audit: `
 - [ ] **Deploy the calling-flow page** with the next approved merge (`[deploy]` in that PR title) — the live copy is the 3 Nov version (Apurva, 2026-11-06).
 - [ ] **Next version — calling-flow page:** mini-map (where you are on the big diagram) and a "Find a state" box (Apurva, 2026-11-06).
 - [ ] **After step 1 — Profile photo (Apurva, 2026-11-06):** use Dr. Kunal Wani's photo as the Profile avatar (he agreed, 2026-11-06). Design change: avatar with photo + initials fallback for doctors without one; render Profile for approval before building. The photo file was lost with the old Mac (2026-11-09) — Apurva to re-share it; save to `docs/renders/2026-11-06-profile-photo/source/kunal-wani.png`. Production question for later: where doctor photos come from (onboarding upload / Truemeds records / Profile).
+
+## Later — Super Doctor portal (not in the doctor-app work)
+- [ ] **"End this doctor's availability" tick on unassign** (Apurva, 2026-11-29). When a Super Doctor unassigns a case because the doctor can't attend now, an optional tick (off by default) also ends that doctor's availability, so CASS ETAs stay accurate. Pick it up when we work on the Super Doctor portal. Today that portal only has the unassign option; the doctor-app work builds only what the doctor sees.
