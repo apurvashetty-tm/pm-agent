@@ -214,6 +214,8 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 - Home shows one card: time remaining, with Add time always on its line and always tappable (greyed only offline; if nothing more fits, the tap says why — D-115), and prescriptions written today (a count only, no earnings), which opens Profile. A case counts once its prescription is confirmed. After availability ends, the count shows as one row above the picker when it is above 0.
 - A request made before availability ends is honoured even if the case arrives after.
 - Ending availability with a request pending stops new requests; the pending one is honoured and any case it brings is finished first.
+- A Super Doctor can unassign a doctor's case only before Call patient, or while the call is stuck ("Still on the call?", or the result never arrived); at any other stage the request is refused. The case goes back to the pool for another doctor. The doctor goes back to Home, availability still running, with the notice "You’ve been unassigned from this case." until their next action.
+- A case left without activity for 10 minutes on the doctor's turn, before Confirm, is released to the pool for another doctor, also after a valid call: only the doctor who confirms can issue the prescription. Any touch in the case counts; the clock is held while a call is live or the app waits for the system. The doctor goes back to Home, availability still running, with the notice "This case was released because there was no activity." The rule runs on the server, so a closed app or a dead phone is covered.
 - Availability that ends during a case never interrupts it; the case's ending says "Your availability has ended." and offers only Back to Home.
 - Help and the bell are on Home; the bell is never inside a case. In this release both open a blank placeholder (§9).
 - Profile is a page: name and role, prescriptions written today, today's earnings, User manual, Faster sign-in on/off, Log out. Log out asks first, and isn't available while a case is open.
@@ -429,7 +431,7 @@ The printed line is the schedule, then the duration, then food timing and instru
 
 [See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/case/a-rx-viewer) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=a-rx-viewer)
 
-**What the doctor can do:** View Rx (zoom, rotate, reset, pinch and drag); type chief complaints / symptoms and doctor notes.
+**What the doctor can do:** View Rx (zoom, rotate, reset, pinch and drag; with several prescriptions, PDFs and photos alike, Previous / Next under the document and "Prescription 1 of 2" in the title); type chief complaints / symptoms and doctor notes.
 
 **Rules:**
 - View Rx looks and works the same on open and closed cases. It is disabled while confirming.

@@ -1111,41 +1111,45 @@ Decisions: D-78 (the approved screens and app logic)
 | [home-15](#home-15) | App rules | What is the rule for "Request a case"? |
 | [home-16](#home-16) | App rules | What is the rule for "Add time (D-106, D-115)"? |
 | [home-17](#home-17) | App rules | What is the rule for "End availability"? |
-| [home-18](#home-18) | App rules | What is the rule for "Window ends during a case"? |
-| [home-19](#home-19) | App rules | What is the rule for "Prescriptions written today"? |
-| [home-20](#home-20) | App rules | What is the rule for "Result notices on Home"? |
-| [home-21](#home-21) | App rules | What is the rule for "Checking…"? |
-| [home-22](#home-22) | App rules | What is the rule for "No cases"? |
-| [home-23](#home-23) | App rules | What is the rule for "Notifications bell, Help and Profile icons on Home; the"? |
-| [home-24](#home-24) | App rules | What is the rule for "Profile page"? |
-| [home-25](#home-25) | App rules | What is the rule for "Faster sign-in toggle (D-70)"? |
-| [home-26](#home-26) | App rules | What is the rule for "One phone active at a time"? |
-| [home-27](#home-27) | App rules | What is the rule for "Source"? |
-| [home-28](#home-28) | States and feedback | What does the app show in home.setup, and how does it recover? |
-| [home-29](#home-29) | States and feedback | What does the app show in home.setting, and how does it recover? |
-| [home-30](#home-30) | States and feedback | What does the app show in home.setup-failed, and how does it recover? |
-| [home-31](#home-31) | States and feedback | What does the app show in home.active, and how does it recover? |
-| [home-32](#home-32) | States and feedback | What does the app show in home.requesting, and how does it recover? |
-| [home-33](#home-33) | States and feedback | What does the app show in home.no-cases, and how does it recover? |
-| [home-34](#home-34) | States and feedback | What does the app show in home.request-failed, and how does it recover? |
-| [home-35](#home-35) | States and feedback | What does the app show in home.offline, and how does it recover? |
-| [home-36](#home-36) | States and feedback | What does the app show in home.near-expiry, and how does it recover? |
-| [home-37](#home-37) | States and feedback | What does the app show in home.add-open, and how does it recover? |
-| [home-38](#home-38) | States and feedback | What does the app show in home.adding, and how does it recover? |
-| [home-39](#home-39) | States and feedback | What does the app show in home.add-failed, and how does it recover? |
-| [home-40](#home-40) | States and feedback | What does the app show in home.added, and how does it recover? |
-| [home-41](#home-41) | States and feedback | What does the app show in home.end-confirmation, and how does it recover? |
-| [home-42](#home-42) | States and feedback | What does the app show in home.stop-pending, and how does it recover? |
-| [home-43](#home-43) | States and feedback | What does the app show in home.expired-pending, and how does it recover? |
-| [home-44](#home-44) | States and feedback | What does the app show in home.limit-reached, and how does it recover? |
-| [home-45](#home-45) | States and feedback | What does the app show in home.outside-shift, and how does it recover? |
-| [home-46](#home-46) | States and feedback | What does the app show in home.unknown-result, and how does it recover? |
-| [home-47](#home-47) | Limits and timings | What is the value of "nearExpiryWarning"? |
-| [home-48](#home-48) | Limits and timings | What is the value of "availabilityMinimum"? |
-| [home-49](#home-49) | Limits and timings | What is the value of "availabilityStep"? |
-| [home-50](#home-50) | Limits and timings | What is the value of "availabilityMaximum"? |
-| [home-51](#home-51) | Limits and timings | What is the value of "earningsPerConfirmedRx"? |
-| [home-52](#home-52) | Availability wheel | How does the availability wheel behave on the phone? |
+| [home-18](#home-18) | App rules | What is the rule for "Unassigned by a Super Doctor (D-117)"? |
+| [home-19](#home-19) | App rules | What is the rule for "Released for inactivity (D-118)"? |
+| [home-20](#home-20) | App rules | What is the rule for "Window ends during a case"? |
+| [home-21](#home-21) | App rules | What is the rule for "Prescriptions written today"? |
+| [home-22](#home-22) | App rules | What is the rule for "Result notices on Home"? |
+| [home-23](#home-23) | App rules | What is the rule for "Checking…"? |
+| [home-24](#home-24) | App rules | What is the rule for "No cases"? |
+| [home-25](#home-25) | App rules | What is the rule for "Notifications bell, Help and Profile icons on Home; the"? |
+| [home-26](#home-26) | App rules | What is the rule for "Profile page"? |
+| [home-27](#home-27) | App rules | What is the rule for "Faster sign-in toggle (D-70)"? |
+| [home-28](#home-28) | App rules | What is the rule for "One phone active at a time"? |
+| [home-29](#home-29) | App rules | What is the rule for "Source"? |
+| [home-30](#home-30) | States and feedback | What does the app show in home.setup, and how does it recover? |
+| [home-31](#home-31) | States and feedback | What does the app show in home.setting, and how does it recover? |
+| [home-32](#home-32) | States and feedback | What does the app show in home.setup-failed, and how does it recover? |
+| [home-33](#home-33) | States and feedback | What does the app show in home.active, and how does it recover? |
+| [home-34](#home-34) | States and feedback | What does the app show in home.requesting, and how does it recover? |
+| [home-35](#home-35) | States and feedback | What does the app show in home.no-cases, and how does it recover? |
+| [home-36](#home-36) | States and feedback | What does the app show in home.request-failed, and how does it recover? |
+| [home-37](#home-37) | States and feedback | What does the app show in home.offline, and how does it recover? |
+| [home-38](#home-38) | States and feedback | What does the app show in home.near-expiry, and how does it recover? |
+| [home-39](#home-39) | States and feedback | What does the app show in home.add-open, and how does it recover? |
+| [home-40](#home-40) | States and feedback | What does the app show in home.adding, and how does it recover? |
+| [home-41](#home-41) | States and feedback | What does the app show in home.add-failed, and how does it recover? |
+| [home-42](#home-42) | States and feedback | What does the app show in home.added, and how does it recover? |
+| [home-43](#home-43) | States and feedback | What does the app show in home.end-confirmation, and how does it recover? |
+| [home-44](#home-44) | States and feedback | What does the app show in home.stop-pending, and how does it recover? |
+| [home-45](#home-45) | States and feedback | What does the app show in home.expired-pending, and how does it recover? |
+| [home-46](#home-46) | States and feedback | What does the app show in home.limit-reached, and how does it recover? |
+| [home-47](#home-47) | States and feedback | What does the app show in home.unassigned, and how does it recover? |
+| [home-48](#home-48) | States and feedback | What does the app show in home.released-inactive, and how does it recover? |
+| [home-49](#home-49) | States and feedback | What does the app show in home.outside-shift, and how does it recover? |
+| [home-50](#home-50) | States and feedback | What does the app show in home.unknown-result, and how does it recover? |
+| [home-51](#home-51) | Limits and timings | What is the value of "nearExpiryWarning"? |
+| [home-52](#home-52) | Limits and timings | What is the value of "availabilityMinimum"? |
+| [home-53](#home-53) | Limits and timings | What is the value of "availabilityStep"? |
+| [home-54](#home-54) | Limits and timings | What is the value of "availabilityMaximum"? |
+| [home-55](#home-55) | Limits and timings | What is the value of "earningsPerConfirmedRx"? |
+| [home-56](#home-56) | Availability wheel | How does the availability wheel behave on the phone? |
 
 <a id="home-01"></a>
 ### home-01 · What is the rule for "While Setting… or Adding…"?
@@ -1267,245 +1271,273 @@ Decisions: D-106, D-115, D-109
 Decisions: D-109
 
 <a id="home-18"></a>
-### home-18 · What is the rule for "Window ends during a case"?
+### home-18 · What is the rule for "Unassigned by a Super Doctor (D-117)"?
+
+- **Unassigned by a Super Doctor (D-117):** allowed only before **Call patient** or while the call is stuck (7b "Still on the call?", 7d result not received); the backend refuses it at any other stage. The case goes back to the pool for another doctor. On the doctor's phone the case closes (any sheet with it); Home opens with availability still running and the grey notice "You’ve been unassigned from this case." until Request a case, Set availability or End availability (shown instead of an "ended" notice). Offline: shown when the app reconnects. Notes are not kept. How the app learns of it (push or regular check) is Engineering's. Picture: `home_unassigned`. — *Source: App logic §3.*
+
+Decisions: D-117
+
+<a id="home-19"></a>
+### home-19 · What is the rule for "Released for inactivity (D-118)"?
+
+- **Released for inactivity (D-118):** before Confirm is sent, 10 minutes (a backend setting) without activity on the doctor's turn → the backend releases the case to the pool for another doctor, also after a valid call (only the doctor who confirms can issue the prescription; the next doctor calls again). Any touch, scroll or key in the case counts as activity. The clock is held while a call is live or the app waits for the system (calling, live, HA check / transfer, forwarded, result wait) and starts again when it is the doctor's turn. No warning first. Home opens with availability still running and the grey notice "This case was released because there was no activity." (same clearing as unassign). Server-side, so a closed app or a dead phone is covered (answers OQ-025); offline, shown on reconnect. Picture: `home_released-inactive`. — *Source: App logic §3.*
+
+Decisions: D-118
+
+<a id="home-20"></a>
+### home-20 · What is the rule for "Window ends during a case"?
 
 - **Window ends during a case:** the case is never interrupted. The ending then says "Your availability has ended." in the bar (D-111) and offers only **Back to Home**; Home shows the ended state. — *Source: App logic §3.*
 
 Decisions: D-111
 
-<a id="home-19"></a>
-### home-19 · What is the rule for "Prescriptions written today"?
+<a id="home-21"></a>
+### home-21 · What is the rule for "Prescriptions written today"?
 
 - **Prescriptions written today:** a count only, no earnings. A case counts when its prescription is confirmed. On the available card it opens Profile (D-106). Not on fresh setup; on ended Home (idle-expired, manually ended) it shows as one row above the picker when the count is above 0 (D-106), the number on the label's line so the wheel stays above the bar (D-111). Profile shows the same count, read-only (D-111). — *Source: App logic §3.*
 
 Decisions: D-106, D-111
 
-<a id="home-20"></a>
-### home-20 · What is the rule for "Result notices on Home"?
+<a id="home-22"></a>
+### home-22 · What is the rule for "Result notices on Home"?
 
 - **Result notices on Home** ("Availability ends soon", setup / add / request failures) sit inside the action bar, above its button. "No cases right now" and offline are the bar's own action, so they sit inside the bar above the button. Screen-wide standing notices (idle-expired, manually ended, stop-pending) stay at the top of the panel, 32 above the content (D-108). — *Source: App logic §3.*
 
 Decisions: D-108
 
-<a id="home-21"></a>
-### home-21 · What is the rule for "Checking…"?
+<a id="home-23"></a>
+### home-23 · What is the rule for "Checking…"?
 
 - **Checking…** status line in the bar is centred in the button's slot. On the case page the B2 line sits 8 above Skip HA in the same slot (D-111). — *Source: App logic §3.*
 
 Decisions: D-111
 
-<a id="home-22"></a>
-### home-22 · What is the rule for "No cases"?
+<a id="home-24"></a>
+### home-24 · What is the rule for "No cases"?
 
 - **No cases:** neutral notice "No cases right now. Try again in a minute." Auto re-check `[OPEN OQ-019]`. — *Source: App logic §3.*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-23"></a>
-### home-23 · What is the rule for "Notifications bell, Help and Profile icons on Home; the"?
+<a id="home-25"></a>
+### home-25 · What is the rule for "Notifications bell, Help and Profile icons on Home; the"?
 
 - Notifications bell, Help and Profile icons on Home; the bell never inside a case. Help's content is not designed yet (backlog). — *Source: App logic §3.*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-24"></a>
-### home-24 · What is the rule for "Profile page"?
+<a id="home-26"></a>
+### home-26 · What is the rule for "Profile page"?
 
 - **Profile page** (D-70: a page, not a sheet — task header with Back, no logo; content ported from the current app with design-system fixes, D-69; full redesign later): doctor name and role · prescriptions written today (D-111) · today's earnings (earned, incentive) · User manual · **Faster sign-in on/off** · **Log out** (destructive). During an open case Log out is replaced by "You can log out after this case is closed." Log out is the last item in the content (not pinned). Cards are 16 apart and Log out is 32 below the last card (D-111). The group label "Today's earnings" is 16 semibold, like the other group labels. Log out asks first in a **sheet**: "Log out? — You'll stop getting cases until you sign in again." · Log out · Stay signed in. — *Source: App logic §3.*
 
 Decisions: D-70, D-69, D-111
 
-<a id="home-25"></a>
-### home-25 · What is the rule for "Faster sign-in toggle (D-70)"?
+<a id="home-27"></a>
+### home-27 · What is the rule for "Faster sign-in toggle (D-70)"?
 
 - **Faster sign-in toggle (D-70):** turning it **off** just switches it off (no prompt; OTP from the next sign-in). Turning it **on** opens the phone's prompt, as on the offer screen; if that fails, the toggle stays off and the page shows "Couldn't turn on faster sign-in."; cancelling leaves it off with no message. Hidden if the phone has no screen lock at all (D-64). — *Source: App logic §3.*
 
 Decisions: D-70, D-64
 
-<a id="home-26"></a>
-### home-26 · What is the rule for "One phone active at a time"?
+<a id="home-28"></a>
+### home-28 · What is the rule for "One phone active at a time"?
 
 - One phone active at a time. Session stays valid through an open case (no OTP over a live case). — *Source: App logic §3.*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-27"></a>
-### home-27 · What is the rule for "Source"?
+<a id="home-29"></a>
+### home-29 · What is the rule for "Source"?
 
 - **Source:** approved screens in; reference behaviour in. — *Source: App logic §3.*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-28"></a>
-### home-28 · What does the app show in home.setup, and how does it recover?
+<a id="home-30"></a>
+### home-30 · What does the app show in home.setup, and how does it recover?
 
 - home.setup: None — "Start taking cases" / "You can add time or stop anytime." · "Quick picks" → 32 → "Custom" (wheel 0–10 h; at 10 h minutes 0; at 0 h 15 / 30 / 45) · "Available until {time}" 8 above Set availability; no range text, no "Minimum 15 minutes" (D-106) — *Source: Feedback state map: home.setup*
 
 Decisions: D-106
 
-<a id="home-29"></a>
-### home-29 · What does the app show in home.setting, and how does it recover?
+<a id="home-31"></a>
+### home-31 · What does the app show in home.setting, and how does it recover?
 
 - home.setting: L1 — Keep selected duration; only start after confirmation — *Source: Feedback state map: home.setting*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-30"></a>
-### home-30 · What does the app show in home.setup-failed, and how does it recover?
+<a id="home-32"></a>
+### home-32 · What does the app show in home.setup-failed, and how does it recover?
 
 - home.setup-failed: F2 — Retain duration, retry known failure — *Source: Feedback state map: home.setup-failed*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-31"></a>
-### home-31 · What does the app show in home.active, and how does it recover?
+<a id="home-33"></a>
+### home-33 · What does the app show in home.active, and how does it recover?
 
 - home.active: None — "You can take cases" / "Request a case now, or whenever you’re ready." (D-107); one card: Time remaining (+ Add time always shown and tappable, greyed only offline; nothing more fits → the bar says why, D-115) · Prescriptions written today → Profile (D-106); Request a case — *Source: Feedback state map: home.active*
 
 Decisions: D-107, D-115, D-106
 
-<a id="home-32"></a>
-### home-32 · What does the app show in home.requesting, and how does it recover?
+<a id="home-34"></a>
+### home-34 · What does the app show in home.requesting, and how does it recover?
 
 - home.requesting: L1 — One in-flight request; stable headline and CTA — *Source: Feedback state map: home.requesting*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-33"></a>
-### home-33 · What does the app show in home.no-cases, and how does it recover?
+<a id="home-35"></a>
+### home-35 · What does the app show in home.no-cases, and how does it recover?
 
 - home.no-cases: N1 — Check again; remain available until deadline — *Source: Feedback state map: home.no-cases*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-34"></a>
-### home-34 · What does the app show in home.request-failed, and how does it recover?
+<a id="home-36"></a>
+### home-36 · What does the app show in home.request-failed, and how does it recover?
 
 - home.request-failed: F2 — Retry confirmed failure; distinguish unknown result — *Source: Feedback state map: home.request-failed*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-35"></a>
-### home-35 · What does the app show in home.offline, and how does it recover?
+<a id="home-37"></a>
+### home-37 · What does the app show in home.offline, and how does it recover?
 
 - home.offline: F2 or N1 — Preserve state; reconnect and reconcile pending request — *Source: Feedback state map: home.offline*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-36"></a>
-### home-36 · What does the app show in home.near-expiry, and how does it recover?
+<a id="home-38"></a>
+### home-38 · What does the app show in home.near-expiry, and how does it recover?
 
 - home.near-expiry: W1 — "Availability ends soon…" in the bar; Add time in its usual place (always shown, D-106); last-second requests valid — *Source: Feedback state map: home.near-expiry*
 
 Decisions: D-106
 
-<a id="home-37"></a>
-### home-37 · What does the app show in home.add-open, and how does it recover?
+<a id="home-39"></a>
+### home-39 · What does the app show in home.add-open, and how does it recover?
 
 - home.add-open: None — Sheet "Add time" (D-109) with the subtitle in the header; same Quick picks / Custom picker; the wheel tops out at what is left of 10 hours, hint "Up to 10 hours in total"; button "Add 30 min" / "Add 9 h 45 min" (D-106) — *Source: Feedback state map: home.add-open*
 
 Decisions: D-109, D-106
 
-<a id="home-38"></a>
-### home-38 · What does the app show in home.adding, and how does it recover?
+<a id="home-40"></a>
+### home-40 · What does the app show in home.adding, and how does it recover?
 
 - home.adding: L1 — Keep sheet/selection; prevent repeat addition — *Source: Feedback state map: home.adding*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-39"></a>
-### home-39 · What does the app show in home.add-failed, and how does it recover?
+<a id="home-41"></a>
+### home-41 · What does the app show in home.add-failed, and how does it recover?
 
 - home.add-failed: F2 — Keep sheet/selection and original deadline; retry confirmed failure. The error sits in the pinned actions, 16 above Add (D-106) — *Source: Feedback state map: home.add-failed*
 
 Decisions: D-106
 
-<a id="home-40"></a>
-### home-40 · What does the app show in home.added, and how does it recover?
+<a id="home-42"></a>
+### home-42 · What does the app show in home.added, and how does it recover?
 
 - home.added: T1 — Confirmed deadline update; dismiss sheet, preserve Home — *Source: Feedback state map: home.added*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-41"></a>
-### home-41 · What does the app show in home.end-confirmation, and how does it recover?
+<a id="home-43"></a>
+### home-43 · What does the app show in home.end-confirmation, and how does it recover?
 
 - home.end-confirmation: Confirmation, not error — Existing pending-request decision; no new error component — *Source: Feedback state map: home.end-confirmation*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-42"></a>
-### home-42 · What does the app show in home.stop-pending, and how does it recover?
+<a id="home-44"></a>
+### home-44 · What does the app show in home.stop-pending, and how does it recover?
 
 - home.stop-pending: N1 + L1 — Finish request/assigned case before stop. Subtitle "You won't get new cases." (not a repeat of the notice). **No "Time remaining" row**; quiet "Ending…" without spinner (D-47) — *Source: Feedback state map: home.stop-pending*
 
 Decisions: D-47
 
-<a id="home-43"></a>
-### home-43 · What does the app show in home.expired-pending, and how does it recover?
+<a id="home-45"></a>
+### home-45 · What does the app show in home.expired-pending, and how does it recover?
 
 - home.expired-pending: L1 + T1 — Time ran out while Requesting…: no screen of its own (D-114, replaces the "Availability ended" screen). The Requesting… loader stays until the answer; a case → it opens; no case (or the request failed) → toast "No cases right now." and the ended Home ("Your availability ended." / "Set it again to get new cases.") — *Source: Feedback state map: home.expired-pending*
 
 Decisions: D-114
 
-<a id="home-44"></a>
-### home-44 · What does the app show in home.limit-reached, and how does it recover?
+<a id="home-46"></a>
+### home-46 · What does the app show in home.limit-reached, and how does it recover?
 
 - home.limit-reached: N1 (bar) — Add time tapped when less than 15 min fits: no sheet; "You can be available for up to 10 hours at a time." (or "Cases are assigned until {time}." when the shift end comes first) (D-115) — *Source: Feedback state map: home.limit-reached*
 
 Decisions: D-115
 
-<a id="home-45"></a>
-### home-45 · What does the app show in home.outside-shift, and how does it recover?
+<a id="home-47"></a>
+### home-47 · What does the app show in home.unassigned, and how does it recover?
+
+- home.unassigned: N1 (top) — A Super Doctor unassigned the open case (backend allows it only before Call patient or while the call is stuck, 7b / 7d): the case closes, Home opens with availability still running, "You’ve been unassigned from this case." until Request a case / Set / End availability; shown instead of an "ended" notice; offline → when the app reconnects (D-117) — *Source: Feedback state map: home.unassigned*
+
+Decisions: D-117
+
+<a id="home-48"></a>
+### home-48 · What does the app show in home.released-inactive, and how does it recover?
+
+- home.released-inactive: N1 (top) — The backend released the open case after 10 minutes without activity on the doctor's turn, before Confirm (clock held during a live call or a system wait): case back to the pool; Home with availability running and "This case was released because there was no activity." until Request a case / Set / End availability; offline → on reconnect (D-118) — *Source: Feedback state map: home.released-inactive*
+
+Decisions: D-118
+
+<a id="home-49"></a>
+### home-49 · What does the app show in home.outside-shift, and how does it recover?
 
 - home.outside-shift: N1 (bar) — Set availability tapped outside the shift hours the backend sent: nothing starts; "Cases are assigned from {time}."; "Available until" hidden (D-115). No shift hours sent → never shown — *Source: Feedback state map: home.outside-shift*
 
 Decisions: D-115
 
-<a id="home-46"></a>
-### home-46 · What does the app show in home.unknown-result, and how does it recover?
+<a id="home-50"></a>
+### home-50 · What does the app show in home.unknown-result, and how does it recover?
 
 - home.unknown-result: N1 + L1 — Reconcile operation ID before retry; do not invent failure or success — *Source: Feedback state map: home.unknown-result*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-47"></a>
-### home-47 · What is the value of "nearExpiryWarning"?
+<a id="home-51"></a>
+### home-51 · What is the value of "nearExpiryWarning"?
 
 - [MOCK] 5 min in the prototype. Keep configurable (a server or config value, never typed into a screen); not a production promise. Note: app-logic §3 near-expiry. — *Source: Prototype setting [MOCK]*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-48"></a>
-### home-48 · What is the value of "availabilityMinimum"?
+<a id="home-52"></a>
+### home-52 · What is the value of "availabilityMinimum"?
 
 - 15 min. Agreed rule (app-logic §3). Read it from configuration; copy reads the value, never a typed number. — *Source: Setting (agreed rule)*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-49"></a>
-### home-49 · What is the value of "availabilityStep"?
+<a id="home-53"></a>
+### home-53 · What is the value of "availabilityStep"?
 
 - 15 min. Agreed rule (app-logic §3 (15-min wheel)). Read it from configuration; copy reads the value, never a typed number. — *Source: Setting (agreed rule)*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="home-50"></a>
-### home-50 · What is the value of "availabilityMaximum"?
+<a id="home-54"></a>
+### home-54 · What is the value of "availabilityMaximum"?
 
 - 10 * 60 min. Agreed rule (D-106: 10 hours in total (setup wheel 0–10 h; Add time tops out at what is left)). Read it from configuration; copy reads the value, never a typed number. — *Source: Setting (agreed rule)*
 
 Decisions: D-106
 
-<a id="home-51"></a>
-### home-51 · What is the value of "earningsPerConfirmedRx"?
+<a id="home-55"></a>
+### home-55 · What is the value of "earningsPerConfirmedRx"?
 
 - 20. Agreed rule (D-81 F10). Read it from configuration; copy reads the value, never a typed number. — *Source: Setting (agreed rule)*
 
 Decisions: D-81
 
-<a id="home-52"></a>
-### home-52 · How does the availability wheel behave on the phone?
+<a id="home-56"></a>
+### home-56 · How does the availability wheel behave on the phone?
 
 - A native-feel wheel. The doctor swipes each column (hours, minutes); it moves with momentum and snaps to one row, and the row in the centre band is the value. Three rows are visible. Minutes go in 15-minute steps and the minimum is 15 minutes. Tapping the row above or below moves one step. While Setting… or Adding… the wheel is locked. iOS has a native wheel picker; Android's picker is a dropdown, so use a wheel component there (the app team's choice of library). — *Source: Agreed fix (phone feedback, D-40)*
 
@@ -1605,49 +1637,51 @@ Decisions: D-40
 | [case-88](#case-88) | App rules | What is the rule for "Keyboard type"? |
 | [case-89](#case-89) | App rules | What is the rule for "Order details ⓘ"? |
 | [case-90](#case-90) | App rules | What is the rule for "View Rx"? |
-| [case-91](#case-91) | App rules | What is the rule for "Notes & symptoms"? |
-| [case-92](#case-92) | App rules | What is the rule for "Loading"? |
-| [case-93](#case-93) | App rules | What is the rule for "Notices"? |
-| [case-94](#case-94) | App rules | What is the rule for "Follow the feedback map exactly"? |
-| [case-95](#case-95) | Layout | What is the rule for "Sheets over the bar and pinned actions (Round 6)"? |
-| [case-96](#case-96) | Layout | What is the rule for "Busy states (B-01, B-02, B-03)"? |
-| [case-97](#case-97) | Layout | What is the rule for "Header edge (B-07, Round 5)"? |
-| [case-98](#case-98) | States and feedback | What does the app show in case.back-before-call, and how does it recover? |
-| [case-99](#case-99) | States and feedback | What does the app show in case.releasing, and how does it recover? |
-| [case-100](#case-100) | States and feedback | What does the app show in case.back-blocked, and how does it recover? |
-| [case-101](#case-101) | States and feedback | What does the app show in case.closed, and how does it recover? |
-| [case-102](#case-102) | States and feedback | What does the app show in case.closed-availability-ended, and how does it recover? |
-| [case-103](#case-103) | States and feedback | What does the app show in case.reopened, and how does it recover? |
-| [case-104](#case-104) | States and feedback | What does the app show in case.loading, and how does it recover? |
-| [case-105](#case-105) | States and feedback | What does the app show in case.load-failed, and how does it recover? |
-| [case-106](#case-106) | States and feedback | What does the app show in case.offline, and how does it recover? |
-| [case-107](#case-107) | States and feedback | What does the app show in case.confirm-busy, and how does it recover? |
-| [case-108](#case-108) | States and feedback | What does the app show in case.confirm-failed, and how does it recover? |
-| [case-109](#case-109) | States and feedback | What does the app show in case.release-failed, and how does it recover? |
-| [case-110](#case-110) | States and feedback | What does the app show in case.callback-failed, and how does it recover? |
-| [case-111](#case-111) | States and feedback | What does the app show in rx.load-failed, and how does it recover? |
-| [case-112](#case-112) | States and feedback | What does the app show in case.no-medicines, and how does it recover? |
-| [case-113](#case-113) | States and feedback | What does the app show in case.long-content, and how does it recover? |
-| [case-114](#case-114) | States and feedback | What does the app show in call.waiting-for-hangup, and how does it recover? |
-| [case-115](#case-115) | States and feedback | What does the app show in call.transfer-failed, and how does it recover? |
-| [case-116](#case-116) | States and feedback | What does the app show in call.skipHa, and how does it recover? |
-| [case-117](#case-117) | States and feedback | What does the app show in case.callback-refused, and how does it recover? |
-| [case-118](#case-118) | States and feedback | What does the app show in case.result-missing-pilot, and how does it recover? |
-| [case-119](#case-119) | Limits and timings | What is the value of "gate"? |
-| [case-120](#case-120) | Limits and timings | What is the value of "minCountedCall"? |
-| [case-121](#case-121) | Limits and timings | What is the value of "talkWindow"? |
-| [case-122](#case-122) | Limits and timings | What is the value of "noResultTimeout"? |
-| [case-123](#case-123) | Limits and timings | What is the value of "stillOnCallRepeat"? |
-| [case-124](#case-124) | Limits and timings | What is the value of "callRecordWait"? |
-| [case-125](#case-125) | Limits and timings | What is the value of "holdRetryGap"? |
-| [case-126](#case-126) | Limits and timings | What is the value of "holdRetryAttempts"? |
-| [case-127](#case-127) | Limits and timings | What is the value of "pollingInterval"? |
-| [case-128](#case-128) | Limits and timings | What is the value of "attemptGap"? |
-| [case-129](#case-129) | Prototype stand-ins | The prototype fakes this: "A case only arrives while the doctor is available". What do we build? |
-| [case-130](#case-130) | Prototype stand-ins | The prototype fakes this: "The backend sends these in the real app; the". What do we build? |
-| [case-131](#case-131) | Prototype stand-ins | The prototype fakes this: "Callback times". What do we build? |
-| [case-132](#case-132) | Prototype stand-ins | What decides Cat4 vs Pilot, value vs non-value medicines, HA required and HA-skip eligibility? |
-| [case-133](#case-133) | Keyboard | Where are the focused field and the main button when the phone's keyboard is open? |
+| [case-91](#case-91) | App rules | What is the rule for "Several prescriptions (D-119)"? |
+| [case-92](#case-92) | App rules | What is the rule for "Notes & symptoms"? |
+| [case-93](#case-93) | App rules | What is the rule for "Loading"? |
+| [case-94](#case-94) | App rules | What is the rule for "Notices"? |
+| [case-95](#case-95) | App rules | What is the rule for "Follow the feedback map exactly"? |
+| [case-96](#case-96) | Layout | What is the rule for "Sheets over the bar and pinned actions (Round 6)"? |
+| [case-97](#case-97) | Layout | What is the rule for "Busy states (B-01, B-02, B-03)"? |
+| [case-98](#case-98) | Layout | What is the rule for "Header edge (B-07, Round 5)"? |
+| [case-99](#case-99) | States and feedback | What does the app show in case.back-before-call, and how does it recover? |
+| [case-100](#case-100) | States and feedback | What does the app show in case.releasing, and how does it recover? |
+| [case-101](#case-101) | States and feedback | What does the app show in case.back-blocked, and how does it recover? |
+| [case-102](#case-102) | States and feedback | What does the app show in case.closed, and how does it recover? |
+| [case-103](#case-103) | States and feedback | What does the app show in case.closed-availability-ended, and how does it recover? |
+| [case-104](#case-104) | States and feedback | What does the app show in case.reopened, and how does it recover? |
+| [case-105](#case-105) | States and feedback | What does the app show in case.loading, and how does it recover? |
+| [case-106](#case-106) | States and feedback | What does the app show in case.load-failed, and how does it recover? |
+| [case-107](#case-107) | States and feedback | What does the app show in case.offline, and how does it recover? |
+| [case-108](#case-108) | States and feedback | What does the app show in case.confirm-busy, and how does it recover? |
+| [case-109](#case-109) | States and feedback | What does the app show in case.confirm-failed, and how does it recover? |
+| [case-110](#case-110) | States and feedback | What does the app show in case.release-failed, and how does it recover? |
+| [case-111](#case-111) | States and feedback | What does the app show in case.callback-failed, and how does it recover? |
+| [case-112](#case-112) | States and feedback | What does the app show in rx.load-failed, and how does it recover? |
+| [case-113](#case-113) | States and feedback | What does the app show in case.no-medicines, and how does it recover? |
+| [case-114](#case-114) | States and feedback | What does the app show in case.long-content, and how does it recover? |
+| [case-115](#case-115) | States and feedback | What does the app show in call.waiting-for-hangup, and how does it recover? |
+| [case-116](#case-116) | States and feedback | What does the app show in call.transfer-failed, and how does it recover? |
+| [case-117](#case-117) | States and feedback | What does the app show in call.skipHa, and how does it recover? |
+| [case-118](#case-118) | States and feedback | What does the app show in case.callback-refused, and how does it recover? |
+| [case-119](#case-119) | States and feedback | What does the app show in case.result-missing-pilot, and how does it recover? |
+| [case-120](#case-120) | Limits and timings | What is the value of "gate"? |
+| [case-121](#case-121) | Limits and timings | What is the value of "minCountedCall"? |
+| [case-122](#case-122) | Limits and timings | What is the value of "talkWindow"? |
+| [case-123](#case-123) | Limits and timings | What is the value of "noResultTimeout"? |
+| [case-124](#case-124) | Limits and timings | What is the value of "stillOnCallRepeat"? |
+| [case-125](#case-125) | Limits and timings | What is the value of "callRecordWait"? |
+| [case-126](#case-126) | Limits and timings | What is the value of "holdRetryGap"? |
+| [case-127](#case-127) | Limits and timings | What is the value of "holdRetryAttempts"? |
+| [case-128](#case-128) | Limits and timings | What is the value of "pollingInterval"? |
+| [case-129](#case-129) | Limits and timings | What is the value of "attemptGap"? |
+| [case-130](#case-130) | Prototype stand-ins | The prototype fakes this: "A case only arrives while the doctor is available". What do we build? |
+| [case-131](#case-131) | Prototype stand-ins | The prototype fakes this: "The backend sends these in the real app; the". What do we build? |
+| [case-132](#case-132) | Prototype stand-ins | The prototype fakes this: "Two prescriptions". What do we build? |
+| [case-133](#case-133) | Prototype stand-ins | The prototype fakes this: "Callback times". What do we build? |
+| [case-134](#case-134) | Prototype stand-ins | What decides Cat4 vs Pilot, value vs non-value medicines, HA required and HA-skip eligibility? |
+| [case-135](#case-135) | Keyboard | Where are the focused field and the main button when the phone's keyboard is open? |
 
 <a id="case-01"></a>
 ### case-01 · What is the rule for "Stages"?
@@ -2280,302 +2314,316 @@ Decisions: D-78 (the approved screens and app logic)
 Decisions: D-78 (the approved screens and app logic)
 
 <a id="case-91"></a>
-### case-91 · What is the rule for "Notes & symptoms"?
+### case-91 · What is the rule for "Several prescriptions (D-119)"?
+
+- **Several prescriptions (D-119):** one viewer for all of them, PDFs and photos alike, as uploaded. The title reads "Prescription 1 of 2"; **Previous** / **Next** sit in a bar under the document (never over it), disabled at the ends; a sideways swipe at 100 % also moves. Moving resets zoom, rotation and position. One prescription: title "Prescription", no bar. Picture: `a-rx-viewer-several`. — *Source: App logic §9.*
+
+Decisions: D-119
+
+<a id="case-92"></a>
+### case-92 · What is the rule for "Notes & symptoms"?
 
 - **Notes & symptoms** (D-59): Chief complaints / symptoms and Doctor notes, both optional. Editable from the moment the case opens until Confirm; typed text kept if the connection drops. **Saved only when the prescription is confirmed** — a case closed as Callback or Unavailable discards them (they are consultation notes, not a call log). Locked after Confirm. **Symptoms are printed on the prescription; Doctor notes are internal only** (doctor, HA, ops, pharmacy). — *Source: App logic §9.*
 
 Decisions: D-59
 
-<a id="case-92"></a>
-### case-92 · What is the rule for "Loading"?
+<a id="case-93"></a>
+### case-93 · What is the rule for "Loading"?
 
 - **Loading** (case): a skeleton shaped like the loaded page: an Order details row, Medicines and Notes blocks, in the same places (D-81 F28). No Back button while loading, but the **phone's back** (button or gesture) opens "Leave this case?" (Release case · Stay), so a doctor is never stuck on a case that doesn't load (D-116). — *Source: App logic §10.*
 
 Decisions: D-81, D-116
 
-<a id="case-93"></a>
-### case-93 · What is the rule for "Notices"?
+<a id="case-94"></a>
+### case-94 · What is the rule for "Notices"?
 
 - **Notices** wrap balanced, set centrally. — *Source: App logic §10.*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-94"></a>
-### case-94 · What is the rule for "Follow the feedback map exactly"?
+<a id="case-95"></a>
+### case-95 · What is the rule for "Follow the feedback map exactly"?
 
 - Follow the feedback map exactly. Summary for the case page: loading = card outlines, no actions · load failed = notice + Try again · offline = yellow notice in the bar "You're offline. Reconnect to call or confirm." (D-54) · an action tried offline fails with one error notice, nothing lost · release failed = notice, doctor stays on the case. — *Source: App logic §10.*
 
 Decisions: D-54
 
-<a id="case-95"></a>
-### case-95 · What is the rule for "Sheets over the bar and pinned actions (Round 6)"?
+<a id="case-96"></a>
+### case-96 · What is the rule for "Sheets over the bar and pinned actions (Round 6)"?
 
 - **Sheets over the bar and pinned actions.** A sheet always covers the pinned action bar of the screen behind it; the bar takes no tap while a sheet is open. When a sheet is taller than the space, its header and its buttons stay pinned and the content between them scrolls (RULES §9.4). Buttons stay fully visible and tappable at 390×844 and 360×640. — *Source: App logic §13*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-96"></a>
-### case-96 · What is the rule for "Busy states (B-01, B-02, B-03)"?
+<a id="case-97"></a>
+### case-97 · What is the rule for "Busy states (B-01, B-02, B-03)"?
 
 - **Busy states.** Busy bars keep their height and the button's place: Transferring… keeps the Skip HA row, greyed and disabled, with no Callback (D-83 K13); Confirming… keeps its row. The status line takes the buttons' row in the confirm fallback (B2). 7c shows the same screen as 5 at normal bar height — no empty tray (D-91). The end-of-call script card has 16 padding below in every state. — *Source: App logic §13*
 
 Decisions: D-83, D-91
 
-<a id="case-97"></a>
-### case-97 · What is the rule for "Header edge (B-07, Round 5)"?
+<a id="case-98"></a>
+### case-98 · What is the rule for "Header edge (B-07, Round 5)"?
 
 - **Header edge.** In the compact task header, the edit header (Prescribe) and the viewer header (Rx), Back / ✕ is a 48px target whose glyph starts on the 16px margin; the title starts 54px from the edge on all three, the same as the sheet ✕ and the compact header. — *Source: App logic §13*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-98"></a>
-### case-98 · What does the app show in case.back-before-call, and how does it recover?
+<a id="case-99"></a>
+### case-99 · What does the app show in case.back-before-call, and how does it recover?
 
 - case.back-before-call: Confirmation sheet — Only on Ready and states 3 and 4 (no call attempted). Back (header or phone gesture) opens "Leave this case?" · "It goes back to the queue for another doctor." From the Call tap the header Back is hidden and never returns once the patient answered (D-80 pt 1, D-81 F21). Sheet sits over Ready (D-81 F22). — *Source: Feedback state map: case.back-before-call*
 
 Decisions: D-80, D-81
 
-<a id="case-99"></a>
-### case-99 · What does the app show in case.releasing, and how does it recover?
+<a id="case-100"></a>
+### case-100 · What does the app show in case.releasing, and how does it recover?
 
 - case.releasing: L1 — Release pending over Ready; one request; primary shows the busy state (L2). Failure keeps the doctor on the case with an F2 notice. Backend refuses Release once our call is accepted, unless the result is 3 or 4 (D-80). — *Source: Feedback state map: case.releasing*
 
 Decisions: D-80
 
-<a id="case-100"></a>
-### case-100 · What does the app show in case.back-blocked, and how does it recover?
+<a id="case-101"></a>
+### case-101 · What does the app show in case.back-blocked, and how does it recover?
 
 - case.back-blocked: N1 (not an error) — Call attempted or connected, case not closed. Header Back hidden from the call tap on; phone back gesture shows "Finish this case first. Then you can go back to Home." (D-81 F21). — *Source: Feedback state map: case.back-blocked*
 
 Decisions: D-81
 
-<a id="case-101"></a>
-### case-101 · What does the app show in case.closed, and how does it recover?
+<a id="case-102"></a>
+### case-102 · What does the app show in case.closed, and how does it recover?
 
 - case.closed: None — End of case: confirmation at the top of the content, titled by path ("Prescription confirmed" / "Transferred to Health Advisor" / "Forwarded to Health Advisor"); pinned bar **Request next case** (primary) + **Back to Home** (quiet), stacked. Header Back hidden; phone back → Home. Case content read-only and muted (D-51). — *Source: Feedback state map: case.closed*
 
 Decisions: D-51
 
-<a id="case-102"></a>
-### case-102 · What does the app show in case.closed-availability-ended, and how does it recover?
+<a id="case-103"></a>
+### case-103 · What does the app show in case.closed-availability-ended, and how does it recover?
 
 - case.closed-availability-ended: None — Availability ended during the case: bar caption "Your availability has ended." (`case.availabilityEnded`, D-111) above **Back to Home**, the only button; Home shows the expired state. — *Source: Feedback state map: case.closed-availability-ended*
 
 Decisions: D-111
 
-<a id="case-103"></a>
-### case-103 · What does the app show in case.reopened, and how does it recover?
+<a id="case-104"></a>
+### case-104 · What does the app show in case.reopened, and how does it recover?
 
 - case.reopened: None — App reopened with a case open → straight back into the case. — *Source: Feedback state map: case.reopened*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-104"></a>
-### case-104 · What does the app show in case.loading, and how does it recover?
+<a id="case-105"></a>
+### case-105 · What does the app show in case.loading, and how does it recover?
 
 - case.loading: L1 — Skeleton shaped like the loaded page: an Order details row, Medicines and Notes blocks, in the same places; no text, no actions until loaded (D-81 F28); the phone's back opens "Leave this case?" (Release case), D-116. — *Source: Feedback state map: case.loading*
 
 Decisions: D-81, D-116
 
-<a id="case-105"></a>
-### case-105 · What does the app show in case.load-failed, and how does it recover?
+<a id="case-106"></a>
+### case-106 · What does the app show in case.load-failed, and how does it recover?
 
 - case.load-failed: F2 — Error notice "Couldn't load this case." + primary **Try again**; nothing else on the page. *Copy approved (D-53).* — *Source: Feedback state map: case.load-failed*
 
 Decisions: D-53
 
-<a id="case-106"></a>
-### case-106 · What does the app show in case.offline, and how does it recover?
+<a id="case-107"></a>
+### case-107 · What does the app show in case.offline, and how does it recover?
 
 - case.offline: W1 → F2 — Warning notice (D-54: offline blocks the main action) "You're offline. Reconnect to call or confirm." while browsing; an action attempted offline fails with one error notice "No connection. Nothing was lost." Typed notes are kept. *Copy approved (D-53).* — *Source: Feedback state map: case.offline*
 
 Decisions: D-54, D-53
 
-<a id="case-107"></a>
-### case-107 · What does the app show in case.confirm-busy, and how does it recover?
+<a id="case-108"></a>
+### case-108 · What does the app show in case.confirm-busy, and how does it recover?
 
 - case.confirm-busy: L1 — Final CTA busy (L2), label **"Confirming…"**; every other action disabled; medicine rows and notes read-only and muted; View Rx stays the outlined button (D-81 F24–F25). No second submit. *Copy approved (D-53).* — *Source: Feedback state map: case.confirm-busy*
 
 Decisions: D-81, D-53
 
-<a id="case-108"></a>
-### case-108 · What does the app show in case.confirm-failed, and how does it recover?
+<a id="case-109"></a>
+### case-109 · What does the app show in case.confirm-failed, and how does it recover?
 
 - case.confirm-failed: F2 — Error notice above the bar "Couldn't confirm. Nothing was lost."; CTA back to normal. An uncertain result is reconciled before retry (no duplicate confirm). *Copy approved (D-53).* — *Source: Feedback state map: case.confirm-failed*
 
 Decisions: D-53
 
-<a id="case-109"></a>
-### case-109 · What does the app show in case.release-failed, and how does it recover?
+<a id="case-110"></a>
+### case-110 · What does the app show in case.release-failed, and how does it recover?
 
 - case.release-failed: F2 — Sheet closes over Ready; doctor stays on the case; error notice "Couldn't release this case. You're still on it."; Back works again. *Copy approved (D-53).* (D-81 F22) — *Source: Feedback state map: case.release-failed*
 
 Decisions: D-53, D-81
 
-<a id="case-110"></a>
-### case-110 · What does the app show in case.callback-failed, and how does it recover?
+<a id="case-111"></a>
+### case-111 · What does the app show in case.callback-failed, and how does it recover?
 
 - case.callback-failed: F2 — Error notice inside the sheet "Couldn't schedule the callback. Your chosen time is kept."; chosen date and time kept. *Copy approved (D-111).* — *Source: Feedback state map: case.callback-failed*
 
 Decisions: D-111
 
-<a id="case-111"></a>
-### case-111 · What does the app show in rx.load-failed, and how does it recover?
+<a id="case-112"></a>
+### case-112 · What does the app show in rx.load-failed, and how does it recover?
 
 - rx.load-failed: F2 — Inside the viewer: notice "Couldn't load the prescription." + **Try again**; ✕ still closes. *Copy approved (D-53).* — *Source: Feedback state map: rx.load-failed*
 
 Decisions: D-53
 
-<a id="case-112"></a>
-### case-112 · What does the app show in case.no-medicines, and how does it recover?
+<a id="case-113"></a>
+### case-113 · What does the app show in case.no-medicines, and how does it recover?
 
 - case.no-medicines: Standing state (top of the panel) — Amber notice "No medicines on this order. Our Ops team will check it." (`case.noMedicines`, D-84) above the medicines card, which shows no text; no Call patient; main button **Release case**, which releases directly (no sheet) and returns to Home; header Back does the same (D-80 pt 4, D-81 F23, D-83). — *Source: Feedback state map: case.no-medicines*
 
 Decisions: D-84, D-80, D-81, D-83
 
-<a id="case-113"></a>
-### case-113 · What does the app show in case.long-content, and how does it recover?
+<a id="case-114"></a>
+### case-114 · What does the app show in case.long-content, and how does it recover?
 
 - case.long-content: — — Long patient name (two lines in the header) and long medicine names, checked at 360. — *Source: Feedback state map: case.long-content*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-114"></a>
-### case-114 · What does the app show in call.waiting-for-hangup, and how does it recover?
+<a id="case-115"></a>
+### case-115 · What does the app show in call.waiting-for-hangup, and how does it recover?
 
 - call.waiting-for-hangup: Status line — "Waiting for the call to end…" (`call.waitingForHangup`) in the bar, where the buttons would be, while a forward or a failed transfer is still live (15, B3; D-83 K8, K9). After the hang-up: Request next case · Back to Home. — *Source: Feedback state map: call.waiting-for-hangup*
 
 Decisions: D-83
 
-<a id="case-115"></a>
-### case-115 · What does the app show in call.transfer-failed, and how does it recover?
+<a id="case-116"></a>
+### case-116 · What does the app show in call.transfer-failed, and how does it recover?
 
 - call.transfer-failed: Card body (live) — "Read the script, then end the call." (`call.transferFailed`) in the amber card under "Forwarded to Health Advisor" while the call is live on 15 and B3. The patient script (`call.forwardedTell`): "I’ve written your prescription. Our Health Advisor will call you back to help with the next steps." Copy never says the Health Advisor is unavailable (MAIN-CHECK 2 item 2). — *Source: Feedback state map: call.transfer-failed*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-116"></a>
-### case-116 · What does the app show in call.skipHa, and how does it recover?
+<a id="case-117"></a>
+### case-117 · What does the app show in call.skipHa, and how does it recover?
 
 - call.skipHa: Grey note in the bar — "Health Advisor call will be skipped. End the call when you’re done." on 17 (`t17-skip-ha-wait`), with the no-HA script and the status line "Getting call result…" (D-85). No Calling line, no buttons. — *Source: Feedback state map: call.skipHa*
 
 Decisions: D-85
 
-<a id="case-117"></a>
-### case-117 · What does the app show in case.callback-refused, and how does it recover?
+<a id="case-118"></a>
+### case-118 · What does the app show in case.callback-refused, and how does it recover?
 
 - case.callback-refused: F2 — Error notice inside the Schedule callback sheet "Couldn’t schedule the callback. The patient wasn’t reached." (`callback.notReached`) when the backend refuses a callback without leg 2 answered (D-83). Choices kept. — *Source: Feedback state map: case.callback-refused*
 
 Decisions: D-83
 
-<a id="case-118"></a>
-### case-118 · What does the app show in case.result-missing-pilot, and how does it recover?
+<a id="case-119"></a>
+### case-119 · What does the app show in case.result-missing-pilot, and how does it recover?
 
 - case.result-missing-pilot: Same as 7d — Pilot 7d: "Couldn’t get the call result." notice; **Confirm & forward** · Callback + Unavailable; no Skip HA (D-83). — *Source: Feedback state map: case.result-missing-pilot*
 
 Decisions: D-83
 
-<a id="case-119"></a>
-### case-119 · What is the value of "gate"?
+<a id="case-120"></a>
+### case-120 · What is the value of "gate"?
 
 - 50 s. Agreed rule (D-58 pt 14, OQ-001). Read it from configuration; copy reads the value, never a typed number. — *Source: Setting (agreed rule)*
 
 Decisions: D-58
 
-<a id="case-120"></a>
-### case-120 · What is the value of "minCountedCall"?
+<a id="case-121"></a>
+### case-121 · What is the value of "minCountedCall"?
 
 - 10 s. Agreed rule (D-58 pt 22 (~10 s)). Read it from configuration; copy reads the value, never a typed number. — *Source: Setting (agreed rule)*
 
 Decisions: D-58
 
-<a id="case-121"></a>
-### case-121 · What is the value of "talkWindow"?
+<a id="case-122"></a>
+### case-122 · What is the value of "talkWindow"?
 
 - 30 min. Agreed rule (D-58 pt 22 (~30 min)). Read it from configuration; copy reads the value, never a typed number. — *Source: Setting (agreed rule)*
 
 Decisions: D-58
 
-<a id="case-122"></a>
-### case-122 · What is the value of "noResultTimeout"?
+<a id="case-123"></a>
+### case-123 · What is the value of "noResultTimeout"?
 
 - 3 min. Agreed rule (D-58 pt 20). Read it from configuration; copy reads the value, never a typed number. — *Source: Setting (agreed rule)*
 
 Decisions: D-58
 
-<a id="case-123"></a>
-### case-123 · What is the value of "stillOnCallRepeat"?
+<a id="case-124"></a>
+### case-124 · What is the value of "stillOnCallRepeat"?
 
 - 3 min. Agreed rule (D-83). Read it from configuration; copy reads the value, never a typed number. — *Source: Setting (agreed rule)*
 
 Decisions: D-83
 
-<a id="case-124"></a>
-### case-124 · What is the value of "callRecordWait"?
+<a id="case-125"></a>
+### case-125 · What is the value of "callRecordWait"?
 
 - [MOCK] 30 min in the prototype. Keep configurable (a server or config value, never typed into a screen); not a production promise. Note: D-73 (30 min); OQ-033 wait time to agree. — *Source: Prototype setting [MOCK]*
 
 Decisions: D-73
 
-<a id="case-125"></a>
-### case-125 · What is the value of "holdRetryGap"?
+<a id="case-126"></a>
+### case-126 · What is the value of "holdRetryGap"?
 
 - [MOCK] 15 min in the prototype. Keep configurable (a server or config value, never typed into a screen); not a production promise. Note: gap between retries; Engineering to agree. — *Source: Prototype setting [MOCK]*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-126"></a>
-### case-126 · What is the value of "holdRetryAttempts"?
+<a id="case-127"></a>
+### case-127 · What is the value of "holdRetryAttempts"?
 
 - [MOCK] 3 in the prototype. Keep configurable (a server or config value, never typed into a screen); not a production promise. Note: attempts before plain hold. — *Source: Prototype setting [MOCK]*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-127"></a>
-### case-127 · What is the value of "pollingInterval"?
+<a id="case-128"></a>
+### case-128 · What is the value of "pollingInterval"?
 
 - [MOCK] 3 s in the prototype. Keep configurable (a server or config value, never typed into a screen); not a production promise. Note: inside D-58 pt 14 (about 5 s). — *Source: Prototype setting [MOCK]*
 
 Decisions: D-58
 
-<a id="case-128"></a>
-### case-128 · What is the value of "attemptGap"?
+<a id="case-129"></a>
+### case-129 · What is the value of "attemptGap"?
 
 - [MOCK] 60 s in the prototype. Keep configurable (a server or config value, never typed into a screen); not a production promise. Note: review tool: gap between scheduled call attempts. — *Source: Prototype setting [MOCK]*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-129"></a>
-### case-129 · The prototype fakes this: "A case only arrives while the doctor is available". What do we build?
+<a id="case-130"></a>
+### case-130 · The prototype fakes this: "A case only arrives while the doctor is available". What do we build?
 
 - [MOCK] A case only arrives while the doctor is available: a fixture keeps the session's availability, or starts 30 min. Keep configurable; the real value or answer comes from the backend. — *Source: Prototype [MOCK]*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-130"></a>
-### case-130 · The prototype fakes this: "The backend sends these in the real app; the". What do we build?
+<a id="case-131"></a>
+### case-131 · The prototype fakes this: "The backend sends these in the real app; the". What do we build?
 
 - [MOCK] The backend sends these in the real app; the doctor never sets quantity (D-04, D-06). values throughout. Keep configurable; the real value or answer comes from the backend. — *Source: Prototype [MOCK]*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-131"></a>
-### case-131 · The prototype fakes this: "Callback times". What do we build?
+<a id="case-132"></a>
+### case-132 · The prototype fakes this: "Two prescriptions". What do we build?
+
+- [MOCK] Two prescriptions (D-119): the customer uploaded a PDF and a photo; each lists some of the case's medicines. Keep configurable; the real value or answer comes from the backend. — *Source: Prototype [MOCK]*
+
+Decisions: D-78 (the approved screens and app logic)
+
+<a id="case-133"></a>
+### case-133 · The prototype fakes this: "Callback times". What do we build?
 
 - [MOCK] Callback times (app-logic §7) —: real slots come from the backend. Values are 24 h times; labels as the Keep configurable; the real value or answer comes from the backend. — *Source: Prototype [MOCK]*
 
 Decisions: D-78 (the approved screens and app logic)
 
-<a id="case-132"></a>
-### case-132 · What decides Cat4 vs Pilot, value vs non-value medicines, HA required and HA-skip eligibility?
+<a id="case-134"></a>
+### case-134 · What decides Cat4 vs Pilot, value vs non-value medicines, HA required and HA-skip eligibility?
 
 -  — *Source: App logic §6*
 - [MOCK] The prototype reads them as fields on the sample case (case type, HA status). Keep them as backend fields; the app never works them out. — *Source: Prototype [MOCK]*
 
 Decisions: D-50
 
-<a id="case-133"></a>
-### case-133 · Where are the focused field and the main button when the phone's keyboard is open?
+<a id="case-135"></a>
+### case-135 · Where are the focused field and the main button when the phone's keyboard is open?
 
 - Always above the keyboard: use a keyboard-avoiding layout on every screen with a text field. When a field gets focus, scroll so the field (with its label and helper) and the screen's main button sit above the keyboard, the button at least 16 px clear of it. On the case page and Prescribe the pinned action bar hides while the keyboard is open and comes back when it closes (D-81), so there the field alone is kept in view. — *Source: Agreed fix (phone feedback, D-44, D-81)*
 

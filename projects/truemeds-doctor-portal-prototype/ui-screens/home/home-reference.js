@@ -5,7 +5,7 @@ const $ = (s) => document.querySelector(s);
 const M = window.TMFeedback.msg;
 const STATES = ['setup-wheel', 'setting', 'setup-failed', 'active', 'requesting', 'no-cases', 'request-failed', 'offline',
   'near-expiry', 'add-wheel', 'adding', 'add-failed', 'added', 'end-confirmation', 'stop-pending',
-  'idle-expired', 'manually-ended', 'unknown-result', 'limit-reached', 'outside-shift', 'profile', 'profile-case-open', 'logout-confirm'];
+  'idle-expired', 'manually-ended', 'unknown-result', 'limit-reached', 'outside-shift', 'unassigned', 'released-inactive', 'profile', 'profile-case-open', 'logout-confirm'];
 // The picture moments (app/screens/home.js FIXTURES). left: minutes remaining; rx: Prescriptions written today.
 const FIX = {
   'setup-wheel': { setup: true, rx: 0 }, setting: { setup: true, rx: 0, busy: 'setting' }, 'setup-failed': { setup: true, rx: 0, bar: 'setup-failed' },
@@ -14,7 +14,7 @@ const FIX = {
   'add-wheel': { left: 5, sheet: 'add' }, adding: { left: 5, sheet: 'add', busy: 'adding' }, 'add-failed': { left: 5, sheet: 'add', addFailed: true },
   added: { left: 35, toast: true }, 'end-confirmation': { left: 30, sheet: 'end' }, 'stop-pending': { left: 30, stopping: true },
   'idle-expired': { setup: true, ended: 'idle' }, 'manually-ended': { setup: true, ended: 'manual' },
-  'unknown-result': { left: 30, unknown: true }, 'limit-reached': { left: 590, bar: 'limit' }, 'outside-shift': { setup: true, rx: 0, bar: 'limit', shift: true }, profile: { left: 30, page: 'profile' }, 'profile-case-open': { left: 30, page: 'profile', caseOpen: true },
+  'unknown-result': { left: 30, unknown: true }, 'limit-reached': { left: 590, bar: 'limit' }, 'outside-shift': { setup: true, rx: 0, bar: 'limit', shift: true }, unassigned: { left: 30, unassigned: true }, 'released-inactive': { left: 30, inactive: true }, profile: { left: 30, page: 'profile' }, 'profile-case-open': { left: 30, page: 'profile', caseOpen: true },
   'logout-confirm': { left: 30, page: 'profile', sheet: 'logout' },
 };
 const capture = document.documentElement.classList.contains('capture');
@@ -72,6 +72,8 @@ function statusCard() {
 function topNotice() {
   const f = fx();
   if (f.stopping) return notice('neutral', M('home.stopPending'), 'status');
+  if (f.unassigned) return notice('neutral', M('home.unassigned'), 'status');   // D-117
+  if (f.inactive) return notice('neutral', M('home.releasedInactive'), 'status');   // D-118
   if (f.ended === 'idle') return notice('neutral', M('home.idleExpired'), 'status');
   if (f.ended === 'manual') return notice('neutral', M('home.manuallyEnded'), 'status');
   return '';

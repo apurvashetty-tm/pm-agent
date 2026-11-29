@@ -1108,6 +1108,35 @@ From an external (ChatGPT) review, each point verified before acting.
 - **Decision (Apurva):** while a case loads, the Back button stays hidden (no actions until loaded), but the phone's back button or gesture opens "Leave this case?" (Release case · Stay), so a doctor is never stuck on a case that doesn't load. Supersedes the old picture that showed Back (CHECKIN 12).
 - Built: `app/screens/case.js` (phone back while loading). Check: `tests/work-screens.mjs`. Kit change C8.
 
+### D-117 · Super Doctor unassign: only before Call patient or when stuck; the doctor lands on Home with a notice — 2026-11-29 · **Apurva**
+- **Decision (Apurva):** a Super Doctor (Ops) can unassign a doctor's open case **only before Call patient**, or **while the call is stuck** ("Still on the call?" after 3 minutes with no result, or result not received). At every other stage the backend refuses it: a call in progress, prescribing or confirming after the call. Today Ops can unassign at any stage, which leaves the doctor on a dead case page.
+- **The case:** goes back to the pool for another doctor (not left with anyone). Its place in the queue is the backend's rule.
+- **What the doctor sees:** the case closes (with any open sheet or the prescription viewer) and Home opens with **availability still running**, plus a grey notice that stays: "You’ve been unassigned from this case." It goes when the doctor taps Request a case, Set availability or End availability. It is shown instead of an "ended" notice. Offline: shown when the app reconnects and finds the case gone. Notes typed so far are not kept.
+- **Why:** reasons vary (doctor stuck on an error, can't attend, language barrier); every stage already has a way out for the doctor (Callback after a call), so blocking unassign mid-call loses nothing. A notice rather than a toast, because a doctor who was stuck or away may not be looking when it happens.
+- **Rejected:** unassign at any stage (today's behaviour: loses calls and prescriptions); ending the doctor's availability on unassign (cases are pulled, so the next case doesn't come by itself; the CASS ETA cost is small). An optional "End this doctor's availability" tick on the Super Doctor portal is in the backlog for when that portal is worked on.
+- **Left to Engineering:** how the app learns of the unassign (push or regular check). Wording is sent by the backend.
+- Built: `app/core/session.js` (`unassignCase`), `app/screens/case.js` (review story "Super Doctor unassigns"), `app/screens/home.js` (notice); new picture `home_unassigned` (151 states). Kit change H13.
+
+### D-118 · Inactivity: 10 minutes without activity releases the case to the pool — 2026-11-29 · **Apurva**
+- **Decision (Apurva):** before Confirm is sent, if an open case has no activity for **10 minutes** (one backend setting for every stage), the backend releases it to the pool for another doctor. This includes a case where a valid call already happened: only the doctor who taps Confirm can issue the prescription, so it goes to another doctor (who calls again). After Confirm, never. **No warning** before the release. **Availability keeps running** (same as unassign): cases are pulled, so an available-but-away doctor gets nothing pushed; a doctor back from a short break just taps Request a case.
+- **What the doctor sees:** Home with availability running and the grey notice "This case was released because there was no activity." until Request a case, Set or End availability.
+- **Claude's calls (stated to Apurva):** any touch, scroll or key in the case counts as activity (else a doctor reading a long prescription loses the case); the app tells the backend it is still active, how is Engineering's. The clock is **held while a call is live or the app waits for the system** (a doctor on a call doesn't touch the phone) and starts again when it is the doctor's turn. Server-side, so a closed app or a dead phone is covered; this answers OQ-025's "doctor never returns".
+- **Rejected:** a "Still working on this case?" warning (not needed when any touch counts); a separate flow for consulted cases (no ethical way to confirm for the doctor); ending availability (adds a setup step for no gain; ETA cost is capped by the window).
+- Built: `app/screens/case.js`, `app/core/session.js` (`releaseInactive`), `app/screens/home.js`; setting `inactivityRelease`; picture `home_released-inactive`. Kit change H14.
+
+### D-119 · Several prescriptions in one viewer — 2026-11-29 · **Apurva** (design: Claude, approved to proceed)
+- **Decision:** an order can carry several prescriptions, PDFs and photos alike. They open in the one full-screen viewer, in upload order. Title "Prescription 1 of 2"; **Previous** / **Next** in a bar under the document (never over it), disabled at the ends; a sideways swipe at 100 % also moves; moving resets zoom, rotation and position. One prescription: unchanged (title "Prescription", no bar).
+- **Why the bar:** arrows over the paper hid part of the prescription and were hard to see on the dark backdrop (tried first).
+- Built: `app/screens/rx-viewer.js`, `app/data/cases.js` (review story case "Two prescriptions (PDF + photo)", [MOCK ASSUMPTION] data); picture `a-rx-viewer-several`. Kit change C9.
+
+### D-120 · All wording comes from the backend — 2026-11-29 · **Apurva**
+- **Decision (Apurva):** every piece of wording the app shows, including button labels and titles, is sent by the backend; the app hard-codes as little as possible. **App-side only:** offline messages (no server to ask), phone-number and OTP format errors, and one generic fallback "Something went wrong. Try again." when a message is missing or a call fails.
+- **Claude's call (approved as stated):** the app downloads all wording when it opens and keeps the last copy on the phone; a copy of the kit's wording ships inside the app only for a first open with no connection. The kit's `messages.ts` is the **reference wording the backend sends**, under fixed keys; screens are built against the keys.
+- **Kit:** each key to be marked backend or app-side in kit 2.0.0 (with the app team's rules).
+
+### D-121 · 11 Nov entry and Home pictures approved — 2026-11-29 · **Apurva**
+- **Decision (Apurva):** "we can lock the Nov 11 screens, things look fine." The r2-build pictures of sign-in, OTP, faster sign-in offer, returning unlock and Home (D-106 – D-109: one band, visible gaps, real-size 360 × 640 frames) are approved and locked, together with the Home states added since (D-113 – D-118). CHECKIN 1 closed.
+
 ## Design system changes made for this work
 
 ### D-60 · Secondary button without drop shadow (design system) — 2026-10-24 · **REVERTED same day**

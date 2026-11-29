@@ -4,7 +4,7 @@
 
 **How to read it.** **Must** = behaviour, rule or wording: build it. **Looks** = spacing or size only. **No work** = a file or part was renamed. Before / after pictures: [`changes/`](changes/). Exact wording differences are in the table at the end.
 
-**States:** 150 (v1: 149). Removed: `home_expired-pending` (H11). Added: `home_limit-reached`, `home_outside-shift` (H12). **Same as v1:** every other state name, every design value (no token added, removed or changed), and the calling flow.
+**States:** 153 (v1: 149). Removed: `home_expired-pending` (H11). Added: `home_limit-reached`, `home_outside-shift` (H12), `home_unassigned` (H13), `home_released-inactive` (H14), `a-rx-viewer-several` (C9). **Same as v1:** every other state name, every design value (no token added, removed or changed), and the calling flow.
 
 **Using an AI coding tool?** Give it this file and say: "Apply every Must and Looks row to the screens we already built; use `screens/<screen>.json` in this kit for the values."
 
@@ -67,6 +67,8 @@
 | H11 | Ended notices: "Your availability ended." / "You ended your availability." and, on its own line, **"Set it again to get new cases."** (was "You won’t get new cases."). **The "Availability ended" screen (`home_expired-pending`) is removed:** if time runs out during Requesting…, the Requesting… loader stays until the answer; a case opens as normal; no case (or the request failed) → toast **"No cases right now."** then the ended Home. Copy removed: "Your last request is still active.", the "Availability ended" title. | Must |
 | H12 | **Shift hours, only when the backend sends them.** None sent → no shift limit (24×7). Sent → setup and Add time stop at the smaller of the 10 hours and the shift end; outside the shift, Set availability starts nothing and the bar says "Cases are assigned from {time}." ("Available until" hidden). Shifts may cross midnight. New pictures: `home_limit-reached`, `home_outside-shift`. | Must |
 | H10 | **A new OTP sign-in opens a fresh Home** ("Start taking cases", no old notice). Availability, its "ended" notice and any case request left from an earlier session that was never logged out (app closed, sign-in expired) are cleared, and the backend ends that availability. Prescriptions written today stays; an open case still reopens first. Log out already ends availability. v1: not covered. | Must |
+| H13 | **Unassigned by a Super Doctor.** Allowed only before Call patient or while the call is stuck (“Still on the call?”, result not received); the backend refuses it otherwise. The case goes back to the pool for another doctor. On the phone the case closes; Home opens with availability still running and the grey notice "You’ve been unassigned from this case." until Request a case, Set or End availability (instead of an "ended" notice); offline → shown on reconnect. New picture: `home_unassigned`. New copy key `home.unassigned`. | Must |
+| H14 | **Released for inactivity.** Before Confirm, 10 minutes (backend setting) without activity on the doctor's turn → the backend releases the case to the pool (also after a valid call). Any touch, scroll or key counts; the clock is held while a call is live or the app waits for the system. Home: availability still running, grey notice "This case was released because there was no activity." (same clearing as H13). New picture: `home_released-inactive`. New copy key `home.releasedInactive`. | Must |
 
 ## Case page and calling
 
@@ -80,6 +82,7 @@
 | C6 | Rx viewer: hint to paper 8; tools row 8 under the title row, ✕ keeps its whole tap area. | Looks |
 | C7 | A patient name on two lines grows the header; the age line stays 8 under it. | Looks |
 | C8 | Case loading: no Back button, but the **phone's back** (button or gesture) opens "Leave this case?" (Release case · Stay). | Must |
+| C9 | **Several prescriptions in one viewer.** PDFs and photos alike, as uploaded; title "Prescription 1 of 2"; Previous / Next in a bar under the document, disabled at the ends; sideways swipe at 100 % also moves; moving resets zoom, rotation, position. One prescription: unchanged. New picture: `a-rx-viewer-several`. New copy keys `rx.titleOf`, `rx.previous`, `rx.next`, `rx.previousShort`, `rx.nextShort`. | Must |
 
 ## Prescribe
 

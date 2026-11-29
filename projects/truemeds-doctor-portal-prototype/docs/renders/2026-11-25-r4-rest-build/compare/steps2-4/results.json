@@ -1,7 +1,7 @@
 {
  "steps": "2-4",
  "thresholdPerChannel": 8,
- "pictures": 134,
+ "pictures": 140,
  "over1pct": 0,
  "rows": [
   {
@@ -261,6 +261,22 @@
    "flagged": false
   },
   {
+   "id": "home_released-inactive",
+   "w": 390,
+   "changedPx": 0,
+   "changedPct": 0,
+   "errors": [],
+   "flagged": false
+  },
+  {
+   "id": "home_released-inactive",
+   "w": 360,
+   "changedPx": 0,
+   "changedPct": 0,
+   "errors": [],
+   "flagged": false
+  },
+  {
    "id": "home_request-failed",
    "w": 390,
    "changedPx": 0,
@@ -350,6 +366,22 @@
   },
   {
    "id": "home_stop-pending",
+   "w": 360,
+   "changedPx": 0,
+   "changedPct": 0,
+   "errors": [],
+   "flagged": false
+  },
+  {
+   "id": "home_unassigned",
+   "w": 390,
+   "changedPx": 0,
+   "changedPct": 0,
+   "errors": [],
+   "flagged": false
+  },
+  {
+   "id": "home_unassigned",
    "w": 360,
    "changedPx": 0,
    "changedPct": 0,
@@ -606,6 +638,22 @@
   },
   {
    "id": "a-rx-viewer",
+   "w": 360,
+   "changedPx": 0,
+   "changedPct": 0,
+   "errors": [],
+   "flagged": false
+  },
+  {
+   "id": "a-rx-viewer-several",
+   "w": 390,
+   "changedPx": 0,
+   "changedPct": 0,
+   "errors": [],
+   "flagged": false
+  },
+  {
+   "id": "a-rx-viewer-several",
    "w": 360,
    "changedPx": 0,
    "changedPct": 0,

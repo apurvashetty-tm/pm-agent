@@ -113,7 +113,7 @@ Links each rule in `PRD.md` to its source, so the PRD body carries no decision n
 | `g0`–`g3b`, `t13`–`t17`, `t10b-forwarded`, `c-skip-ha` | 5.8 + calling-flow page |
 | `c-callback*`, `e-callback-scheduled`, `t09-patient-unavailable`, `s7d-unavailable-sheet` | 5.9 |
 | `d-*` | 5.10 |
-| `a-rx-viewer`, `a-notes-typing` | 5.11 |
+| `a-rx-viewer`, `a-rx-viewer-several`, `a-notes-typing` | 5.11 |
 | `t11-calling-transfer`, `t12-transfer-ready`, `t08b-valid-forward` | Annex A |
 
 ## 3. Stale lines found in the frozen inputs (not fixed here; for the build thread)

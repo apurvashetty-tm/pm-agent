@@ -16,7 +16,7 @@ One dated line per firing that did something. Reviewed runs are listed so the ne
 
 ## NEEDS-APURVA
 From r2-build (`docs/renders/2026-11-11-r2-build/REPORT.md`):
-1. Approve the new entry + Home pictures (`all-screens.png`, `before-after/`)?
+1. ~~Approve the new entry + Home pictures~~ — approved 2026-11-29 (Apurva: "we can lock the Nov 11 screens, things look fine"; D-121).
 2. ~~Add time greyed under 15 min~~ — answered 2026-11-26 (D-115): always tappable, the tap says why; shift hours when sent.
 From r3-rest-audit (`docs/renders/2026-11-11-r3-rest-audit/CONCLUSION.md` §2):
 3. ~~Q1 Duration~~ — answered 2026-11-25 (D-110): 1–12 for every unit; numbers first.

@@ -653,6 +653,17 @@ window.TM_STATE_MAP = {
    "notes": []
   },
   {
+   "id": "home_released-inactive",
+   "kind": "picture",
+   "picture": "home/home_released-inactive",
+   "step": 2,
+   "lookAhead": [],
+   "version": "B",
+   "calling": [],
+   "behaviour": "home.released-inactive",
+   "notes": []
+  },
+  {
    "id": "home_request-failed",
    "kind": "picture",
    "picture": "home/home_request-failed",
@@ -716,6 +727,17 @@ window.TM_STATE_MAP = {
    "version": "B",
    "calling": [],
    "behaviour": "home.stop-pending",
+   "notes": []
+  },
+  {
+   "id": "home_unassigned",
+   "kind": "picture",
+   "picture": "home/home_unassigned",
+   "step": 2,
+   "lookAhead": [],
+   "version": "B",
+   "calling": [],
+   "behaviour": "home.unassigned",
    "notes": []
   },
   {
@@ -921,6 +943,17 @@ window.TM_STATE_MAP = {
    "id": "a-rx-viewer",
    "kind": "picture",
    "picture": "case/a-rx-viewer",
+   "step": 3,
+   "lookAhead": [],
+   "version": "B",
+   "calling": [],
+   "behaviour": null,
+   "notes": []
+  },
+  {
+   "id": "a-rx-viewer-several",
+   "kind": "picture",
+   "picture": "case/a-rx-viewer-several",
    "step": 3,
    "lookAhead": [],
    "version": "B",

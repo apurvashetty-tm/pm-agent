@@ -40,6 +40,7 @@ export const SETTINGS = {
   // Review tool only (not a product rule): how long the simulated server takes to answer (sign-in, OTP, resend)
   mockServerDelay:      { value: 1200, time: true, source: "review tool", ref: "simulated server answer time" },
   reconcileDelay:       { value: 800, time: true, source: "review tool", ref: "simulated cooldown check when the app comes back" },
+  inactivityRelease:    { value: 10 * MIN, time: true, source: "rule", ref: "D-118: no activity on an open case for this long (doctor's turn only) → the backend releases it to the pool (backend setting)" },
   phonePromptDelay:     { value: 1200, time: true, source: "review tool", ref: "mock phone prompt (B14): time before it answers" },
   // Review tool only (not a product rule): the simulated Pilot call (Fallback B, run B)
   pilotTalkAfterGate:   { value: 60 * SEC, time: true, source: "review tool", ref: "simulated Pilot call (\"Patient answers: over the gate\", length auto): the patient stays on the line this long after the gate, so the doctor can confirm on the live call" },
@@ -51,7 +52,8 @@ export const SETTINGS = {
 
 // Interaction timings (not product rules, so not in the review panel's Timings and limits): a toast shows about 4 s
 // (RULES §9.5); two taps within the window zoom the Rx viewer (app-logic §9).
-export const UI_TIMING = { toastDuration: 4000, doubleTapWindow: 300 };
+// unassignDelay: review story "Super Doctor unassigns: Before Call patient" — time on Ready before the case is taken away (D-117).
+export const UI_TIMING = { toastDuration: 4000, doubleTapWindow: 300, unassignDelay: 5000 };
 
 // Value for the current mode. Demo scales every time value by one factor; review, capture and play use real values.
 export function value(key, mode = "review") {

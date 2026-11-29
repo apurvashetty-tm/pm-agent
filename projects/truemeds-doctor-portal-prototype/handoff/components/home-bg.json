@@ -66,12 +66,14 @@
   "home_no-cases",
   "home_offline",
   "home_outside-shift",
+  "home_released-inactive",
   "home_request-failed",
   "home_requesting",
   "home_setting",
   "home_setup-failed",
   "home_setup-wheel",
   "home_stop-pending",
+  "home_unassigned",
   "home_unknown-result"
  ],
  "states": {

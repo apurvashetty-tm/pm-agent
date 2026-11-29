@@ -1058,3 +1058,18 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
   - block-state pictures.
 
   Don't merge until Apurva says so.
+
+## 2026-11-29 · Cases from the team meeting: unassign, inactivity, several prescriptions; wording rule
+- **D-117 (Apurva):** a Super Doctor can unassign only before Call patient or while the call is stuck (7b / 7d). The case goes back to the pool; the doctor lands on Home with availability running and the notice "You’ve been unassigned from this case." Review story: "Super Doctor unassigns". Picture `home_unassigned`. Kit H13.
+- **D-118 (Apurva):** 10 minutes without activity, before Confirm, releases the case to the pool (also after a valid call).
+  - Any touch counts; the clock is held during a live call or a system wait.
+  - No warning; availability keeps running; Home notice "This case was released because there was no activity."
+  - Picture `home_released-inactive`; setting `inactivityRelease`. Kit H14. OQ-025 partly answered.
+- **D-119:** several prescriptions in one viewer, with "Prescription 1 of 2" and Previous / Next in a bar under the document. Review case "Two prescriptions (PDF + photo)". Picture `a-rx-viewer-several`. Kit C9.
+- **D-120 (Apurva):** all wording comes from the backend. App-side only: offline messages, number/OTP format errors and one generic fallback. Kit 2.0.0 is to mark each key.
+- **States:** 153. Work-screen checks 30/30. The full check set and kit rebuild were run (see the commit).
+- **Backlog:** Super Doctor portal "End this doctor's availability" tick (later).
+- **Phone testing:** the preview was served on the Wi-Fi (`http://192.168.1.8:8080`) so the QR code works; switch it back to this Mac only when done.
+- **Not merged.** Waiting on:
+  - the app team's details page (kit 2.0.0);
+  - Apurva's 11 Nov picture approval and the phone check.

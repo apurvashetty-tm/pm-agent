@@ -198,8 +198,10 @@ Every entry must include:
 Release was discussed, never agreed; parked with `a-leave-sheet`. If adopted later: D-48 described Back before the first attempted call releasing the case to the queue. Needs an unassign action that is only allowed while no call has been attempted, is safe to retry, and returns the case to the pool immediately. Who else is notified, and whether released cases go to the front of the queue, is Engineering/Ops to confirm.
 **Update 2026-11-01 (D-80):** Release only before the call (Ready, or after results 3 / 4). Backend must refuse a release once our click-to-call request for the case has been accepted by the partner, unless the result is 3 or 4. A released case with no medicines goes to Ops, not the queue. Ops to track release rate per doctor.
 
-### OQ-025 — Restoring an open case; doctor never returns [OPEN — Engineering]
+### OQ-025 — Restoring an open case; doctor never returns [PARTLY ANSWERED — D-118; restoring still Engineering]
 D-48: reopening the app goes straight back into an open case. Needs the server to report the doctor's open case on launch. Also: if a case is assigned and the doctor never returns or calls (app killed, phone dead), when is it released automatically, and by whom?
+
+**Answered in part by D-118 (Apurva, 2026-11-29):** a doctor who never returns loses the case after 10 minutes without activity on their turn; the backend releases it to the pool. Restoring an open case on launch is still Engineering.
 
 ### OQ-026 — "Order" in case-page data and locked CTAs [ANSWERED — Apurva, 2026-10-14, D-50]
 Order ID line stays ("Order 12345 · ₹1,240" — shared reference between customer order and doctor case). CTAs renamed: Confirm prescription / Confirm & transfer / Confirm & forward / Skip HA call. **Open for Engineering:** how the four paths are tracked (separate events vs one event with a flow field) — required: each path distinguishable, never derived from the label.

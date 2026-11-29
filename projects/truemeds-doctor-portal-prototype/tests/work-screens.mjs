@@ -95,4 +95,56 @@ for (const [w, h] of [[360, 640], [390, 844]]) {
   ok("phone back while loading opens the Release case sheet", noBtn && /Release case/.test(t), t.slice(0, 80).replace(/\n/g, " | "));
   await p.close();
 }
+{ // D-117: a Super Doctor unassigns — before Call patient → Home with the notice, availability running; never during a live call
+  const p = await open("?s=t01-ready", 390, 844);
+  await p.evaluate(() => { const s = { ...window.__tm.store.get().story, unassign: "before-call" }; window.__tm.store.set({ story: s }); window.__tm.clock.fastForward(6000); });
+  await p.waitForTimeout(800);
+  const home = await p.evaluate(() => ({ url: location.search, note: document.querySelector(".entry-panel .tm-notice")?.innerText || "", timer: !!document.querySelector("#home-time") }));
+  ok("unassigned before Call patient: Home with the notice, availability still running", home.note.includes("You’ve been unassigned from this case.") && home.timer, JSON.stringify(home).slice(0, 140));
+  await p.getByRole("button", { name: "Request a case" }).click(); await p.waitForTimeout(300);
+  const gone = !(await p.evaluate(() => (document.querySelector(".entry-panel .tm-notice")?.innerText || "").includes("unassigned")));
+  ok("the unassigned notice goes when the doctor taps Request a case", gone);
+  await p.close();
+  const q = await open("?s=t02-calling", 390, 844);
+  await q.evaluate(() => { const s = { ...window.__tm.store.get().story, unassign: "before-call" }; window.__tm.store.set({ story: s }); window.__tm.clock.fastForward(6000); });
+  await q.waitForTimeout(800);
+  const still = await q.evaluate(() => !!document.querySelector("#case-head") && !document.querySelector("#home-time"));
+  ok("no unassign once Call patient was tapped (calling stays on the case)", still);
+  await q.close();
+  const r = await open("?s=s7b-still-on-call", 390, 844);
+  await r.evaluate(() => { const s = { ...window.__tm.store.get().story, unassign: "when-stuck" }; window.__tm.store.set({ story: s }); });
+  await r.waitForTimeout(800);
+  const stuck = await r.evaluate(() => (document.querySelector(".entry-panel .tm-notice")?.innerText || "").includes("unassigned"));
+  ok("stuck call (Still on the call?) can be unassigned → Home with the notice", stuck);
+  await r.close();
+}
+{ // D-119: several prescriptions in one viewer — "Prescription 1 of 2", Previous / Next under the document, ends disabled
+  const p = await open("?s=a-rx-viewer-several", 390, 844);
+  const read = () => p.evaluate(() => ({ t: document.querySelector("#rx-overlay-title").textContent, c: document.querySelector(".rx-paper-clinic").textContent,
+    prev: document.querySelector(".rx-nav--prev").disabled, next: document.querySelector(".rx-nav--next").disabled }));
+  const a = await read(); await p.getByRole("button", { name: "Next prescription" }).click(); const b2 = await read();
+  ok("two prescriptions: 1 of 2 → Next → 2 of 2 (other document), arrows disabled at the ends",
+    a.t === "Prescription 1 of 2" && a.prev && !a.next && b2.t === "Prescription 2 of 2" && b2.c !== a.c && !b2.prev && b2.next, JSON.stringify([a, b2]).slice(0, 160));
+  await p.close();
+  const q = await open("?s=a-rx-viewer", 390, 844);
+  const single = await q.evaluate(() => ({ t: document.querySelector("#rx-overlay-title").textContent, nav: !!document.querySelector(".rx-nav-bar") }));
+  ok("one prescription: title \"Prescription\", no Previous / Next", single.t === "Prescription" && !single.nav, JSON.stringify(single));
+  await q.close();
+}
+{ // D-118: 10 minutes without activity on the doctor's turn → released → Home with the notice; a touch resets; a live call holds the clock
+  const note = (p) => p.evaluate(() => document.querySelector(".entry-panel .tm-notice")?.innerText || "");
+  const p = await open("?s=t01-ready", 390, 844);
+  await p.evaluate(() => window.__tm.clock.fastForward(9 * 60000)); await p.waitForTimeout(400);
+  await p.mouse.click(200, 400); await p.waitForTimeout(300);
+  await p.evaluate(() => window.__tm.clock.fastForward(9 * 60000)); await p.waitForTimeout(500);
+  const kept = !(await p.locator("#home-time").count());
+  await p.evaluate(() => window.__tm.clock.fastForward(2 * 60000)); await p.waitForTimeout(600);
+  const n = await note(p);
+  ok("inactivity: a touch resets the 10 minutes; 10 min idle → Home, notice, availability running", kept && n.includes("This case was released because there was no activity.") && (await p.locator("#home-time").count()) > 0, n.slice(0, 100));
+  await p.close();
+  const q = await open("?s=t02-calling", 390, 844);
+  await q.evaluate(() => window.__tm.clock.fastForward(11 * 60000)); await q.waitForTimeout(600);
+  ok("inactivity: the clock is held during a call (no release)", !(await q.locator("#home-time").count()));
+  await q.close();
+}
 await b.close(); srv.close(); console.log(`${pass}/${n} passed`); process.exit(pass === n ? 0 : 1);

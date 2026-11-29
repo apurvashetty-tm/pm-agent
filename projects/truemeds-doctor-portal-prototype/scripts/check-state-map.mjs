@@ -29,8 +29,8 @@ for (const r of shipped.pictures) {
   if (!r.id.length) fail(`1.1 empty id: ${r.picture}`);
 }
 for (const p of onDisk) if (!rowsByPic.has(p)) fail(`1.1 picture on disk not in the map: ${p}`);
-if (onDisk.length !== 150) fail(`1.1 expected 150 pictures (D-114 −1, D-115 +2) on disk, found ${onDisk.length}`);
-if (shipped.pictures.length !== 150) fail(`1.1 expected 150 map rows, found ${shipped.pictures.length}`);
+if (onDisk.length !== 153) fail(`1.1 expected 153 pictures (D-114 −1, D-115 +2, D-117 +1, D-118 +1, D-119 +1) on disk, found ${onDisk.length}`);
+if (shipped.pictures.length !== 153) fail(`1.1 expected 153 map rows, found ${shipped.pictures.length}`);
 const ids = shipped.pictures.map((r) => r.id);
 if (new Set(ids).size !== ids.length) fail("1.1 render IDs not unique");
 

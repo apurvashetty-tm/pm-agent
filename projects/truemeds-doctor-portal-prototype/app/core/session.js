@@ -16,6 +16,8 @@ const blank = () => ({
   request: null,      // { at } — one case request in flight (honoured even if the window ends, app-logic §3)
   rxToday: 0,         // prescriptions confirmed today (count only, app-logic §3)
   openCase: null,     // the case on the doctor's screen (data + medicines + notes + stage)
+  unassigned: false,  // a Super Doctor took the open case away (D-117): Home notice until the doctor's next action
+  inactive: false,    // the backend released the open case after 10 min without activity (D-118): Home notice, same clearing
 });
 let mem = null;
 const mode = () => store.get().mode || "review";
@@ -40,7 +42,7 @@ function endNow(why) { saveWork({ avail: null, ended: why, stopping: false }); r
 // A new OTP sign-in starts a fresh Home (Apurva 2026-11-26, D-112): availability, its "ended" notice and any case request left
 // from an earlier session (closed app or expired sign-in, never logged out) are cleared; the backend ends that availability.
 // Prescriptions today stay (a real count); an open case is untouched (reopening goes back into it, OQ-025).
-export function freshSignIn() { saveWork({ avail: null, ended: null, stopping: false, request: null }); }
+export function freshSignIn() { saveWork({ avail: null, ended: null, stopping: false, request: null, unassigned: false, inactive: false }); }
 // Shift hours (D-115): only when the backend sends them; none sent → no shift limit (24×7). "HH-HH" in 24 h; an end before the
 // start crosses midnight. Returns null (no shift) or { inShift, endsAt, startsAt } in app-clock ms (endsAt only while in shift).
 const SHIFTS = { "10am-10pm": [10, 22], "10pm-6am": [22, 6] };
@@ -54,13 +56,13 @@ export function shiftNow(shift, now = clock.now()) {
   let next = day + a * H; if (next <= now) next += 24 * H;
   return { inShift: false, startsAt: next };
 }
-export function setAvailability(ms) { saveWork({ avail: { endsAt: clock.now() + ms }, ended: null, stopping: false }); }
+export function setAvailability(ms) { saveWork({ avail: { endsAt: clock.now() + ms }, ended: null, stopping: false, unassigned: false, inactive: false }); }
 export function addTime(ms) { const w = work(); if (w.avail) saveWork({ avail: { endsAt: w.avail.endsAt + ms } }); }
 // End availability (sheet confirmed): with a request open it waits for that request (stop-pending), else it ends now.
-export function endAvailability() { const w = work(); if (w.request) saveWork({ stopping: true }); else saveWork({ avail: null, ended: "manual", stopping: false }); }
+export function endAvailability() { const w = work(); if (w.request) saveWork({ stopping: true, unassigned: false, inactive: false }); else saveWork({ avail: null, ended: "manual", stopping: false, unassigned: false, inactive: false }); }
 
 // ---- case request (pull model, app-logic §3) ----
-export function startRequest() { saveWork({ request: { at: clock.now() } }); }
+export function startRequest() { saveWork({ request: { at: clock.now() }, unassigned: false, inactive: false }); }
 export function clearRequest() { saveWork({ request: null }); }
 
 // ---- the open case ----
@@ -75,6 +77,11 @@ export function updateCase(patch) { const c = work().openCase; if (!c) return nu
 export function updateMedicine(id, patch) { const c = work().openCase; const m = c && c.medicines.find((x) => x.id === id); if (!m) return null; Object.assign(m, patch); saveWork(); return m; }
 // Release (Back → Release case, or the empty case's Release case): the case goes back to the queue (OQ-024, backend).
 export function releaseCase() { saveWork({ openCase: null }); }
+// A Super Doctor unassigned the open case (D-117). The backend allows it only before Call patient or while the call is stuck
+// (Still on the call? / result not received). The case closes; availability keeps running; Home says why the doctor is back.
+export function unassignCase() { saveWork({ openCase: null, unassigned: true, inactive: false }); }
+// The backend released the open case after 10 minutes without activity (D-118): back to the pool; availability keeps running.
+export function releaseInactive() { saveWork({ openCase: null, inactive: true, unassigned: false }); }
 // A confirmed prescription counts once (app-logic §3; D-50 analytics are the call steps' job).
 export function countConfirmed() { saveWork({ rxToday: work().rxToday + 1 }); }
 

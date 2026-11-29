@@ -13,7 +13,7 @@ import { clock } from "../core/clock.js";
 import { value } from "../core/settings.js";
 import { event } from "../core/events.js";
 import { EV } from "../core/call-events.js";
-import { work, saveWork, currentCase, openCase, updateMedicine, releaseCase, countConfirmed, availability, keepRecord, addHold } from "../core/session.js";
+import { work, saveWork, currentCase, openCase, updateMedicine, releaseCase, unassignCase, releaseInactive, countConfirmed, availability, keepRecord, addHold } from "../core/session.js";
 import { route, scriptKey, startAttempt, stillTalking, callEnded, submitConfirm, submitForward, confirmLive, skipHa, closeUnavailable, stepCall } from "../core/call-engine.js";
 import { defaultAttempt } from "../data/story-schema.js";
 import { icon, paint, btn, busyBtn, notice, statusLine, actionBar, sheet, toast, caseHeader, medicineRow, focusSheet, revealAboveKeyboard, watchKeyboard } from "./parts.js";
@@ -34,7 +34,7 @@ const CB15 = { day: "today", time: "15:00" };   // the pictures' callback choice
 // the reviewer changes the Call simulator; scenario: the picture's case (capture only — review keeps the story's case).
 const CASE_FX = {
   "t01-ready": {}, "a-top": {}, "a-scrolled": { scroll: true }, "a-order-details": { expanded: true },
-  "a-rx-viewer": { overlay: "rx" }, "d-rx-failed": { overlay: "rx", rxFailed: true },
+  "a-rx-viewer": { overlay: "rx" }, "a-rx-viewer-several": { overlay: "rx", kind: "two-prescriptions" }, "d-rx-failed": { overlay: "rx", rxFailed: true },
   "a-notes-typing": { typing: "symptoms", symptoms: TYPED.symptoms },
   "a-leave-sheet": { overlay: "leave" }, "s7e-leave-sheet": { overlay: "leave" }, "a-releasing": { overlay: "leave", releasing: true },
   "a-release-failed": { bar: "release-failed" }, "a-loading": { loading: true }, "a-load-failed": { loadFailed: true },
@@ -532,6 +532,36 @@ export function render(host, id, { mode, params = {} }) {
     if (ui.overlay !== "prescribe") draw();
   }
 
+  // Super Doctor unassign (D-117, review story "Super Doctor unassigns"). The backend allows it only before Call patient (Ready,
+  // no call yet) or while the call is stuck (7b "Still on the call?", 7d result not received); at any other stage it refuses.
+  // The case closes (any sheet with it); Home shows "You’ve been unassigned from this case." Offline: seen when the app is back.
+  const openedAt = clock.now();
+  function checkUnassign() {
+    if (offline() || closed() || ui.confirming || mode === "demo") return;
+    const u = story().unassign;
+    const beforeCall = u === "before-call" && c.stage === "ready" && !c.attempted && !c.call && clock.now() - openedAt >= v("unassignDelay");
+    const stuck = u === "when-stuck" && ["still-on-call", "result-missing"].includes(c.stage);
+    if (!beforeCall && !stuck) return;
+    unassignCase(); resetNav(); push(null, { s: "home_active", live: true });
+  }
+
+  // Inactivity (D-118): before Confirm is sent, 10 minutes without activity on the doctor's turn → the backend releases the case to
+  // the pool; Home says "This case was released because there was no activity." Any touch, scroll or key in the case counts.
+  // The clock is held while a call is live or the app waits for the system (the doctor is on the phone, or nothing is theirs to do).
+  // Server-side in production, so a closed app or a dead phone is covered; offline, the app learns it when it is back.
+  const HELD = ["calling", "live", "checking-ha", "transferring", "forwarded-live", "skip-ha-wait", "result-wait"];
+  if (!c.lastActive) c.lastActive = c.openedAt || clock.now();
+  let savedActive = 0, wasHeld = HELD.includes(c.stage);
+  const touched = () => { c.lastActive = clock.now(); if (Date.now() - savedActive > 1000) { savedActive = Date.now(); saveWork(); } };
+  if (!capture) ["pointerdown", "keydown", "wheel", "touchmove"].forEach((t) => host.addEventListener(t, touched, { capture: true, passive: true }));
+  function checkInactive() {
+    if (closed() || ui.confirming || c.confirmPending || mode === "demo" || window.__tmNoInactivity) return;   // test switch: tests/codex/run-A/harness.mjs
+    if (HELD.includes(c.stage)) { c.lastActive = clock.now(); wasHeld = true; return; }
+    if (wasHeld) { wasHeld = false; c.lastActive = clock.now(); return; }   // the doctor's turn starts now (also after a jump in time)
+    if (offline() || clock.now() - c.lastActive < v("inactivityRelease")) return;
+    releaseInactive(); resetNav(); push(null, { s: "home_active", live: true });
+  }
+
   // Phone back (plan B13): closes an overlay first; Ready / 3 / 4 → the leave sheet; during a call → the toast; closed → Home.
   setScreenBack(() => {
     if (ui.overlay === "prescribe" && prescribeEl && prescribeEl.requestClose) { prescribeEl.requestClose(); return; }
@@ -564,6 +594,8 @@ export function render(host, id, { mode, params = {} }) {
   if (!capture) life.every(() => { if (ui.toastUntil && Date.now() >= ui.toastUntil) { ui.toastUntil = 0; if (ui.overlay !== "prescribe") draw(); } }, 250);
   if (!capture) {
     life.every(poll, 250);   // reads the app clock each time (B8); the simulated partner lag is in the engine
+    life.every(checkUnassign, 250);
+    life.every(checkInactive, 250);
     const off = clock.onJump(() => { if (!life.alive()) { off(); return; } poll(); });   // a fast-forward polls straight away
   }
   if (ui.releasing && !capture) { ui.releasing = false; onRelease(false); }   // a-releasing opened live: the request is in flight

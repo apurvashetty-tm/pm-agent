@@ -355,6 +355,26 @@
     "copy": "approved (Apurva, D-113: second line points to setting availability again)",
     "placeholders": []
   },
+  "home.unassigned": {
+    "pattern": "N1",
+    "trigger": "a Super Doctor unassigned the open case (only before Call patient or while the call is stuck)",
+    "slot": "status slot",
+    "next": "request a case",
+    "clear": "Request a case, Set availability or End availability",
+    "retain": "availability (keeps running)",
+    "copy": "approved (Apurva, D-117, 2026-11-29); sent by the backend — the kit text is the reference",
+    "placeholders": []
+  },
+  "home.releasedInactive": {
+    "pattern": "N1",
+    "trigger": "the backend released the open case after 10 minutes without activity (doctor's turn only, before Confirm)",
+    "slot": "status slot",
+    "next": "request a case",
+    "clear": "Request a case, Set availability or End availability",
+    "retain": "availability (keeps running)",
+    "copy": "approved (Apurva, D-118, 2026-11-29); sent by the backend — the kit text is the reference",
+    "placeholders": []
+  },
   "case.loadFailed": {
     "pattern": "F2",
     "trigger": "case did not load",
@@ -2164,6 +2184,59 @@
     "clear": "—",
     "retain": "—",
     "copy": "approved picture label (plan B6, run A1 2026-11-09)"
+  },
+  "rx.titleOf": {
+    "pattern": "none",
+    "trigger": "several prescriptions on the case",
+    "slot": "viewer header",
+    "next": "previous / next",
+    "clear": "close the viewer",
+    "retain": "none",
+    "copy": "approved (Apurva, D-119, 2026-11-29); sent by the backend",
+    "placeholders": [
+      "n",
+      "total"
+    ]
+  },
+  "rx.previous": {
+    "pattern": "none",
+    "trigger": "arrow label (screen readers)",
+    "slot": "viewer header",
+    "next": "previous / next",
+    "clear": "close the viewer",
+    "retain": "none",
+    "copy": "approved (Apurva, D-119, 2026-11-29); sent by the backend",
+    "placeholders": []
+  },
+  "rx.next": {
+    "pattern": "none",
+    "trigger": "arrow label (screen readers)",
+    "slot": "viewer header",
+    "next": "previous / next",
+    "clear": "close the viewer",
+    "retain": "none",
+    "copy": "approved (Apurva, D-119, 2026-11-29); sent by the backend",
+    "placeholders": []
+  },
+  "rx.previousShort": {
+    "pattern": "none",
+    "trigger": "several prescriptions on the case",
+    "slot": "viewer bar",
+    "next": "previous / next",
+    "clear": "close the viewer",
+    "retain": "none",
+    "copy": "approved (Apurva, D-119, 2026-11-29); sent by the backend",
+    "placeholders": []
+  },
+  "rx.nextShort": {
+    "pattern": "none",
+    "trigger": "several prescriptions on the case",
+    "slot": "viewer bar",
+    "next": "previous / next",
+    "clear": "close the viewer",
+    "retain": "none",
+    "copy": "approved (Apurva, D-119, 2026-11-29); sent by the backend",
+    "placeholders": []
   },
   "rx.zoomOut": {
     "pattern": "none",

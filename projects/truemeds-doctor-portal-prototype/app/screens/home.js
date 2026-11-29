@@ -44,6 +44,8 @@ const FIXTURES = {
   "unknown-result": { left: 30, request: true, unknown: true },
   "limit-reached": { left: 590, bar: "limit", limit: { key: "home.capReached" } },   // D-115: Add time tapped at the 10-hour limit
   "outside-shift": { setup: true, rx: 0, bar: "limit", limit: { key: "home.shiftStarts", shift: "10pm-6am" } },   // D-115: Set availability outside shift hours
+  unassigned: { left: 30, unassigned: true },   // D-117: a Super Doctor took the open case away; availability keeps running
+  "released-inactive": { left: 30, inactive: true },   // D-118: the backend released the case after 10 min without activity
   profile: { left: 30, page: "profile" },
   "profile-case-open": { left: 30, page: "profile", caseOpen: true },
   "logout-confirm": { left: 30, page: "profile", sheet: "logout" },
@@ -73,7 +75,7 @@ export function formatLeft(ms) {
 function applyFixture(fx, mode) {
   const now = clock.now();
   const rx = fx.rx ?? 3;
-  const patch = { rxToday: rx, ended: fx.ended || null, stopping: !!fx.stopping, request: fx.request ? { at: now } : null, openCase: null };
+  const patch = { rxToday: rx, ended: fx.ended || null, stopping: !!fx.stopping, request: fx.request ? { at: now } : null, openCase: null, unassigned: !!fx.unassigned, inactive: !!fx.inactive };
   patch.avail = fx.setup ? null : { endsAt: now + fx.left * MIN };
   resetWork(patch);
   if (fx.caseOpen) openCase(store.get().scenario || "cat4", "normal");
@@ -185,9 +187,12 @@ export function render(host, id, { mode, params = {} }) {
     if (a.state === "near" && !ui.sheet) return notice("warning", MSG("home.endingSoon"), { iconName: "clock", cls: "status" });
     return null;
   }
-  // Standing notice at the top of the panel: ended (idle / by the doctor), ending after the open request.
+  // Standing notice at the top of the panel: unassigned (D-117) or released for inactivity (D-118) ( it explains why the doctor is back, so it wins over "ended"),
+  // ended (idle / by the doctor), ending after the open request. Unassigned clears at Request a case / Set / End availability.
   function topNotice(a) {
     const w = work();
+    if (w.unassigned && a.state !== "stopping") return notice("neutral", MSG("home.unassigned"), { cls: "status" });
+    if (w.inactive && a.state !== "stopping") return notice("neutral", MSG("home.releasedInactive"), { cls: "status" });
     if (a.state === "stopping") return notice("neutral", MSG("home.stopPending"), { cls: "status" });
     if (a.state === "none" && w.ended === "idle") return notice("neutral", MSG("home.idleExpired"), { cls: "status" });
     if (a.state === "none" && w.ended === "manual") return notice("neutral", MSG("home.manuallyEnded"), { cls: "status" });
