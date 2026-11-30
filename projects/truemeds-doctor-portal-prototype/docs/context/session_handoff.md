@@ -1098,4 +1098,5 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
   - The draft message to the app team is `docs/proposals/2026-11-29-kit-questions-for-app-team.md` (not sent).
 - **Checks:** all green.
   - layout-app needed a Node server, as usual.
-- **Next:** send the app team message (Apurva); kit release once their lists arrive; phone check; merge when Apurva says.
+- **Phone check (2026-11-30):** Apurva checked the several-prescriptions viewer on the phone: "that also looks fine". The 11 Nov screens were already approved (D-121). The preview is back on this Mac only (127.0.0.1:8080).
+- **Next:** Apurva sends the app team message; kit release once their lists arrive; merge when Apurva says.
