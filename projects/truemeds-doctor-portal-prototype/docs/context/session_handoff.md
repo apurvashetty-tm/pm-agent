@@ -1145,3 +1145,10 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - Step 2: DS10 is real at larger text sizes (measured: 128 available, 120 needed at normal size, about 150 at 1.3). DS23 is real (WCAG 2.5.3). Recorded in the checklist.
 - Step 3: draft answers are in `docs/proposals/2026-12-01-ds-answers-draft.md`: 22 have a source, 10 add a new value, 2 need Apurva (DS23 hint wording, DS31 swipe-down). Nothing is recorded in the kit yet.
 - Next: Apurva approves the 2 choices and the 10 new values. Then step 4: record them in `DECIDED.md` and `OPEN.md`, and make the web fixes listed at the end of the draft.
+
+## 2026-12-01 — Kit release: final decisions approved; overnight runs queued
+
+- Apurva approved everything, with one change: a toast stays **10 s**. Close-ups only where a state looks different (about 60–80), not about 300.
+- Single source: `docs/proposals/2026-12-01-kit-release-final.md`. The app team's two files are copied into `docs/inputs/app-team/`.
+- Queued in `docs/runs/QUEUE.md`: k1 (kit data, web fixes, tests) and k2 (close-ups, `kit.json` / `changes.json` / `CHANGES.md`, viewer version, zip, "Before you send" test, Codex review, group post draft). Ruling added to `RULINGS.md`.
+- Next: start `scripts/run-chain.sh`. In the morning, read k2's `REPORT.md` "Morning summary". Release (deploy and send) only on Apurva's word.
