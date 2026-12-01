@@ -1116,3 +1116,17 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - **Cleaned up:** deploy folder and `shared/design-system-d111` closed.
 - **Next:** the app team's answers (layer list, DS2–DS16), then the kit release; at release, point `KIT_COMMIT` in `scripts/copy-kit.sh` at the release commit.
 
+## 2026-12-01 · App team's reply received; kit release checklist
+- **In:** the app team's reply (`~/Downloads/DS_KIT_DOUBTS_Document.md`): layer list (matches the 10 Nov kit name for name), questions DS1–DS34 (32 open), animation table, confirmations (previous 2026-11-10, breaking, renames plan, no stub files, parts map for merged blocks, machine-readable backend / app mark), and 2 wording questions.
+- **Made:** `docs/proposals/2026-12-01-kit-release-checklist.md`. It covers every rule from both of their files, with status, a DS1–DS34 tracker (likely source and owner, no answers yet), the animation table, a 10-step to-do and 8 doubts for Apurva.
+- **Found in checking:**
+  - no `kit.json` or `changes.json`;
+  - `CHANGES.md` lost its 10 Nov history;
+  - only `button` lists pressed / focus / disabled;
+  - 15 block pictures for 7 blocks;
+  - no `layer` field;
+  - messages: 24 added, 9 removed, 17 reworded;
+  - foundation files are plain data;
+  - the viewer shows no version.
+- **Next:** Apurva answers section F, then step 2 (check DS10 and DS23).
+
