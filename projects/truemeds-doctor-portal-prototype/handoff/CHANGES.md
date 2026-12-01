@@ -132,6 +132,7 @@
 | `home.durHours` | — (new) | {h} h |
 | `home.durHoursMinutes` | — (new) | {h} h {m} min |
 | `home.endSub` | You won’t receive new cases after this. A case already assigned to you stays with you. | You won’t get new cases after this. A case already assigned to you stays with you. |
+| `case.editMedicineHint` | — (new) | Opens Prescribe. |
 | `case.availabilityEnded` | — (new) | Your availability has ended. |
 | `rx.titleOf` | — (new) | Prescription {n} of {total} |
 | `rx.previous` | — (new) | Previous prescription |

@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 import * as J from "./build-handoff.journeys.mjs";
 import { WHEN, TABS } from "./build-handoff.when.mjs";
+import * as KD from "./build-handoff.kit-data.mjs";   // k1 (2026-12-01): layers, every state, motion, DS answers, message source, deprecated names
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DS = path.resolve(ROOT, "../../design-system");
@@ -51,7 +52,7 @@ const FILES = {
   tokenBuild: path.join(DS, "scripts/build.py"),
   tokenBuildNative: path.join(DS, "scripts/build_native.py"),
   dsTokens: [path.join(DS, "tokens/Core.tokens.json"), path.join(DS, "tokens/Default.tokens.json"), path.join(DS, "tokens/extras.json"), path.join(DS, "tokens/truemeds.json"), path.join(DS, "src/components.css")],
-  builder: [path.join(ROOT, "scripts/build-handoff.mjs"), path.join(ROOT, "scripts/build-handoff.py"), path.join(ROOT, "scripts/build-handoff.journeys.mjs"), path.join(ROOT, "scripts/build-handoff.when.mjs"), path.join(ROOT, "scripts/kit-changes/since-v1.md"), path.join(ROOT, "scripts/kit-changes/v1.json"), ...fs.readdirSync(path.join(ROOT, "scripts/kit-changes/pictures")).map((f) => path.join(ROOT, "scripts/kit-changes/pictures", f))],
+  builder: [path.join(ROOT, "scripts/build-handoff.mjs"), path.join(ROOT, "scripts/build-handoff.py"), path.join(ROOT, "scripts/build-handoff.journeys.mjs"), path.join(ROOT, "scripts/build-handoff.when.mjs"), path.join(ROOT, "scripts/kit-changes/since-v1.md"), path.join(ROOT, "scripts/kit-changes/v1.json"), ...KD.KIT_DATA_FILES(ROOT), ...fs.readdirSync(path.join(ROOT, "scripts/kit-changes/pictures")).map((f) => path.join(ROOT, "scripts/kit-changes/pictures", f))],
   // everything the capture loads that can move or restyle Sign-in (shell frame, routing, keyboard drawing, fonts, copy)
   capture: ["app/index.html", "app/shell/shell.css", "app/shell/screen-host.js", "app/shell/mock-keyboard.js", "app/shell/mock-keyboard.css",
     "app/core/boot.js", "app/core/modes.js", "app/core/dom.js", "app/core/msg.js", "app/core/nav.js", "app/core/store.js", "app/core/clock.js",
@@ -758,18 +759,20 @@ function md(items, kind) {
   const tbl = (s) => String(s).replace(/\|/g, "\\|");
   if (kind === "decided") {
     L.push("# DECIDED", "", "Questions already answered, by screen. **Check here before asking.** Each answer quotes its source; `D-xx` is a product decision number. `[MOCK]` = the prototype's own value or behaviour (it runs on a fake backend): build it, keep it configurable, and don't treat it as a production promise.", "Generated from the product rules — do not edit by hand.", "");
-    for (const jt of JOURNEY_TITLES) {
+    for (const jt of [...JOURNEY_TITLES, ...KD.EXTRA_JOURNEYS]) {
       const its = items.filter((i) => (i.journey || "Sign-in") === jt);
       L.push(`## ${jt}`, "", "| # | Topic | Question |", "|---|---|---|", ...its.map((i) => `| [${i.id}](#${i.id}) | ${tbl(i.topic)} | ${tbl(i.q)} |`), "");
       for (const i of its) {
         L.push(`<a id="${i.id}"></a>`, `### ${i.id} · ${i.q}`, "");
-        for (const a of i.a) L.push(`- ${a.text} — *Source: ${a.src}*`);
+        // DS answers (k1): the answer, then its source on its own line, as the app team asked (Rule 7: id + source)
+        if (/^(?:ds|be)-/.test(i.id)) for (const a of i.a) L.push(`- ${a.text}`, `  - **Source:** ${a.src}`);
+        else for (const a of i.a) L.push(`- ${a.text} — *Source: ${a.src}*`);
         L.push("", `Decisions: ${i.refs.length ? i.refs.join(", ") : NO_REF}`, "");
       }
     }
   } else {
     L.push("# OPEN", "", "Still open, by screen: only Product questions nobody has decided yet. Build with the **current assumption**, keep it easy to change, and ask the named owner. If your question is in neither DECIDED.md nor here, it is genuinely new: ask it.", "Generated from the product rules — do not edit by hand.", "");
-    for (const jt of JOURNEY_TITLES) {
+    for (const jt of [...JOURNEY_TITLES, ...KD.EXTRA_JOURNEYS]) {
       const its = items.filter((i) => (i.journey || "Sign-in") === jt);
       L.push(`## ${jt}`, "");
       if (!its.length) { L.push("Nothing open for this screen.", ""); continue; }
@@ -921,7 +924,8 @@ function docTexts(T) {   // everything quoted from the big documents (DECIDED, O
   for (const re of APPLOGIC_MUST) { const line = clean(lineOf("appLogic", re)); if (!covered.includes(line)) die(`DECIDED/OPEN miss an app-logic rule: ${line}`); }
   // every other journey: generated from app-logic, the feedback map, settings and the code's [MOCK ASSUMPTION]s
   const JD = J.journeyDocs({ ROOT, read, doc, section, quote, cleanSafe: (s) => clean(s, true), die });
-  const all = [...D, ...JD.items], O = JD.open;
+  const DSD = KD.dsDocs({ ROOT, quote, die });   // DS1–DS34, the animation rows, backend question 1; o28 / o29 (k1)
+  const all = [...D, ...JD.items, ...DSD.items], O = [...JD.open, ...DSD.open];
   const stateRule = J.stateRuleFn({ docs: JD, doc, cleanSafe: (s) => clean(s, true), quote });
   const elementDecided = J.elementDecidedFn({ docs: JD });
   const rules = Object.fromEntries(Object.entries(BLOCKS).map(([k, b]) => [k, b.rules.map(([s, re]) => clean(lineOf("rules", re)))]));
@@ -1003,7 +1007,10 @@ async function build() {
   const A = assemble(cap, T);
   const W = (f, data) => { const p = path.join(TMP, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); };
   // foundation: copied from their generated sources, unchanged
-  W("foundation/tokens.ts", read(FILES.tokensTs)); W("foundation/tokens.json", read(FILES.tokensJson)); W("foundation/icons.ts", read(FILES.iconsTs)); W("foundation/messages.ts", read(FILES.messagesTs));
+  // messages.ts: the copy, plus the 9 keys kept for this kit only (decision 10); message-source: backend / app per key (decision 11)
+  const KM = KD.kitMessages(ROOT, read(FILES.messagesTs), JSON.parse(read(FILES.messagesJson)), die);
+  W("foundation/tokens.ts", read(FILES.tokensTs)); W("foundation/tokens.json", read(FILES.tokensJson)); W("foundation/icons.ts", read(FILES.iconsTs)); W("foundation/messages.ts", KM.ts);
+  W("foundation/message-source.json", KM.json); W("foundation/message-source.ts", KM.sts);
   W("foundation/logo/truemeds-for-doctors.svg", read(FILES.logo));
   const tokenIndex = Object.entries(T.m.vars).map(([web, v]) => ({ web, native: T.nativeName(v.native), ts: T.tsName(v.native), value: v.value, source: v.source }))
     .concat(Object.entries(T.m.aliases).map(([web, a]) => { const r = T.resolve(web); return { web, native: r.native, ts: r.ts, value: r.value, source: `alias of ${a.to}` }; }));
@@ -1044,7 +1051,7 @@ async function build() {
     W(`screens/${s.key}.json`, JSON.stringify(file) + "\n");
     screens.push(file);
   }
-  const blocks = mergeBlocks(A.blocks, AJ.blockSpec, screens);
+  const blocks = KD.annotateBlocks(mergeBlocks(A.blocks, AJ.blockSpec, screens), { ROOT, die, tokenNames: new Set(tokenIndex.map((t) => t.native)) });
   for (const b of blocks) W(`components/${b.block}.json`, JSON.stringify(b, null, 1) + "\n");
   W("DECIDED.md", dt.decidedMd + "\n"); W("OPEN.md", dt.openMd + "\n");
   // viewer
@@ -1063,7 +1070,7 @@ async function build() {
   for (const f of fs.readdirSync(path.join(ROOT, "scripts/kit-changes/pictures"))) W(`changes/${f}`, fs.readFileSync(path.join(ROOT, "scripts/kit-changes/pictures", f)));
   W("CHANGES.md", changes.text);
   // downloads (D-103): single files + the whole kit as one zip (everything in handoff/ except the downloads folder)
-  W("viewer/downloads/tokens.ts", read(FILES.tokensTs)); W("viewer/downloads/messages.ts", read(FILES.messagesTs)); W("viewer/downloads/icons.ts", read(FILES.iconsTs));
+  W("viewer/downloads/tokens.ts", read(FILES.tokensTs)); W("viewer/downloads/messages.ts", KM.ts); W("viewer/downloads/icons.ts", read(FILES.iconsTs));
   W("viewer/downloads/fonts.zip", zipOf(TMP, listFiles(TMP).filter((f) => f.startsWith("foundation/fonts/")), (f) => f.replace(/^foundation\//, "")));
   W("viewer/downloads/logo.zip", zipOf(TMP, listFiles(TMP).filter((f) => f.startsWith("foundation/brand/") || f.startsWith("foundation/logo/")), (f) => f.replace(/^foundation\//, "")));
   // data.js shows each download's size; the kit zip contains data.js, so settle its size in a few passes

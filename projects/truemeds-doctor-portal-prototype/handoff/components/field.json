@@ -3217,5 +3217,54 @@
    "symptoms-input",
    "doctor-notes-input"
   ]
+ },
+ "layer": "molecule",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "White fill, 1 px grey border, primary text; label above, helper below. Sign-in's +91 prefix: 14/20 semibold before a 1 px divider, 8 gap.",
+   "tokens": [
+    "tokens.color.surface.primary",
+    "tokens.color.border.default",
+    "tokens.color.content.primary",
+    "tokens.borderWidth.default",
+    "tokens.space.sm"
+   ],
+   "source": "DS17, components.css .tm-field"
+  },
+  "pressed": "no change",
+  "focus": {
+   "look": "The field's own border turns the focus colour; no outline on top.",
+   "tokens": [
+    "tokens.color.border.focus"
+   ],
+   "source": "DS2, RULES 9.8"
+  },
+  "disabled": {
+   "look": "Grey fill, disabled border, disabled text.",
+   "tokens": [
+    "tokens.color.surface.secondary",
+    "tokens.color.border.disabled",
+    "tokens.color.content.disabled"
+   ],
+   "source": "DS17"
+  },
+  "error": {
+   "look": "Strong error border; the error message sits under the field.",
+   "tokens": [
+    "tokens.color.border.error.strong",
+    "tokens.color.feedback.error.content"
+   ],
+   "source": "components.css .tm-field (L4, L7)"
+  },
+  "readOnly": {
+   "look": "Grey fill, subtle border, secondary text, not editable.",
+   "tokens": [
+    "tokens.color.surface.secondary",
+    "tokens.color.border.subtle",
+    "tokens.color.content.secondary"
+   ],
+   "source": "DS17"
+  }
  }
 }

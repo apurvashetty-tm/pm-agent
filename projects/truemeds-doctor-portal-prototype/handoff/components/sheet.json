@@ -1134,5 +1134,56 @@
   "disabled": [
    "close"
   ]
- }
+ },
+ "layer": "molecule",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "Page dimmed behind; rounded top corners, no drag handle; title 20/28 semibold left, ✕ right (48 target, glyph on the 16 margin); pinned actions. Closes with ✕, a tap outside or the phone's Back; no swipe-down in this release.",
+   "tokens": [
+    "tokens.color.surface.primary",
+    "tokens.radius.lg",
+    "tokens.space.lg"
+   ],
+   "source": "RULES 9.4, DS31"
+  },
+  "pressed": {
+   "look": "The ✕ is a quiet icon button: grey fill when pressed.",
+   "tokens": [
+    "tokens.color.surface.secondary"
+   ],
+   "source": "DS2"
+  },
+  "focus": {
+   "look": "The ✕ shows the 2 px focus outline. When the sheet closes, focus goes back to the control that opened it, or to the screen title if that control is gone (new value approved 2026-12-01).",
+   "tokens": [
+    "tokens.focusRing.width",
+    "tokens.focusRing.offset",
+    "tokens.color.border.focus"
+   ],
+   "source": "DS31"
+  },
+  "disabled": {
+   "look": "While an action is in progress the ✕ is greyed and nothing closes the sheet.",
+   "tokens": [
+    "tokens.color.content.disabled"
+   ],
+   "source": "DS31 (D-81 F9)"
+  }
+ },
+ "motion": {
+  "open": {
+   "duration": "tokens.duration.medium",
+   "easing": "tokens.easing.sheet"
+  },
+  "close": {
+   "duration": "tokens.duration.medium",
+   "easing": "tokens.easing.sheet"
+  },
+  "overlay": {
+   "duration": "tokens.duration.medium",
+   "easing": "tokens.easing.sheet"
+  }
+ },
+ "motionNote": "All motion stops when the phone's reduce-motion setting is on (DECIDED o24)."
 }

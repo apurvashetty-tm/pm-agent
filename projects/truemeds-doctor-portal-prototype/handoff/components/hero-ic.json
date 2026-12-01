@@ -108,5 +108,23 @@
   "default": [
    "container"
   ]
+ },
+ "layer": "template",
+ "interactive": false,
+ "stateSpec": {
+  "default": {
+   "look": "As the screens draw it: see the parts below.",
+   "tokens": [
+    "tokens.color.content.brand",
+    "tokens.color.surface.brand.subtle",
+    "tokens.iconTile.size",
+    "tokens.radius.lg"
+   ],
+   "source": "measured from the built screens"
+  },
+  "pressed": "no change",
+  "focus": "no change",
+  "disabled": "no change",
+  "note": "Not tappable itself. Any button, chip or option inside it is its own block, with its own states."
  }
 }

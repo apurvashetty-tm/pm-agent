@@ -1,0 +1,26 @@
+{
+ "about": "Layer of every building block (Rule 6, decision 8). The five lists under 'appTeam' are the app team's list as sent (2026-11-30, 138 names), verbatim. 'overrides' are the agreed changes to it (DS24: rx becomes a molecule). 'newBlocks' are the 11 blocks new since the 10 Nov kit, with a layer from the same rules as the block they replace (for the app team to confirm). Names starting with 'rx-paper' are the mock prescription paper: not-built. The kit build (scripts/build-handoff.mjs) reads this file and writes 'layer' on every block; a block with no layer fails the build.",
+ "values": ["atom", "molecule", "template", "app", "not-built"],
+ "appTeam": {
+  "atom": ["helper", "muted", "pt-d", "pt-t", "section-title", "sub", "icon", "spinner", "button", "lk", "chip", "tag", "toggle", "check", "thumb", "login-logo", "logo", "code-slot", "case-skel", "case-skeleton", "overlay"],
+  "molecule": ["field", "otp-slots", "notice", "toast", "status-line", "status-card", "card", "row", "pdb-expand-item", "timer-label", "timer-row", "value-display", "chip-group", "chip-grid", "presets", "option", "reason-list", "sheet", "actionbar", "btn-pair", "header", "header-actions", "logo-header", "band", "home-bg", "header-task", "header-task--compact", "header-edit", "header-viewer", "col-heads", "columns", "picker", "wheel", "wheel-band", "wheel-item"],
+  "template": ["scroll", "shell-main", "shell-screen", "entry-layout", "head", "panel", "top", "hero-ic", "hero-wrap", "intro"],
+  "app": ["consent", "grp", "otp-screen", "rs", "s1", "sign-up-option", "timer", "adjust", "adjust-row", "home-screen", "rx", "callback-notice", "case-screen", "case-scroll", "case-toast", "ct-details", "ct-row", "open", "pcb-body", "pcb-text", "pdb-expand-label", "pdb-expand-value", "readonly", "ps-chips", "ps-dur-field", "ps-dur-panel", "ps-dur-toggle", "ps-dur-units", "ps-dur-val", "ps-grid", "ps-helper", "ps-keep", "ps-rx-label", "ps-section", "ps-slot", "ps-slot-key", "ps-slots", "ps-sub", "ps-unit", "rx-stack", "profile-avatar", "profile-body", "profile-earnings-row", "profile-label", "profile-logout", "profile-page", "profile-row", "profile-row-label"],
+  "not-built": ["offer-screen", "points", "prompt", "prompt-icon", "unlock-screen", "rx-paper", "system-keyboard"]
+ },
+ "notBuiltPrefix": "rx-paper",
+ "overrides": { "rx": { "layer": "molecule", "source": "DS24 (rx moves to the design system as srow, a molecule)" } },
+ "newBlocks": {
+  "entry-band": { "layer": "molecule", "replaces": ["band", "header", "header-actions", "logo", "login-logo", "head", "top", "intro", "sub"], "why": "The one shared band (D-107); band and header were molecules." },
+  "srow": { "layer": "molecule", "replaces": ["rx", "timer-row", "timer-label"], "why": "DS24: a summary row, a molecule." },
+  "link": { "layer": "atom", "replaces": ["lk"], "why": "Renamed from lk (atom)." },
+  "hint": { "layer": "atom", "replaces": ["helper"], "why": "Renamed from helper (atom)." },
+  "lbl": { "layer": "atom", "replaces": ["adjust"], "why": "A text label, like section-title (atom)." },
+  "lbl-row": { "layer": "molecule", "replaces": ["adjust-row"], "why": "A label with its control row; the design-system row layout (adjust-row was app-only)." },
+  "entry-panel": { "layer": "template", "replaces": ["panel"], "why": "Renamed from panel (template)." },
+  "bar-caption": { "layer": "atom", "replaces": [], "why": "One line of caption text in the action bar, like status-line's text (atom)." },
+  "group": { "layer": "molecule", "replaces": ["grp"], "why": "Groups quick picks and custom time, like chip-group (molecule)." },
+  "pt-txt": { "layer": "atom", "replaces": [], "why": "Offer point text, like pt-t / pt-d (atom)." },
+  "until": { "layer": "atom", "replaces": [], "why": "The 'Available until' text line, like muted (atom)." }
+ }
+}

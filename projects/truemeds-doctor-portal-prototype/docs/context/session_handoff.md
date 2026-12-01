@@ -1152,3 +1152,11 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - Single source: `docs/proposals/2026-12-01-kit-release-final.md`. The app team's two files are copied into `docs/inputs/app-team/`.
 - Queued in `docs/runs/QUEUE.md`: k1 (kit data, web fixes, tests) and k2 (close-ups, `kit.json` / `changes.json` / `CHANGES.md`, viewer version, zip, "Before you send" test, Codex review, group post draft). Ruling added to `RULINGS.md`.
 - Next: start `scripts/run-chain.sh`. In the morning, read k2's `REPORT.md` "Morning summary". Release (deploy and send) only on Apurva's word.
+
+## 2026-12-01 (night) — Run k1 "kit data" (unattended)
+
+- **Done:** layers on all 140 blocks (app team's list, rx → molecule, 11 new blocks proposed); every state written for the 63 design-system blocks (10 interactive with real pressed / focus / disabled / busy / error / selected); motion per block; DS1–DS34 + animation rows in `handoff/DECIDED.md` (`ds-01`…`ds-34`, `be-01`); `o28` (backend text format, backend team) and `o29` (swipe-down, Design) in `OPEN.md`; `foundation/message-source.json` / `.ts` (399 keys, 12 app-side); the 9 removed keys kept as deprecated; 4 renames + 14 merges with parts map in `scripts/kit-changes/blocks.json` (for k2's `changes.json`).
+- **Design system:** `duration.toast` = 10000 (web + native); RULES §9.1–9.8 carry the 10 new values; CSS pressed fills, on-dark disabled, disabled toggle, `.tm-btn-pair--stack`.
+- **Web fixes (decision 15):** toast 10 s; leftover 8 toast offset removed; Prescribe toggle `role="switch"`; Profile header on the B-07 edge; zoom buttons disabled at 50 % / 400 % and a polite announcement after a button tap; focus back to the opener when a sheet closes (`app/shell/sheet-focus.js`); medicine row name = visible text + hint "Opens Prescribe." (`case.editMedicineHint`); two-button bar stacks when a label doesn't fit (`app/shell/btn-pair-fit.js`).
+- **Evidence and NEEDS-APURVA:** `docs/renders/2026-12-01-k1-kit-data/REPORT.md`.
+- **Next:** run k2 (close-ups, kit.json / changes.json / CHANGES.md, viewer version, zip, Codex review). Nothing deployed, merged or sent.

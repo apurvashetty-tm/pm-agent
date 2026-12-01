@@ -74,10 +74,15 @@ export function caseHeader(c, { back = true, onBack, onHelp, loading = false } =
 // Medicine row (app-logic §8): form icon, name + strength, Qty and status tag; tap → Prescribe. Read-only rows: no arrow.
 const FORM_ICON = { tablet: "tablet", capsule: "pill", injection: "vaccine", syrup: "syrup", drops: "eye-drops", cream: "ointment-tube", inhaler: "inhaler" };
 const TAG = { prescribed: ["tm-tag--success", "case.statusPrescribed"], pending: ["tm-tag--warning", "case.statusPending"], disabled: ["tm-tag--neutral", "case.statusDisabled"] };
+// The rows' shared screen-reader hint ("Opens Prescribe."): one hidden element, placed once in the list (medicineHint()).
+export const MED_HINT_ID = "medicine-row-hint";
+export const medicineHint = () => h("span", { id: MED_HINT_ID, hidden: "", text: MSG("case.editMedicineHint") });
 export function medicineRow(m, { readonly = false, onOpen } = {}) {
   const [tagCls, tagKey] = TAG[m.status] || TAG.pending;
   const row = h("div", { class: `tm-row medicine-item${m.status === "disabled" ? " disabled" : ""}${readonly ? " tm-row--readonly" : ""}`,
-    role: readonly ? null : "button", tabindex: readonly ? "-1" : "0", "aria-label": readonly ? null : MSG("case.editMedicine", { name: m.name }), "data-med-id": String(m.id) },
+    role: readonly ? null : "button", tabindex: readonly ? "-1" : "0",
+    // DS23 (WCAG 2.5.3): the name is the row's visible text; what the row does is the hint (case.editMedicineHint, MED_HINT_ID).
+    "aria-label": readonly ? null : [`${m.name} ${m.strength}`, MSG("case.qty", { n: m.qty }), MSG(tagKey)].join(", "), "aria-describedby": readonly ? null : MED_HINT_ID, "data-med-id": String(m.id) },
     h("div", { class: "tm-thumb med-icon" }, icon(FORM_ICON[m.form] || "tablet", "tm-icon--24")),
     h("div", { class: "tm-row__main med-info" },
       h("div", { class: "tm-row__title med-name", text: `${m.name} ${m.strength}` }),

@@ -64,7 +64,9 @@
 /* D-70 Profile page: task header with Back, grey page, white cards at the 16 page margin, Log out last. */
 .home-screen.is-profile { background: var(--tm-surface-secondary); }
 .profile-page { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--tm-surface-secondary); }
-.profile-header { flex: none; background: var(--tm-surface-brand-subtle); padding: var(--tm-space-xs) var(--tm-space-page) var(--tm-space-xs) var(--tm-space-xs); }
+.profile-header { flex: none; background: var(--tm-surface-brand-subtle); padding: var(--tm-space-xs) var(--tm-space-page); }
+/* Same edge as every task header (B-07, DS30): Back glyph on the 16 margin, title 54 from the edge (was 2 off from a 4 padding). */
+.profile-header .tm-header-task__row > .tm-btn--icon:first-child { margin-left: calc((var(--tm-icon-size-md) - var(--tm-target-min)) / 2); }
 .profile-body { flex: 1; overflow: auto; padding: var(--tm-space-lg) var(--tm-space-page) calc(var(--tm-space-xl) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: var(--tm-space-lg); }
 .profile-identity { display: flex; align-items: center; gap: var(--tm-space-md); padding: var(--tm-space-lg); }
 .profile-avatar { flex: none; width: var(--tm-space-3xl); height: var(--tm-space-3xl); border-radius: var(--tm-radius-full); background: var(--tm-surface-brand-subtle); color: var(--tm-content-brand); display: flex; align-items: center; justify-content: center; font-weight: var(--tm-font-weight-semibold); }

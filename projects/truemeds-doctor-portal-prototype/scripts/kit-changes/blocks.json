@@ -1,0 +1,26 @@
+{
+ "about": "Block names gone since the 10 Nov kit (2026-11-10), as data for changes.json (decision 9, F3; app team reply §5). Source: docs/proposals/2026-11-26-kit-v1-block-map.md (old block.part -> new block.part, matched by measured position and copy key). Renames: the old name is listed as deprecated, pointing at the new one, with no file under the old name; removed in the next kit. Merges: old -> new, with a map of the old block's parts to the new block's parts. The kit build checks every name here: each 'from' is absent from the kit, each 'to' block and part exists.",
+ "previous": "2026-11-10",
+ "renamed": [
+  { "from": "panel", "to": "entry-panel", "deprecated": true, "removeIn": "next kit", "parts": { "container": "entry-panel.container" } },
+  { "from": "lk", "to": "link", "deprecated": true, "removeIn": "next kit", "parts": { "container": "link.container" } },
+  { "from": "adjust-row", "to": "lbl-row", "deprecated": true, "removeIn": "next kit", "parts": { "container": "lbl-row.container" } },
+  { "from": "helper", "to": "hint", "deprecated": true, "removeIn": "next kit", "parts": { "container": "hint.container" }, "note": "Copy changed too: home.minimum -> home.addHint." }
+ ],
+ "merged": [
+  { "from": "band", "to": "entry-band", "parts": { "container": "entry-band.container", "h1": "entry-band.title" }, "why": "Home title area: merged into the one shared band (D-107)." },
+  { "from": "header", "to": "entry-band", "parts": { "container": "entry-band.row" }, "why": "Home logo + actions row." },
+  { "from": "header-actions", "to": "entry-band", "parts": { "container": "entry-band.actions" }, "why": "Home top-right actions." },
+  { "from": "logo", "to": "entry-band", "parts": { "container": "entry-band.logo" }, "why": "Home logo." },
+  { "from": "login-logo", "to": "entry-band", "parts": { "container": "entry-band.logo" }, "why": "OTP, offer and unlock logo." },
+  { "from": "head", "to": "entry-band", "parts": { "container": "entry-band.container", "otp-title": "entry-band.title", "h1": "entry-band.title", "p": "entry-band.sub", "b": "entry-band.b" }, "why": "OTP and unlock title block." },
+  { "from": "top", "to": "entry-band", "parts": { "container": "entry-band.container", "offer-title": "entry-band.title" }, "why": "OTP and offer top area." },
+  { "from": "intro", "to": "entry-band", "parts": { "container": "entry-band.container" }, "why": "Unlock intro area." },
+  { "from": "sub", "to": "entry-band", "parts": { "container": "entry-band.sub" }, "why": "Home and offer subtitle." },
+  { "from": "grp", "to": "entry-panel", "parts": { "container": "entry-panel.container" }, "why": "OTP wrapper removed: the field and the link sit straight in the white panel." },
+  { "from": "rx", "to": "srow", "parts": { "container": "srow.container", "span": "srow.label", "strong": "srow.value" }, "why": "Home 'Prescriptions today' row rebuilt as a summary row (DS24). The count can also use value-display." },
+  { "from": "timer-row", "to": "srow", "parts": { "container": "srow.container" }, "why": "Home 'Time remaining' row rebuilt as a summary row (DS24)." },
+  { "from": "timer-label", "to": "srow", "parts": { "container": "srow.label" }, "why": "home.timeRemaining label." },
+  { "from": "adjust", "to": "lbl", "parts": { "container": "lbl.container" }, "why": "The 'Adjust' label: now home.quickPicks / home.custom labels." }
+ ]
+}

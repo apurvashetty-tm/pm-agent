@@ -528,5 +528,45 @@
   "disabled": [
    "input"
   ]
+ },
+ "layer": "molecule",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "4 boxes of 56, 8 apart (248 wide, fits at 360). Digit 24 regular, centred. The code is 4 digits; boxes never shrink.",
+   "tokens": [
+    "tokens.font.size.title.md",
+    "tokens.font.weight.regular",
+    "tokens.color.border.default",
+    "tokens.borderWidth.default",
+    "tokens.space.sm"
+   ],
+   "source": "DS16, DS18 (otp-01, D-32)"
+  },
+  "pressed": "no change",
+  "focus": {
+   "look": "The current box's 1 px border turns the focus colour.",
+   "tokens": [
+    "tokens.color.border.focus",
+    "tokens.borderWidth.default"
+   ],
+   "source": "DS16"
+  },
+  "disabled": {
+   "look": "Grey fill, disabled border, disabled digit.",
+   "tokens": [
+    "tokens.color.surface.secondary",
+    "tokens.color.border.disabled",
+    "tokens.color.content.disabled"
+   ],
+   "source": "DS16"
+  },
+  "error": {
+   "look": "Strong error border on the boxes. After a wrong or expired code, the first digit typed replaces the whole code and Backspace clears it.",
+   "tokens": [
+    "tokens.color.border.error.strong"
+   ],
+   "source": "DS16, DS19 (otp-05)"
+  }
  }
 }

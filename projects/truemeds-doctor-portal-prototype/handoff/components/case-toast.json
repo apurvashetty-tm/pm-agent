@@ -16,6 +16,29 @@
        "layout": true
       },
       {
+       "property": "z-index",
+       "value": "var(--tm-layer-toast)",
+       "tokens": [
+        {
+         "native": "tokens.layer.toast",
+         "web": "--tm-layer-toast",
+         "value": 1000
+        }
+       ]
+      },
+      {
+       "property": "display",
+       "value": "flex",
+       "tokens": [],
+       "layout": true
+      },
+      {
+       "property": "justify-content",
+       "value": "center",
+       "tokens": [],
+       "layout": true
+      },
+      {
        "property": "left",
        "value": "var(--tm-space-page)",
        "tokens": [
@@ -50,29 +73,6 @@
        "layout": true
       },
       {
-       "property": "z-index",
-       "value": "var(--tm-layer-toast)",
-       "tokens": [
-        {
-         "native": "tokens.layer.toast",
-         "web": "--tm-layer-toast",
-         "value": 1000
-        }
-       ]
-      },
-      {
-       "property": "display",
-       "value": "flex",
-       "tokens": [],
-       "layout": true
-      },
-      {
-       "property": "justify-content",
-       "value": "center",
-       "tokens": [],
-       "layout": true
-      },
-      {
        "property": "animation",
        "value": "none",
        "tokens": [],
@@ -98,5 +98,6 @@
   "default": [
    "container"
   ]
- }
+ },
+ "layer": "app"
 }

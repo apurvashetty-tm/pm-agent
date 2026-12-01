@@ -1,0 +1,36 @@
+PASS 1920x1080 frame is 390 : 844, exactly 390 x 844 when the window allows (D-97)  [390.0x844.0]
+PASS 1920x1080 frame centred
+PASS 1920x1080 frame fits viewport height
+PASS 1920x1080 panel top-aligned with the frame, one column on the right (RULES §7.5, D-97)  [panel top 118.0, frame top 118.0]
+PASS 1920x1080 panel beside the frame, not inside it, on screen  [panel 1179-1599, frame 765-1155]
+PASS 1920x1080 review panel is not a scroll container  [visible]
+PASS 1920x1080 no sideways scroll
+PASS 1920x1080 screen fits the frame
+PASS 1920x1080 no page errors
+PASS 1920x1080 sign-in_default: screen fills the frame, no sideways scroll, main button inside the frame  [{'fill': True, 'side': True, 'btn': True}]
+PASS 1920x1080 sign-in_default: no page errors
+PASS 1920x1080 sign-in_keyboard-open: screen fills the frame, no sideways scroll, main button inside the frame  [{'fill': True, 'side': True, 'btn': True}]
+PASS 1920x1080 sign-in_keyboard-open: no page errors
+PASS 1920x1080 otp_default: screen fills the frame, no sideways scroll, main button inside the frame  [{'fill': True, 'side': True, 'btn': True}]
+PASS 1920x1080 otp_default: no page errors
+PASS 1920x1080 otp_locked: screen fills the frame, no sideways scroll, main button inside the frame  [{'fill': True, 'side': True, 'btn': True}]
+PASS 1920x1080 otp_locked: no page errors
+PASS 1920x1080 offer_fingerprint: screen fills the frame, no sideways scroll, main button inside the frame  [{'fill': True, 'side': True, 'btn': True}]
+PASS 1920x1080 offer_fingerprint: no page errors
+PASS 1920x1080 offer_enable-failed: screen fills the frame, no sideways scroll, main button inside the frame  [{'fill': True, 'side': True, 'btn': True}]
+PASS 1920x1080 offer_enable-failed: no page errors
+Traceback (most recent call last):
+  File "/Users/apurva.shetty/pm-agent/.work/truemeds-doctor-portal-prototype/projects/truemeds-doctor-portal-prototype/docs/layout_check.py", line 77, in <module>
+    sys.exit(run_app())
+  File "/Users/apurva.shetty/pm-agent/.work/truemeds-doctor-portal-prototype/projects/truemeds-doctor-portal-prototype/docs/layout_check.py", line 66, in run_app
+    pg.goto(base + "?s=" + sid); pg.wait_for_selector("#screen > *", state="attached"); pg.wait_for_timeout(400)
+  File "/Users/apurva.shetty/pm-agent/.work/truemeds-doctor-portal-prototype/projects/truemeds-doctor-portal-prototype/docs/renders/2026-11-25-r4-rest-build/tools/pyshim/playwright/sync_api.py", line 60, in <lambda>
+    return lambda *a, **k: s._c("page", method=_js(m), args=list(a) + ([_opts(k)] if k else []))
+  File "/Users/apurva.shetty/pm-agent/.work/truemeds-doctor-portal-prototype/projects/truemeds-doctor-portal-prototype/docs/renders/2026-11-25-r4-rest-build/tools/pyshim/playwright/sync_api.py", line 51, in _c
+    def _c(s, op, **k): return s.pw.call(op, page=s.i, **k)
+  File "/Users/apurva.shetty/pm-agent/.work/truemeds-doctor-portal-prototype/projects/truemeds-doctor-portal-prototype/docs/renders/2026-11-25-r4-rest-build/tools/pyshim/playwright/sync_api.py", line 23, in call
+    if "error" in r: raise (TimeoutError if "Timeout" in r["error"] else Error)(r["error"])
+playwright.sync_api.TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#screen > *')[22m
+

@@ -277,7 +277,7 @@ Retired: `b-missed-call`, `b-didnt-connect` (sheets) — replaced by the automat
 
 
 - **Order details ⓘ** expands in its card: Order created, Expected delivery, Payment. Hidden when the order has none of these.
-- **View Rx** opens the customer's prescription full screen: zoom (50–400%), rotate, reset, pinch and drag. Load failure: notice + Try again; ✕ always closes. Disabled while confirming.
+- **View Rx** opens the customer's prescription full screen: zoom (50–400%), rotate, reset, pinch and drag. At a limit that zoom button is disabled; after a zoom button tap the new % is announced politely (pinch isn't) (kit DS30, 2026-12-01). Load failure: notice + Try again; ✕ always closes. Disabled while confirming.
 - **Several prescriptions (D-119):** one viewer for all of them, PDFs and photos alike, as uploaded. The title reads "Prescription 1 of 2"; **Previous** / **Next** sit in a bar under the document (never over it), disabled at the ends; a sideways swipe at 100 % also moves. Moving resets zoom, rotation and position. One prescription: title "Prescription", no bar. Picture: `a-rx-viewer-several`.
 - **Notes & symptoms** (D-59): Chief complaints / symptoms and Doctor notes, both optional. Editable from the moment the case opens until Confirm; typed text kept if the connection drops. **Saved only when the prescription is confirmed** — a case closed as Callback or Unavailable discards them (they are consultation notes, not a call log). Locked after Confirm. **Symptoms are printed on the prescription; Doctor notes are internal only** (doctor, HA, ops, pharmacy).
 

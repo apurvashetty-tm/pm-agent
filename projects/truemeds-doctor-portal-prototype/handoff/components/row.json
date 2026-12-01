@@ -465,5 +465,51 @@
   "readonly": [
    "container"
   ]
+ },
+ "layer": "molecule",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "Thumb 48, 12 gap, title 14/20 semibold; second line: a fact on the left (14/20 semibold, secondary) and the status tag on the right (reserved width). Chevron 16 tertiary only when the row opens something. 1 px subtle divider between rows. Accessible name = the visible text; the hint says what it does (medicine row: \"Opens Prescribe.\").",
+   "tokens": [
+    "tokens.thumb.size",
+    "tokens.space.md",
+    "tokens.color.content.secondary",
+    "tokens.color.content.tertiary",
+    "tokens.color.border.subtle"
+   ],
+   "source": "DS23, RULES 9.3"
+  },
+  "pressed": {
+   "look": "Grey fill.",
+   "tokens": [
+    "tokens.color.surface.secondary"
+   ],
+   "source": "DS2 (case.css .medicine-item:active)"
+  },
+  "focus": {
+   "look": "A 2 px outline in the focus colour with a 2 px gap.",
+   "tokens": [
+    "tokens.focusRing.width",
+    "tokens.focusRing.offset",
+    "tokens.color.border.focus"
+   ],
+   "source": "DS2"
+  },
+  "disabled": {
+   "look": "A disabled medicine: icon at 50 %, name struck through in secondary text; still opens Prescribe.",
+   "tokens": [
+    "tokens.opacity.disabled",
+    "tokens.color.content.secondary"
+   ],
+   "source": "DS23"
+  },
+  "readOnly": {
+   "look": "No chevron, not tappable, secondary text.",
+   "tokens": [
+    "tokens.color.content.secondary"
+   ],
+   "source": "DS23, RULES 9.3"
+  }
  }
 }

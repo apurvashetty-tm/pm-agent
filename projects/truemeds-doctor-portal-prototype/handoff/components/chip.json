@@ -736,5 +736,51 @@
   "lg · default": [
    "container"
   ]
+ },
+ "layer": "atom",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "White, 1 px grey border, 14 semibold label, 48 tall (every chip is lg, DS12).",
+   "tokens": [
+    "tokens.color.surface.primary",
+    "tokens.color.border.default",
+    "tokens.color.content.primary"
+   ],
+   "source": "components.css .tm-chip, DS12"
+  },
+  "pressed": {
+   "look": "Not selected: grey fill. A selected chip keeps its look. New value approved 2026-12-01.",
+   "tokens": [
+    "tokens.color.surface.secondary"
+   ],
+   "source": "DS2"
+  },
+  "focus": {
+   "look": "A 2 px outline in the focus colour with a 2 px gap.",
+   "tokens": [
+    "tokens.focusRing.width",
+    "tokens.focusRing.offset",
+    "tokens.color.border.focus"
+   ],
+   "source": "DS2"
+  },
+  "disabled": {
+   "look": "Grey label and grey border (no screen disables a chip today).",
+   "tokens": [
+    "tokens.color.content.disabled",
+    "tokens.color.border.disabled"
+   ],
+   "source": "components.css .tm-chip:disabled"
+  },
+  "selected": {
+   "look": "Brand tint fill, selected border, brand label. Announced as a toggle button that is pressed (DS25).",
+   "tokens": [
+    "tokens.color.surface.brand.subtle",
+    "tokens.color.border.selected",
+    "tokens.color.content.brand"
+   ],
+   "source": "RULES 9.2, DS25"
+  }
  }
 }

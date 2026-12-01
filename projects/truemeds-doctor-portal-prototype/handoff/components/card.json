@@ -284,5 +284,25 @@
    "div",
    "pdb-order-expand"
   ]
+ },
+ "layer": "molecule",
+ "interactive": false,
+ "stateSpec": {
+  "default": {
+   "look": "As the screens draw it: see the parts below.",
+   "tokens": [
+    "tokens.borderWidth.default",
+    "tokens.color.border.subtle",
+    "tokens.color.surface.primary",
+    "tokens.radius.lg",
+    "tokens.shadow.card",
+    "tokens.space.lg"
+   ],
+   "source": "measured from the built screens"
+  },
+  "pressed": "no change",
+  "focus": "no change",
+  "disabled": "no change",
+  "note": "Not tappable itself. Any button, chip or option inside it is its own block, with its own states."
  }
 }

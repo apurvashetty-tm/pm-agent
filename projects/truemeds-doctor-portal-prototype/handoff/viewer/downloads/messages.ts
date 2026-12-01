@@ -212,6 +212,7 @@ export const messages = {
   "case.statusPending": "Pending",
   "case.statusDisabled": "Disabled",
   "case.editMedicine": "Edit {name}",
+  "case.editMedicineHint": "Opens Prescribe.",
   "case.notesTitle": "Notes & symptoms",
   "case.symptomsLabel": "Chief complaints / symptoms",
   "case.symptomsPlaceholder": "e.g., Fever since 2 days, sore throat, mild cough…",
@@ -388,7 +389,16 @@ export const messages = {
   "skipHa.notRequired": "Clinically not required",
   "skipHa.notRequiredDesc": "Health Advisor counselling isn’t needed",
   "skipHa.repeat": "Repeat patient, familiar with the medicines",
-  "skipHa.repeatDesc": "Counselled in an earlier order"
+  "skipHa.repeatDesc": "Counselled in an earlier order",
+  "home.adjust": "Adjust duration",
+  "home.minimum": "Minimum 15 minutes",
+  "home.expiredPending": "Your last request is still active.",
+  "home.titleEnded": "Your availability has ended",
+  "offer.faceIdLine": "Unlock the app with a glance, not an OTP.",
+  "offer.fingerprintLine": "Unlock the app with one touch, not an OTP.",
+  "offer.screenLockLine": "Unlock the app with your PIN or pattern, not an OTP.",
+  "unlock.notYou": "Not you?",
+  "unlock.switchAccount": "Switch account"
 } as const;
 export type FeedbackMessageId = keyof typeof messages;
 export function message(id: FeedbackMessageId, values: Record<string, string | number> = {}): string {

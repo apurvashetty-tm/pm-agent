@@ -177,5 +177,6 @@
    "container",
    "s1t"
   ]
- }
+ },
+ "layer": "app"
 }

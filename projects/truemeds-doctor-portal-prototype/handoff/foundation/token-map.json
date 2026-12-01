@@ -1080,6 +1080,13 @@
    "source": "Truemeds layer (D-99)"
   },
   {
+   "web": "--tm-duration-toast",
+   "native": "tokens.duration.toast",
+   "ts": "tokens.duration.toast",
+   "value": 10000,
+   "source": "Truemeds layer (D-99)"
+  },
+  {
    "web": "--tm-easing-standard",
    "native": "tokens.easing.standard",
    "ts": "tokens.easing.standard",

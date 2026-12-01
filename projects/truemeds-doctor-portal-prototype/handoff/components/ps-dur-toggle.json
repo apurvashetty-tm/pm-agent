@@ -142,5 +142,6 @@
   "default": [
    "container"
   ]
- }
+ },
+ "layer": "app"
 }

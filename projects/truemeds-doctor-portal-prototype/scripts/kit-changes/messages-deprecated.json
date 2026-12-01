@@ -1,0 +1,15 @@
+{
+ "about": "The 9 copy keys removed since the 10 Nov kit (decision 10, F4). They stay in this kit's foundation/messages.ts with their 10 Nov wording, each marked deprecated here (and in foundation/message-source.ts / .json) with what replaces it, so the release breaks nothing in copy. They are removed in the next kit. Wording comes from scripts/kit-changes/v1.json; the kit build fails if a key here is back in ui-screens/feedback/messages.json or missing from v1.",
+ "removeIn": "next kit",
+ "keys": {
+  "home.adjust": { "replacedBy": ["home.quickPicks", "home.custom"], "note": "The Adjust label became two labels (D-106 / D-109)." },
+  "home.minimum": { "replacedBy": ["home.addHint"], "note": "The hint under the time picker." },
+  "home.expiredPending": { "replacedBy": [], "note": "No longer shown: an ended availability with a request still open goes straight to Requesting… (decision log, kit change H11)." },
+  "home.titleEnded": { "replacedBy": [], "note": "No longer shown: Home after availability ends shows the setup title (home.titleSetup)." },
+  "offer.faceIdLine": { "replacedBy": ["offer.faceIdSub"], "note": "The offer's subtitle line per method." },
+  "offer.fingerprintLine": { "replacedBy": ["offer.fingerprintSub"], "note": "The offer's subtitle line per method." },
+  "offer.screenLockLine": { "replacedBy": ["offer.screenLockSub"], "note": "The offer's subtitle line per method." },
+  "unlock.notYou": { "replacedBy": ["unlock.useOtp"], "note": "Leaving the unlock screen is now one link, \"Use OTP instead\"." },
+  "unlock.switchAccount": { "replacedBy": ["unlock.useOtp"], "note": "Leaving the unlock screen is now one link, \"Use OTP instead\"." }
+ }
+}

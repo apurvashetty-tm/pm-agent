@@ -19,6 +19,8 @@ import { recordOutcome } from "./call-engine.js";
 import { EV } from "./call-events.js";
 import { CALL_KEYS } from "../data/story-schema.js";
 import { mountDrawer } from "../review/drawer.js";
+import "../shell/sheet-focus.js";   // DS31: focus back to the opener when a sheet closes
+import "../shell/btn-pair-fit.js";   // DS10: a two-button bar stacks when a label doesn't fit
 import { REVIEW_TEXT as T } from "../review/labels.js";
 import { mountKeyboardAvoid } from "../shell/keyboard.js";
 

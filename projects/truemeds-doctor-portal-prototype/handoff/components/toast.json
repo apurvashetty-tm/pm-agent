@@ -214,7 +214,7 @@
  "rules": [
   {
    "section": "Design rules",
-   "text": "**Toast** — **Dark** (inverse surface — the platform standard), **14/20**, 12px × 16px padding, medium radius, one line (two at most), width up to the screen minus margins. Just above the bottom bar, **one at a time**, about 4 seconds, polite screen-reader announcement, never takes focus. **Only when the result has no place on the screen**; otherwise show it where it happens."
+   "text": "**Toast** — **Dark** (inverse surface — the platform standard), **14/20**, 12px × 16px padding, medium radius, one line (two at most), width up to the screen minus margins. Just above the bottom bar, **one at a time**, **10 seconds** (`--tm-duration-toast`, 2026-12-01), fades in and out (`--tm-duration-medium`, `--tm-easing-standard`), polite screen-reader announcement, never takes focus. **Only when the result has no place on the screen**; otherwise show it where it happens."
   },
   {
    "section": "Kit",
@@ -230,5 +230,49 @@
   "default": [
    "container"
   ]
- }
+ },
+ "layer": "molecule",
+ "interactive": false,
+ "stateSpec": {
+  "default": {
+   "look": "As the screens draw it: see the parts below.",
+   "tokens": [
+    "tokens.color.content.inverse",
+    "tokens.color.surface.inverse",
+    "tokens.font.family",
+    "tokens.font.lineHeight.sm",
+    "tokens.font.size.body.md",
+    "tokens.font.weight.medium",
+    "tokens.layer.toast",
+    "tokens.radius.md",
+    "tokens.shadow.secondary",
+    "tokens.space.lg",
+    "tokens.space.md",
+    "tokens.space.xl"
+   ],
+   "source": "measured from the built screens"
+  },
+  "pressed": "no change",
+  "focus": "no change",
+  "disabled": "no change",
+  "note": "Not tappable itself. Any button, chip or option inside it is its own block, with its own states."
+ },
+ "motion": {
+  "enter": {
+   "duration": "tokens.duration.medium",
+   "easing": "tokens.easing.standard",
+   "how": "fade, no slide"
+  },
+  "leave": {
+   "duration": "tokens.duration.medium",
+   "easing": "tokens.easing.standard",
+   "how": "fade, no slide"
+  },
+  "stay": {
+   "duration": "tokens.duration.toast",
+   "easing": "none",
+   "how": "10 seconds"
+  }
+ },
+ "motionNote": "All motion stops when the phone's reduce-motion setting is on (DECIDED o24)."
 }

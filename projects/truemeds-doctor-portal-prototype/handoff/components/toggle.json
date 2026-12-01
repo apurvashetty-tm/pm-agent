@@ -310,5 +310,49 @@
   "default": [
    "container"
   ]
- }
+ },
+ "layer": "atom",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "Track 36 × 20, fully rounded: off grey, on brand. White knob 16 with the tertiary shadow, 2 in from the edge. Announced as a switch (DS14).",
+   "tokens": [
+    "tokens.toggle.width",
+    "tokens.toggle.height",
+    "tokens.color.border.default",
+    "tokens.color.surface.brand.default",
+    "tokens.color.surface.primary",
+    "tokens.shadow.tertiary",
+    "tokens.toggle.knob",
+    "tokens.space.2xs"
+   ],
+   "source": "DS13, DS14"
+  },
+  "pressed": "no change",
+  "focus": {
+   "look": "The platform's own focus indicator for a switch: the design system sets no extra look.",
+   "tokens": [],
+   "source": "RULES 9.8 (focus ring rule covers buttons, links and rows)"
+  },
+  "disabled": {
+   "look": "The whole toggle at 50 % (e.g. Profile \"Faster sign-in\" while it saves). New value approved 2026-12-01.",
+   "tokens": [
+    "tokens.opacity.disabled"
+   ],
+   "source": "DS5"
+  }
+ },
+ "motion": {
+  "knob": {
+   "duration": "tokens.duration.fast",
+   "easing": "tokens.easing.standard",
+   "how": "slides"
+  },
+  "track": {
+   "duration": "tokens.duration.fast",
+   "easing": "tokens.easing.standard",
+   "how": "colour fades"
+  }
+ },
+ "motionNote": "All motion stops when the phone's reduce-motion setting is on (DECIDED o24)."
 }

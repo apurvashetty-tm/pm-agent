@@ -212,6 +212,7 @@ export const messages = {
   "case.statusPending": "Pending",
   "case.statusDisabled": "Disabled",
   "case.editMedicine": "Edit {name}",
+  "case.editMedicineHint": "Opens Prescribe.",
   "case.notesTitle": "Notes & symptoms",
   "case.symptomsLabel": "Chief complaints / symptoms",
   "case.symptomsPlaceholder": "e.g., Fever since 2 days, sore throat, mild cough…",

@@ -1,0 +1,23 @@
+✔ G: medicine row exposes its visible name and strength and the Prescribe hint (850.555958ms)
+✔ G: Callback and Unavailable stack in order at 1.3× text without clipping (379.83ms)
+✔ G: Prescribe SOS control has switch role (135.836375ms)
+✔ G: Rx viewer disables zoom-out at 50% and announces the zoom level politely (213.676875ms)
+✔ A: layers match the app-team list and kit contract (14.407584ms)
+✔ B: design-system blocks describe all core and applicable interactive states (10.094333ms)
+✔ B: approved pressed, focus and disabled treatments are recorded (9.558916ms)
+✔ B: sheet, toast, toggle and static skeleton use approved motion values (8.867292ms)
+✔ C: all DS decisions cite sources and approved new values (1.306042ms)
+✔ C: backend text format and swipe-down have named owners in OPEN (0.165834ms)
+✔ D: exact renames and merges retire old names and point at real kit parts (8.694542ms)
+✔ D: removed keys preserve v1 wording and carry deprecation metadata (0.528ms)
+✔ E: message ownership covers exactly the kit keys and TS exports the same plain data (1.005125ms)
+✔ F: toast stays 10000 ms across native, handoff, web and settings (1.107084ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1773.051625
+exit 0
