@@ -1107,5 +1107,12 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - **Checked:** run locally, `app/kit/` holds the 10 Nov kit (README says 149 approved states; viewer present; git-ignored).
 - **Not checked:** a shallow clone on Netlify. The script fetches the one commit if it is missing; check /kit after the first deploy.
 - **At the next kit release:** point `KIT_COMMIT` at the release commit.
-- **Next:** merge in order (PR #41, design-system PR, project PR) and deploy with `[deploy]` only when Apurva says.
+- **Next:** see the deploy entry below.
+
+## 2026-12-01 · Merged and deployed (deploy 2)
+- **Apurva:** "Yes, merge and deploy".
+- **Merged to main (merge commits):** #41 (design system: visible gaps), #43 (design system: D-111 edits + learning "hand-off kit is a contract"; no other project links the design system), #44 `[deploy]` (doctor portal deliverables, branch `deliver/truemeds-doctor-portal-prototype` from main; run evidence `docs/renders/**` and `*.log` left out).
+- **Live:** https://truemeds-doctor-app-preview.netlify.app built in about a minute. Checked: new copy is live; `?s=a-rx-viewer-several` shows "Prescription 2 of 3" with Previous / Next; `/kit` opens and its README says 149 states (the 10 Nov kit).
+- **Cleaned up:** deploy folder and `shared/design-system-d111` closed.
+- **Next:** the app team's answers (layer list, DS2–DS16), then the kit release; at release, point `KIT_COMMIT` in `scripts/copy-kit.sh` at the release commit.
 
