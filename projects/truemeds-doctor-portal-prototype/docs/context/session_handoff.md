@@ -1100,3 +1100,12 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
   - layout-app needed a Node server, as usual.
 - **Phone check (2026-11-30):** Apurva checked the several-prescriptions viewer on the phone: "that also looks fine". The 11 Nov screens were already approved (D-121). The preview is back on this Mac only (127.0.0.1:8080).
 - **Next:** Apurva sends the app team message; kit release once their lists arrive; merge when Apurva says.
+
+## 2026-12-01 · Preview site keeps the 10 Nov kit at /kit
+- **Apurva:** deploy the updated prototype while the app team answers, but keep /kit on the 10 Nov kit (the one they have) until the next kit is released.
+- **Changed:** `scripts/copy-kit.sh` (new) copies `handoff/` as it was at commit 65cabc7 (deploy 1, kit "2026-11-10", 149 states) into `app/kit/`; `app/netlify.toml` build uses it instead of `cp -R ../handoff kit`.
+- **Checked:** run locally, `app/kit/` holds the 10 Nov kit (README says 149 approved states; viewer present; git-ignored).
+- **Not checked:** a shallow clone on Netlify. The script fetches the one commit if it is missing; check /kit after the first deploy.
+- **At the next kit release:** point `KIT_COMMIT` at the release commit.
+- **Next:** merge in order (PR #41, design-system PR, project PR) and deploy with `[deploy]` only when Apurva says.
+
