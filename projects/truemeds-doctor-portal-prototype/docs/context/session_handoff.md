@@ -1138,3 +1138,10 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - Recommended, waiting for Apurva's yes: F3 (old block names only in `changes.json`), F4 (keep the 9 removed copy keys one more kit, marked deprecated), F6 text size capped at 1.3, F8 one kit with pictures.
 - F7: waiting for the backend team (finished text or `{placeholders}`). Goes in `OPEN.md` until then.
 - Next: once F3, F4 and F8 are confirmed, start to-do step 2 (check DS10 at 360 and DS23).
+
+## 2026-12-01 — Doubts closed; DS10 / DS23 checked; DS1–DS34 answers drafted
+
+- Apurva agreed to F3, F4, F8 and the 1.3 text-size cap. All F doubts are decided except F7 (waiting for the backend team).
+- Step 2: DS10 is real at larger text sizes (measured: 128 available, 120 needed at normal size, about 150 at 1.3). DS23 is real (WCAG 2.5.3). Recorded in the checklist.
+- Step 3: draft answers are in `docs/proposals/2026-12-01-ds-answers-draft.md`: 22 have a source, 10 add a new value, 2 need Apurva (DS23 hint wording, DS31 swipe-down). Nothing is recorded in the kit yet.
+- Next: Apurva approves the 2 choices and the 10 new values. Then step 4: record them in `DECIDED.md` and `OPEN.md`, and make the web fixes listed at the end of the draft.
