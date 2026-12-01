@@ -43,6 +43,8 @@ values as before (no visual change). Defined in `tokens/truemeds.json` (`size`, 
 - `[PROPOSED]` `--tm-duration-medium` · 250ms · `tokens.duration.medium` — sheets and toasts (when built).
 - `[PROPOSED]` `--tm-duration-spinner` · 800ms · `tokens.duration.spinner` — one spinner turn.
 - `[PROPOSED]` `--tm-duration-pulse` · 1200ms · `tokens.duration.pulse` — busy pulse ring.
+- `[RECOMMENDED]` `--tm-duration-toast` · 10000ms · `tokens.duration.toast` — how long a toast stays (2026-12-01, approved with the app team's DS answers, DS21; RULES §9.5).
+- `[RECOMMENDED]` States added 2026-12-01 (DS2 / DS5 / DS8 / DS10 / DS26, RULES §9.1–9.4): pressed fills for quiet, destructive, on-dark, chip (not selected) and option row; on-dark disabled (dimmed icon, no fill); toggle disabled (`--tm-opacity-disabled`); `.tm-btn-pair--stack` (two-button bar stacks when a label doesn't fit).
 - `[PROPOSED]` `--tm-easing-standard` · cubic-bezier(0.25, 0.1, 0.25, 1) · `tokens.easing.standard` — default curve (same as CSS `ease`).
 - `[PROPOSED]` `--tm-easing-sheet` · cubic-bezier(0.32, 0.72, 0, 1) · `tokens.easing.sheet` — sheet open / close (when built).
 - `[PROPOSED]` `--tm-layer-raised` · 2 · `tokens.layer.raised` — pinned header / actions inside a sheet.

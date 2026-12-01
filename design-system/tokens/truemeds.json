@@ -83,7 +83,8 @@
       "fast": 150,
       "medium": 250,
       "spinner": 800,
-      "pulse": 1200
+      "pulse": 1200,
+      "toast": 10000
     },
     "easing": {
       "standard": "cubic-bezier(0.25, 0.1, 0.25, 1)",
