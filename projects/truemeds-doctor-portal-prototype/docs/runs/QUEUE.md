@@ -22,4 +22,4 @@ Main thread edits this file; the runner only ticks lines.
 - [x] Run docs/renders/2026-11-11-r2-build/TERMINAL-BRIEF.md
 - [x] Run docs/renders/2026-11-11-r3-rest-audit/TERMINAL-BRIEF.md
 - [x] Run docs/renders/2026-12-01-k1-kit-data/TERMINAL-BRIEF.md
-- [ ] Run docs/renders/2026-12-01-k2-kit-release/TERMINAL-BRIEF.md
+- [x] Run docs/renders/2026-12-01-k2-kit-release/TERMINAL-BRIEF.md
