@@ -1023,6 +1023,122 @@ From an external (ChatGPT) review, each point verified before acting.
 - **Why:** the pilot viewer overwhelmed on first open; an outside team can't use our internal codes; in-site downloads always match the viewer's version, Drive would fall behind and need per-person sharing.
 - **Rejected:** a separate "components" tab (Building blocks already is that; it gains "Where it's used" instead); keeping the 360 picture (the 360 limit is stated instead); a "Behaviour" list of decision numbers per element (replaced by answered questions in plain words, once per state); Google Drive for downloads.
 
+### D-104 · Faster sign-in offer: again at each OTP sign-in, at most 3 times — 2026-11-10
+- **Decision (Apurva):** after "Not now" (or the phone's back gesture), the faster sign-in offer comes back at the doctor's next OTP sign-in, and the next, until faster sign-in is turned on — **at most 3 times in total** (a Product setting, starting value 3). After that it isn't shown again; Profile still turns it on. "Not available on this phone" counts as shown. Remembered per phone and mobile number, as today. Closes OQ-023; replaces D-45's "offered once".
+- **Why:** the point is cutting SMS cost, and every OTP sign-in is an SMS sent — the right moment to ask again. Doctors stay signed in between sessions, so OTP sign-ins are rare and the re-ask isn't frequent; the cap stops nagging a doctor who has decided no.
+- **Rejected:** never re-offering (placeholder; loses the SMS saving); offering at every app open (nags); no cap.
+
+### D-105 · Returning unlock: two buttons; Use OTP opens sign-in with the number filled in — 2026-11-10
+- **Decision (Apurva):** returning unlock drops "Not you? Switch account". It keeps **Unlock** (primary) and **Use OTP instead** (quiet). Use OTP instead, and the automatic fallback after 3 failed unlocks, open **Sign-in with the remembered number filled in** — no SMS until the doctor taps Send OTP. To change account, the doctor edits the number there. Sign-in reached this way follows the normal Sign-in rules: no Back button; the phone's back gesture leaves the app (D-101); reopening the app shows unlock again. Amends D-61 point 3.
+- **Why:** three stacked buttons with two quiet ones looked odd; Switch account and Use OTP instead both led to sign-in, so one control now does both. Not sending the SMS straight away also avoids an SMS when the doctor only wanted to switch account.
+- **Rejected:** keeping Switch account; a special back gesture from this Sign-in to unlock (rare mistake; reopening the app already returns to unlock; one Sign-in behaving differently is harder to build and explain).
+
+### D-106 · Home v3: setup and available screens — 2026-11-11
+- **Decision (Apurva):** Home's two main screens are rebuilt from the agreed building blocks (`docs/proposals/2026-11-11-home-building-blocks.md`, picture `docs/renders/2026-11-11-home-v3/home-v3-final.png`).
+  - **Setup:** title "Start taking cases" · subtitle "You can add time or stop anytime." · "Quick picks" (the 6 chips) → "Custom" (the approved wheel, always shown) · "Available until {time}" above "Set availability". No range text and no "Minimum 15 minutes": the wheel stops at 15 min and 10 h. Prescriptions today is not on setup; on ended Home (idle-expired, manually ended) it shows as one row above the picker when the count is above 0.
+  - **Available:** title "You can take cases" · subtitle "Request a case now, or whenever you're ready." · one `tm-card` (as on the case page) with two rows of one anatomy (grey icon · 16/24 regular label · L9 value): "Time remaining" with **+ Add time always shown** (compact secondary, like View Rx; greyed offline) on the value line, and "Prescriptions written today", which taps through to Profile (chevron). Replaces A-10 (labels 14 grey) and A-09's "Add time near expiry only".
+  - **10-hour cap in total:** the setup wheel goes 0–10 h (at 10 h minutes 0 only; at 0 h 15/30/45); the add-time wheel tops out at what is left, hint "Up to 10 hours in total"; button "Add 9 h 45 min" (hours and minutes from 60 min up). Replaces D-36's "no maximum".
+  - **Add-time sheet:** title "Add time", the same Quick picks / Custom picker; its error sits in the pinned actions, 16 above Add.
+- **Why:** the old Home's band took ~30 % of the screen, setup had two controls and three competing labels for one value, and "Prescriptions today" read like fine print. Research + two Codex reviews (`docs/renders/2026-11-11-home-blocks-review/`, `2026-11-11-home-v3/`).
+- **Rejected:** a setup bottom sheet (extra tap each session, D-36 still right); "You're taking cases" (reads as a case under way); "Ready to consult?" (question mark, Apurva); showing the 15 min–10 h range.
+
+### D-107 · One band for every screen with the logo — 2026-11-11
+- **Decision (Apurva):** sign-in, OTP, faster sign-in offer, returning unlock and Home share one band: logo 16 from the top (safe area) · **logo → title 16** · title L1 32/40, one line · title → subtitle 8 · subtitle L3 one line (20 box; nothing inside may grow it) · subtitle → panel 32 · panel radius 24, top padding 32. Panel top lands at 173 on every screen. A title carrying a name may wrap to two lines (unlock). Spec and evidence: `docs/renders/2026-11-11-band-audit/CONCLUSION.md`.
+- **Replaces** L6 / D-46 (sign-in and Home 48). **Copy:** offer title "Skip OTPs next time"; Home expired-pending title "Availability ended"; OTP "Change" is an inline link with a 48 hit area that adds no height.
+- **Why:** three band heights (173 / 201–213 / 245) made sibling screens look different.
+
+### D-108 · Spacing is measured on what the eye sees; one screen standard below the band — 2026-11-11
+- **Decision (Apurva):** gaps are measured between **visible** edges (text, shapes, borders), never between layout boxes. Tap areas and reserved message lines may not add visible space.
+  - **8** joins parts of one thing: label ↔ field, field ↔ its helper, a legal line ↔ the button it describes, a picture tile ↔ its caption.
+  - **16** separates items inside one group (chips, points, cards stacked, rows).
+  - **32** separates different things: a field group, an error or notice box, a link line, a button, a hero tile and the content under it.
+  - Notices: a message about one field sits 16 under that field and 32 above the next thing; a message about the whole screen (locked, unavailable) sits at the top of its content or under the thing it blocks, then 32 to the next thing. A notice inside the pinned bar keeps the bar's own spec (16 above its button).
+  - Applied: sign-in field + helper → 32 → Send OTP; sign-in "Couldn't send the OTP." 16 under the field, 32 above Send OTP; OTP code boxes (+ message line) → 32 → "Didn't receive it? Resend" → 32 → legal line → 8 → Verify; OTP locked / expired-limited: boxes → 16 → notice → 32 → Verify; offer hero → 32 → points (16 apart); unlock tile → 8 → caption (corrected 2026-11-11 11:32: a tile and its caption join, 8). Visible gaps above and below text are trimmed of half-leading so the visible value is the rule value.
+  - The rest of the screen standard is `docs/renders/2026-11-11-screens-audit/CONCLUSION.md` §1, with these visible-gap values replacing its box values where they differ (e.g. its OTP legal → Verify 16 becomes 8 visible; notice → button 8 becomes 32).
+  - **An automatic check measures visible gaps on every screen and state**; a failing check stops the build.
+- **Why:** both audits passed screens that looked cramped (sign-in) next to screens that looked airy (OTP) because they counted boxes: OTP's visible gaps were 59 / 47 while its box gaps were 8 / 16. Rules written screen by screen ("a notice sits 8 above its button") had no shared principle.
+
+### D-109 · Copy batch, sheet subtitle, unlock prompt on arrival — 2026-11-11
+- **Decision (Apurva, main thread's picks):**
+  1. **Copy:** sign-in helper "We'll send you an OTP by SMS." · sign-in error "Couldn't send the OTP." · add-time sheet title "Add time" · end sheet "You won't get new cases…" · offer point 1 "Sign in with one touch" / "No SMS to wait for." (Face ID "with a glance", screen lock "with your PIN or pattern") · "New code sent." Vocabulary: **OTP** outside the OTP screen, **code** on it; **faster sign-in**; **availability** (window), **time** (length), **case**, **get** (new cases).
+  2. **Sheets:** the subtitle sits 8 under the title inside the sheet header (design-system component).
+  3. **Returning unlock:** the phone's fingerprint / Face ID / screen-lock prompt opens by itself once when the app opens; cancelling shows today's screen; the Unlock button stays for a retry. Amends D-38 / D-105.
+- **Why:** consistent words across the entry screens; a floating sheet subtitle read as content; industry practice (prompt on arrival) saves a tap every open.
+
+### D-110 · Duration numbers: 1–12 for every unit — 2026-11-25
+- **Decision (Apurva):** numbers 1–12 for Days, Weeks and Months; numbers first, then units; Ongoing (6 months) unchanged. Amends the number list in D-17. Answers r3 Q1 (the unit-first proposal is not adopted).
+- **Why:** the old list (1–7, 10, 14, 15) looked random; Apurva had asked for fewer, "only till 12". 14 days is 2 weeks.
+- **Rejected:** 15 for Days only (tried the same day, then dropped: it sat alone on a fourth row and needed a reset rule).
+
+### D-111 · Visible gaps on the work screens, and the r3 answers — 2026-11-25 · **Apurva (approved 2026-11-26: "Approve all")**
+- **Built on Apurva's go-ahead to fix everything overnight as recommended answers; Apurva approved all of them on 2026-11-26.**
+  1. **Spacing (r3 drift fixes; the conclusion says 24, its rows list 21: P1–P6, C1–C7, S1–S5, F2–F3, R1):** D-108 applied to the case page, Prescribe, sheets, Profile and Rx viewer (`app/screens/task-gaps.css`).
+  2. **Profile** shows "Prescriptions written today" (Home's row, no chevron).
+  3. **Closed case, availability ended:** bar caption "Your availability has ended." above Back to Home.
+  4. **Status tags** 12 → **14** (`.tm-tag--md`, design system).
+  5. **Callback times** stay 3 per row. **Copy:** busy "Scheduling…"; failure "Your chosen time is kept."
+  6. **Rx viewer:** tools row 8 below the title row.
+  7. **Calling-flow page:** internal desktop diagram; mobile rules §8 don't apply.
+  8. **Home, ended:** the count sits on its label's line, so the whole wheel shows above the bar at 390 × 844 (adjusts D-106's row).
+  9. **Reference:** `ui-screens/case/case.html` is generated from the app (`scripts/build-case-reference.mjs`).
+- **Not changed:** "Time remaining 0:00" on Availability ended (D-53 stands; Apurva to say).
+
+### D-112 · A new OTP sign-in opens a fresh Home — 2026-11-26 · **Apurva**
+- **Decision (Apurva):** every new OTP sign-in lands on a fresh "Start taking cases" Home. Availability, its "ended" notice and any case request left from an earlier session that was never logged out (app closed, sign-in expired) are cleared; the backend ends that availability. Prescriptions written today stays; an open case still reopens first (OQ-025). Log out already ends availability and clears the session (B12). Returning unlock continues the same session (unchanged).
+- **Why:** Apurva signed in on the local prototype and landed on "Your availability ended." from an old test session. A fresh sign-in should not show an earlier session's notice.
+- Built: `app/core/session.js` `freshSignIn()`, called on OTP success (`app/screens/otp.js`). Check: `tests/work-screens.mjs` (18/18). Kit change H10.
+
+### D-113 · Ended Home: no "0:00", notices point to setting it again — 2026-11-26 · **Apurva**
+- **Decision (Apurva):** (1) Home "Availability ended" (ran out with a request still open) shows **no Time remaining row**: no "0:00" (replaces D-53's 0:00; CHECKIN 11). (2) The ended notices say what to do next, one sentence per line: "Your availability ended." / "You ended your availability." then "Set it again to get new cases." (was "You won’t get new cases."). The "Available until {time}" preview above Set availability stays as is (Apurva, same day).
+- **Why:** a 0:00 timer adds nothing once the window has ended; the notice should lead to the picker and Set availability below it.
+- Built: `app/screens/home.js`, `ui-screens/home/home-reference.js`, `app/screens/home.css` (line break), copy registry. Pictures `home_expired-pending`, `home_idle-expired`, `home_manually-ended` re-rendered (other Home pictures unchanged). Kit change H11.
+
+### D-114 · No "Availability ended" screen: Requesting… stays until the answer — 2026-11-26 · **Apurva**
+- **Decision (Apurva):** remove the Home "Availability ended" screen (`home_expired-pending`, "Your last request is still active."). If time runs out while **Requesting…** shows, nothing changes on screen: the Requesting… loader stays until the answer. A case → it opens as normal (an open case is never cut off; after it closes, the ended Home). No case, or the request failed → toast **"No cases right now."** then the ended Home ("Your availability ended." / "Set it again to get new cases."). Replaces the expired-pending parts of D-47, D-53, D-107 and D-113 (the 0:00 question no longer arises).
+- **Why:** the screen only covered the few seconds between Request a case and the answer, had no action for the doctor and read as stuck; the existing Requesting… loader already covers that moment.
+- Built: `app/screens/home.js` (loader kept, toast `home.noCasesEnded`), Home reference, copy registry (removed `home.expiredPending`, `home.titleEnded`), story option "Ended, request open" removed, state map 148 pictures; behaviour row `home.expired-pending` now opens Requesting…. Check: build-fast-a1 R03-e. Kit change H11.
+
+### D-115 · Add time always tappable; shift hours only when sent — 2026-11-26 · **Apurva**
+- **Decision (Apurva):** (1) **Add time** is always tappable while available (greyed only offline). If less than 15 minutes fit, the tap opens no sheet and the bar says why: "You can be available for up to 10 hours at a time." (2) **Shift hours** apply only when the backend sends them; none sent → no shift limit, 24×7. When sent, the most a doctor can pick (setup and Add time) is the smaller of the 10-hour total and what is left of the shift; Add time at the shift end says "Cases are assigned until {time}."; outside the shift, Set availability starts nothing and says "Cases are assigned from {time}." ("Available until" hidden). Shifts may cross midnight. No open questions: engineering consumes shift hours if the backend sends them, else no limit.
+- **Also closed (Apurva):** a pre-filled duration above 12 cannot happen — without a valid prescription nothing is pre-filled; the doctor sets durations in the 1–12 picker (CHECKIN 13).
+- **Why:** a greyed button with no reason is worse than a tap that explains; shift hours are a backend input, not a fixed rule.
+- Built: `app/core/session.js` `shiftNow()`; `app/screens/home.js` limits and messages; review panel "Shift hours (from backend)": not sent / 10 AM – 10 PM / 10 PM – 6 AM; copy `home.capReached`, `home.shiftEnds`, `home.shiftStarts`; pictures `home_limit-reached`, `home_outside-shift` (150 states). Checks in `tests/work-screens.mjs`. Kit rows H4, H12.
+
+### D-116 · Case loading: no Back button, phone back offers Release — 2026-11-26 · **Apurva**
+- **Decision (Apurva):** while a case loads, the Back button stays hidden (no actions until loaded), but the phone's back button or gesture opens "Leave this case?" (Release case · Stay), so a doctor is never stuck on a case that doesn't load. Supersedes the old picture that showed Back (CHECKIN 12).
+- Built: `app/screens/case.js` (phone back while loading). Check: `tests/work-screens.mjs`. Kit change C8.
+
+### D-117 · Super Doctor unassign: only before Call patient or when stuck; the doctor lands on Home with a notice — 2026-11-29 · **Apurva**
+- **Decision (Apurva):** a Super Doctor (Ops) can unassign a doctor's open case **only before Call patient**, or **while the call is stuck** ("Still on the call?" after 3 minutes with no result, or result not received). At every other stage the backend refuses it: a call in progress, prescribing or confirming after the call. Today Ops can unassign at any stage, which leaves the doctor on a dead case page.
+- **The case:** goes back to the pool for another doctor (not left with anyone). Its place in the queue is the backend's rule.
+- **What the doctor sees:** the case closes (with any open sheet or the prescription viewer) and Home opens with **availability still running**, plus a grey notice that stays: "You’ve been unassigned from this case." It goes when the doctor taps Request a case, Set availability or End availability. It is shown instead of an "ended" notice. Offline: shown when the app reconnects and finds the case gone. Notes typed so far are not kept.
+- **Why:** reasons vary (doctor stuck on an error, can't attend, language barrier); every stage already has a way out for the doctor (Callback after a call), so blocking unassign mid-call loses nothing. A notice rather than a toast, because a doctor who was stuck or away may not be looking when it happens.
+- **Rejected:** unassign at any stage (today's behaviour: loses calls and prescriptions); ending the doctor's availability on unassign (cases are pulled, so the next case doesn't come by itself; the CASS ETA cost is small). An optional "End this doctor's availability" tick on the Super Doctor portal is in the backlog for when that portal is worked on.
+- **Left to Engineering:** how the app learns of the unassign (push or regular check). Wording is sent by the backend.
+- Built: `app/core/session.js` (`unassignCase`), `app/screens/case.js` (review story "Super Doctor unassigns"), `app/screens/home.js` (notice); new picture `home_unassigned` (151 states). Kit change H13.
+
+### D-118 · Inactivity: 10 minutes without activity releases the case to the pool — 2026-11-29 · **Apurva**
+- **Decision (Apurva):** before Confirm is sent, if an open case has no activity for **10 minutes** (one backend setting for every stage), the backend releases it to the pool for another doctor. This includes a case where a valid call already happened: only the doctor who taps Confirm can issue the prescription, so it goes to another doctor (who calls again). After Confirm, never. **No warning** before the release. **Availability keeps running** (same as unassign): cases are pulled, so an available-but-away doctor gets nothing pushed; a doctor back from a short break just taps Request a case.
+- **What the doctor sees:** Home with availability running and the grey notice "This case was released because there was no activity." until Request a case, Set or End availability.
+- **Claude's calls (stated to Apurva):** any touch, scroll or key in the case counts as activity (else a doctor reading a long prescription loses the case); the app tells the backend it is still active, how is Engineering's. The clock is **held while a call is live or the app waits for the system** (a doctor on a call doesn't touch the phone) and starts again when it is the doctor's turn. Server-side, so a closed app or a dead phone is covered; this answers OQ-025's "doctor never returns".
+- **Rejected:** a "Still working on this case?" warning (not needed when any touch counts); a separate flow for consulted cases (no ethical way to confirm for the doctor); ending availability (adds a setup step for no gain; ETA cost is capped by the window).
+- **Amended (Apurva, 2026-11-29, after review):** "Still on the call?" (7b) is held like a live call (the 3-minute question keeps the doctor moving; a stuck case is Ops’ to unassign). A failed Confirm is the doctor’s turn again, so the 10 minutes apply ("never" means once Confirm has gone through). Loading counts (phone Back already offers Release). Notice wording: "Your last case was released because there was no activity." (and D-117: "You’ve been unassigned from your last case.").
+- Built: `app/screens/case.js`, `app/core/session.js` (`releaseInactive`), `app/screens/home.js`; setting `inactivityRelease`; picture `home_released-inactive`. Kit change H14.
+
+### D-119 · Several prescriptions in one viewer — 2026-11-29 · **Apurva** (design: Claude, approved to proceed)
+- **Decision:** an order can carry several prescriptions, PDFs and photos alike. They open in the one full-screen viewer, in upload order. Title "Prescription 1 of 2"; **Previous** / **Next** in a bar under the document (never over it), disabled at the ends; a sideways swipe at 100 % also moves; moving resets zoom, rotation and position. One prescription: unchanged (title "Prescription", no bar).
+- **Samples (Apurva, 2026-11-29):** customers mostly upload phone photos, so the review case "Several prescriptions (PDF + photos)" holds three, in every scenario: a clinic PDF, a phone photo of a handwritten prescription, and a phone photo of a medicine strip (always a tablet or capsule). All drawn; no real patient data. The picture shows 2 of 3 (the handwritten photo, both buttons on).
+- **Why the bar:** arrows over the paper hid part of the prescription and were hard to see on the dark backdrop (tried first).
+- Built: `app/screens/rx-viewer.js`, `app/data/cases.js` (review story case "Two prescriptions (PDF + photo)", [MOCK ASSUMPTION] data); picture `a-rx-viewer-several`. Kit change C9.
+
+### D-120 · All wording comes from the backend — 2026-11-29 · **Apurva**
+- **Decision (Apurva):** every piece of wording the app shows, including button labels and titles, is sent by the backend; the app hard-codes as little as possible. **App-side only:** offline messages (no server to ask), phone-number and OTP format errors, and one generic fallback "Something went wrong. Try again." when a message is missing or a call fails.
+- **Claude's call (approved as stated):** the app downloads all wording when it opens and keeps the last copy on the phone; a copy of the kit's wording ships inside the app only for a first open with no connection. The kit's `messages.ts` is the **reference wording the backend sends**, under fixed keys; screens are built against the keys.
+- **Kit:** each key to be marked backend or app-side in kit 2.0.0 (with the app team's rules).
+
+### D-121 · 11 Nov entry and Home pictures approved — 2026-11-29 · **Apurva**
+- **Decision (Apurva):** "we can lock the Nov 11 screens, things look fine." The r2-build pictures of sign-in, OTP, faster sign-in offer, returning unlock and Home (D-106 – D-109: one band, visible gaps, real-size 360 × 640 frames) are approved and locked, together with the Home states added since (D-113 – D-118). CHECKIN 1 closed.
+
 ## Design system changes made for this work
 
 ### D-60 · Secondary button without drop shadow (design system) — 2026-10-24 · **REVERTED same day**

@@ -117,7 +117,7 @@ body { position: relative; }
 .rp-timings { list-style: none; margin: 0; padding: 0 !important; }
 .rp-timings + .rp-timings { margin-top: var(--tm-space-2xs); }
 .rp-timings__h { color: var(--tm-content-secondary); }
-.rp-timings details > summary { list-style: none; cursor: pointer; display: flex; gap: var(--tm-space-xs); align-items: baseline; min-height: 16px; line-height: 16px; }
+.rp-timings details > summary { list-style: none; cursor: pointer; display: flex; gap: var(--tm-space-xs); align-items: baseline; min-height: 14px; line-height: 14px; }   /* 14 (was 15, before that 16): the settings (D-104 fasterOfferMax, D-118 inactivityRelease) keep the open row inside 1280 × 800 (RULES §7.3) */
 .rp-timings details > summary::-webkit-details-marker { display: none; }
 .rp-timings__name { flex: 1 1 auto; min-width: 0; color: var(--tm-content-primary); }
 .rp-timings__val { flex: none; font-variant-numeric: tabular-nums; }
@@ -157,6 +157,8 @@ body { position: relative; }
 
 /* ---- phone: the panel is a hidden drawer that slides up from the bottom (plan §4) ---- */
 @media (max-width: 767px) {
+  /* F-05: the app fills the space above the phone's keyboard (visual viewport, set by shell/keyboard.js; full screen without it). */
+  .shell-frame { top: var(--app-vt, 0px); bottom: auto; height: var(--app-vh, 100%); }   /* raw-ok: fallbacks = the full screen (inset 0) */
   .review-panel {
     left: 0; right: 0; bottom: 0; top: auto;
     position: fixed;

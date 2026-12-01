@@ -11,6 +11,8 @@ import url from "url";
 const HERE = path.dirname(url.fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, "..");
 const APP = path.join(PROJECT, "app");
+const registry = JSON.parse(fs.readFileSync(path.join(PROJECT, "ui-screens/feedback/messages.json"), "utf8"));
+const copy = (key) => typeof registry[key] === "string" ? registry[key] : registry[key].text;
 const PORT = 8767;
 const BASE = `http://localhost:${PORT}/`;
 const results = [];
@@ -175,8 +177,8 @@ const signInNotice = (p) => p.evaluate(() => [...document.querySelectorAll(".log
   await p.fill("#tm-login-mobile", ""); await p.evaluate(() => { const i = document.getElementById("tm-login-mobile"); i.value = "+91 98765-43210"; i.dispatchEvent(new Event("input", { bubbles: true })); });
   const pasted = await p.inputValue("#tm-login-mobile");
   check("B2", "sign-in checks: empty on Send, first digit at once, too short on Send, re-checks while typing, clears when valid, paste cleaned",
-    onSignIn && empty === "Enter your mobile number." && prefix === "Mobile numbers start with 6, 7, 8 or 9." && okWhileTyping === "We’ll send you a verification code by SMS." &&
-    short === "Enter all 10 digits." && recheck === "Enter all 10 digits." && cleared === "We’ll send you a verification code by SMS." && !errCls && pasted === "9876543210",
+    onSignIn && empty === "Enter your mobile number." && prefix === "Mobile numbers start with 6, 7, 8 or 9." && okWhileTyping === copy("signin.smsHelper") &&
+    short === "Enter all 10 digits." && recheck === "Enter all 10 digits." && cleared === copy("signin.smsHelper") && !errCls && pasted === "9876543210",
     JSON.stringify({ empty, prefix, okWhileTyping, short, recheck, cleared, pasted }));
   check("B2b", "sign-in: 0 console errors", r.errors.length === 0, r.errors.join("|"));
   await r.ctx.close();
@@ -193,7 +195,7 @@ const signInNotice = (p) => p.evaluate(() => [...document.querySelectorAll(".log
   await p.goBack(); await p.waitForTimeout(300); const backNum = await p.inputValue("#tm-login-mobile").catch(() => null);
   await setStory(p, { offline: "yes" }); await send(p, "7012345678"); const off = await signInNotice(p); await setStory(p, { offline: "no" });
   check("B3", "test numbers: not registered, couldn't send, too many (countdown, ends on the clock), inactive → Call Doctor Ops placeholder, offline",
-    nr?.startsWith("Number not registered") && cs === "Couldn’t send the code." && tm === "Too many attempts on this number." && /^Try again in 10:00$/.test(btn) && dis &&
+    nr?.startsWith("Number not registered") && cs === copy("signin.couldntSend") && tm === "Too many attempts on this number." && /^Try again in 10:00$/.test(btn) && dis &&
     after === "Send OTP" && ia === "This account is inactive." && iaBtn === "Call Doctor Ops" && ph === "This would call Doctor Ops" && backNum === "9000000002" &&
     off === "You’re offline. Check your connection.", JSON.stringify({ nr, cs, tm, btn, after, ia, iaBtn, ph, backNum, off }));
   { // B3d (D-98, app-logic §2): when the countdown ends, the "Too many attempts" notice goes away and Send OTP works again
@@ -218,7 +220,7 @@ const signInNotice = (p) => p.evaluate(() => [...document.querySelectorAll(".log
   const r = await open(""); const p = r.p;
   await send(p, "7012345678");
   const arrival = await p.evaluate(() => ({ focused: document.activeElement?.id === "c", current: document.querySelectorAll(".tm-otp-slots__slot")[0].classList.contains("is-current"),
-    number: document.querySelector(".head b").textContent, weight: getComputedStyle(document.querySelector(".head b")).fontWeight, rs: document.getElementById("rs").textContent }));
+    number: document.querySelector(".entry-band__sub b").textContent, weight: getComputedStyle(document.querySelector(".entry-band__sub b")).fontWeight, rs: document.getElementById("rs").textContent }));
   check("B4", "OTP arrival: field focused, first box current (blue), recipient = typed number, Resend in 0:30",
     arrival.focused && arrival.current && arrival.number === "+91 70123 45678" && arrival.rs === "Didn’t receive it? Resend in 0:30", JSON.stringify(arrival));
   await p.click("#b"); const empty = await helper(p);
@@ -268,8 +270,8 @@ const signInNotice = (p) => p.evaluate(() => [...document.querySelectorAll(".log
   const exp = await p.evaluate(() => ({ h: document.getElementById("h").textContent, dis: document.getElementById("b").disabled, rs: document.getElementById("rs").textContent, consent: document.getElementById("consent").className }));
   await p.focus("#c"); await p.keyboard.press("9"); await p.keyboard.press("9"); await p.keyboard.press("9"); await p.keyboard.press("9");
   await verify(p, null); const cv = await notice(p);
-  check("B5", "0000 expired (Verify off, terms keep their height); Resend obeys the running wait, then shows; 9999 couldn't check the code",
-    /^Didn’t receive it\? Resend in 0:\d\d$/.test(expWait) && exp.h === "This code has expired." && exp.dis && /Resend code/.test(exp.rs) && /reserve/.test(exp.consent) && cv === "Couldn’t check the code.", JSON.stringify({ expWait, exp, cv }));
+  check("B5", "0000 expired (Verify off, terms hidden with no reserved height — D-108 supersedes Round 5 B); Resend obeys the running wait, then shows; 9999 couldn't check the code",
+    /^Didn’t receive it\? Resend in 0:\d\d$/.test(expWait) && exp.h === "This code has expired." && exp.dis && /Resend code/.test(exp.rs) && !/show|reserve/.test(exp.consent) && cv === "Couldn’t check the code.", JSON.stringify({ expWait, exp, cv }));
   // resend: countdown ticks, then Resend code → New code sent, 1:00 → 2:00 → 4th code used up
   await p.click("#rs button"); await p.waitForTimeout(ANSWER);
   const n1 = await p.evaluate(() => ({ s1: document.getElementById("s1").textContent, icon: !!document.querySelector("#s1 .tm-icon"), rs: document.getElementById("rs").textContent }));
@@ -287,7 +289,7 @@ const signInNotice = (p) => p.evaluate(() => [...document.querySelectorAll(".log
   await ff(p, 30 * 1000); await p.waitForTimeout(400);
   await enterCode(p, "5551"); await p.click("#rs button"); await p.evaluate(() => document.getElementById("b").click()); await p.waitForTimeout(ANSWER);
   const overlap = await p.evaluate(() => ({ h: document.getElementById("h").hidden, ht: document.getElementById("h").textContent, s1: document.getElementById("s1").textContent }));
-  check("B5f", "one server action at a time: Verify during a resend is ignored (no wrong try counted)", overlap.h && overlap.s1 === "New code sent", JSON.stringify(overlap));
+  check("B5f", "one server action at a time: Verify during a resend is ignored (no wrong try counted)", overlap.h && overlap.s1 === copy("otp.newSent"), JSON.stringify(overlap));
   await p.evaluate(() => window.__tm.store.get());
   await p.click("a.lk"); await p.waitForTimeout(300); await send(p, "7012345693");
   await ff(p, 30 * 1000); await p.waitForTimeout(400);
@@ -308,7 +310,7 @@ const signInNotice = (p) => p.evaluate(() => [...document.querySelectorAll(".log
   check("B5h", "Verify answer arriving after leaving for a placeholder does not navigate (screen life ends on every transition)", stayed === "This would call Doctor Ops", String(stayed));
   await p.goBack(); await p.waitForTimeout(300);
   check("B5b", "resend: green \"New code sent\" with no icon; countdown ticks; waits 60 s then 120 s; 4th code → too many codes (resend hidden, Doctor Ops link → placeholder)",
-    n1.s1 === "New code sent" && !n1.icon && /Resend in 1:00/.test(n1.rs) && ticking === "0:40" && n2 === "2:00" &&
+    n1.s1 === copy("otp.newSent") && !n1.icon && /Resend in 1:00/.test(n1.rs) && ticking === "0:40" && n2 === "2:00" &&
     capped.note === "You’ve asked for too many codes. Use the last one, or call Doctor Ops." && capped.rsHidden && capped.link && opsPage === "This would call Doctor Ops",
     JSON.stringify({ n1, ticking, n2, capped, opsPage }));
   // second journey: resend failed and offline from the panel story, applied to the running journey
@@ -393,20 +395,31 @@ const signInNotice = (p) => p.evaluate(() => [...document.querySelectorAll(".log
 }
 
 // ---------------- session 3: faster sign-in offer and returning unlock ----------------
-{ // F1 unit: core/faster-signin.js (offered once, enabled, device, app open)
+{ // F1 unit: core/faster-signin.js (D-104 offer count, enabled, device, app open)
   const fs = await import(path.join(APP, "core/faster-signin.js"));
   const mk = (story = {}) => { const c = fakeCtx(story); c.mode = "review"; return c; };
   const c = mk({ device: "fingerprint" }); const n = "7012345601";
-  const first = fs.afterSignIn(n, c); fs.markOffered(n, c); const second = fs.afterSignIn(n, c);
+  const max = value("fasterOfferMax", "review");
+  const seen = []; for (let k = 0; k <= max; k++) { const s = fs.afterSignIn(n, c); seen.push(s); if (s !== "home_setup-wheel") fs.markOffered(n, c); }
+  const first = seen[0], second = seen[1];
+  const capped = seen.slice(0, max).every((s) => s === "offer_fingerprint") && seen[max] === "home_setup-wheel" && fs.fasterState(n, c).offerCount === max;
+  // old stored record (before D-104) `offered: true` reads as shown once
+  const cl = mk({ device: "fingerprint" }); cl.db.set("faster:7012345603", { offered: true, enabled: false });
+  const legacy = fs.fasterState("7012345603", cl).offerCount === 1 && fs.afterSignIn("7012345603", cl) === "offer_fingerprint";
+  // turned on once (then off in Profile) → never offered again
+  const ce = mk({ device: "fingerprint" }); fs.setEnabled("7012345604", ce, true); fs.setEnabled("7012345604", ce, false);
+  const onceOn = fs.afterSignIn("7012345604", ce) === "home_setup-wheel" && fs.fasterState("7012345604", ce).offerCount === 0;
+  // no screen lock → skipped, not counted
+  const cn = mk({ device: "none" }); fs.afterSignIn("7012345605", cn); const noneNotCounted = fs.fasterState("7012345605", cn).offerCount === 0;
   const open0 = fs.onOpen(c); c.db.set("auth", { number: n }); const open1 = fs.onOpen(c);
   fs.setEnabled(n, c, true); const open2 = fs.onOpen(c);
   const dev = (d) => fs.afterSignIn("7012345602", mk({ device: d }));
   const un = fs.unlockState(mk({ device: "fingerprint", unlock: "unavailable" }));
-  check("F1", "offer once per number (then Home); device picks fingerprint / Face ID / screen lock, none skips; app open: nobody → sign-in, signed in → Home, faster sign-in on → unlock",
-    first === "offer_fingerprint" && second === "home_setup-wheel" && open0 === null && open1 === "home_setup-wheel" && open2 === "unlock_fingerprint" &&
+  check("F1", `D-104: offer at each OTP sign-in until turned on, at most fasterOfferMax (${max}) times, then Home; old offered:true reads as 1; turned on once → never again; no screen lock → skipped, not counted; device picks fingerprint / Face ID / screen lock, none skips; app open: nobody → sign-in, signed in → Home, faster sign-in on → unlock`,
+    max === 3 && first === "offer_fingerprint" && second === "offer_fingerprint" && capped && legacy && onceOn && noneNotCounted && open0 === null && open1 === "home_setup-wheel" && open2 === "unlock_fingerprint" &&
     dev("face") === "offer_face-id" && dev("screen-lock") === "offer_screen-lock" && dev("none") === "home_setup-wheel" && un === "unlock_unavailable" &&
     fs.unlockState(mk({ device: "screen-lock" })) === "unlock_screen-lock" && fs.unlockState(mk({ device: "face" })) === "unlock_face",
-    JSON.stringify({ first, second, open0, open1, open2 }));
+    JSON.stringify({ max, seen, legacy, onceOn, noneNotCounted, open0, open1, open2 }));
 }
 const sNow = (p) => p.evaluate(() => window.__tm.store.get().s);
 const PROMPT = value("phonePromptDelay", "review") + 300;
@@ -438,37 +451,42 @@ async function signInFull(p, n) { await send(p, n); await verify(p, "1234"); }
   const stored = await p.evaluate(() => JSON.parse(localStorage.getItem("tm-doctor-app:review:faster:7012345610")));
   await p.goBack(); await p.waitForTimeout(300); const afterBack = await sNow(p);
   check("F3", "sign-in → OTP 1234 → offer (fingerprint, no Back) → Turn on: Turning on… with spinner, Not now off → Home; enabled remembered; phone Back stays on Home",
-    offer.s === "offer_fingerprint" && offer.title === "Skip the OTP next time" && offer.btn === "Turn on faster sign-in" && !offer.back &&
-    busy.t === "Turning on…" && busy.spin && busy.nn && home === "home_setup-wheel" && stored?.enabled === true && stored?.offered === true && afterBack === "home_setup-wheel",
+    offer.s === "offer_fingerprint" && offer.title === copy("offer.title") && offer.btn === "Turn on faster sign-in" && !offer.back &&
+    busy.t === "Turning on…" && busy.spin && busy.nn && home === "home_setup-wheel" && stored?.enabled === true && stored?.turnedOn === true && stored?.offerCount === 1 && afterBack === "home_setup-wheel",
     JSON.stringify({ offer, busy, home, stored, afterBack }));
   await p.reload(); await p.waitForTimeout(400);
   const unlock = await p.evaluate(() => ({ s: window.__tm.store.get().s, h1: document.querySelector(".unlock-screen h1")?.textContent, btn: document.getElementById("unlock-label")?.textContent }));
-  await p.click("#unlock-action"); await p.waitForTimeout(100);
+  await p.waitForTimeout(100); // D-109: prompt already opened automatically
   const ub = await p.evaluate(() => ({ t: document.getElementById("unlock-action").textContent, spin: !!document.querySelector("#unlock-action .tm-spinner") }));
   await p.waitForTimeout(PROMPT); const home2 = await sNow(p);
   check("F3b", "app restart with faster sign-in on → returning unlock \"Hello, Dr. Kunal\" (name from mock profile data) → Unlocking… → Home",
-    unlock.s === "unlock_fingerprint" && unlock.h1 === "Hello, Dr. Kunal" && unlock.btn === "Unlock with fingerprint" && ub.t === "Unlocking…" && ub.spin && home2 === "home_setup-wheel",
+    unlock.s === "unlock_fingerprint" && unlock.h1 === "Hello, Dr. Kunal" && ub.t === "Unlocking…" && ub.spin && home2 === "home_setup-wheel",
     JSON.stringify({ unlock, ub, home2 }));
   check("F3c", "chain: 0 console errors", r.errors.length === 0, r.errors.join("|"));
   await r.ctx.close();
 }
 
-{ // F4: offered once; Not now → Home; phone Back on the offer = Not now; restart → sign-in again → no offer
+{ // F4 (D-104): Not now → Home; the offer comes back at each later OTP sign-in, at most 3 times; the 4th sign-in → Home;
+  // phone Back on the offer = Not now
   const r = await open(""); const p = r.p;
-  await signInFull(p, "7012345611");
-  const shown = await sNow(p);
-  await p.click("#not-now"); await p.waitForTimeout(200); const nn = await sNow(p);
-  await p.evaluate(() => document.getElementById("rp-restart").click()); await p.waitForTimeout(300);
-  await signInFull(p, "7012345611"); const again = await sNow(p);
+  const runs = [];
+  for (let k = 0; k < 4; k++) {
+    if (k) { await p.evaluate(() => document.getElementById("rp-restart").click()); await p.waitForTimeout(300); }   // keeps what the phone remembers
+    await signInFull(p, "7012345611"); const shown = await sNow(p);
+    let after = shown; if (shown !== "home_setup-wheel") { await p.click("#not-now"); await p.waitForTimeout(200); after = await sNow(p); }
+    runs.push([shown, after]);
+  }
+  const cnt = await p.evaluate(() => JSON.parse(localStorage.getItem("tm-doctor-app:review:faster:7012345611")));
   await p.reload(); await p.waitForTimeout(400); const reopened = await sNow(p);   // signed in, faster sign-in off → Home
-  check("F4", "offer shown once: Not now → Home; signing in again (story restarted) skips the offer; reopening the app (faster sign-in off) → Home",
-    shown === "offer_fingerprint" && nn === "home_setup-wheel" && again === "home_setup-wheel" && reopened === "home_setup-wheel", JSON.stringify({ shown, nn, again, reopened }));
+  check("F4", "D-104: 1st, 2nd, 3rd OTP sign-in → offer, Not now → Home each time; 4th OTP sign-in → Home, no offer; count 3 remembered; reopening the app (faster sign-in off) → Home",
+    JSON.stringify(runs) === JSON.stringify([["offer_fingerprint", "home_setup-wheel"], ["offer_fingerprint", "home_setup-wheel"], ["offer_fingerprint", "home_setup-wheel"], ["home_setup-wheel", "home_setup-wheel"]]) &&
+    cnt?.offerCount === 3 && !cnt?.enabled && reopened === "home_setup-wheel", JSON.stringify({ runs, cnt, reopened }));
   const r2 = await open(""); const p2 = r2.p;
   await signInFull(p2, "7012345612");
   await p2.goBack(); await p2.waitForTimeout(300); const viaBack = await sNow(p2);
   const st = await p2.evaluate(() => JSON.parse(localStorage.getItem("tm-doctor-app:review:faster:7012345612")));
-  check("F4b", "phone Back on the offer = Not now (→ Home, offered, not enabled)", viaBack === "home_setup-wheel" && st.offered && !st.enabled, JSON.stringify({ viaBack, st }));
-  check("F4c", "offer once / Back: 0 console errors", r.errors.length + r2.errors.length === 0, [...r.errors, ...r2.errors].join("|"));
+  check("F4b", "phone Back on the offer = Not now (→ Home, counted once, not enabled)", viaBack === "home_setup-wheel" && st.offerCount === 1 && !st.enabled, JSON.stringify({ viaBack, st }));
+  check("F4c", "offer re-offer / Back: 0 console errors", r.errors.length + r2.errors.length === 0, [...r.errors, ...r2.errors].join("|"));
   await r.ctx.close(); await r2.ctx.close();
 }
 
@@ -504,7 +522,8 @@ async function signInFull(p, n) { await send(p, n); await verify(p, "1234"); }
 }
 
 { // F5d (D-93, revised): Turn on → phone answers unavailable → screen unchanged (hero + three points), warning notice in the bar
-  // (same slot as offline / failed), the primary reads Continue → Home, Not now hidden; not enabled; the offer is not shown again
+  // (same slot as offline / failed), the primary reads Continue → Home, Not now hidden; not enabled; counted as shown (D-104), so the
+  // next OTP sign-in offers again (2nd of 3)
   const r = await open(""); const p = r.p;
   await setStory(p, { offer: "unavailable" });
   await signInFull(p, "7012345619");
@@ -525,6 +544,7 @@ async function signInFull(p, n) { await send(p, n); await verify(p, "1234"); }
   await p.evaluate(() => document.getElementById("rp-restart").click()); await p.waitForTimeout(300);
   await setStory(p, { offer: "enabled" });
   await signInFull(p, "7012345619"); const again = await sNow(p);
+  const stAgain = await p.evaluate(() => JSON.parse(localStorage.getItem("tm-doctor-app:review:faster:7012345619")));
   await p.reload(); await p.waitForTimeout(400); const reopened = await sNow(p);
   // Continue tapped (second run, fresh number); it never re-opens the prompt
   const r2 = await open(""); const p2 = r2.p;
@@ -536,12 +556,12 @@ async function signInFull(p, n) { await send(p, n); await verify(p, "1234"); }
   // Jump to the behaviour row opens the built state
   const r3 = await open("?s=offer.unavailable"); const j = await r3.p.evaluate(() => ({ s: window.__tm.store.get().s,
     n: document.getElementById("offer-notice")?.hidden === false ? document.getElementById("offer-notice").textContent : null, btn: document.getElementById("turn-on").textContent }));
-  check("F5d", "D-93 revised: Turn on → unavailable → screen unchanged (tile + 3 points), \"Faster sign-in isn't available on this phone right now.\" (warning, alert-triangle) in the bar, primary reads Continue, Not now hidden, no top notice → Home; not enabled, offered; phone Back = Continue; the offer is not shown again; Jump offer.unavailable opens it",
+  check("F5d", "D-93 revised: Turn on → unavailable → screen unchanged (tile + 3 points), \"Faster sign-in isn't available on this phone right now.\" (warning, alert-triangle) in the bar, primary reads Continue, Not now hidden, no top notice → Home; not enabled, counted as shown (1); phone Back = Continue; next OTP sign-in → offer again (count 2, D-104); Jump offer.unavailable opens it",
     u.s === "offer_fingerprint" && u.n === "Faster sign-in isn’t available on this phone right now." && u.warn && u.icon === "alert-triangle" && u.inBar && !u.topNotice && u.hero && u.points === 3 && !u.notNow &&
-    JSON.stringify(u.btns) === JSON.stringify([["turn-on", "Continue", true]]) && viaBack === "home_setup-wheel" && st.offered && !st.enabled &&
-    again === "home_setup-wheel" && reopened === "home_setup-wheel" && cont === "home_setup-wheel" && st2.offered && !st2.enabled &&
+    JSON.stringify(u.btns) === JSON.stringify([["turn-on", "Continue", true]]) && viaBack === "home_setup-wheel" && st.offerCount === 1 && !st.enabled &&
+    again === "offer_fingerprint" && stAgain?.offerCount === 2 && reopened === "home_setup-wheel" && cont === "home_setup-wheel" && st2.offerCount === 1 && !st2.enabled &&
     j.s === "offer_unavailable" && j.n === "Faster sign-in isn’t available on this phone right now." && j.btn === "Continue",
-    JSON.stringify({ u, viaBack, st, again, reopened, cont, st2, j }));
+    JSON.stringify({ u, viaBack, st, again, stAgain, reopened, cont, st2, j }));
   check("F5e", "offer unavailable: 0 console errors", r.errors.length + r2.errors.length + r3.errors.length === 0, [...r.errors, ...r2.errors, ...r3.errors].join("|"));
   for (const x of [r, r2, r3]) await x.ctx.close();
 }
@@ -556,9 +576,9 @@ async function signInFull(p, n) { await send(p, n); await verify(p, "1234"); }
   const none = await look("none", "7012345616");
   const sl = await look("screen-lock", "7012345617");
   await sl.p.click("#turn-on"); await sl.p.waitForTimeout(PROMPT); const slHome = await sNow(sl.p);
-  await sl.p.reload(); await sl.p.waitForTimeout(400);
+  await setStory(sl.p, { unlock: "cancelled" }); await sl.p.reload(); await sl.p.waitForTimeout(PROMPT);
   const slUnlock = await sl.p.evaluate(() => ({ s: window.__tm.store.get().s, btn: document.getElementById("unlock-label").textContent, icon: document.getElementById("variant-icon").dataset.icon }));
-  await sl.p.click("#unlock-action"); await sl.p.waitForTimeout(PROMPT); const slDone = await sNow(sl.p);
+  await setStory(sl.p, { unlock: "success" }); await sl.p.click("#unlock-action"); await sl.p.waitForTimeout(PROMPT); const slDone = await sNow(sl.p);
   check("F6", "device: Face ID wording; no screen lock → offer skipped (Home); screen lock only → offer \"Use your screen lock instead of an OTP.\" → Turn on → restart → \"Unlock with screen lock\" → Home",
     face.v.s === "offer_face-id" && face.v.sub === "Use Face ID instead of waiting for an OTP." && face.v.trust === "Your Face ID stays on your phone" && none.v.s === "home_setup-wheel" &&
     sl.v.s === "offer_screen-lock" && sl.v.sub === "Use your screen lock instead of an OTP." && sl.v.icon === "lock" && slHome === "home_setup-wheel" &&
@@ -573,7 +593,7 @@ async function signInFull(p, n) { await send(p, n); await verify(p, "1234"); }
   // no screen lock any more → unavailable. The review story (the simulated phone) survives reopening the app.
   const r = await open(""); const p = r.p;
   await signInFull(p, "7012345618"); await p.click("#turn-on"); await p.waitForTimeout(PROMPT);
-  await setStory(p, { device: "screen-lock" }); await p.reload(); await p.waitForTimeout(400);
+  await setStory(p, { device: "screen-lock", unlock: "cancelled" }); await p.reload(); await p.waitForTimeout(PROMPT);
   const sl = await p.evaluate(() => ({ s: window.__tm.store.get().s, panel: document.getElementById("rp-device").value }));
   await setStory(p, { device: "none" }); await p.reload(); await p.waitForTimeout(400);
   const none = await sNow(p);
@@ -582,21 +602,23 @@ async function signInFull(p, n) { await send(p, n); await verify(p, "1234"); }
   await r.ctx.close();
 }
 
-{ // F7f (codex session 5, 2nd run): Use OTP instead on unlock sends a code; when that is the window's last code, OTP opens with
-  // codes used up (Resend hidden, too-many-codes notice), as from sign-in
+{ // F7f (codex session 5, 2nd run; D-105): codes sent from sign-in reached through unlock → Use OTP instead keep the window's limits;
+  // when that is the window's last code, OTP opens with codes used up (Resend hidden, too-many-codes notice), as from sign-in
   const r = await open("", { w: 1280, h: 800 }); const p = r.p; const n = "7012345621";   // desktop review: every panel row
   await signInFull(p, n); await p.click("#turn-on"); await p.waitForTimeout(PROMPT);   // code 1, faster sign-in on
-  await choose(p, "start", "unlock");   // Restart then opens the returning unlock for the remembered doctor
+  await choose(p, "unlock", "cancelled"); await choose(p, "start", "unlock");   // Restart then opens the returning unlock for the remembered doctor
   const seen = [];
   for (const w of [30, 60, 120]) {
-    await ff(p, w * 1000); await p.evaluate(() => document.getElementById("rp-restart").click()); await p.waitForTimeout(400);   // restart keeps the app clock
+    await ff(p, w * 1000); await p.evaluate(() => document.getElementById("rp-restart").click()); await p.waitForTimeout(PROMPT);   // cancel the automatic prompt; restart keeps the app clock
     const at = await sNow(p);
-    await p.click("#fallback"); await p.waitForTimeout(ANSWER);
-    seen.push([at, await p.evaluate(() => ({ s: window.__tm.store.get().s, rsHidden: document.getElementById("rs")?.hidden, note: document.getElementById("nt")?.textContent.replace(/\u00a0/g, " ") }))]);
+    await p.click("#fallback"); await p.waitForTimeout(300);   // D-105: sign-in, number filled in, nothing sent yet
+    const pre = await p.evaluate(() => ({ s: window.__tm.store.get().s, n: document.getElementById("tm-login-mobile")?.value }));
+    await p.click(".login-submit"); await p.waitForTimeout(ANSWER);
+    seen.push([at, pre, await p.evaluate(() => ({ s: window.__tm.store.get().s, rsHidden: document.getElementById("rs")?.hidden, note: document.getElementById("nt")?.textContent.replace(/ /g, " ") }))]);
   }
-  const [, last] = seen[2];
-  check("F7f", "unlock → Use OTP instead (codes 2–4): the 4th code (window's last) opens OTP with Resend hidden and the too-many-codes notice; earlier ones show Resend",
-    seen.every(([at]) => at === "unlock_fingerprint") && !seen[0][1].rsHidden && !seen[1][1].rsHidden && last.s === "otp_default" && last.rsHidden && /call Doctor Ops/.test(last.note) && r.errors.length === 0,
+  const [, , last] = seen[2];
+  check("F7f", "unlock → Use OTP instead → sign-in (number filled in) → Send OTP (codes 2–4): the 4th code (window's last) opens OTP with Resend hidden and the too-many-codes notice; earlier ones show Resend",
+    seen.every(([at, pre]) => at === "unlock_fingerprint" && pre.s === "sign-in_default" && pre.n === n) && !seen[0][2].rsHidden && !seen[1][2].rsHidden && last.s === "otp_default" && last.rsHidden && /call Doctor Ops/.test(last.note) && r.errors.length === 0,
     JSON.stringify({ seen, e: r.errors }));
   await r.ctx.close();
 }
@@ -605,25 +627,37 @@ async function signInFull(p, n) { await send(p, n); await verify(p, "1234"); }
 async function returning(story = {}, n = "7012345620") {
   const r = await open(""); const p = r.p;
   await signInFull(p, n); await p.click("#turn-on"); await p.waitForTimeout(PROMPT);
-  await p.reload(); await p.waitForTimeout(400);
+  await setStory(p, { unlock: "cancelled" });
+  await p.reload(); await p.waitForTimeout(PROMPT); // D-109: settle automatic cancellation before retry tests
   if (Object.keys(story).length) await setStory(p, story);
   return r;
 }
-{ // F7: returning unlock — cancelled unchanged; 3 failed tries → OTP; unavailable; Use OTP instead; Switch account; phone Back stays
-  const r = await returning({ unlock: "cancelled" }); const p = r.p;
+// Codes sent to a number so far in this window (the mock server's record), to prove "no SMS until Send OTP" (D-105).
+const codesSent = (p, n) => p.evaluate((num) => { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i);
+  if (k.endsWith(":otp:" + num)) return (JSON.parse(localStorage.getItem(k)).sent || []).length; } return 0; }, n);
+const signInView = (p) => p.evaluate(() => ({ s: window.__tm.store.get().s, n: document.getElementById("tm-login-mobile")?.value ?? null,
+  send: !document.querySelector(".login-submit")?.disabled, back: !!document.querySelector(".signin-screen .tm-back, .signin-screen [data-back]") }));
+{ // F7: returning unlock (D-105) — cancelled unchanged; 3 failed tries → sign-in with the number filled in, no SMS; Send OTP → OTP
+  const r = await returning({ unlock: "cancelled" }); const p = r.p; const n = "7012345620";
   const before = await p.evaluate(() => document.querySelector(".unlock-screen").innerHTML);
+  const buttons = await p.evaluate(() => [...document.querySelectorAll(".unlock-screen .tm-actionbar button")].filter((b) => !b.hidden).map((b) => b.textContent.trim()));
   await p.click("#unlock-action"); await p.waitForTimeout(PROMPT);
   const after = await p.evaluate(() => document.querySelector(".unlock-screen").innerHTML);
   await p.goBack(); await p.waitForTimeout(300); const backStays = await sNow(p);
   await setStory(p, { unlock: "failed" });
+  const codes0 = await codesSent(p, n);
   const tries = [];
   for (let i = 0; i < 3; i++) { await p.click("#unlock-action"); await p.waitForTimeout(PROMPT); tries.push(await sNow(p)); }
-  const otp = await p.evaluate(() => ({ num: document.querySelector(".otp-screen .head b")?.textContent, focused: document.activeElement?.id }));
-  check("F7", "unlock: cancelled → unchanged, no message; phone Back stays on unlock; failed tries 1–2 stay (phone owns retry), the 3rd → OTP for the remembered number",
-    before === after && backStays === "unlock_fingerprint" && tries[0] === "unlock_fingerprint" && tries[1] === "unlock_fingerprint" && tries[2] === "otp_default" && otp.num === "+91 70123 45620" && otp.focused === "c",
-    JSON.stringify({ same: before === after, backStays, tries, otp }));
+  const si = await signInView(p); const codes1 = await codesSent(p, n);
+  check("F7", "unlock: two buttons (Unlock · Use OTP instead, no Switch account); cancelled → unchanged; phone Back stays on unlock; failed tries 1–2 stay, the 3rd → sign-in with the remembered number, Send OTP ready, no SMS sent",
+    before === after && JSON.stringify(buttons) === JSON.stringify(["Unlock with fingerprint", "Use OTP instead"]) && backStays === "unlock_fingerprint" &&
+    tries[0] === "unlock_fingerprint" && tries[1] === "unlock_fingerprint" && tries[2] === "sign-in_default" && si.n === n && si.send && !si.back && codes1 === codes0,
+    JSON.stringify({ same: before === after, buttons, backStays, tries, si, codes0, codes1 }));
+  await p.click(".login-submit"); await p.waitForTimeout(ANSWER);
+  const otp = await p.evaluate(() => ({ s: window.__tm.store.get().s, num: document.querySelector(".otp-screen .entry-band__sub b")?.textContent }));
   await verify(p, "1234"); const signed = await sNow(p);
-  check("F7b", "OTP after unlock fallback: 1234 → Home (faster sign-in already on, no offer)", signed === "home_setup-wheel", signed);
+  check("F7b", "from that sign-in: Send OTP → OTP for the remembered number; 1234 → Home (faster sign-in already on, no offer)",
+    otp.s === "otp_default" && otp.num === "+91 70123 45620" && signed === "home_setup-wheel", JSON.stringify({ otp, signed }));
   await r.ctx.close();
 
   const u = await returning({ unlock: "unavailable" }, "7012345621"); const q = u.p;
@@ -631,20 +665,27 @@ async function returning(story = {}, n = "7012345620") {
   await q.waitForTimeout(PROMPT);
   const un = await q.evaluate(() => ({ n: document.querySelector("#unlock-notice:not([hidden])")?.textContent, neutral: document.getElementById("unlock-notice").classList.contains("tm-notice--neutral"),
     act: document.getElementById("unlock-action").hidden, prompt: document.querySelector(".prompt").hidden, primary: document.getElementById("fallback").classList.contains("tm-btn--primary") }));
-  await q.reload(); await q.waitForTimeout(400);
-  const opened = await q.evaluate(() => ({ s: window.__tm.store.get().s }));
-  await q.click("#fallback"); await q.waitForTimeout(300); const useOtp = await sNow(q);
-  await q.goBack(); await q.waitForTimeout(300); const otpBack = await sNow(q);   // OTP Back = Change → sign-in
-  check("F7c", "unavailable: neutral notice at the top of the panel, prompt and Unlock hidden, Use OTP instead primary; Use OTP instead → OTP (Back = Change → sign-in)",
-    un.n === "Faster sign-in isn’t available on this phone right now." && un.neutral && un.act && un.prompt && un.primary && useOtp === "otp_default" && otpBack === "sign-in_default",
-    JSON.stringify({ un, opened, useOtp, otpBack }));
+  const qc0 = await codesSent(q, "7012345621");
+  await q.click("#fallback"); await q.waitForTimeout(300); const useOtp = await signInView(q); const qc1 = await codesSent(q, "7012345621");
+  await q.goBack(); await q.waitForTimeout(300); const siBack = await sNow(q);   // normal Sign-in rule: root, no return to unlock (D-105)
+  await q.reload(); await q.waitForTimeout(400); const reopened = await sNow(q);
+  check("F7c", "unavailable: neutral notice, prompt and Unlock hidden, Use OTP instead primary → sign-in with the number filled in, no SMS; phone Back does not return to unlock; reopening the app shows unlock",
+    un.n === "Faster sign-in isn’t available on this phone right now." && un.neutral && un.act && un.prompt && un.primary &&
+    useOtp.s === "sign-in_default" && useOtp.n === "7012345621" && qc1 === qc0 && siBack === "sign-in_default" && /^unlock_/.test(reopened),
+    JSON.stringify({ un, useOtp, qc0, qc1, siBack, reopened }));
   await u.ctx.close();
 
   const w = await returning({}, "7012345622"); const s = w.p;
-  await s.click("#switch-account"); await s.waitForTimeout(300);
-  const sw = await s.evaluate(() => ({ s: window.__tm.store.get().s, n: document.getElementById("tm-login-mobile")?.value }));
-  await s.goBack(); await s.waitForTimeout(300); const swBack = await sNow(s);
-  check("F7d", "Not you? Switch account → sign-in with an empty number; phone Back returns to unlock", sw.s === "sign-in_default" && sw.n === "" && swBack === "unlock_fingerprint", JSON.stringify({ sw, swBack }));
+  const noSwitch = await s.evaluate(() => !document.getElementById("switch-account") && !/Switch account|Not you/.test(document.querySelector(".unlock-screen").textContent));
+  await s.click("#fallback"); await s.waitForTimeout(300);
+  await s.focus("#tm-login-mobile"); await s.waitForTimeout(100);
+  const caret = await s.evaluate(() => { const i = document.getElementById("tm-login-mobile"); return [i.selectionStart, i.selectionEnd, i.value.length]; });
+  await typeNumber(s, "7012345699"); await s.click(".login-submit"); await s.waitForTimeout(ANSWER);
+  const other = await s.evaluate(() => ({ s: window.__tm.store.get().s, num: document.querySelector(".otp-screen .entry-band__sub b")?.textContent }));
+  const oldCodes = await codesSent(s, "7012345622"), newCodes = await codesSent(s, "7012345699");
+  check("F7d", "no Switch account / Not you on unlock; Use OTP instead → sign-in, cursor at the end of the filled-in number; edit the number → Send OTP → OTP for the new number (the old number sent nothing new)",
+    noSwitch && caret[0] === 10 && caret[1] === 10 && caret[2] === 10 && other.s === "otp_default" && other.num === "+91 70123 45699" && oldCodes === 1 && newCodes === 1,
+    JSON.stringify({ noSwitch, caret, other, oldCodes, newCodes }));
   const errs = [...r.errors, ...u.errors, ...w.errors];
   check("F7e", "unlock journeys: 0 console errors", errs.length === 0, errs.join("|"));
   await w.ctx.close();
@@ -652,8 +693,8 @@ async function returning(story = {}, n = "7012345620") {
 
 { // F8: story start "unlock" and the panel applies to the running unlock (next prompt answer) — review mode
   const r = await open("", { w: 1280, h: 800 }); const p = r.p;   // desktop review: every panel row is there
-  await choose(p, "start", "unlock"); await choose(p, "device", "face");
-  await p.evaluate(() => document.getElementById("rp-restart").click()); await p.waitForTimeout(300);
+  await choose(p, "unlock", "cancelled"); await choose(p, "start", "unlock"); await choose(p, "device", "face");
+  await p.evaluate(() => document.getElementById("rp-restart").click()); await p.waitForTimeout(PROMPT);
   const st = await p.evaluate(() => ({ s: window.__tm.store.get().s, btn: document.getElementById("unlock-label").textContent }));
   await choose(p, "unlock", "unavailable");
   await p.click("#unlock-action"); await p.waitForTimeout(PROMPT);

@@ -11,19 +11,19 @@ import vm from "node:vm";
 // Journeys: states come from the app's state map (one per approved picture), grouped by picture folder
 // ---------------------------------------------------------------------------------------------------------------------
 export const JOURNEYS = [
-  { key: "otp", name: "OTP", folder: "otp", fmap: "## OTP", appLogic: [["## 2. Sign-in", /^\*\*OTP\*\*$/, /^\*\*Faster sign-in\*\*/]], code: ["app/screens/otp.js", "app/screens/otp.css", "app/core/auth.js"],
+  { key: "otp", name: "OTP", folder: "otp", fmap: "## OTP", appLogic: [["## 2. Sign-in", /^\*\*OTP\*\*$/, /^\*\*Faster sign-in\*\*/]], code: ["app/screens/otp.js", "app/screens/otp.css", "app/screens/band.js", "app/screens/band.css", "app/core/auth.js"],
     settings: ["otpWindow", "otpLock", "resendWaits", "otpWrongLimit", "otpCodesPerWindow", "otpTriesLeftFrom"], rules: [["## 13.", /^\*\*OTP \(item 4/]] },
   { key: "faster-signin-offer", name: "Faster sign-in offer", folder: "faster-signin-offer", fmap: "## Faster sign-in offer", appLogic: [["## 2. Sign-in", /^\*\*Faster sign-in\*\*/, /^- Returning unlock:/]],
-    code: ["app/screens/faster-signin-offer.js", "app/screens/faster-signin-offer.css"], settings: [], rules: [["## 13.", /^\*\*Pinned action bar \(item 1\)/]] },
+    code: ["app/screens/faster-signin-offer.js", "app/screens/faster-signin-offer.css", "app/screens/band.js", "app/screens/band.css"], settings: ["fasterOfferMax"], rules: [["## 13.", /^\*\*Pinned action bar \(item 1\)/]] },
   { key: "returning-unlock", name: "Returning unlock", folder: "returning-unlock", fmap: "## Returning unlock", appLogic: [["## 2. Sign-in", /^- Returning unlock:/, null], ["## 2. Sign-in", /^- Wording follows the phone/, null]],
-    code: ["app/screens/returning-unlock.js", "app/screens/returning-unlock.css"], settings: ["returningUnlockFallbackAfter"], rules: [] },
+    code: ["app/screens/returning-unlock.js", "app/screens/returning-unlock.css", "app/screens/band.js", "app/screens/band.css"], settings: ["returningUnlockFallbackAfter"], rules: [] },
   { key: "home", name: "Home", folder: "home", fmap: "## Availability and Home", appLogic: [["## 3. Home", null, null]],
-    code: ["app/screens/home.js", "app/screens/home.css"], settings: ["nearExpiryWarning", "availabilityMinimum", "availabilityStep", "earningsPerConfirmedRx"], rules: [] },
+    code: ["app/screens/home.js", "app/screens/home.css", "app/screens/task-gaps.css", "app/screens/band.js", "app/screens/band.css"], settings: ["nearExpiryWarning", "availabilityMinimum", "availabilityStep", "availabilityMaximum", "earningsPerConfirmedRx"], rules: [] },
   { key: "case", name: "Case page", folder: "case", fmap: ["## Case page exits", "## Case page — states"], appLogic: [["## 4. The case journey", null, null], ["## 5. Calls", null, null], ["## 6. Final buttons", null, null], ["## 7. Callback", null, null], ["## 9. Order details", null, null], ["## 10. Errors", null, null]],
-    code: ["app/screens/case.js", "app/screens/case.css", "app/screens/callback-sheet.js", "app/screens/skip-ha-sheet.js", "app/screens/unavailable-sheet.js", "app/screens/rx-viewer.js", "app/screens/rx-paper.css", "app/screens/parts.js", "app/core/call-engine.js", "app/data/cases.js", "app/data/callback-slots.js"],
+    code: ["app/screens/case.js", "app/screens/case.css", "app/screens/task-gaps.css", "app/screens/callback-sheet.js", "app/screens/skip-ha-sheet.js", "app/screens/unavailable-sheet.js", "app/screens/rx-viewer.js", "app/screens/rx-paper.css", "app/screens/parts.js", "app/core/call-engine.js", "app/data/cases.js", "app/data/callback-slots.js"],
     settings: ["gate", "minCountedCall", "talkWindow", "noResultTimeout", "stillOnCallRepeat", "callRecordWait", "holdRetryGap", "holdRetryAttempts", "pollingInterval", "attemptGap"], rules: [["## 13.", /^\*\*Sheets over the bar/], ["## 13.", /^\*\*Busy states/], ["## 13.", /^\*\*Header edge/]] },
   { key: "prescribe", name: "Prescribe", folder: "prescribe", fmap: "## Prescribe", appLogic: [["## 8. Medicines", null, null], ["## 9. Order details", /^- \*\*Keyboard rule/, /^- \*\*Order details/]],
-    code: ["app/screens/prescribe.js", "app/screens/prescribe.css"], settings: [], rules: [] },
+    code: ["app/screens/prescribe.js", "app/screens/prescribe.css", "app/screens/task-gaps.css"], settings: [], rules: [] },
 ];
 // D-87: launch is Fallback B; version-A-only screens come later. The build draws a placeholder for them.
 export const LATER = { note: "Version A only (Pilot route known at call start). Not in the launch build: launch is Fallback B (D-87). Picture kept for reference; not inspectable." };
@@ -414,10 +414,17 @@ export function journeyDocs({ ROOT, read, doc, section, quote, cleanSafe, die })
   const rxJ = JOURNEYS.find((j) => j.key === "prescribe");
   add(rxJ, { topic: "Prototype stand-ins", q: "Does Prescribe or Disable save to the server, and what shows if that save fails?",
     a: [{ src: "Prototype [MOCK]", text: "[MOCK] No server call: the prototype keeps each Prescribe and Disable on the phone with the case, and everything is sent once, with the case's confirm button (Confirming…; an unclear result is checked, never sent twice, D-69). So Prescribe has no save-failure state. Keep it that way; if the backend later saves each medicine on its own, a save-failure state needs design first." }], refs: ["D-69"], mock: true });
+  // Phone feedback before the final deploy (F-04 wheel, F-05 keyboard; wheel-keyboard run): plain-words rules for the native app
+  const homeJ = JOURNEYS.find((j) => j.key === "home");
+  add(homeJ, { topic: "Availability wheel", q: "How does the availability wheel behave on the phone?",
+    a: [{ src: "Agreed fix (phone feedback, D-40)", text: "A native-feel wheel. The doctor swipes each column (hours, minutes); it moves with momentum and snaps to one row, and the row in the centre band is the value. Three rows are visible. Minutes go in 15-minute steps and the minimum is 15 minutes. Tapping the row above or below moves one step. While Setting… or Adding… the wheel is locked. iOS has a native wheel picker; Android's picker is a dropdown, so use a wheel component there (the app team's choice of library)." }], refs: ["D-40"] });
+  const KEYBOARD = { topic: "Keyboard", q: "Where are the focused field and the main button when the phone's keyboard is open?",
+    a: [{ src: "Agreed fix (phone feedback, D-44, D-81)", text: "Always above the keyboard: use a keyboard-avoiding layout on every screen with a text field. When a field gets focus, scroll so the field (with its label and helper) and the screen's main button sit above the keyboard, the button at least 16 px clear of it. On the case page and Prescribe the pinned action bar hides while the keyboard is open and comes back when it closes (D-81), so there the field alone is kept in view." }], refs: ["D-44", "D-81"] };
+  for (const key of ["otp", "case", "prescribe"]) add(JOURNEYS.find((j) => j.key === key), { ...KEYBOARD });
   // Genuinely undecided Product questions stay OPEN (D-101 amended)
   const OQ = (q, re) => { const t = cleanSafe(section("oqs", `### ${q}`).split("\n").find((l) => re.test(l)) || ""); if (!t) die(`open_questions ${q}: no ${re}`); quote("oqs", t); return t; };
   open.push({ id: "o27", journey: "Home", topic: "No cases", q: "After \"No cases right now\", does the app check again by itself, and how often?", now: { src: "OQ-019", text: OQ("OQ-019", /^\*\*Safe placeholder:\*\*/) }, who: "Product", refs: ["OQ-019"], noteNow: "Prototype: no automatic re-check; the doctor taps Request a case again." });
-  open.push({ id: "o28", journey: "Faster sign-in offer", topic: "Re-offer", q: "After Not now, when is faster sign-in offered again?", now: { src: "OQ-023", text: OQ("OQ-023", /^\*\*Safe placeholder:\*\*/) }, who: "Product", refs: ["OQ-023"], noteNow: "Prototype: offered once; it can be turned on in Profile (D-69)." });
+  // o28 (re-offer after Not now, OQ-023) answered by D-104: now an app-logic rule and the fasterOfferMax setting (DECIDED)
   return { items, open, ruleIndex };
 }
 const ID = { otp: "otp-", "faster-signin-offer": "offer-", "returning-unlock": "unlock-", home: "home-", case: "case-", prescribe: "rx-" };

@@ -1,6 +1,6 @@
 # Truemeds doctor app — React Native hand-off kit
 
-This folder is everything the app team needs to build the doctor app's screens in React Native from the same design tokens, copy and product rules as the approved design: Sign-in, OTP, Faster sign-in offer, Returning unlock, Home (with Profile), the Case page, Prescribe and calling — 149 approved states.
+This folder is everything the app team needs to build the doctor app's screens in React Native from the same design tokens, copy and product rules as the approved design: Sign-in, OTP, Faster sign-in offer, Returning unlock, Home (with Profile), the Case page, Prescribe and calling — 153 approved states.
 
 ## Start here
 
@@ -21,7 +21,7 @@ This folder is everything the app team needs to build the doctor app's screens i
 | `components/` | One spec per building block (`*.json`) and cropped pictures |
 | `screens/` | One file per screen (every element of every state) and the approved pictures |
 | `DECIDED.md`, `OPEN.md` | Product answers, and what is still open |
-| `CHANGES.md` | What changed since the last version |
+| `CHANGES.md`, `changes/` | What changed since the 10 November kit (v1): what to build, exact wording, before / after pictures |
 | `viewer/` | The browser viewer and the downloads |
 | `AGENTS.md`, `CLAUDE.md`, `.claude/` | Instructions for AI tools |
 

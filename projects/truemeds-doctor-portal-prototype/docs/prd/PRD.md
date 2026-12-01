@@ -2,12 +2,13 @@
 
 | | |
 |---|---|
-| Status | Draft for review · v0.5 · 9 Nov 2026 |
+| Status | Draft for review · v0.7 · 25 Nov 2026 |
 | Owner | Apurva Shetty (Product) |
 | Release | Launch release (first version of the doctor app) |
 | Calling flow, every state | [Calling-flow page](https://doctor-portal-prototype.netlify.app/calling-flow/) |
 | Approved screens | [`ui-screens/`](../../ui-screens/README.md): every screen state, 390 and 360 wide |
-| Prototype | `[NEED: preview link once the rebuilt prototype is published (Apurva)]` |
+| Prototype | [Phone demo](https://truemeds-doctor-app-preview.netlify.app/?demo=1) (app only, plays from sign-in) · [With the review panel](https://truemeds-doctor-app-preview.netlify.app/) (jump to any state, run call scenarios) |
+| Hand-off kit | [Every screen and state](https://truemeds-doctor-app-preview.netlify.app/kit) — tap any part to see how it's built; downloads for the app team |
 
 ## 1. Executive summary
 
@@ -63,12 +64,15 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 - The mobile number is how Truemeds already knows each doctor, so it's the only field.
 - Input that can still become right shows no error while typing; input that can never be right (a first digit that no Indian mobile number has) is flagged at once. The doctor isn't told off for typing.
 - Send OTP sits right under the field, so the field and its action stay together above the keyboard.
+- Sign-in, OTP, the offer, unlock and Home share one header band and one spacing standard (gaps measured on what the eye sees), so sibling screens look the same.
 
 ![Sign-in](../../ui-screens/sign-in/sign-in_default_w390.png)
 
 *Sign-in (`sign-in_default`)*
 
-**What the doctor can do:** enter a mobile number and tap Send OTP; tap Sign up (opens Truemeds' existing doctor sign-up form).
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/sign-in/sign-in_default) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=sign-in_default)
+
+**What the doctor can do:** enter a mobile number (helper: "We’ll send you an OTP by SMS.") and tap Send OTP; tap Sign up (opens Truemeds' existing doctor sign-up form).
 
 **Rules:**
 - Typed or pasted numbers are cleaned: spaces, dashes, a leading 0 and a leading 91 are dropped.
@@ -79,11 +83,12 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 **Other states:**
 - Empty on Send OTP → "Enter your mobile number."
 - Fewer than 10 digits on Send OTP → "Enter all 10 digits."
+- More than 10 digits → "That’s more than 10 digits. Check the number."
 - First digit not 6–9, as soon as typed → "Mobile numbers start with 6, 7, 8 or 9."
 - Sending → button reads "Sending OTP…".
 - Not registered → "Number not registered with Truemeds. Already applied? We’ll contact you after approval."
 - Offline → "You’re offline. Check your connection."
-- Code couldn't be sent → "Couldn’t send the code."
+- OTP couldn't be sent → "Couldn’t send the OTP."
 - Too many attempts → "Too many attempts on this number." and the button counts down "Try again in {time}".
 - Account inactive → "This account is inactive." and the button becomes Call Doctor Ops.
 - Number locked after wrong codes → goes straight to OTP in its locked state (§5.2).
@@ -95,11 +100,13 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 **Built this way because:**
 - The doctor taps Verify & sign in; the code doesn't submit itself on the last digit, so a doctor can check what they typed.
 - After a wrong code the digits stay visible, so the doctor can spot a typo or an old SMS; the first new keystroke replaces the whole code, so retyping is instant.
-- Verify & sign in never moves for one-line messages, so the doctor's thumb finds it in the same place every time.
+- No reserved empty space: a one-line message under the code (wrong code, new code sent) moves the lines below it down by one line, so the screen never shows a gap that looks like a missing message.
 
 ![OTP](../../ui-screens/otp/otp_default_w390.png)
 
 *OTP (`otp_default`)*
+
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/otp/otp_default) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=otp_default)
 
 **What the doctor can do:** type the 4-digit code; tap Verify & sign in; tap Change to fix the number; tap Resend code once the wait is over.
 
@@ -114,7 +121,7 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 - Empty or too short on Verify → "Enter the 4-digit code." / "Enter all 4 digits."
 - Verifying → "Verifying…".
 - Wrong code → "Wrong code."; with tries counting down → "Wrong code. {count} tries left." and "Wrong code. 1 try left."
-- New code sent → "New code sent".
+- New code sent → "New code sent."
 - Code expired → "This code has expired."
 - Couldn't verify → "Couldn’t check the code."
 - Resend failed → "Couldn’t send a new code."
@@ -126,7 +133,7 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 
 ### 5.3 Faster sign-in offer
 
-**Job to be done:** skip the OTP next time.
+**Job to be done:** skip OTPs next time.
 
 **Built this way because:**
 - The offer has its own screen right after the first sign-in, so it can't be missed and drives adoption; the point is to cut SMS cost. A pre-ticked box on the OTP screen would be a sneaky opt-in.
@@ -136,13 +143,16 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 
 *Faster sign-in offer, fingerprint (`offer_fingerprint`)*
 
-**What the doctor can do:** Turn on faster sign-in (opens the phone's prompt, then Home); Not now (goes to Home).
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/offer/offer_fingerprint) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=offer_fingerprint)
+
+**What the doctor can do:** Turn on faster sign-in (opens the phone's prompt, then Home); Not now (goes to Home; asked again at the next OTP sign-in).
 
 **Rules:**
-- Shown once, after the first successful OTP sign-in, on a phone that supports it and has it off.
+- Shown after an OTP sign-in, on a phone that supports it, while faster sign-in is off: first after the first sign-in, then again at each later OTP sign-in until the doctor turns it on, **at most 3 times** (a setting). After that it isn't shown again; Profile still turns it on.
 - The unlock follows the phone: fingerprint or Face ID if set up, otherwise the phone's screen lock (PIN, pattern or password). A phone with no screen lock at all skips this screen.
 - The wording names what the phone has (Face ID, fingerprint, screen lock) and says Truemeds never sees or stores it.
 - It can be turned on or off any time in Profile. The phone's back gesture means Not now.
+- The screen is titled "Skip OTPs next time"; its first point reads "Sign in with one touch" (Face ID "with a glance", screen lock "with your PIN or pattern") / "No SMS to wait for."
 
 **Other states:**
 - Face ID / screen lock versions → same screen, wording for that unlock.
@@ -158,23 +168,29 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 
 **Built this way because:**
 - It's the first screen when the app opens for a doctor with faster sign-in on, so it greets them by name and has one main action.
+- The phone's fingerprint / Face ID / screen-lock prompt opens by itself when the app opens, as banking and payment apps do, which saves a tap every time.
 - When the phone's unlock isn't available, the main button changes to the way that still works, so the doctor never hits a dead end.
 
 ![Returning unlock](../../ui-screens/returning-unlock/unlock_fingerprint_w390.png)
 
 *Returning unlock, fingerprint (`unlock_fingerprint`)*
 
-**What the doctor can do:** unlock with fingerprint, Face ID or screen lock; Use OTP instead; Switch account (goes to sign-in).
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/unlock/unlock_fingerprint) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=unlock_fingerprint)
+
+**What the doctor can do:** unlock with fingerprint, Face ID or screen lock; Use OTP instead (opens sign-in with their number filled in; to change account, they edit the number there).
 
 **Rules:**
-- Repeated failed unlocks fall back to OTP (number of tries in §7).
+- The phone's prompt opens by itself once when the app opens here. Cancelling it leaves the screen as it is, with no new prompt; Unlock stays for a retry. The automatic prompt counts as a try.
+- Two buttons only: Unlock (main) and Use OTP instead. There is no separate Switch account.
+- Use OTP instead, and repeated failed unlocks (number of tries in §7), open sign-in with the remembered number filled in. No SMS is sent until the doctor taps Send OTP.
+- That sign-in follows the normal sign-in rules: no Back, and the phone's back gesture leaves the app. Reopening the app shows the unlock screen again.
 - No Back; this is the first screen.
 
 **Other states:**
 - Unlocking → "Unlocking…".
-- Prompt cancelled → back on the screen, no message.
+- Prompt cancelled (on arrival or after Unlock) → back on the screen, no message, no new prompt.
 - Phone asks to retry → the phone's own retry prompt.
-- Not available → "Faster sign-in isn’t available on this phone right now." at the top; Use OTP instead becomes the main button.
+- Not available → "Faster sign-in isn’t available on this phone right now." at the top; Use OTP instead becomes the main button and opens the same filled-in sign-in.
 
 ### 5.5 Home: availability, add time, end, Profile
 
@@ -189,16 +205,21 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 
 *Home while available (`home_active`)*
 
-**What the doctor can do:** set how long they're available (quick picks 15, 30 and 45 minutes, 1, 2 and 3 hours, or a wheel in 15-minute steps); Request a case; Add time when time is running low; End availability; open Profile, Help and notifications.
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/home/home_active) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=home_active)
+
+**What the doctor can do:** set how long they're available ("Start taking cases": Quick picks 15, 30 and 45 minutes, 1, 2 and 3 hours, or Custom, a wheel in 15-minute steps, with "Available until {time}" above Set availability); Request a case ("You can take cases"); Add time at any point while available; tap Prescriptions written today to open Profile; End availability; open Profile, Help and notifications.
 
 **Rules:**
-- Availability has a minimum length (§7), any start time, no maximum.
-- Home shows time remaining and prescriptions confirmed today (a count only, no earnings). A case counts once its prescription is confirmed.
+- Availability has a minimum and a **maximum in total**, set plus added time (§7), any start time. Add time tops out at what is left of the maximum, and the sheet says so; the button names the time it adds in hours and minutes.
+- Home shows one card: time remaining, with Add time always on its line and always tappable (greyed only offline; if nothing more fits, the tap says why — D-115), and prescriptions written today (a count only, no earnings), which opens Profile. A case counts once its prescription is confirmed. After availability ends, the count shows as one row above the picker when it is above 0.
 - A request made before availability ends is honoured even if the case arrives after.
 - Ending availability with a request pending stops new requests; the pending one is honoured and any case it brings is finished first.
-- Availability that ends during a case never interrupts it; the case's ending offers only Back to Home.
+- A Super Doctor can unassign a doctor's case only before Call patient, or while the call is stuck ("Still on the call?", or the result never arrived); at any other stage the request is refused. The case goes back to the pool for another doctor. The doctor goes back to Home, availability still running, with the notice "You’ve been unassigned from your last case." until they tap Request a case or End availability (Set availability, if it ended meanwhile).
+- A case left without activity for 10 minutes on the doctor's turn, before Confirm, is released to the pool for another doctor, also after a valid call: only the doctor who confirms can issue the prescription. Any touch in the case counts; the clock is held while a call is live or the app waits for the system. The doctor goes back to Home, availability still running, with the notice "Your last case was released because there was no activity." The rule runs on the server, so a closed app or a dead phone is covered.
+- Availability that ends during a case never interrupts it; the case's ending says "Your availability has ended." and offers only Back to Home.
 - Help and the bell are on Home; the bell is never inside a case. In this release both open a blank placeholder (§9).
-- Profile is a page: name and role, today's earnings, User manual, Faster sign-in on/off, Log out. Log out asks first, and isn't available while a case is open.
+- Profile is a page: name and role, prescriptions written today, today's earnings, User manual, Faster sign-in on/off, Log out. Log out asks first, and isn't available while a case is open.
+- A new OTP sign-in opens a fresh Home ("Start taking cases"): availability and any notice or request left from an earlier session that was never logged out are cleared, and the backend ends that availability. Prescriptions written today stays; an open case still reopens first (D-112).
 - One phone signed in at a time. The session stays valid through an open case; the doctor is never asked for an OTP over a live case.
 
 **Other states:**
@@ -209,11 +230,12 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 - Request failed → "Couldn’t request a case."
 - Request result unknown → "Checking whether your case request went through…"
 - Offline → "You’re offline. Reconnect to request a case." End availability is greyed out.
-- Ending soon → "Availability ends soon. You can still request a case." with + Add time.
+- Ending soon → "Availability ends soon. You can still request a case." (Add time is always there).
 - Adding time → "Adding…"; done → "Time added"; failed → "Couldn’t add time."
-- End availability → confirmation sheet; with a request pending → "Finishing your last request. Availability ends after that."
-- Ended with a request still out → "Your last request is still active."
-- Ended while idle → "Your availability ended. You won’t get new cases."; ended by the doctor → "You ended your availability. You won’t get new cases."
+- End availability → confirmation sheet ("You won’t get new cases after this…"); with a request pending → "Finishing your last request. Availability ends after that."
+- Limits (D-115): the doctor can pick at most the smaller of 10 hours in total and, only when the backend sends shift hours, what is left of the shift. No shift hours sent → no shift limit (24×7). Nothing more fits → Add time says "You can be available for up to 10 hours at a time." or "Cases are assigned until {time}."; outside the shift, Set availability says "Cases are assigned from {time}." and starts nothing. Shifts may cross midnight.
+- Time runs out during Requesting… → no screen of its own: the Requesting… loader stays until the answer; a case opens as normal; no case, or the request failed → toast "No cases right now." then the ended Home (D-114).
+- Ended while idle → "Your availability ended." / "Set it again to get new cases."; ended by the doctor → "You ended your availability." / "Set it again to get new cases." (one sentence per line, D-113).
 - Profile during an open case → "You can log out after this case is closed."
 - Log out confirm → "You’ll stop getting cases until you sign in again." with Log out and Stay signed in.
 
@@ -229,6 +251,8 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 ![Case page, ready to call](../../ui-screens/case/t01-ready_w390.png)
 
 *Case page, ready to call (`t01-ready`, state 1)*
+
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/calling/t01-ready) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=t01-ready)
 
 **What the doctor can do:** read order details; View Rx; open any medicine to prescribe or disable it (§5.10); type notes (§5.11); Call patient; Back to leave the case.
 
@@ -261,6 +285,8 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 ![Cat4 valid call, Confirm prescription](../../ui-screens/case/t08a-valid-cat4_w390.png)
 
 *Valid call, Cat4 (`t08a-valid-cat4`, state 8a)*
+
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/calling/t08a-valid-cat4) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=t08a-valid-cat4)
 
 **Rules for every call:**
 - **Valid call.** A call is valid when total talk time on the case reaches the gate time (§7). Talk time adds up across connected calls on the same case. The doctor is never shown the count.
@@ -300,6 +326,8 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 
 *Pilot live call after the gate (`g1-generic-confirm`, state B1)*
 
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/calling/g1-generic-confirm) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=g1-generic-confirm)
+
 **What the doctor can do:** Confirm prescription on the live call; Skip HA with a reason; after the case is transferred or forwarded, Request next case or Back to Home.
 
 **Rules:**
@@ -324,6 +352,8 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 
 *Schedule callback sheet (`c-callback`)*
 
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/calling/c-callback) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=c-callback)
+
 **Rules:**
 - **Callback** is offered only when the call was too short or no call result came. The doctor picks today or tomorrow and a time; the case closes for this doctor and goes to the callback pool. The backend refuses a callback unless the patient answered.
 - **Patient unavailable** happens by itself when the patient's side fails, and goes on hold. The system retries by the reason the call failed: busy, no answer, switched off or a network problem are retried after a gap; an unknown reason is a plain hold; an invalid number isn't retried and is flagged for data cleanup.
@@ -333,7 +363,7 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 
 **Other states:**
 - No date or time picked → "Pick a date and a time." / "Pick a date." / "Pick a time."
-- Callback couldn't be saved → "Couldn’t schedule the callback. Your time is kept."
+- Callback couldn't be saved → "Couldn’t schedule the callback. Your chosen time is kept."
 - Callback refused → "Couldn’t schedule the callback. The patient wasn’t reached."
 - Callback booked → card "Callback today at 3:00 PM" (the chosen day and time).
 - Patient unavailable → card "Patient unavailable", with Request next case and Back to Home.
@@ -352,10 +382,12 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 
 *Prescribe, tablet daily (`d-default`)*
 
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/prescribe/d-default) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=d-default)
+
 **What the doctor can do:** choose how often (Daily, Every X hours, Alt days, Weekly, Monthly, SOS only); set the dose; add an extra as-needed (SOS) dose with a daily cap; set the duration or Ongoing; optionally choose food timing and write additional instructions; Prescribe; Disable with a reason; close.
 
 **Rules:**
-- Choices: Every X hours is 4, 6, 8 or 12 hours; SOS allows 1 to 4 doses a day; duration is 1–7, 10, 14 or 15 days, weeks or months, or Ongoing; food timing is after food, before food or empty stomach (optional).
+- Choices: Every X hours is 4, 6, 8 or 12 hours; SOS allows 1 to 4 doses a day; duration is 1 to 12 days, weeks or months, or Ongoing; food timing is after food, before food or empty stomach (optional).
 - Every section opens filled with the backend's defaults. Duration marks whether the doctor kept the default; Ongoing prints the backend's default length (§7).
 - SOS limits print the daily total in the medicine's unit (see the table), so the patient never has to multiply.
 - Prescribe saves the medicine as Prescribed, and re-enables it if it was disabled.
@@ -397,7 +429,9 @@ The printed line is the schedule, then the duration, then food timing and instru
 
 *Rx viewer (`a-rx-viewer`)*
 
-**What the doctor can do:** View Rx (zoom, rotate, reset, pinch and drag); type chief complaints / symptoms and doctor notes.
+[See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/case/a-rx-viewer) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=a-rx-viewer)
+
+**What the doctor can do:** View Rx (zoom, rotate, reset, pinch and drag; with several prescriptions, PDFs and photos alike, Previous / Next under the document and "Prescription 1 of 2" in the title); type chief complaints / symptoms and doctor notes.
 
 **Rules:**
 - View Rx looks and works the same on open and closed cases. It is disabled while confirming.
@@ -416,7 +450,7 @@ The printed line is the schedule, then the duration, then food timing and instru
 - Offline, the doctor can keep reading; actions that need the server say so.
 - The focused field scrolls above the keyboard with its label; the pinned action bar hides while the keyboard is open.
 - Everything the doctor needs works on a 360-wide phone; the pinned bar never covers the last content.
-- Words: case for the doctor's unit of work (the customer's order ID stays as is); patient, never customer; Health Advisor in full, except on the Skip HA button. All text comes from one copy file and follows the copy standard (Annex B).
+- Words: case for the doctor's unit of work (the customer's order ID stays as is); patient, never customer; Health Advisor in full, except on the Skip HA button. Every word on screen, button labels and titles included, is sent by the backend under fixed keys; the copy file is the reference wording and follows the copy standard (Annex B). App-side only: offline messages, phone-number and OTP format errors, and one generic fallback, "Something went wrong. Try again." (D-120).
 - Help is on Home and the case page. In this release it opens a blank placeholder (§9); it is meant to become how a doctor reaches Doctor Ops.
 - The app uses the central Truemeds design system; the screens in `ui-screens/` are the reference.
 
@@ -432,13 +466,16 @@ Every value below is a starting value, set by its owner and changeable without a
 | No call result: when the app asks "Are you still on the call?" or checks for the record | 3 minutes after the tap, then every 3 minutes | Engineering `[working default, OQ-030]` |
 | Call-record wait time after a confirm without a result | `[NEED]` | Product + Engineering |
 | Patient unavailable: retry gaps and attempts, by failure reason | `[NEED]` | Doctor Ops + Engineering |
+| Case released after no activity (doctor's turn, before Confirm) | 10 minutes | Product + Engineering (backend) |
 | Minimum availability | 15 minutes | Product |
+| Maximum availability, in total (set + added time) | 10 hours | Product |
 | "Availability ends soon" shown when time left is under | `[NEED]` | Product |
 | OTP: wrong codes before a number is locked | 5 | Product |
 | OTP: codes per number per limit window (first code + resends) | 4 | Product |
 | OTP: lock length, limit window, code life | `[NEED, OQ-017]` | Product + Engineering |
 | OTP: resend waits (each longer than the last) | `[NEED, OQ-017]` | Product |
 | Failed phone unlocks before falling back to OTP | `[NEED]` | Product |
+| Faster sign-in offer: most times shown (at OTP sign-ins, until turned on) | 3 | Product |
 | Ongoing duration prints as | 6 months | Product |
 | Doctor earnings per confirmed prescription | ₹20 | Doctor Ops |
 | Callback time slots | sent by the backend | Doctor Ops |
@@ -481,6 +518,7 @@ Every value below is a starting value, set by its owner and changeable without a
 - Release, Patient unavailable and Callback, one job each (§5.9).
 - No adding medicines, no quantity, no prices on the doctor's screens (§5.10).
 - Four endings tracked as separate outcomes (§11).
+- Faster sign-in offer: again at each OTP sign-in until turned on, at most 3 times (§5.3, D-104).
 
 **Working default:** the app learns the call's status by asking the backend at short intervals (polling) until Engineering confirms the method and interval (OQ-030).
 
@@ -508,7 +546,6 @@ Every value below is a starting value, set by its owner and changeable without a
 
 *Sign-in*
 - OTP code life, lock length, limit window and reset, session length, and Doctor Ops approval of a second number. (OQ-017) [Product + Engineering]
-- When to offer faster sign-in again after Not now. (OQ-023) [Apurva]
 
 *Ops and money*
 - Flag rules for release and patient-unavailable rates per doctor. [Doctor Ops]
@@ -553,7 +590,7 @@ These screens are designed and approved (`t11-calling-transfer`, `t12-transfer-r
 
 ## Annex B. Copy
 
-All on-screen text lives in one copy file (`ui-screens/feedback/messages.json`) and follows the copy standard (`docs/reviews/2026-11-03-copy-audit/COPY-RULES.md`). The copy fixes decided in review are already applied in the copy file and the pictures; the record of each change is [`COPY-ANNEX.md`](../reviews/2026-11-03-copy-audit/COPY-ANNEX.md). Where this PRD quotes a message, the copy file wins.
+All on-screen text is keyed in one copy file (`ui-screens/feedback/messages.json`), the reference wording the backend sends (D-120), and follows the copy standard (`docs/reviews/2026-11-03-copy-audit/COPY-RULES.md`). The copy fixes decided in review are already applied in the copy file and the pictures; the record of each change is [`COPY-ANNEX.md`](../reviews/2026-11-03-copy-audit/COPY-ANNEX.md). Where this PRD quotes a message, the copy file wins.
 
 ## Annex C. Change log
 

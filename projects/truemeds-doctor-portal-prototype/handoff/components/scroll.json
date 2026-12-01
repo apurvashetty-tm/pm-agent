@@ -32,9 +32,20 @@
        "value": "auto",
        "tokens": [],
        "layout": true
+      },
+      {
+       "property": "padding-bottom",
+       "value": "var(--tm-space-lg)",
+       "tokens": [
+        {
+         "native": "tokens.space.lg",
+         "web": "--tm-space-lg",
+         "value": 16
+        }
+       ]
       }
      ],
-     "size": "358×415.3"
+     "size": "358×487.3"
     }
    }
   }
@@ -53,18 +64,21 @@
   "home_added",
   "home_adding",
   "home_end-confirmation",
-  "home_expired-pending",
   "home_idle-expired",
+  "home_limit-reached",
   "home_manually-ended",
   "home_near-expiry",
   "home_no-cases",
   "home_offline",
+  "home_outside-shift",
+  "home_released-inactive",
   "home_request-failed",
   "home_requesting",
   "home_setting",
   "home_setup-failed",
   "home_setup-wheel",
   "home_stop-pending",
+  "home_unassigned",
   "home_unknown-result"
  ],
  "states": {

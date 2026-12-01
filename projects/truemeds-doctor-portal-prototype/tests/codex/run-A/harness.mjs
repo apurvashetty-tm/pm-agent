@@ -42,6 +42,9 @@ export async function launch() {
     async open(id = '', fields = {}, width = 1280) {
       const context = await browser.newContext({ viewport: { width, height: 900 } });
       const page = await context.newPage(); page.setDefaultTimeout(2500);
+      // These runs test the call rules with long jumps in time on the doctor's turn; the 10-minute inactivity release (D-118)
+      // would take the case away mid-test. It has its own checks (tests/work-screens.mjs), so it is switched off here.
+      await page.addInitScript(() => { window.__tmNoInactivity = true; });
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       const d = new Driver(page, context, errors, base);
       await page.goto(base); await page.waitForFunction(() => !!window.__tm && !!window.TM_STATE_MAP);

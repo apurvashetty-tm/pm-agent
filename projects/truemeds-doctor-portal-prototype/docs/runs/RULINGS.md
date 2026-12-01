@@ -2,6 +2,31 @@
 
 Every run reads this first. Rulings override briefs where they conflict. Newest at the top.
 
+## 2026-11-11 18:10 — r2-build and r3-rest-audit reviewed (scheduled check-in)
+- **r2-build passed.** Evidence read: `logs/final-checks.txt` (29 checks, all exit 0), `r2-tests.log` 27 / 27 incl. R2-K3–K5, `visible-gaps/summary.md` 126 / 126, Codex 0 blockers / 3 should-fix all fixed (correct against D-108 corrected and RULINGS 11:32).
+- **r2 readings accepted:** 1 (Apurva 13:31), 3 (10 h = remaining + added, D-106), 4 ("Add 1 h"), 5 (auto-prompt once per live arrival; a failed auto-prompt counts as a try), 6–12, 14. **Reading 2 (Add time greyed when < 15 min fits; none on "Availability ended") waits for Apurva** — keep it as built until he answers.
+- **Checklist P5** corrected to tile → 8 → caption (`docs/proposals/2026-11-11-release-checklist-2.md`, done by the main thread).
+- **r3-rest-audit accepted as a report.** 24 drift fixes are agreed in principle (rule clear, screen off). **Don't queue the fix run yet:** Q1 (duration), Q2 (Profile count), Q3 (ended reason), Q4 (tags), Q6 (callback columns), Q7 (callback copy), Q8 (Rx header) change what it builds. The fix run is written after Apurva answers. Q5 is settled (16). Q9 is wording only.
+- **For the fix run (when queued):** move r3's region / artefact rules (`tools/audit.mjs`, `tools/summarise.mjs`) into the checker config before it gates the case page and Prescribe; turn the "cards stacked 16" pair off inside a card region; extend r2's `text-box` trim to the shared text styles (r2 "Needs the main thread" 2) rather than per screen.
+
+## 2026-11-11 13:45 — R2-BUILD RESTART: finish, don't start over (main thread)
+- r2-build **stopped at the very end because the Mac lost Wi-Fi** (API unreachable). The build is complete in the working tree but **not committed** (≈ 655 changed files); `REPORT.md` is written except the "Rows" table (`FINAL-CHECKS-TABLE` placeholder).
+- **Do not rebuild.** Keep every change. Do only this:
+  1. **Verify-moves fix (Apurva 13:31: OTP lines may move when a message shows — reading 1 accepted).** When an OTP message appears or disappears while the keyboard is open, re-run the keyboard step that keeps the main button 16 above the keyboard (`app/shell/keyboard.js`: also react to size changes of the screen's content, e.g. a ResizeObserver on the scroll area, not only focus / visualViewport). Same on sign-in errors. Add a test: 360 × 640, keyboard open, wrong code → Verify still ≥ 16 above the keyboard; same for "Couldn't send the OTP." on sign-in.
+  2. Re-run the checks once (T1 gap checker, r2 tests, entry journeys, run-checks, compare, token guard, kit `--check`, PRD check) and fill the **Rows** table in `REPORT.md` (every checklist row ✅ / ❌ with evidence).
+  3. Publish in **two commits** as planned (design-system first, then project), append `DONE r2-build`, stop.
+
+## 2026-11-11 11:32 — R1 REVIEWED; two answers for r2-build (main thread)
+- **r1-rules accepted.** The checker fails exactly where D-108 names the screens wrong and passes where right.
+- **Half-leading "consequence" failures (r1 note 1): trim, don't excuse.** D-108 measures what the eye sees, so the panel top → first text, field → helper, group label → control and chips → "Custom" gaps must come out at 32 / 8 / 8 / 32 **visible**. On the in-scope screens (entry + Home + their sheets) set the box gaps so the visible result is on spec: use `text-box: trim-both cap alphabetic` on the text styles involved where the capture browser supports it, otherwise a per-style offset token (half-leading of 14/20 and 16/24). Don't rule any of them anatomy. Apply it to the in-scope screens only; the rest of the app is r3's audit.
+- **Unlock tile → caption = 8 visible** (a tile and its caption are one thing: the 8 "joins" list). D-108's "Applied" line saying 16 was the main thread's slip and is corrected in the decision log.
+- If r2-build already took a different reading on either point, the main thread will queue a small fix run after it; don't stop for it.
+
+## 2026-11-11 10:32 — R2-BUILD SCOPE (main thread, agreed with Apurva)
+- **Screens changed: only the affected ones.** Sign-in, OTP, faster sign-in offer, returning unlock, Home (all states) and the sheets that open from them. **Case page, calling, Prescribe, Profile and the Rx viewer are not redesigned in this run.**
+- **One exception — the shared sheet subtitle (S4).** It changes every sheet that has a subtitle, wherever it opens (Home add-time / end / log-out, and the case page's sheets in `ui-screens/case/case.html` and `app/screens/parts.js`). Re-render **only those sheet states** on the case page so the approved pictures match; nothing else on the case page moves. The picture compare (T6) must pass on every other case / Prescribe state unchanged.
+- **Visible-gap checker on the other screens: report only.** Run it on the case page, Prescribe, calling and Profile states and list the findings in `REPORT.md` under "Next round (not fixed)". Don't fix them here; they become a separate, agreed round.
+
 ## 2026-11-10 07:58 — KIT RUN RESTART 2 (scheduled check-in): continue, don't start over
 - **Why it stopped:** the 00:51 start hit the 5-hour Claude usage limit at ~01:29 IST (log: "You've hit your 5-hour limit"), after `build-handoff.mjs` had built the new kit (7 screens, 149 states; `build.log` 01:19) and `test-disputes.md` was written. Not a build fault.
 - **Your work in progress is uncommitted in the worktree:** `scripts/build-handoff.mjs`, `scripts/build-handoff.manifest.json` and the regenerated `handoff/` files (`git status` / `git diff --stat`). **Start from them:** read `git diff scripts/build-handoff.mjs`, `docs/renders/2026-11-09-handoff-kit-all/build.log` and `test-disputes.md`, then carry on from where it stopped. Don't `git checkout` / reset those files and don't redo step 0 or the H25+ tests (committed in e10216a).
