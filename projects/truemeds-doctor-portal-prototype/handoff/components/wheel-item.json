@@ -446,7 +446,28 @@
   },
   "pressed": "no change",
   "focus": "no change",
-  "disabled": "no change",
-  "note": "Not tappable itself. Any button, chip or option inside it is its own block, with its own states."
+  "disabled": {
+   "look": "As the screens draw it: see the parts' \"disabled\" state below.",
+   "tokens": [
+    "tokens.color.content.brand",
+    "tokens.font.lineHeight.2xl",
+    "tokens.font.size.title.lg",
+    "tokens.font.weight.semibold",
+    "tokens.target.min"
+   ],
+   "source": "measured from the built screens"
+  },
+  "note": "Not tappable itself. Any button, chip or option inside it is its own block, with its own states.",
+  "selected": {
+   "look": "As the screens draw it: see the parts' \"selected\" state below.",
+   "tokens": [
+    "tokens.color.content.brand",
+    "tokens.font.lineHeight.2xl",
+    "tokens.font.size.title.lg",
+    "tokens.font.weight.semibold",
+    "tokens.target.min"
+   ],
+   "source": "measured from the built screens"
+  }
  }
 }

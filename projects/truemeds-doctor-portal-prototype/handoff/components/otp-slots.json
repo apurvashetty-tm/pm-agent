@@ -494,7 +494,62 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on OTP. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "default",
+   "file": "components/pictures/otp-slots_default.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_default",
+   "set": "focus removed (blur)",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "focus",
+   "file": "components/pictures/otp-slots_focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_default",
+   "forced": [
+    ":focus-within"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "filled",
+   "file": "components/pictures/otp-slots_filled.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_couldnt-verify",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "error",
+   "file": "components/pictures/otp-slots_error.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_wrong-code",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "disabled",
+   "file": "components/pictures/otp-slots_disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_locked",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  }
+ ],
  "usedIn": [
   "otp_code-expired",
   "otp_cooldown-reconciling",

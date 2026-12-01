@@ -372,7 +372,65 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on Case page, Prescribe. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "default",
+   "file": "components/pictures/row_default.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-top",
+   "size": {
+    "w": 342,
+    "h": 84
+   }
+  },
+  {
+   "state": "pressed",
+   "file": "components/pictures/row_pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-top",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 342,
+    "h": 84
+   }
+  },
+  {
+   "state": "focus",
+   "file": "components/pictures/row_focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-top",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 342,
+    "h": 84
+   }
+  },
+  {
+   "state": "disabled",
+   "file": "components/pictures/row_disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=s-medicine-disabled",
+   "size": {
+    "w": 342,
+    "h": 89
+   }
+  },
+  {
+   "state": "read-only",
+   "file": "components/pictures/row_read-only.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-confirm-busy",
+   "size": {
+    "w": 342,
+    "h": 84
+   }
+  }
+ ],
  "usedIn": [
   "a-back-blocked",
   "a-confirm-busy",

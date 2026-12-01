@@ -1,0 +1,4402 @@
+{
+ "offer_enable-failed": {
+  "btn-primary": [
+   "#turn-on.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Try again»"
+  ],
+  "btn-quiet": [
+   "#not-now.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Not now»"
+  ]
+ },
+ "offer_enabling": {
+  "btn-primary": [
+   "#turn-on.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Turning on…»"
+  ],
+  "btn-quiet": [
+   "#not-now.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Not now»"
+  ],
+  "btn-disabled": [
+   "#turn-on.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Turning on…»",
+   "#not-now.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Not now»"
+  ],
+  "btn-busy": [
+   "#turn-on.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Turning on…»"
+  ]
+ },
+ "offer_face-id": {
+  "btn-primary": [
+   "#turn-on.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Turn on faster sign-in»"
+  ],
+  "btn-quiet": [
+   "#not-now.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Not now»"
+  ]
+ },
+ "offer_fingerprint": {
+  "btn-primary": [
+   "#turn-on.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Turn on faster sign-in»"
+  ],
+  "btn-quiet": [
+   "#not-now.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Not now»"
+  ]
+ },
+ "offer_offline": {
+  "btn-primary": [
+   "#turn-on.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Turn on faster sign-in»"
+  ],
+  "btn-quiet": [
+   "#not-now.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Not now»"
+  ]
+ },
+ "offer_screen-lock": {
+  "btn-primary": [
+   "#turn-on.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Turn on faster sign-in»"
+  ],
+  "btn-quiet": [
+   "#not-now.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Not now»"
+  ]
+ },
+ "offer_unavailable": {
+  "btn-primary": [
+   "#turn-on.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Continue»"
+  ]
+ },
+ "otp_code-expired": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "btn-disabled": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code.tm-field--error «4\n8\n2\n7\nThis code has expired.»"
+  ],
+  "field-error": [
+   "#f.tm-field.code.tm-field--error «4\n8\n2\n7\nThis code has expired.»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «4\n8\n2\n7»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»",
+   ".tm-link «Resend code»"
+  ]
+ },
+ "otp_cooldown-reconciling": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "btn-disabled": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code «»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_couldnt-verify": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code «4\n8\n2\n7»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «4\n8\n2\n7»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_default": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code «»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_empty-tap": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code.tm-field--error «Enter the 4-digit code.»"
+  ],
+  "field-error": [
+   "#f.tm-field.code.tm-field--error «Enter the 4-digit code.»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_expired-and-resend-limited": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "btn-disabled": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code.tm-field--disabled «»"
+  ],
+  "field-disabled": [
+   "#f.tm-field.code.tm-field--disabled «»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_locked": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "btn-disabled": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code.tm-field--disabled «»"
+  ],
+  "field-disabled": [
+   "#f.tm-field.code.tm-field--disabled «»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_new-code-sent": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code «New code sent.»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_offline": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code «4\n8\n2\n7»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «4\n8\n2\n7»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»",
+   ".tm-link «Resend code»"
+  ]
+ },
+ "otp_resend-available": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code «»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»",
+   ".tm-link «Resend code»"
+  ]
+ },
+ "otp_resend-failed": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code «4\n8\n2\n7»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «4\n8\n2\n7»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»",
+   ".tm-link «Resend code»"
+  ]
+ },
+ "otp_resending": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code «4\n8\n2\n7»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «4\n8\n2\n7»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_too-many-resends": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code «»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_too-short": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code.tm-field--error «4\n8\nEnter all 4 digits.»"
+  ],
+  "field-error": [
+   "#f.tm-field.code.tm-field--error «4\n8\nEnter all 4 digits.»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «4\n8»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_two-tries-left": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code.tm-field--error «4\n8\n2\n7\nWrong code. 2 tries le»"
+  ],
+  "field-error": [
+   "#f.tm-field.code.tm-field--error «4\n8\n2\n7\nWrong code. 2 tries le»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «4\n8\n2\n7»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_verifying": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block.tm-btn--busy «Verifying…»"
+  ],
+  "btn-disabled": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block.tm-btn--busy «Verifying…»"
+  ],
+  "btn-busy": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block.tm-btn--busy «Verifying…»"
+  ],
+  "field": [
+   "#f.tm-field.code «4\n8\n2\n7»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «4\n8\n2\n7»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "otp_wrong-code": {
+  "btn-primary": [
+   "#b.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Verify & sign in»"
+  ],
+  "field": [
+   "#f.tm-field.code.tm-field--error «4\n8\n2\n7\nWrong code.»"
+  ],
+  "field-error": [
+   "#f.tm-field.code.tm-field--error «4\n8\n2\n7\nWrong code.»"
+  ],
+  "otp": [
+   "#slots.tm-otp-slots «4\n8\n2\n7»"
+  ],
+  "link": [
+   ".tm-link.lk «Change»"
+  ]
+ },
+ "sign-in_couldnt-send": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Send OTP»"
+  ],
+  "field": [
+   ".tm-field «Mobile number\n+91\nCouldn’t sen»"
+  ],
+  "link": [
+   ".tm-link.login-signup-label «Sign up»"
+  ]
+ },
+ "sign-in_default": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Send OTP»"
+  ],
+  "field": [
+   ".tm-field «Mobile number\n+91\nWe’ll send y»"
+  ],
+  "link": [
+   ".tm-link.login-signup-label «Sign up»"
+  ]
+ },
+ "sign-in_empty-tap": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Send OTP»"
+  ],
+  "field": [
+   ".tm-field.tm-field--error «Mobile number\n+91\nEnter your m»"
+  ],
+  "field-error": [
+   ".tm-field.tm-field--error «Mobile number\n+91\nEnter your m»"
+  ]
+ },
+ "sign-in_inactive": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Call Doctor Ops»"
+  ],
+  "field": [
+   ".tm-field «Mobile number\n+91\nThis account»"
+  ],
+  "link": [
+   ".tm-link.login-signup-label «Sign up»"
+  ]
+ },
+ "sign-in_keyboard-open": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Send OTP»"
+  ],
+  "field": [
+   ".tm-field «Mobile number\n+91\nWe’ll send y»"
+  ]
+ },
+ "sign-in_not-registered": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Send OTP»"
+  ],
+  "field": [
+   ".tm-field «Mobile number\n+91\nNumber not r»"
+  ],
+  "link": [
+   ".tm-link.login-signup-label «Sign up»"
+  ]
+ },
+ "sign-in_offline": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Send OTP»"
+  ],
+  "field": [
+   ".tm-field «Mobile number\n+91\nYou’re offli»"
+  ],
+  "link": [
+   ".tm-link.login-signup-label «Sign up»"
+  ]
+ },
+ "sign-in_pasted-cleaned": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Send OTP»"
+  ],
+  "field": [
+   ".tm-field «Mobile number\n+91\nWe’ll send y»"
+  ]
+ },
+ "sign-in_sending": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit.tm-btn--busy «Sending OTP…»"
+  ],
+  "btn-disabled": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit.tm-btn--busy «Sending OTP…»"
+  ],
+  "btn-busy": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit.tm-btn--busy «Sending OTP…»"
+  ],
+  "field": [
+   ".tm-field «Mobile number\n+91\nWe’ll send y»"
+  ]
+ },
+ "sign-in_too-many-tries": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Try again in 9:42»"
+  ],
+  "btn-disabled": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Try again in 9:42»"
+  ],
+  "field": [
+   ".tm-field «Mobile number\n+91\nToo many att»"
+  ],
+  "link": [
+   ".tm-link.login-signup-label «Sign up»"
+  ]
+ },
+ "sign-in_too-short": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Send OTP»"
+  ],
+  "field": [
+   ".tm-field.tm-field--error «Mobile number\n+91\nEnter all 10»"
+  ],
+  "field-error": [
+   ".tm-field.tm-field--error «Mobile number\n+91\nEnter all 10»"
+  ]
+ },
+ "sign-in_wrong-first-digit": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.login-submit «Send OTP»"
+  ],
+  "field": [
+   ".tm-field.tm-field--error «Mobile number\n+91\nMobile numbe»"
+  ],
+  "field-error": [
+   ".tm-field.tm-field--error «Mobile number\n+91\nMobile numbe»"
+  ]
+ },
+ "unlock_cancelled": {
+  "btn-primary": [
+   "#unlock-action.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Unlock with fingerprint»"
+  ],
+  "btn-quiet": [
+   "#fallback.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Use OTP instead»"
+  ]
+ },
+ "unlock_face": {
+  "btn-primary": [
+   "#unlock-action.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Unlock with Face ID»"
+  ],
+  "btn-quiet": [
+   "#fallback.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Use OTP instead»"
+  ]
+ },
+ "unlock_fingerprint": {
+  "btn-primary": [
+   "#unlock-action.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Unlock with fingerprint»"
+  ],
+  "btn-quiet": [
+   "#fallback.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Use OTP instead»"
+  ]
+ },
+ "unlock_pending": {
+  "btn-primary": [
+   "#unlock-action.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Unlocking…»"
+  ],
+  "btn-quiet": [
+   "#fallback.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Use OTP instead»"
+  ],
+  "btn-disabled": [
+   "#unlock-action.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Unlocking…»"
+  ],
+  "btn-busy": [
+   "#unlock-action.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Unlocking…»"
+  ]
+ },
+ "unlock_platform-retry": {
+  "btn-primary": [
+   "#unlock-action.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Unlock with fingerprint»"
+  ],
+  "btn-quiet": [
+   "#fallback.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Use OTP instead»"
+  ]
+ },
+ "unlock_screen-lock": {
+  "btn-primary": [
+   "#unlock-action.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Unlock with screen lock»"
+  ],
+  "btn-quiet": [
+   "#fallback.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Use OTP instead»"
+  ]
+ },
+ "unlock_unavailable": {
+  "btn-primary": [
+   "#fallback.tm-btn.tm-btn--lg.tm-btn--block.tm-btn--primary «Use OTP instead»"
+  ]
+ },
+ "home_active": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_add-failed": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»",
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Add 30 min»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Cancel»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «30 min»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_add-wheel": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»",
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Add 30 min»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Cancel»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «30 min»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_added": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_adding": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»",
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Adding…»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Cancel»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "btn-disabled": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»",
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Adding…»",
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Cancel»"
+  ],
+  "btn-busy": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Adding…»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «30 min»"
+  ],
+  "chip-disabled": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_end-confirmation": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Keep available»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "btn-destructive": [
+   ".tm-btn.tm-btn--destructive.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_idle-expired": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Set availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «30 min»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link.srow--inline «Prescriptions written today\n3»"
+  ]
+ },
+ "home_limit-reached": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_logout-confirm": {
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Stay signed in»"
+  ],
+  "btn-quiet-icon": [
+   "#profile-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "btn-destructive": [
+   ".tm-btn.tm-btn--destructive.tm-btn--lg.tm-btn--block «Log out»",
+   ".tm-btn.tm-btn--destructive.tm-btn--lg.tm-btn--block «Log out»"
+  ],
+  "toggle": [
+   ".tm-toggle «Faster sign-in»"
+  ],
+  "toggle-on": [
+   ".tm-toggle «Faster sign-in»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "home_manually-ended": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Set availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «30 min»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link.srow--inline «Prescriptions written today\n3»"
+  ]
+ },
+ "home_near-expiry": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_no-cases": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_offline": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "btn-disabled": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»",
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»",
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_outside-shift": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Set availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «30 min»"
+  ]
+ },
+ "home_profile": {
+  "btn-quiet-icon": [
+   "#profile-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»"
+  ],
+  "btn-destructive": [
+   ".tm-btn.tm-btn--destructive.tm-btn--lg.tm-btn--block «Log out»"
+  ],
+  "toggle": [
+   ".tm-toggle «Faster sign-in»"
+  ],
+  "toggle-on": [
+   ".tm-toggle «Faster sign-in»"
+  ]
+ },
+ "home_profile-case-open": {
+  "btn-quiet-icon": [
+   "#profile-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»"
+  ],
+  "toggle": [
+   ".tm-toggle «Faster sign-in»"
+  ],
+  "toggle-on": [
+   ".tm-toggle «Faster sign-in»"
+  ]
+ },
+ "home_released-inactive": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_request-failed": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_requesting": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Requesting…»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "btn-disabled": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Requesting…»"
+  ],
+  "btn-busy": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Requesting…»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_setting": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Setting…»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "btn-disabled": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Setting…»"
+  ],
+  "btn-busy": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Setting…»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «30 min»"
+  ],
+  "chip-disabled": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ]
+ },
+ "home_setup-failed": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Set availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «30 min»"
+  ]
+ },
+ "home_setup-wheel": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Set availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «15 min»",
+   ".tm-chip.tm-chip--lg «30 min»",
+   ".tm-chip.tm-chip--lg «45 min»",
+   ".tm-chip.tm-chip--lg «1 hour»",
+   ".tm-chip.tm-chip--lg «2 hours»",
+   ".tm-chip.tm-chip--lg «3 hours»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «30 min»"
+  ]
+ },
+ "home_stop-pending": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Ending…»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "btn-disabled": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_unassigned": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request a case»"
+  ],
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «End availability»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "home_unknown-result": {
+  "btn-secondary": [
+   "#add.tm-btn.tm-btn--secondary.add-time «Add time»"
+  ],
+  "btn-quiet-icon": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Notifications»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Profile»"
+  ],
+  "srow": [
+   "#home-rx.srow.srow--link «Prescriptions written today\n3»"
+  ]
+ },
+ "a-back-blocked": {
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-confirm-busy": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Confirming…»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "btn-disabled": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Confirming…»"
+  ],
+  "btn-busy": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Confirming…»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-confirm-failed": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm prescription»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-leave-sheet": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#cl-release.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Release case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#cl-stay.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Stay»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "a-load-failed": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Try again»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ]
+ },
+ "a-loading": {
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ]
+ },
+ "a-long-content": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Amoxicillin Clavulanate Disper»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Amoxicillin Clavulanate Disper»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-no-medicines": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Release case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ]
+ },
+ "a-notes-typing": {
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-offline": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-offline-action": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-order-details": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-release-failed": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-releasing": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Releasing…»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#cl-stay.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Stay»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "btn-disabled": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»",
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Releasing…»",
+   "#cl-stay.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Stay»"
+  ],
+  "btn-busy": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Releasing…»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "a-rx-viewer": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "btn-on-dark": [
+   "#rx-overlay-close.tm-btn.tm-btn--on-dark.tm-btn--icon «Close»",
+   ".tm-btn.tm-btn--on-dark.tm-btn--icon.rx-ctrl-btn «Zoom out»",
+   ".tm-btn.tm-btn--on-dark.tm-btn--icon.rx-ctrl-btn «Zoom in»",
+   ".tm-btn.tm-btn--on-dark.tm-btn--icon.rx-ctrl-btn «Rotate»",
+   ".tm-btn.tm-btn--on-dark.tm-btn--icon.rx-ctrl-btn «Reset view»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-rx-viewer-several": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   ".tm-btn.tm-btn--secondary.tm-btn--lg.rx-nav.rx-nav--prev «Previous»",
+   ".tm-btn.tm-btn--secondary.tm-btn--lg.rx-nav.rx-nav--next «Next»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "btn-on-dark": [
+   "#rx-overlay-close.tm-btn.tm-btn--on-dark.tm-btn--icon «Close»",
+   ".tm-btn.tm-btn--on-dark.tm-btn--icon.rx-ctrl-btn «Zoom out»",
+   ".tm-btn.tm-btn--on-dark.tm-btn--icon.rx-ctrl-btn «Zoom in»",
+   ".tm-btn.tm-btn--on-dark.tm-btn--icon.rx-ctrl-btn «Rotate»",
+   ".tm-btn.tm-btn--on-dark.tm-btn--icon.rx-ctrl-btn «Reset view»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-scrolled": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "a-top": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-rx-failed": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Try again»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "btn-on-dark": [
+   "#rx-overlay-close.tm-btn.tm-btn--on-dark.tm-btn--icon «Close»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "s-10-medicines": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»",
+   ".tm-row.medicine-item «Pantoprazole 40mg\nQty 60\nPresc»",
+   ".tm-row.medicine-item «Cetirizine 10mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Ibuprofen 400mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Losartan 50mg\nQty 4\nPending»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»",
+   ".tm-row.medicine-item «Pantoprazole 40mg\nQty 60\nPresc»",
+   ".tm-row.medicine-item «Cetirizine 10mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Ibuprofen 400mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Losartan 50mg\nQty 4\nPending»"
+  ]
+ },
+ "s-medicine-disabled": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.disabled «Amlodipine 5mg\nQty 30\nDisabled»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.disabled «Amlodipine 5mg\nQty 30\nDisabled»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "s-optional-empty": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "s7e-leave-sheet": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#cl-release.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Release case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#cl-stay.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Stay»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "d-alt-days": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-cream": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «None»",
+   ".tm-chip.tm-chip--lg «Apply»",
+   ".tm-chip.tm-chip--lg «None»",
+   ".tm-chip.tm-chip--lg «Apply»",
+   ".tm-chip.tm-chip--lg «None»",
+   ".tm-chip.tm-chip--lg «Apply»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «None»",
+   ".tm-chip.tm-chip--lg «Apply»",
+   ".tm-chip.tm-chip--lg «Apply»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Losartan 50mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Hydrochlorothiazide 12.5mg\nQty»",
+   ".tm-row.medicine-item «Aspirin 75mg\nQty 30\nPrescribed»",
+   ".tm-row.medicine-item «Betamethasone Cream 0.1%\nQty 1»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Losartan 50mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Hydrochlorothiazide 12.5mg\nQty»",
+   ".tm-row.medicine-item «Aspirin 75mg\nQty 30\nPrescribed»",
+   ".tm-row.medicine-item «Betamethasone Cream 0.1%\nQty 1»"
+  ]
+ },
+ "d-default": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-disable-sheet": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "option": [
+   ".tm-option «Can’t prescribe remotely\nRequi»",
+   ".tm-option «Contraindicated for patient\nAl»",
+   ".tm-option «Duplicate medication\nAlready o»",
+   ".tm-option «Patient declined\nPatient refus»",
+   ".tm-option «Wrong strength\nThe ordered str»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "d-disabled": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.disabled «Metformin 500mg\nQty 60\nDisable»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.disabled «Metformin 500mg\nQty 60\nDisable»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-discard-sheet": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   ".tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Keep editing»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»",
+   ".tm-btn.tm-btn--destructive.tm-btn--lg.tm-btn--block «Discard»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "d-drops": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «3»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «3»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «3»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPen»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPen»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "d-duration-picker": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «3»",
+   ".tm-chip.tm-chip--lg «4»",
+   ".tm-chip.tm-chip--lg «5»",
+   ".tm-chip.tm-chip--lg «6»",
+   ".tm-chip.tm-chip--lg «7»",
+   ".tm-chip.tm-chip--lg «8»",
+   ".tm-chip.tm-chip--lg «9»",
+   ".tm-chip.tm-chip--lg «10»",
+   ".tm-chip.tm-chip--lg «11»",
+   ".tm-chip.tm-chip--lg «12»",
+   ".tm-chip.tm-chip--lg «Days»",
+   ".tm-chip.tm-chip--lg «Weeks»",
+   ".tm-chip.tm-chip--lg «Months»",
+   ".tm-chip.tm-chip--lg «Ongoing»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «Ongoing»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»",
+   ".tm-field.ps-section «Additional instructions (optio»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-error-dose": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «0»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-error-other": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «3»",
+   ".tm-chip.tm-chip--lg «Other»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «Other»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»",
+   "#ps-other-field.tm-field.ps-gap.tm-field--error «Dose (units)\nunits\nUse numbers»"
+  ],
+  "field-error": [
+   "#ps-other-field.tm-field.ps-gap.tm-field--error «Dose (units)\nunits\nUse numbers»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-every-x-hours": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «4 h»",
+   ".tm-chip.tm-chip--lg «6 h»",
+   ".tm-chip.tm-chip--lg «8 h»",
+   ".tm-chip.tm-chip--lg «12 h»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «6 h»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-food-selected": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «Before food»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»",
+   ".tm-field.ps-section «Additional instructions (optio»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-header-white": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-inhaler": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «3»",
+   ".tm-chip.tm-chip--lg «4»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «4»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Ferrous Sulphate 200mg\nQty 30\n»",
+   ".tm-row.medicine-item «Folic Acid 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item «Salbutamol Inhaler 100mcg\nQty »"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Ferrous Sulphate 200mg\nQty 30\n»",
+   ".tm-row.medicine-item «Folic Acid 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item «Salbutamol Inhaler 100mcg\nQty »"
+  ]
+ },
+ "d-injection-default": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «3»",
+   ".tm-chip.tm-chip--lg «Other»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-monthly": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-notes-keyboard": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»",
+   ".tm-field.ps-section «Additional instructions (optio»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-scrolled": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»",
+   ".tm-field.ps-section «Additional instructions (optio»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-sos-on": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «3»",
+   ".tm-chip.tm-chip--lg «4»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "toggle-on": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-sos-only": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «½»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «3»",
+   ".tm-chip.tm-chip--lg «4»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «1»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-syrup": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «2.5»",
+   ".tm-chip.tm-chip--lg «5»",
+   ".tm-chip.tm-chip--lg «10»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «2.5»",
+   ".tm-chip.tm-chip--lg «5»",
+   ".tm-chip.tm-chip--lg «10»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «2.5»",
+   ".tm-chip.tm-chip--lg «5»",
+   ".tm-chip.tm-chip--lg «10»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «0»",
+   ".tm-chip.tm-chip--lg «10»",
+   ".tm-chip.tm-chip--lg «10»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "d-weekly": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»",
+   "#ps-prescribe.tm-btn.tm-btn--lg.tm-btn--primary.tm-btn--block «Prescribe»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon «Close»"
+  ],
+  "btn-destructive": [
+   "#ps-disable-btn.tm-btn.tm-btn--destructive «Disable»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Daily»",
+   ".tm-chip.tm-chip--lg «Every X hours»",
+   ".tm-chip.tm-chip--lg «Alt days»",
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «Monthly»",
+   ".tm-chip.tm-chip--lg «SOS only»",
+   ".tm-chip.tm-chip--lg «1»",
+   ".tm-chip.tm-chip--lg «2»",
+   ".tm-chip.tm-chip--lg «After food»",
+   ".tm-chip.tm-chip--lg «Before food»",
+   ".tm-chip.tm-chip--lg «Empty stomach»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Weekly»",
+   ".tm-chip.tm-chip--lg «2»"
+  ],
+  "toggle": [
+   "#ps-sos.tm-toggle «»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "c-callback": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call again»",
+   "#callback-confirm.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm callback»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#schedule-callback-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Callback»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Today»",
+   ".tm-chip.tm-chip--lg «Tomorrow»",
+   ".tm-chip.tm-chip--lg «9:00 AM»",
+   ".tm-chip.tm-chip--lg «9:30 AM»",
+   ".tm-chip.tm-chip--lg «10:00 AM»",
+   ".tm-chip.tm-chip--lg «10:30 AM»",
+   ".tm-chip.tm-chip--lg «11:00 AM»",
+   ".tm-chip.tm-chip--lg «11:30 AM»",
+   ".tm-chip.tm-chip--lg «12:00 PM»",
+   ".tm-chip.tm-chip--lg «2:00 PM»",
+   ".tm-chip.tm-chip--lg «3:00 PM»",
+   ".tm-chip.tm-chip--lg «4:00 PM»",
+   ".tm-chip.tm-chip--lg «5:00 PM»",
+   ".tm-chip.tm-chip--lg «6:00 PM»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "c-callback-error": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call again»",
+   "#callback-confirm.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm callback»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#schedule-callback-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Callback»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Today»",
+   ".tm-chip.tm-chip--lg «Tomorrow»",
+   ".tm-chip.tm-chip--lg «9:00 AM»",
+   ".tm-chip.tm-chip--lg «9:30 AM»",
+   ".tm-chip.tm-chip--lg «10:00 AM»",
+   ".tm-chip.tm-chip--lg «10:30 AM»",
+   ".tm-chip.tm-chip--lg «11:00 AM»",
+   ".tm-chip.tm-chip--lg «11:30 AM»",
+   ".tm-chip.tm-chip--lg «12:00 PM»",
+   ".tm-chip.tm-chip--lg «2:00 PM»",
+   ".tm-chip.tm-chip--lg «3:00 PM»",
+   ".tm-chip.tm-chip--lg «4:00 PM»",
+   ".tm-chip.tm-chip--lg «5:00 PM»",
+   ".tm-chip.tm-chip--lg «6:00 PM»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»",
+   "#callback-error-wrap.tm-field.tm-field--error «Pick a date and a time.»"
+  ],
+  "field-error": [
+   "#callback-error-wrap.tm-field.tm-field--error «Pick a date and a time.»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "c-callback-failed": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call again»",
+   "#callback-confirm.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm callback»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#schedule-callback-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Callback»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Today»",
+   ".tm-chip.tm-chip--lg «Tomorrow»",
+   ".tm-chip.tm-chip--lg «9:00 AM»",
+   ".tm-chip.tm-chip--lg «9:30 AM»",
+   ".tm-chip.tm-chip--lg «10:00 AM»",
+   ".tm-chip.tm-chip--lg «10:30 AM»",
+   ".tm-chip.tm-chip--lg «11:00 AM»",
+   ".tm-chip.tm-chip--lg «11:30 AM»",
+   ".tm-chip.tm-chip--lg «12:00 PM»",
+   ".tm-chip.tm-chip--lg «2:00 PM»",
+   ".tm-chip.tm-chip--lg «3:00 PM»",
+   ".tm-chip.tm-chip--lg «4:00 PM»",
+   ".tm-chip.tm-chip--lg «5:00 PM»",
+   ".tm-chip.tm-chip--lg «6:00 PM»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Today»",
+   ".tm-chip.tm-chip--lg «3:00 PM»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "c-callback-refused": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call again»",
+   "#callback-confirm.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm callback»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#schedule-callback-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Callback»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "chip": [
+   ".tm-chip.tm-chip--lg «Today»",
+   ".tm-chip.tm-chip--lg «Tomorrow»",
+   ".tm-chip.tm-chip--lg «9:00 AM»",
+   ".tm-chip.tm-chip--lg «9:30 AM»",
+   ".tm-chip.tm-chip--lg «10:00 AM»",
+   ".tm-chip.tm-chip--lg «10:30 AM»",
+   ".tm-chip.tm-chip--lg «11:00 AM»",
+   ".tm-chip.tm-chip--lg «11:30 AM»",
+   ".tm-chip.tm-chip--lg «12:00 PM»",
+   ".tm-chip.tm-chip--lg «2:00 PM»",
+   ".tm-chip.tm-chip--lg «3:00 PM»",
+   ".tm-chip.tm-chip--lg «4:00 PM»",
+   ".tm-chip.tm-chip--lg «5:00 PM»",
+   ".tm-chip.tm-chip--lg «6:00 PM»"
+  ],
+  "chip-selected": [
+   ".tm-chip.tm-chip--lg «Today»",
+   ".tm-chip.tm-chip--lg «3:00 PM»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "e-availability-ended": {
+  "btn-primary": [
+   "#concept-back-home.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Back to Home»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "e-callback-scheduled": {
+  "btn-primary": [
+   "#next-order-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request next case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#concept-back-home.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Back to Home»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "s7a-calling": {
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "s7b-still-on-call": {
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   ".tm-btn.tm-btn--secondary.tm-btn--lg «Still talking»",
+   ".tm-btn.tm-btn--secondary.tm-btn--lg «Call ended»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "s7d-result-missing": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm prescription»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#schedule-callback-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Callback»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "btn-destructive": [
+   "#az-unavail-btn.tm-btn.tm-btn--destructive.tm-btn--lg «Unavailable»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "s7d-unavailable-sheet": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm prescription»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#schedule-callback-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Callback»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "btn-destructive": [
+   "#az-unavail-btn.tm-btn.tm-btn--destructive.tm-btn--lg «Unavailable»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "option": [
+   ".tm-option «Didn’t answer\nRang with no ans»",
+   ".tm-option «Not reachable\nPhone switched o»",
+   ".tm-option «Wrong number\nInvalid or not th»"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "s7f-submitted": {
+  "btn-primary": [
+   "#next-order-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request next case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#concept-back-home.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Back to Home»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "t01-ready": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call patient»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "t02-calling": {
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "t03-not-through": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call again»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "t04-doctor-missed": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call again»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-back.tm-btn.tm-btn--quiet.tm-btn--icon «Back»",
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "t05-result-wait": {
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPen»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPen»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "t06-ended-early": {
+  "btn-primary": [
+   "#call-initiate-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Call again»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#schedule-callback-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Callback»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "t08a-valid-cat4": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm prescription»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "t08c-confirm-blocked": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm prescription»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "t09-patient-unavailable": {
+  "btn-primary": [
+   "#next-order-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request next case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#concept-back-home.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Back to Home»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPending»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPendi»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPend»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "t10a-confirmed": {
+  "btn-primary": [
+   "#next-order-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request next case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#concept-back-home.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Back to Home»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Metformin 500mg\nQty 60\nPrescri»",
+   ".tm-row.medicine-item.tm-row--readonly «Amlodipine 5mg\nQty 30\nPrescrib»",
+   ".tm-row.medicine-item.tm-row--readonly «Atorvastatin 10mg\nQty 30\nPresc»",
+   ".tm-row.medicine-item.tm-row--readonly «Vitamin B12 1000mcg\nQty 4\nPres»",
+   ".tm-row.medicine-item.tm-row--readonly «Antacid Suspension 10ml\nQty 1\n»"
+  ]
+ },
+ "c-skip-ha": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm prescription»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#skip-ha-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Skip HA»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»",
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "option": [
+   ".tm-option «Patient declined the Health Ad»",
+   ".tm-option «Clinically not required\nHealth»",
+   ".tm-option «Repeat patient, familiar with »"
+  ],
+  "sheet-close": [
+   ".tm-btn.tm-btn--quiet.tm-btn--icon.tm-sheet__close «Close»"
+  ]
+ },
+ "g0-calling-pilot": {
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPen»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPen»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "g1-generic-confirm": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm prescription»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#skip-ha-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Skip HA»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "g2-checking-ha": {
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#skip-ha-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Skip HA»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "btn-disabled": [
+   "#skip-ha-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Skip HA»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "g3b-after-hangup": {
+  "btn-primary": [
+   "#next-order-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request next case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#concept-back-home.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Back to Home»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "g3b-forwarded": {
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "s7d-result-missing-pilot": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm & forward»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#schedule-callback-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Callback»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "btn-destructive": [
+   "#az-unavail-btn.tm-btn.tm-btn--destructive.tm-btn--lg «Unavailable»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "t10b-forwarded": {
+  "btn-primary": [
+   "#next-order-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request next case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#concept-back-home.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Back to Home»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Losartan 50mg\nQty 30\nPrescribe»",
+   ".tm-row.medicine-item.tm-row--readonly «Hydrochlorothiazide 12.5mg\nQty»",
+   ".tm-row.medicine-item.tm-row--readonly «Aspirin 75mg\nQty 30\nPrescribed»",
+   ".tm-row.medicine-item.tm-row--readonly «Betamethasone Cream 0.1%\nQty 1»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Losartan 50mg\nQty 30\nPrescribe»",
+   ".tm-row.medicine-item.tm-row--readonly «Hydrochlorothiazide 12.5mg\nQty»",
+   ".tm-row.medicine-item.tm-row--readonly «Aspirin 75mg\nQty 30\nPrescribed»",
+   ".tm-row.medicine-item.tm-row--readonly «Betamethasone Cream 0.1%\nQty 1»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Losartan 50mg\nQty 30\nPrescribe»",
+   ".tm-row.medicine-item.tm-row--readonly «Hydrochlorothiazide 12.5mg\nQty»",
+   ".tm-row.medicine-item.tm-row--readonly «Aspirin 75mg\nQty 30\nPrescribed»",
+   ".tm-row.medicine-item.tm-row--readonly «Betamethasone Cream 0.1%\nQty 1»"
+  ]
+ },
+ "t13-connecting-ha": {
+  "btn-primary": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Transferring…»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#skip-ha-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Skip HA»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "btn-disabled": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Transferring…»",
+   "#skip-ha-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Skip HA»"
+  ],
+  "btn-busy": [
+   ".tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block.tm-btn--busy «Transferring…»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "t14-transferred": {
+  "btn-primary": [
+   "#next-order-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request next case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#concept-back-home.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Back to Home»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "t15-after-hangup": {
+  "btn-primary": [
+   "#next-order-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Request next case»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet": [
+   "#concept-back-home.tm-btn.tm-btn--quiet.tm-btn--lg.tm-btn--block «Back to Home»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»",
+   ".tm-field.tm-field--readonly «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "t15-ha-no-join": {
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "field-readonly": [
+   ".tm-field.tm-field--readonly «Chief complaints / symptoms»"
+  ],
+  "row": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "row-readonly": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item.tm-row--readonly «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item.tm-row--readonly «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item.tm-row--readonly «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "t16-transfer-missed": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm & forward»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#skip-ha-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Skip HA»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "t16b-transfer-missed-patient": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm & forward»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#skip-ha-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Skip HA»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "t16c-transfer-missed-unknown": {
+  "btn-primary": [
+   "#main-cta-btn.tm-btn.tm-btn--primary.tm-btn--lg.tm-btn--block «Confirm & forward»"
+  ],
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»",
+   "#skip-ha-btn.tm-btn.tm-btn--secondary.tm-btn--lg «Skip HA»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "t17-skip-ha-wait": {
+  "btn-secondary": [
+   "#pdb-view-rx-btn.tm-btn.tm-btn--secondary «View Rx»"
+  ],
+  "btn-quiet-icon": [
+   "#ch-help.tm-btn.tm-btn--quiet.tm-btn--icon «Help»"
+  ],
+  "field": [
+   ".tm-field «Chief complaints / symptoms»",
+   ".tm-field «Doctor notes»"
+  ],
+  "row": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ],
+  "medicine": [
+   ".tm-row.medicine-item «Levothyroxine 50mcg\nQty 30\nPre»",
+   ".tm-row.medicine-item «Calcium + Vit D3 500mg\nQty 60\n»",
+   ".tm-row.medicine-item «Sodium Chloride Eye Drops 0.9%»"
+  ]
+ },
+ "t08b-valid-forward": {},
+ "t11-calling-transfer": {},
+ "t12-transfer-ready": {}
+}

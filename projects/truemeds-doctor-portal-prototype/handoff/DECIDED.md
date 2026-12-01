@@ -2964,7 +2964,7 @@ Decisions: D-44, D-81
 <a id="ds-01"></a>
 ### ds-01 · DS1 · Do any of the kit's OPEN questions touch a design-system block?
 
-- **No.** The only open item is **o27**: after "No cases right now", does the app check again by itself? That is app behaviour on Home. The blocks it uses (bar notice, button) look the same either way.
+- **No.** Before this release the only open item was **o27**: after "No cases right now", does the app check again by itself? That is app behaviour on Home. The blocks it uses (bar notice, button) look the same either way. This release adds **o28** (backend text format, owner backend team; no block changes) and **o29** (sheet swipe-down, owner Design; Sheet closes with ✕, a tap outside or Back until then).
   - **Source:** `handoff/OPEN.md:26`
 - Why: Nothing open changes a component.
   - **Source:** DS1

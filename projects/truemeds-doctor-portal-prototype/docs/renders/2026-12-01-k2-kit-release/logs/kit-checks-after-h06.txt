@@ -1,0 +1,15 @@
+kit-check              exit 0   handoff/ is up to date (711 generated files, 471 source files, 11 quoted documents).
+handoff-tests          exit 1     }
+kit-release-tests      exit 0   ℹ duration_ms 2451.897875
+before-you-send        exit 0   ℹ duration_ms 2295.207375
+✖ H02: native references resolve, copied tokens and messages match source (2.60225ms)
+✖ failing tests:
+docs/renders/2026-12-01-k2-kit-release/logs/handoff-tests.log:ℹ tests 38
+docs/renders/2026-12-01-k2-kit-release/logs/handoff-tests.log:ℹ pass 37
+docs/renders/2026-12-01-k2-kit-release/logs/handoff-tests.log:ℹ fail 1
+docs/renders/2026-12-01-k2-kit-release/logs/kit-release-tests.log:ℹ tests 31
+docs/renders/2026-12-01-k2-kit-release/logs/kit-release-tests.log:ℹ pass 31
+docs/renders/2026-12-01-k2-kit-release/logs/kit-release-tests.log:ℹ fail 0
+docs/renders/2026-12-01-k2-kit-release/logs/before-you-send.log:ℹ tests 17
+docs/renders/2026-12-01-k2-kit-release/logs/before-you-send.log:ℹ pass 17
+docs/renders/2026-12-01-k2-kit-release/logs/before-you-send.log:ℹ fail 0

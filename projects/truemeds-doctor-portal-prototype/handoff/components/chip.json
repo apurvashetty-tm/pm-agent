@@ -685,7 +685,65 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on Home, Case page, Prescribe. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "default",
+   "file": "components/pictures/chip_default.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_setup-wheel",
+   "size": {
+    "w": 130,
+    "h": 64
+   }
+  },
+  {
+   "state": "pressed",
+   "file": "components/pictures/chip_pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_setup-wheel",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 130,
+    "h": 64
+   }
+  },
+  {
+   "state": "focus",
+   "file": "components/pictures/chip_focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_setup-wheel",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 130,
+    "h": 64
+   }
+  },
+  {
+   "state": "selected",
+   "file": "components/pictures/chip_selected.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_setup-wheel",
+   "size": {
+    "w": 130,
+    "h": 64
+   }
+  },
+  {
+   "state": "disabled",
+   "file": "components/pictures/chip_disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_adding",
+   "size": {
+    "w": 130,
+    "h": 64
+   }
+  }
+ ],
  "usedIn": [
   "home_add-failed",
   "home_add-wheel",
@@ -766,7 +824,7 @@
    "source": "DS2"
   },
   "disabled": {
-   "look": "Grey label and grey border (no screen disables a chip today).",
+   "look": "Grey label and grey border (while the time is being set or added, e.g. Home \"Adding…\").",
    "tokens": [
     "tokens.color.content.disabled",
     "tokens.color.border.disabled"

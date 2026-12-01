@@ -303,6 +303,13 @@
   "pressed": "no change",
   "focus": "no change",
   "disabled": "no change",
-  "note": "Not tappable itself. Any button, chip or option inside it is its own block, with its own states."
+  "note": "Not tappable itself. Any button, chip or option inside it is its own block, with its own states.",
+  "readOnly": {
+   "look": "A closed case's card uses the read-only look: secondary text.",
+   "tokens": [
+    "tokens.color.content.secondary"
+   ],
+   "source": "DS5, components.css .tm-row--readonly"
+  }
  }
 }

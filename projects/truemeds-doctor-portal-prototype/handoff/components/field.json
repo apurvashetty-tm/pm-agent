@@ -3036,17 +3036,56 @@
   {
    "state": "default",
    "file": "components/pictures/field_default.png",
-   "croppedFrom": "sign-in_default_w390.png"
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "size": {
+    "w": 374,
+    "h": 109
+   }
   },
   {
    "state": "focus",
    "file": "components/pictures/field_focus.png",
-   "croppedFrom": "sign-in_keyboard-open_w390.png"
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "forced": [
+    ":focus-within"
+   ],
+   "size": {
+    "w": 374,
+    "h": 109
+   }
   },
   {
    "state": "error",
    "file": "components/pictures/field_error.png",
-   "croppedFrom": "sign-in_too-short_w390.png"
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_too-short",
+   "size": {
+    "w": 374,
+    "h": 109
+   }
+  },
+  {
+   "state": "disabled",
+   "file": "components/pictures/field_disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "set": "class tm-field--disabled + input disabled",
+   "size": {
+    "w": 374,
+    "h": 109
+   }
+  },
+  {
+   "state": "read-only",
+   "file": "components/pictures/field_read-only.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-confirm-busy",
+   "size": {
+    "w": 342,
+    "h": 127.5
+   }
   },
   {
    "state": "read-only-busy",
@@ -3265,6 +3304,29 @@
     "tokens.color.content.secondary"
    ],
    "source": "DS17"
+  },
+  "busy": {
+   "look": "As the screens draw it: see the parts' \"read-only (busy)\" state below.",
+   "tokens": [
+    "tokens.borderWidth.default",
+    "tokens.color.border.default",
+    "tokens.color.border.focus",
+    "tokens.color.content.placeholder",
+    "tokens.color.content.primary",
+    "tokens.color.content.secondary",
+    "tokens.color.surface.primary",
+    "tokens.font.family",
+    "tokens.font.lineHeight.md",
+    "tokens.font.lineHeight.sm",
+    "tokens.font.size.body.lg",
+    "tokens.font.size.body.md",
+    "tokens.font.weight.semibold",
+    "tokens.radius.md",
+    "tokens.space.md",
+    "tokens.space.sm",
+    "tokens.target.min"
+   ],
+   "source": "measured from the built screens"
   }
  }
 }

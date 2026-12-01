@@ -1100,7 +1100,55 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on Home, Case page, Prescribe. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "close-default",
+   "file": "components/pictures/sheet_close-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "size": {
+    "w": 58,
+    "h": 64
+   }
+  },
+  {
+   "state": "close-pressed",
+   "file": "components/pictures/sheet_close-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 58,
+    "h": 64
+   }
+  },
+  {
+   "state": "close-focus",
+   "file": "components/pictures/sheet_close-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 58,
+    "h": 64
+   }
+  },
+  {
+   "state": "close-disabled",
+   "file": "components/pictures/sheet_close-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_adding",
+   "size": {
+    "w": 58,
+    "h": 64
+   }
+  }
+ ],
  "usedIn": [
   "home_add-failed",
   "home_add-wheel",

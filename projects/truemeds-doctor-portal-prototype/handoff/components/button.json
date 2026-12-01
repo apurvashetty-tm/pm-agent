@@ -4005,6 +4005,285 @@
  ],
  "pictures": [
   {
+   "state": "primary-default",
+   "variant": "primary",
+   "file": "components/pictures/button_primary-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "primary-pressed",
+   "variant": "primary",
+   "file": "components/pictures/button_primary-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "primary-focus",
+   "variant": "primary",
+   "file": "components/pictures/button_primary-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "primary-disabled",
+   "variant": "primary",
+   "file": "components/pictures/button_primary-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_code-expired",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "primary-busy",
+   "variant": "primary",
+   "file": "components/pictures/button_primary-busy.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_sending",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "secondary-default",
+   "variant": "secondary",
+   "file": "components/pictures/button_secondary-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_active",
+   "size": {
+    "w": 142,
+    "h": 64
+   }
+  },
+  {
+   "state": "secondary-pressed",
+   "variant": "secondary",
+   "file": "components/pictures/button_secondary-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_active",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 142,
+    "h": 64
+   }
+  },
+  {
+   "state": "secondary-focus",
+   "variant": "secondary",
+   "file": "components/pictures/button_secondary-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_active",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 142,
+    "h": 64
+   }
+  },
+  {
+   "state": "secondary-disabled",
+   "variant": "secondary",
+   "file": "components/pictures/button_secondary-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_offline",
+   "size": {
+    "w": 142,
+    "h": 64
+   }
+  },
+  {
+   "state": "quiet-default",
+   "variant": "quiet",
+   "file": "components/pictures/button_quiet-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=offer_face-id",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "quiet-pressed",
+   "variant": "quiet",
+   "file": "components/pictures/button_quiet-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=offer_face-id",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "quiet-focus",
+   "variant": "quiet",
+   "file": "components/pictures/button_quiet-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=offer_face-id",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "quiet-disabled",
+   "variant": "quiet",
+   "file": "components/pictures/button_quiet-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=offer_enabling",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "quiet-busy",
+   "variant": "quiet",
+   "file": "components/pictures/button_quiet-busy.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_stop-pending",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "destructive-default",
+   "variant": "destructive",
+   "file": "components/pictures/button_destructive-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "destructive-pressed",
+   "variant": "destructive",
+   "file": "components/pictures/button_destructive-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "destructive-focus",
+   "variant": "destructive",
+   "file": "components/pictures/button_destructive-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "destructive-disabled",
+   "variant": "destructive",
+   "file": "components/pictures/button_destructive-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "set": "disabled",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "on-dark-default",
+   "variant": "on-dark",
+   "file": "components/pictures/button_on-dark-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-rx-viewer",
+   "size": {
+    "w": 64,
+    "h": 64
+   }
+  },
+  {
+   "state": "on-dark-pressed",
+   "variant": "on-dark",
+   "file": "components/pictures/button_on-dark-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-rx-viewer",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 64,
+    "h": 64
+   }
+  },
+  {
+   "state": "on-dark-focus",
+   "variant": "on-dark",
+   "file": "components/pictures/button_on-dark-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-rx-viewer",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 64,
+    "h": 64
+   }
+  },
+  {
+   "state": "on-dark-disabled",
+   "variant": "on-dark",
+   "file": "components/pictures/button_on-dark-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-rx-viewer",
+   "set": "tapped 2× until the app disabled it",
+   "size": {
+    "w": 64,
+    "h": 64
+   }
+  },
+  {
    "state": "default",
    "file": "components/pictures/button_default.png",
    "croppedFrom": "sign-in_default_w390.png"

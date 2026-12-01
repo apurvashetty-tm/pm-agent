@@ -49,7 +49,7 @@ export const INTERACTIVE = {
     default: S("White, 1 px grey border, 14 semibold label, 48 tall (every chip is lg, DS12).", ["color.surface.primary", "color.border.default", "color.content.primary"], "components.css .tm-chip, DS12"),
     pressed: S("Not selected: grey fill. A selected chip keeps its look. New value approved 2026-12-01.", ["color.surface.secondary"], "DS2"),
     focus: S("A 2 px outline in the focus colour with a 2 px gap.", RING, "DS2"),
-    disabled: S("Grey label and grey border (no screen disables a chip today).", ["color.content.disabled", "color.border.disabled"], "components.css .tm-chip:disabled"),
+    disabled: S("Grey label and grey border (while the time is being set or added, e.g. Home \"Adding…\").",["color.content.disabled", "color.border.disabled"], "components.css .tm-chip:disabled"),
     selected: S("Brand tint fill, selected border, brand label. Announced as a toggle button that is pressed (DS25).", ["color.surface.brand.subtle", "color.border.selected", "color.content.brand"], "RULES 9.2, DS25"),
   },
   toggle: {
@@ -99,6 +99,12 @@ export const INTERACTIVE = {
     focus: S("The ✕ shows the 2 px focus outline. When the sheet closes, focus goes back to the control that opened it, or to the screen title if that control is gone (new value approved 2026-12-01).", RING, "DS31"),
     disabled: S("While an action is in progress the ✕ is greyed and nothing closes the sheet.", ["color.content.disabled"], "DS31 (D-81 F9)"),
   },
+  srow: {   // k2: the Home summary row as a link ("Prescriptions written today" → Profile) is tappable (DS24; app/screens/home.css .srow--link)
+    default: S("Summary row: label above, value below (DS24). As a link (Home \"Prescriptions written today\"): a chevron on the right and the whole row opens Profile. As plain data: no chevron, not tappable.", ["color.content.primary", "color.content.tertiary", "space.lg"], "DS24, home.css .srow--link"),
+    pressed: NC,
+    focus: S("The link row shows the 2 px focus outline with a 2 px gap.", RING, "DS2, home.css .srow--link:focus-visible"),
+    disabled: NC,
+  },
   wheel: {
     default: S("Two columns (hours, minutes) with a selection band; 1 px vertical divider in the centre of the band, 4 in from its top and bottom. Maximum 10 hours in total (minutes 0 at 10 h), or less if shift hours are sent.", ["color.border.default", "space.xs"], "DS32"),
     pressed: NC,
@@ -119,7 +125,12 @@ export const MOTION = {
   spinner: { turn: { duration: "tokens.duration.spinner", easing: "linear", how: "one turn" } },
   "status-line": { spinner: { duration: "tokens.duration.spinner", easing: "linear", how: "one turn (\"Requesting…\")" } },
 };
-const MOTION_NOTE = "All motion stops when the phone's reduce-motion setting is on (DECIDED o24).";
+// extra states written from the answers (k2, Codex review 1): toggle on (= its measured "selected"), a closed case's card (DS5)
+const EXTRA_SPEC = {
+  toggle: { selected: S("On: brand track, the knob on the right. Announced as a switch that is on (DS14).", ["color.surface.brand.default", "color.surface.primary"], "DS13, DS14") },
+  card: { readOnly: S("A closed case's card uses the read-only look: secondary text.", ["color.content.secondary"], "DS5, components.css .tm-row--readonly") },
+};
+const MOTION_NOTE ="All motion stops when the phone's reduce-motion setting is on (DECIDED o24).";
 
 export function annotateBlocks(blocks, { ROOT, die, tokenNames }) {
   const layer = layerOf(ROOT, die);
@@ -133,6 +144,18 @@ export function annotateBlocks(blocks, { ROOT, die, tokenNames }) {
         b.interactive = false;
         b.stateSpec = { default: { look: "As the screens draw it: see the parts below.", tokens: toks, source: "measured from the built screens" }, pressed: NC, focus: NC, disabled: NC,
           note: "Not tappable itself. Any button, chip or option inside it is its own block, with its own states." };
+      }
+    }
+    if (DS_LAYERS.includes(b.layer)) {
+      // k2 (Codex review 1): every extra state the screens draw (selected, error, read-only, busy) is written down too
+      b.stateSpec = { ...b.stateSpec };
+      if (EXTRA_SPEC[b.block]) for (const [k, v] of Object.entries(EXTRA_SPEC[b.block])) if (!b.stateSpec[k]) b.stateSpec[k] = v;
+      const measured = [...new Set(Object.values(b.parts).flatMap((p) => Object.keys(p.states)))];
+      for (const [key, re] of [["selected", /\bselected\b/], ["error", /\berror\b/], ["readOnly", /\bread-?only\b/], ["busy", /\bbusy\b/], ["disabled", /\bdisabled\b/]]) {
+        const names = measured.filter((n) => re.test(n));
+        if (!names.length || (b.stateSpec[key] && !(key === "disabled" && !b.interactive && b.stateSpec[key] === NC))) continue;
+        const toks = [...new Set(Object.values(b.parts).flatMap((p) => names.flatMap((n) => (p.states[n]?.styles || []).flatMap((s) => s.tokens.map((t) => t.native)))).filter(Boolean))].sort();
+        b.stateSpec[key] = { look: `As the screens draw it: see the parts' "${names.join("\", \"")}" state below.`, tokens: toks, source: "measured from the built screens" };
       }
     }
     if (MOTION[b.block]) { b.motion = MOTION[b.block]; b.motionNote = MOTION_NOTE; }
@@ -190,6 +213,8 @@ const tidy = (s) => TIDY.reduce((t, [a, b]) => t.replace(a, b), s).replace(/\s+(
 // decision 3 / row 2: what changes from the drafted answers
 const WEB_DONE = " (done on the web, 2026-12-01)";
 const OVERRIDE = {
+  // k2 (Codex review 7): the answer was drafted before this release's two open items
+  DS1: (a) => a.replace("The only open item is **o27**:", "Before this release the only open item was **o27**:").replace("look the same either way.", "look the same either way. This release adds **o28** (backend text format, owner backend team; no block changes) and **o29** (sheet swipe-down, owner Design; Sheet closes with ✕, a tap outside or Back until then)."),
   DS3: (a) => a.replace(/^See \*\*Animations\*\* below\.$/, "The animation table, one line each:").replace(/^Animations section$/, "The animation table (approved 2026-12-01)"),
   DS14: (a) => a.replace("we fix it on our side.)", "fixed on the web, 2026-12-01.)"),
   DS30: (a) => a.replace("We fix it on our side.)", "Fixed on the web, 2026-12-01.)").replace("The web clamps silently today.", "The web clamped silently before 2026-12-01."),

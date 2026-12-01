@@ -277,7 +277,50 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on Home, Prescribe. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "off",
+   "file": "components/pictures/toggle_off.png",
+   "closeUp": true,
+   "from": "prototype ?s=d-alt-days",
+   "size": {
+    "w": 52,
+    "h": 36
+   }
+  },
+  {
+   "state": "on",
+   "file": "components/pictures/toggle_on.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_profile",
+   "size": {
+    "w": 52,
+    "h": 36
+   }
+  },
+  {
+   "state": "on-disabled",
+   "file": "components/pictures/toggle_on-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_profile",
+   "set": "disabled",
+   "size": {
+    "w": 52,
+    "h": 36
+   }
+  },
+  {
+   "state": "off-disabled",
+   "file": "components/pictures/toggle_off-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=d-alt-days",
+   "set": "disabled",
+   "size": {
+    "w": 52,
+    "h": 36
+   }
+  }
+ ],
  "usedIn": [
   "home_logout-confirm",
   "home_profile",
@@ -340,6 +383,14 @@
     "tokens.opacity.disabled"
    ],
    "source": "DS5"
+  },
+  "selected": {
+   "look": "On: brand track, the knob on the right. Announced as a switch that is on (DS14).",
+   "tokens": [
+    "tokens.color.surface.brand.default",
+    "tokens.color.surface.primary"
+   ],
+   "source": "DS13, DS14"
   }
  },
  "motion": {

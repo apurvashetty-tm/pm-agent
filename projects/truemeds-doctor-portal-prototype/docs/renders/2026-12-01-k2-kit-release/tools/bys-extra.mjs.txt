@@ -1,0 +1,113 @@
+
+// ---- stricter checks (Codex review 2026-12-02, findings 9–11) ----
+const blobSha = (buf) => crypto.createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${buf.length}\0`), buf])).digest('hex');
+const prevBlobs = Object.fromEntries(git('ls-tree', '-r', PREV, '--', 'handoff/').trim().split('\n').map((l) => { const [meta, f] = l.split('\t'); return [f.replace(/^handoff\//, ''), meta.split(' ')[2]]; }));
+
+test('BYS-9 CHANGES.md history: every section of the 10 Nov CHANGES.md is restored with its body', () => {
+  const md = read('CHANGES.md'), hist = md.slice(md.indexOf('\n## 2026-11-10'));
+  const old = prevRead('CHANGES.md').split(/^## /m).slice(1);
+  assert.equal(old.length, 19);
+  for (const [i, sec] of old.entries()) {
+    const nl = sec.indexOf('\n'), body = sec.slice(nl).replace(/^### /gm, '#### ').trim();
+    assert.ok(body.length > 20, `section ${i + 1} has a body`);
+    assert.ok(hist.includes(`### Generation ${old.length - i} · ${sec.slice(0, nl).trim()}`), `section ${i + 1} heading`);
+    assert.ok(hist.includes(body), `10 Nov section ${i + 1} restored verbatim`);
+  }
+});
+
+test('BYS-10 changes.json: token values, block part-states, screen pictures and decided ids recomputed from git', () => {
+  const tp = flat(objectOf(prevRead('foundation/tokens.ts'), 'tokens')), tn = flat(objectOf(read('foundation/tokens.ts'), 'tokens'));
+  for (const c of ch.tokens.changed) { assert.deepEqual(c.from, JSON.parse(tp[c.name])); assert.deepEqual(c.to, JSON.parse(tn[c.name])); }
+  const sig = (x) => JSON.stringify({ styles: x.styles || [], size: x.size ?? null });
+  const want = [];
+  for (const [name, b] of blocks()) {
+    if (!prevFiles.includes(`components/${name}.json`)) continue;
+    const a = JSON.parse(prevRead(`components/${name}.json`)).parts || {};
+    for (const part of [...new Set([...Object.keys(a), ...Object.keys(b.parts)])]) {
+      const sa = a[part]?.states || {}, sb = b.parts[part]?.states || {};
+      for (const st of new Set([...Object.keys(sa), ...Object.keys(sb)])) {
+        const change = !(st in sa) ? 'added' : !(st in sb) ? 'removed' : sig(sa[st]) !== sig(sb[st]) ? 'values' : null;
+        if (change) want.push(`${name}|${part}|${st}|${change}`);
+      }
+    }
+  }
+  assert.deepEqual(ch.blocks.changed.map((c) => `${c.block}|${c.part}|${c.state}|${c.change}`).sort(), want.sort(), 'blocks.changed = every part-state whose values or size changed');
+  const pics = new Set();
+  for (const f of nowFiles.filter((x) => /^screens\/pictures\/.+\.png$/.test(x))) if (prevBlobs[f] && prevBlobs[f] !== blobSha(readFileSync(path.join(K, f)))) pics.add(f.replace(/^screens\/pictures\//, '').replace(/_w\d+\.png$/, ''));
+  assert.deepEqual([...ch.screens.picturesChanged].sort(), [...pics].sort(), 'screens.picturesChanged = states whose picture bytes changed');
+  const sections = (t) => Object.fromEntries(t.split(/<a id="/).slice(1).map((p) => [p.slice(0, p.indexOf('"')), p.slice(p.indexOf('</a>') + 4).trim()]));
+  const dp = sections(prevRead('DECIDED.md')), dn = sections(read('DECIDED.md'));
+  assert.deepEqual([...ch.decided.changed].sort(), Object.keys(dn).filter((k) => k in dp && dp[k] !== dn[k]).sort(), 'decided.changed');
+});
+
+test('BYS-11 renames, merges and deprecations: exact sets, every old part mapped, no duplicates', () => {
+  const B = JSON.parse(readFileSync(path.join(root, 'scripts/kit-changes/blocks.json'), 'utf8'));
+  const MD = JSON.parse(readFileSync(path.join(root, 'scripts/kit-changes/messages-deprecated.json'), 'utf8'));
+  assert.deepEqual(ch.blocks.renamed.map((r) => `${r.from}>${r.to}`).sort(), B.renamed.map((r) => `${r.from}>${r.to}`).sort());
+  assert.deepEqual(ch.blocks.merged.map((m) => `${m.from}>${m.to}`).sort(), B.merged.map((m) => `${m.from}>${m.to}`).sort());
+  for (const m of [...ch.blocks.renamed, ...ch.blocks.merged]) {
+    assert.ok(Object.keys(m.parts).length > 0, `${m.from}: part map not empty`);
+    const oldParts = Object.keys(JSON.parse(prevRead(`components/${m.from}.json`)).parts || {});
+    for (const p of oldParts) assert.ok(p in m.parts, `${m.from}.${p} is mapped`);
+  }
+  const keys = ch.messages.deprecated.map((d) => d.key);
+  assert.equal(new Set(keys).size, keys.length, 'no duplicate deprecation');
+  assert.deepEqual([...keys].sort(), Object.keys(MD.keys).sort(), 'exactly the 9 keys of messages-deprecated.json');
+});
+
+test('BYS-12 foundation files: nothing but exported data (and the message() helper); message-source .ts = .json', () => {
+  const strip = (src) => src.replace(/^\s*\/\/[^\n]*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/export const \w+ = \{[\s\S]*?\n\} as const;/g, '')
+    .replace(/export type \w+ = [^;]+;/g, '').replace(/export default \w+;/g, '')
+    .replace(/export function message\([\s\S]*?\n\}\n?/, '').trim();
+  for (const f of ['foundation/tokens.ts', 'foundation/messages.ts', 'foundation/icons.ts', 'foundation/message-source.ts']) assert.equal(strip(read(f)), '', `${f}: only data`);
+  const fn = read('foundation/messages.ts').match(/export function message\([\s\S]*?\n\}/)[0];
+  assert.doesNotMatch(fn, /\bimport\b|\brequire\(|\bfetch\(|\bprocess\b|\bfs\.|\bconsole\b|\beval\b|\bnew Function\b/, 'message() is pure');
+  const js = json('foundation/message-source.json'), ts = read('foundation/message-source.ts');
+  assert.deepEqual(objectOf(ts, 'messageSource'), js.source, 'messageSource .ts = .json');
+  assert.deepEqual(objectOf(ts, 'deprecatedMessages'), js.deprecated, 'deprecatedMessages .ts = .json');
+  assert.deepEqual(Object.keys(js.source).sort(), Object.keys(objectOf(read('foundation/messages.ts'), 'messages')).sort(), 'one source per message key');
+});
+
+test('BYS-13 states, layers and pictures: layer map, every measured state written, pictures.md covers every state, close-ups from real states', () => {
+  const L = JSON.parse(readFileSync(path.join(root, 'scripts/kit-changes/layers.json'), 'utf8'));
+  const map = new Map(); for (const [l, names] of Object.entries(L.appTeam)) for (const n of names) map.set(n, l);
+  for (const [n, o] of Object.entries(L.overrides)) map.set(n, o.layer);
+  for (const [n, o] of Object.entries(L.newBlocks)) map.set(n, o.layer);
+  const pm = read('components/pictures/pictures.md');
+  const sm = readFileSync(path.join(root, 'app/state-map.js'), 'utf8'), ids = new Set(JSON.parse(sm.slice(sm.indexOf('{'), sm.lastIndexOf('}') + 1)).pictures.map((p) => p.id));
+  for (const [name, b] of blocks()) {
+    assert.equal(b.layer, map.get(name) || (name.startsWith(L.notBuiltPrefix) ? 'not-built' : undefined), `${name} layer from the list`);
+    if (!['atom', 'molecule', 'template'].includes(b.layer)) continue;
+    const measured = Object.values(b.parts).flatMap((p) => Object.keys(p.states));
+    for (const [key, re] of [['selected', /\bselected\b/], ['error', /\berror\b/], ['readOnly', /\bread-?only\b/], ['busy', /\bbusy\b/]]) if (measured.some((n) => re.test(n))) assert.ok(b.stateSpec[key], `${name}: measured ${key} state is written down`);
+    for (const st of Object.keys(b.stateSpec).filter((k) => k !== 'note')) assert.ok(pm.includes(`| \`${name}\` | ${st} |`), `pictures.md row ${name} ${st}`);
+    for (const p of (b.pictures || []).filter((x) => x.closeUp)) assert.ok(ids.has(p.from.replace('prototype ?s=', '')), `${p.file} taken from a real state`);
+  }
+  const od = blocks().get('button').pictures.find((p) => p.state === 'on-dark-disabled');
+  assert.match(od.set || '', /tapped \d+× until the app disabled it/, 'zoom limit reached by tapping, not by setting disabled');
+});
+
+test('BYS-14 DECIDED / OPEN facts; the viewer renders the version at the top; the group post states the release facts', async () => {
+  const d = read('DECIDED.md'), o = read('OPEN.md');
+  for (let n = 1; n <= 34; n++) { const id = `ds-${String(n).padStart(2, '0')}`; const sec = d.split(`<a id="${id}"></a>`)[1].split('<a id="')[0]; assert.match(sec, /\*\*Source:\*\* \S/, `${id} has a Source line`); }
+  const be = d.split('<a id="be-01"></a>')[1].split('<a id="')[0];
+  assert.match(be, /common\.fallback/); assert.match(be, /\*\*Source:\*\* D-120/);
+  const sec = (id) => o.split(`<a id="${id}"></a>`)[1].split('<a id="')[0];
+  assert.match(sec('o28'), /\*\*Who answers:\*\* Backend team/); assert.match(sec('o29'), /\*\*Who answers:\*\* Design/);
+  const { chromium } = createRequire(path.join(root, 'tests/package.json'))('playwright');
+  const b = await chromium.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+  try {
+    const pg = await b.newPage({ viewport: { width: 1280, height: 800 } });
+    await pg.goto('file://' + path.join(K, 'viewer/index.html') + '#screens');
+    await pg.waitForSelector('#kit-version');
+    const t = await pg.evaluate(() => { const e = document.getElementById('kit-version'), r = e.getBoundingClientRect(); return { text: e.innerText, top: r.top, inNav: !!e.closest('nav.v-top') }; });
+    assert.equal(t.text, `Kit ${kit.version} · previous ${kit.previous} · breaking: ${kit.breaking ? 'yes' : 'no'}`);
+    assert.ok(t.inNav && t.top < 60, 'shown in the top bar on every page');
+  } finally { await b.close(); }
+  const post = readFileSync(path.join(root, 'docs/renders/2026-12-01-k2-kit-release/GROUP-POST.md'), 'utf8');
+  for (const re of [/duration\.toast = 10000/, /ds-01 … ds-34/, /be-01/, /o28/, /o29/, /panel → entry-panel, lk → link, adjust-row → lbl-row, helper → hint/, /9 copy keys deprecated/, /changes\//, /kit\.json and changes\.json/, /pictures\.md/, /Viewer → Start here → Download the whole kit \(\.zip\)/])
+    assert.match(post, re);
+  const n = [...blocks().values()].reduce((a, x) => a + (x.pictures || []).filter((p) => p.closeUp).length, 0);
+  assert.match(post, new RegExp(`\\(${n}, generated from the prototype\\)`), 'close-up count in the post');
+});

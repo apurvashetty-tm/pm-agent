@@ -1,0 +1,2162 @@
+{
+ "version": "2026-12-02",
+ "previous": "2026-11-10",
+ "breaking": true,
+ "about": "Generated with the kit: this kit compared with the 10 Nov kit (version 2026-11-10, as sent). Names are the names used in code: tokens = paths in foundation/tokens.ts (tokens.<name>), messages = keys in foundation/messages.ts, icons = keys in foundation/icons.ts, blocks = components/<block>.json, screens = state ids in screens/<screen>.json, decided = ids in DECIDED.md. Deprecated names stay in this kit and are removed in the next one.",
+ "paths": {
+  "added": [
+   "changes.json",
+   "changes/case.jpg",
+   "changes/faster-signin-offer.jpg",
+   "changes/home.jpg",
+   "changes/otp.jpg",
+   "changes/prescribe.jpg",
+   "changes/returning-unlock.jpg",
+   "changes/sign-in.jpg",
+   "components/pictures/pictures.md",
+   "foundation/message-source.json",
+   "foundation/message-source.ts",
+   "kit.json"
+  ],
+  "removed": [],
+  "note": "Kit files added or removed, other than block files and pictures. No folder and no foundation file was renamed or moved; block files (components/<block>.json) did change: see blocks.renamed and blocks.merged (old files gone, no stub files)."
+ },
+ "tokens": {
+  "added": [
+   "duration.toast"
+  ],
+  "removed": [],
+  "renamed": [],
+  "changed": []
+ },
+ "messages": {
+  "added": [
+   "callback.scheduling",
+   "case.availabilityEnded",
+   "case.editMedicineHint",
+   "common.fallback",
+   "home.addHint",
+   "home.availableUntil",
+   "home.capReached",
+   "home.custom",
+   "home.durHours",
+   "home.durHoursMinutes",
+   "home.durMinutes",
+   "home.noCasesEnded",
+   "home.quickPicks",
+   "home.releasedInactive",
+   "home.shiftEnds",
+   "home.shiftStarts",
+   "home.unassigned",
+   "offer.faceIdPoint",
+   "offer.fingerprintPoint",
+   "offer.screenLockPoint",
+   "rx.next",
+   "rx.nextShort",
+   "rx.previous",
+   "rx.previousShort",
+   "rx.titleOf"
+  ],
+  "removed": [],
+  "renamed": [],
+  "changed": [
+   {
+    "key": "case.callbackFailed",
+    "from": "Couldn’t schedule the callback. Your time is kept.",
+    "to": "Couldn’t schedule the callback. Your chosen time is kept."
+   },
+   {
+    "key": "home.addConfirm",
+    "from": "Add {n} minutes",
+    "to": "Add {duration}"
+   },
+   {
+    "key": "home.addTime",
+    "from": "+ Add time",
+    "to": "Add time"
+   },
+   {
+    "key": "home.addTitle",
+    "from": "Add availability",
+    "to": "Add time"
+   },
+   {
+    "key": "home.endSub",
+    "from": "You won’t receive new cases after this. A case already assigned to you stays with you.",
+    "to": "You won’t get new cases after this. A case already assigned to you stays with you."
+   },
+   {
+    "key": "home.idleExpired",
+    "from": "Your availability ended. You won’t get new cases.",
+    "to": "Your availability ended.\nSet it again to get new cases."
+   },
+   {
+    "key": "home.manuallyEnded",
+    "from": "You ended your availability. You won’t get new cases.",
+    "to": "You ended your availability.\nSet it again to get new cases."
+   },
+   {
+    "key": "home.rxToday",
+    "from": "Prescriptions today",
+    "to": "Prescriptions written today"
+   },
+   {
+    "key": "home.subActive",
+    "from": "Request a case whenever you have a moment.",
+    "to": "Request a case now, or whenever you’re ready."
+   },
+   {
+    "key": "home.subSetup",
+    "from": "Choose how long you’re available today.",
+    "to": "You can add time or stop anytime."
+   },
+   {
+    "key": "home.titleActive",
+    "from": "You’re available for consultations",
+    "to": "You can take cases"
+   },
+   {
+    "key": "home.titleSetup",
+    "from": "Consult on your schedule",
+    "to": "Start taking cases"
+   },
+   {
+    "key": "offer.pointNoWait",
+    "from": "No more waiting for SMS codes",
+    "to": "No SMS to wait for."
+   },
+   {
+    "key": "offer.title",
+    "from": "Skip the OTP next time",
+    "to": "Skip OTPs next time"
+   },
+   {
+    "key": "otp.newSent",
+    "from": "New code sent",
+    "to": "New code sent."
+   },
+   {
+    "key": "signin.couldntSend",
+    "from": "Couldn’t send the code.",
+    "to": "Couldn’t send the OTP."
+   },
+   {
+    "key": "signin.smsHelper",
+    "from": "We’ll send you a verification code by SMS.",
+    "to": "We’ll send you an OTP by SMS."
+   }
+  ],
+  "deprecated": [
+   {
+    "key": "home.adjust",
+    "replacedBy": [
+     "home.quickPicks",
+     "home.custom"
+    ],
+    "note": "The Adjust label became two labels (D-106 / D-109).",
+    "removeIn": "next kit"
+   },
+   {
+    "key": "home.minimum",
+    "replacedBy": [
+     "home.addHint"
+    ],
+    "note": "The hint under the time picker.",
+    "removeIn": "next kit"
+   },
+   {
+    "key": "home.expiredPending",
+    "replacedBy": [],
+    "note": "No longer shown: an ended availability with a request still open goes straight to Requesting… (decision log, kit change H11).",
+    "removeIn": "next kit"
+   },
+   {
+    "key": "home.titleEnded",
+    "replacedBy": [],
+    "note": "No longer shown: Home after availability ends shows the setup title (home.titleSetup).",
+    "removeIn": "next kit"
+   },
+   {
+    "key": "offer.faceIdLine",
+    "replacedBy": [
+     "offer.faceIdSub"
+    ],
+    "note": "The offer's subtitle line per method.",
+    "removeIn": "next kit"
+   },
+   {
+    "key": "offer.fingerprintLine",
+    "replacedBy": [
+     "offer.fingerprintSub"
+    ],
+    "note": "The offer's subtitle line per method.",
+    "removeIn": "next kit"
+   },
+   {
+    "key": "offer.screenLockLine",
+    "replacedBy": [
+     "offer.screenLockSub"
+    ],
+    "note": "The offer's subtitle line per method.",
+    "removeIn": "next kit"
+   },
+   {
+    "key": "unlock.notYou",
+    "replacedBy": [
+     "unlock.useOtp"
+    ],
+    "note": "Leaving the unlock screen is now one link, \"Use OTP instead\".",
+    "removeIn": "next kit"
+   },
+   {
+    "key": "unlock.switchAccount",
+    "replacedBy": [
+     "unlock.useOtp"
+    ],
+    "note": "Leaving the unlock screen is now one link, \"Use OTP instead\".",
+    "removeIn": "next kit"
+   }
+  ]
+ },
+ "icons": {
+  "added": [],
+  "removed": [],
+  "changed": []
+ },
+ "blocks": {
+  "added": [
+   "bar-caption",
+   "entry-band",
+   "group",
+   "lbl",
+   "pt-txt",
+   "rx-paper-hand",
+   "rx-paper-hand-doctor",
+   "rx-paper-hand-head",
+   "rx-paper-hand-list",
+   "rx-paper-hand-med",
+   "rx-paper-hand-patient",
+   "rx-paper-hand-quals",
+   "rx-paper-hand-rx",
+   "rx-paper-hand-sign",
+   "srow",
+   "until"
+  ],
+  "removed": [
+   "adjust",
+   "band",
+   "grp",
+   "head",
+   "header",
+   "header-actions",
+   "intro",
+   "login-logo",
+   "logo",
+   "rx",
+   "sub",
+   "timer-label",
+   "timer-row",
+   "top"
+  ],
+  "renamed": [
+   {
+    "from": "panel",
+    "to": "entry-panel",
+    "deprecated": true,
+    "removeIn": "next kit",
+    "parts": {
+     "container": "entry-panel.container"
+    }
+   },
+   {
+    "from": "lk",
+    "to": "link",
+    "deprecated": true,
+    "removeIn": "next kit",
+    "parts": {
+     "container": "link.container"
+    }
+   },
+   {
+    "from": "adjust-row",
+    "to": "lbl-row",
+    "deprecated": true,
+    "removeIn": "next kit",
+    "parts": {
+     "container": "lbl-row.container"
+    }
+   },
+   {
+    "from": "helper",
+    "to": "hint",
+    "deprecated": true,
+    "removeIn": "next kit",
+    "parts": {
+     "container": "hint.container"
+    },
+    "note": "Copy changed too: home.minimum -> home.addHint."
+   }
+  ],
+  "merged": [
+   {
+    "from": "band",
+    "to": "entry-band",
+    "parts": {
+     "container": "entry-band.container",
+     "h1": "entry-band.title"
+    },
+    "why": "Home title area: merged into the one shared band (D-107)."
+   },
+   {
+    "from": "header",
+    "to": "entry-band",
+    "parts": {
+     "container": "entry-band.row"
+    },
+    "why": "Home logo + actions row."
+   },
+   {
+    "from": "header-actions",
+    "to": "entry-band",
+    "parts": {
+     "container": "entry-band.actions"
+    },
+    "why": "Home top-right actions."
+   },
+   {
+    "from": "logo",
+    "to": "entry-band",
+    "parts": {
+     "container": "entry-band.logo"
+    },
+    "why": "Home logo."
+   },
+   {
+    "from": "login-logo",
+    "to": "entry-band",
+    "parts": {
+     "container": "entry-band.logo"
+    },
+    "why": "OTP, offer and unlock logo."
+   },
+   {
+    "from": "head",
+    "to": "entry-band",
+    "parts": {
+     "container": "entry-band.container",
+     "otp-title": "entry-band.title",
+     "h1": "entry-band.title",
+     "p": "entry-band.sub",
+     "b": "entry-band.b"
+    },
+    "why": "OTP and unlock title block."
+   },
+   {
+    "from": "top",
+    "to": "entry-band",
+    "parts": {
+     "container": "entry-band.container",
+     "offer-title": "entry-band.title"
+    },
+    "why": "OTP and offer top area."
+   },
+   {
+    "from": "intro",
+    "to": "entry-band",
+    "parts": {
+     "container": "entry-band.container"
+    },
+    "why": "Unlock intro area."
+   },
+   {
+    "from": "sub",
+    "to": "entry-band",
+    "parts": {
+     "container": "entry-band.sub"
+    },
+    "why": "Home and offer subtitle."
+   },
+   {
+    "from": "grp",
+    "to": "entry-panel",
+    "parts": {
+     "container": "entry-panel.container"
+    },
+    "why": "OTP wrapper removed: the field and the link sit straight in the white panel."
+   },
+   {
+    "from": "rx",
+    "to": "srow",
+    "parts": {
+     "container": "srow.container",
+     "span": "srow.label",
+     "strong": "srow.value"
+    },
+    "why": "Home 'Prescriptions today' row rebuilt as a summary row (DS24). The count can also use value-display."
+   },
+   {
+    "from": "timer-row",
+    "to": "srow",
+    "parts": {
+     "container": "srow.container"
+    },
+    "why": "Home 'Time remaining' row rebuilt as a summary row (DS24)."
+   },
+   {
+    "from": "timer-label",
+    "to": "srow",
+    "parts": {
+     "container": "srow.label"
+    },
+    "why": "home.timeRemaining label."
+   },
+   {
+    "from": "adjust",
+    "to": "lbl",
+    "parts": {
+     "container": "lbl.container"
+    },
+    "why": "The 'Adjust' label: now home.quickPicks / home.custom labels."
+   }
+  ],
+  "changed": [
+   {
+    "block": "btn-pair",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "button",
+    "part": "container",
+    "state": "busy",
+    "change": "values"
+   },
+   {
+    "block": "button",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "button",
+    "part": "container",
+    "state": "disabled",
+    "change": "values"
+   },
+   {
+    "block": "button",
+    "part": "container",
+    "state": "lg · primary · block",
+    "change": "values"
+   },
+   {
+    "block": "button",
+    "part": "container",
+    "state": "lg · primary · block · busy · busy",
+    "change": "values"
+   },
+   {
+    "block": "button",
+    "part": "container",
+    "state": "lg · primary · block · disabled",
+    "change": "values"
+   },
+   {
+    "block": "button",
+    "part": "container",
+    "state": "quiet",
+    "change": "removed"
+   },
+   {
+    "block": "button",
+    "part": "container",
+    "state": "secondary",
+    "change": "values"
+   },
+   {
+    "block": "button",
+    "part": "container",
+    "state": "secondary · disabled",
+    "change": "added"
+   },
+   {
+    "block": "button",
+    "part": "container",
+    "state": "secondary · lg",
+    "change": "values"
+   },
+   {
+    "block": "button",
+    "part": "strong",
+    "state": "default",
+    "change": "removed"
+   },
+   {
+    "block": "callback-notice",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "card",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "card",
+    "part": "pdb-order-expand",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "case-scroll",
+    "part": "medicines-header",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "case-scroll",
+    "part": "medicines-list",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "case-scroll",
+    "part": "medicines-section",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "case-scroll",
+    "part": "notes-section",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "case-toast",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "check",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "chip-group",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "code-slot",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "col-heads",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "col-heads",
+    "part": "span",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "consent",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "entry-layout",
+    "part": "hero",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "entry-layout",
+    "part": "panel",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "entry-layout",
+    "part": "screen",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "entry-layout",
+    "part": "scroll",
+    "state": "default",
+    "change": "added"
+   },
+   {
+    "block": "entry-layout",
+    "part": "subtitle",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "entry-layout",
+    "part": "title",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "container",
+    "state": "disabled",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "container",
+    "state": "error",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "container",
+    "state": "error · error",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "container",
+    "state": "focus",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "container",
+    "state": "read-only (busy)",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "container",
+    "state": "readonly",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "doctor-notes-input",
+    "state": "read-only",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "helper",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "helper",
+    "state": "error",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "helper",
+    "state": "focus",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "helper",
+    "state": "read-only (busy)",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "label",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "label",
+    "state": "error",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "label",
+    "state": "focus",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "label",
+    "state": "read-only (busy)",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "ps-note",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "ps-note",
+    "state": "focus",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "ps-other",
+    "state": "default",
+    "change": "removed"
+   },
+   {
+    "block": "field",
+    "part": "ps-other",
+    "state": "error",
+    "change": "added"
+   },
+   {
+    "block": "field",
+    "part": "symptoms-input",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "symptoms-input",
+    "state": "disabled",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "symptoms-input",
+    "state": "focus",
+    "change": "values"
+   },
+   {
+    "block": "field",
+    "part": "symptoms-input",
+    "state": "read-only",
+    "change": "values"
+   },
+   {
+    "block": "header-edit",
+    "part": "subtitle",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "header-edit",
+    "part": "text",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "header-edit",
+    "part": "title",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "header-task",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "header-task",
+    "part": "meta",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "header-task",
+    "part": "row",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "header-task",
+    "part": "title",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "header-viewer",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "header-viewer",
+    "part": "tools",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "hero-wrap",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "icon",
+    "part": "container",
+    "state": "16",
+    "change": "values"
+   },
+   {
+    "block": "logo-header",
+    "part": "lockup",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "logo-header",
+    "part": "row",
+    "state": "default",
+    "change": "added"
+   },
+   {
+    "block": "muted",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "notice",
+    "part": "container",
+    "state": "error · error",
+    "change": "values"
+   },
+   {
+    "block": "notice",
+    "part": "container",
+    "state": "neutral · question",
+    "change": "values"
+   },
+   {
+    "block": "notice",
+    "part": "text",
+    "state": "error",
+    "change": "values"
+   },
+   {
+    "block": "open",
+    "part": "ps-dynamic",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "open",
+    "part": "rx-doc-wrapper",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "open",
+    "part": "rx-hint",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "open",
+    "part": "rx-overlay-body",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "pdb-expand-item",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "pdb-expand-label",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "pdb-expand-value",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "picker",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "points",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "points",
+    "part": "div",
+    "state": "default",
+    "change": "removed"
+   },
+   {
+    "block": "points",
+    "part": "li",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "profile-earnings-row",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "profile-earnings-row",
+    "part": "div",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "profile-label",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "profile-logout",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "profile-row",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "profile-row-label",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "prompt",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "prompt",
+    "part": "ready",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-dur-field",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-dur-panel",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-dur-toggle",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-dur-units",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-dur-val",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-dur-val",
+    "part": "span",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-grid",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-helper",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-section",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-sub",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "ps-unit",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "pt-d",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "pt-t",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "readonly",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "row",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "row",
+    "part": "container",
+    "state": "readonly",
+    "change": "values"
+   },
+   {
+    "block": "row",
+    "part": "line",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "row",
+    "part": "main",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "row",
+    "part": "title",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "rs",
+    "part": "button",
+    "state": "default",
+    "change": "removed"
+   },
+   {
+    "block": "rs",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "rs",
+    "part": "rp",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "rx-paper",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "rx-paper-body",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "rx-paper-medicines",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "s1",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "s1",
+    "part": "s1t",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "scroll",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "section-title",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "sheet",
+    "part": "actions",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "sheet",
+    "part": "body",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "sheet",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "sheet",
+    "part": "header",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "sheet",
+    "part": "heading",
+    "state": "default",
+    "change": "added"
+   },
+   {
+    "block": "sheet",
+    "part": "label",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "sheet",
+    "part": "subtitle",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "sheet",
+    "part": "title",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "sign-up-option",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "sign-up-option",
+    "part": "link",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "sign-up-option",
+    "part": "link",
+    "state": "focus",
+    "change": "values"
+   },
+   {
+    "block": "sign-up-option",
+    "part": "row",
+    "state": "default",
+    "change": "added"
+   },
+   {
+    "block": "tag",
+    "part": "container",
+    "state": "md · neutral · fixed",
+    "change": "values"
+   },
+   {
+    "block": "tag",
+    "part": "container",
+    "state": "md · success · fixed",
+    "change": "values"
+   },
+   {
+    "block": "tag",
+    "part": "container",
+    "state": "md · success · fixed · default",
+    "change": "values"
+   },
+   {
+    "block": "tag",
+    "part": "container",
+    "state": "md · warning · fixed",
+    "change": "values"
+   },
+   {
+    "block": "timer",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "toggle",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "toggle",
+    "part": "container",
+    "state": "selected",
+    "change": "values"
+   },
+   {
+    "block": "value-display",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "wheel",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "wheel-item",
+    "part": "container",
+    "state": "default",
+    "change": "values"
+   },
+   {
+    "block": "wheel-item",
+    "part": "container",
+    "state": "disabled",
+    "change": "values"
+   },
+   {
+    "block": "wheel-item",
+    "part": "container",
+    "state": "empty",
+    "change": "values"
+   },
+   {
+    "block": "wheel-item",
+    "part": "container",
+    "state": "selected",
+    "change": "values"
+   }
+  ],
+  "fields": {
+   "about": "Fields new in the block specs of this kit.",
+   "layer": [
+    "actionbar",
+    "bar-caption",
+    "btn-pair",
+    "button",
+    "callback-notice",
+    "card",
+    "case-screen",
+    "case-scroll",
+    "case-skel",
+    "case-skeleton",
+    "case-toast",
+    "check",
+    "chip",
+    "chip-grid",
+    "chip-group",
+    "code-slot",
+    "col-heads",
+    "columns",
+    "consent",
+    "ct-details",
+    "ct-row",
+    "entry-band",
+    "entry-layout",
+    "entry-panel",
+    "field",
+    "group",
+    "header-edit",
+    "header-task",
+    "header-task--compact",
+    "header-viewer",
+    "hero-ic",
+    "hero-wrap",
+    "hint",
+    "home-bg",
+    "home-screen",
+    "icon",
+    "lbl",
+    "lbl-row",
+    "link",
+    "logo-header",
+    "muted",
+    "notice",
+    "offer-screen",
+    "open",
+    "option",
+    "otp-screen",
+    "otp-slots",
+    "overlay",
+    "pcb-body",
+    "pcb-text",
+    "pdb-expand-item",
+    "pdb-expand-label",
+    "pdb-expand-value",
+    "picker",
+    "points",
+    "presets",
+    "profile-avatar",
+    "profile-body",
+    "profile-earnings-row",
+    "profile-label",
+    "profile-logout",
+    "profile-page",
+    "profile-row",
+    "profile-row-label",
+    "prompt",
+    "prompt-icon",
+    "ps-chips",
+    "ps-dur-field",
+    "ps-dur-panel",
+    "ps-dur-toggle",
+    "ps-dur-units",
+    "ps-dur-val",
+    "ps-grid",
+    "ps-helper",
+    "ps-keep",
+    "ps-rx-label",
+    "ps-section",
+    "ps-slot",
+    "ps-slot-key",
+    "ps-slots",
+    "ps-sub",
+    "ps-unit",
+    "pt-d",
+    "pt-t",
+    "pt-txt",
+    "readonly",
+    "reason-list",
+    "row",
+    "rs",
+    "rx-paper",
+    "rx-paper-address",
+    "rx-paper-body",
+    "rx-paper-clinic",
+    "rx-paper-doctor",
+    "rx-paper-hand",
+    "rx-paper-hand-doctor",
+    "rx-paper-hand-head",
+    "rx-paper-hand-list",
+    "rx-paper-hand-med",
+    "rx-paper-hand-patient",
+    "rx-paper-hand-quals",
+    "rx-paper-hand-rx",
+    "rx-paper-hand-sign",
+    "rx-paper-label",
+    "rx-paper-letterhead",
+    "rx-paper-med",
+    "rx-paper-med-details",
+    "rx-paper-med-name",
+    "rx-paper-med-note",
+    "rx-paper-med-number",
+    "rx-paper-medicines",
+    "rx-paper-patient",
+    "rx-paper-patient-row",
+    "rx-paper-quals",
+    "rx-paper-symbol",
+    "rx-paper-value",
+    "rx-stack",
+    "s1",
+    "scroll",
+    "section-title",
+    "sheet",
+    "shell-main",
+    "shell-screen",
+    "sign-up-option",
+    "spinner",
+    "srow",
+    "status-card",
+    "status-line",
+    "system-keyboard",
+    "tag",
+    "thumb",
+    "timer",
+    "toast",
+    "toggle",
+    "unlock-screen",
+    "until",
+    "value-display",
+    "wheel",
+    "wheel-band",
+    "wheel-item"
+   ],
+   "stateSpec": [
+    "actionbar",
+    "bar-caption",
+    "btn-pair",
+    "button",
+    "card",
+    "case-skel",
+    "case-skeleton",
+    "check",
+    "chip",
+    "chip-grid",
+    "chip-group",
+    "code-slot",
+    "col-heads",
+    "columns",
+    "entry-band",
+    "entry-layout",
+    "entry-panel",
+    "field",
+    "group",
+    "header-edit",
+    "header-task",
+    "header-task--compact",
+    "header-viewer",
+    "hero-ic",
+    "hero-wrap",
+    "hint",
+    "home-bg",
+    "icon",
+    "lbl",
+    "lbl-row",
+    "link",
+    "logo-header",
+    "muted",
+    "notice",
+    "option",
+    "otp-slots",
+    "overlay",
+    "pdb-expand-item",
+    "picker",
+    "presets",
+    "pt-d",
+    "pt-t",
+    "pt-txt",
+    "reason-list",
+    "row",
+    "scroll",
+    "section-title",
+    "sheet",
+    "shell-main",
+    "shell-screen",
+    "spinner",
+    "srow",
+    "status-card",
+    "status-line",
+    "tag",
+    "thumb",
+    "toast",
+    "toggle",
+    "until",
+    "value-display",
+    "wheel",
+    "wheel-band",
+    "wheel-item"
+   ],
+   "motion": [
+    "button",
+    "case-skel",
+    "case-skeleton",
+    "overlay",
+    "sheet",
+    "spinner",
+    "status-line",
+    "toast",
+    "toggle",
+    "wheel"
+   ],
+   "pictures": [
+    "button",
+    "chip",
+    "entry-layout",
+    "field",
+    "link",
+    "notice",
+    "option",
+    "otp-slots",
+    "row",
+    "sheet",
+    "sign-up-option",
+    "spinner",
+    "srow",
+    "toggle"
+   ]
+  }
+ },
+ "screens": {
+  "added": [
+   "a-rx-viewer-several",
+   "home_limit-reached",
+   "home_outside-shift",
+   "home_released-inactive",
+   "home_unassigned"
+  ],
+  "removed": [
+   "home_expired-pending"
+  ],
+  "changed": [
+   "a-back-blocked",
+   "a-confirm-busy",
+   "a-confirm-failed",
+   "a-leave-sheet",
+   "a-load-failed",
+   "a-loading",
+   "a-long-content",
+   "a-no-medicines",
+   "a-notes-typing",
+   "a-offline",
+   "a-offline-action",
+   "a-order-details",
+   "a-release-failed",
+   "a-releasing",
+   "a-rx-viewer",
+   "a-scrolled",
+   "a-top",
+   "c-callback",
+   "c-callback-error",
+   "c-callback-failed",
+   "c-callback-refused",
+   "c-skip-ha",
+   "e-availability-ended",
+   "e-callback-scheduled",
+   "g0-calling-pilot",
+   "g1-generic-confirm",
+   "g2-checking-ha",
+   "g3b-after-hangup",
+   "g3b-forwarded",
+   "s-10-medicines",
+   "s-medicine-disabled",
+   "s-optional-empty",
+   "s7a-calling",
+   "s7b-still-on-call",
+   "s7d-result-missing",
+   "s7d-result-missing-pilot",
+   "s7d-unavailable-sheet",
+   "s7e-leave-sheet",
+   "s7f-submitted",
+   "t01-ready",
+   "t02-calling",
+   "t03-not-through",
+   "t04-doctor-missed",
+   "t05-result-wait",
+   "t06-ended-early",
+   "t08a-valid-cat4",
+   "t08c-confirm-blocked",
+   "t09-patient-unavailable",
+   "t10a-confirmed",
+   "t10b-forwarded",
+   "t13-connecting-ha",
+   "t14-transferred",
+   "t15-after-hangup",
+   "t15-ha-no-join",
+   "t16-transfer-missed",
+   "t16b-transfer-missed-patient",
+   "t16c-transfer-missed-unknown",
+   "t17-skip-ha-wait",
+   "offer_enable-failed",
+   "offer_enabling",
+   "offer_face-id",
+   "offer_fingerprint",
+   "offer_offline",
+   "offer_screen-lock",
+   "offer_unavailable",
+   "home_active",
+   "home_add-failed",
+   "home_add-wheel",
+   "home_added",
+   "home_adding",
+   "home_end-confirmation",
+   "home_idle-expired",
+   "home_logout-confirm",
+   "home_manually-ended",
+   "home_near-expiry",
+   "home_no-cases",
+   "home_offline",
+   "home_profile",
+   "home_profile-case-open",
+   "home_request-failed",
+   "home_requesting",
+   "home_setting",
+   "home_setup-failed",
+   "home_setup-wheel",
+   "home_stop-pending",
+   "home_unknown-result",
+   "otp_code-expired",
+   "otp_cooldown-reconciling",
+   "otp_couldnt-verify",
+   "otp_default",
+   "otp_empty-tap",
+   "otp_expired-and-resend-limited",
+   "otp_locked",
+   "otp_new-code-sent",
+   "otp_offline",
+   "otp_resend-available",
+   "otp_resend-failed",
+   "otp_resending",
+   "otp_too-many-resends",
+   "otp_too-short",
+   "otp_two-tries-left",
+   "otp_verifying",
+   "otp_wrong-code",
+   "d-alt-days",
+   "d-cream",
+   "d-default",
+   "d-disable-sheet",
+   "d-disabled",
+   "d-discard-sheet",
+   "d-drops",
+   "d-duration-picker",
+   "d-error-dose",
+   "d-error-other",
+   "d-every-x-hours",
+   "d-food-selected",
+   "d-header-white",
+   "d-inhaler",
+   "d-injection-default",
+   "d-monthly",
+   "d-notes-keyboard",
+   "d-rx-failed",
+   "d-scrolled",
+   "d-sos-on",
+   "d-sos-only",
+   "d-syrup",
+   "d-weekly",
+   "unlock_cancelled",
+   "unlock_face",
+   "unlock_fingerprint",
+   "unlock_pending",
+   "unlock_platform-retry",
+   "unlock_screen-lock",
+   "unlock_unavailable",
+   "sign-in_couldnt-send",
+   "sign-in_default",
+   "sign-in_empty-tap",
+   "sign-in_inactive",
+   "sign-in_keyboard-open",
+   "sign-in_not-registered",
+   "sign-in_offline",
+   "sign-in_pasted-cleaned",
+   "sign-in_sending",
+   "sign-in_too-many-tries",
+   "sign-in_too-short",
+   "sign-in_wrong-first-digit"
+  ],
+  "picturesChanged": [
+   "a-back-blocked",
+   "a-confirm-busy",
+   "a-confirm-failed",
+   "a-leave-sheet",
+   "a-load-failed",
+   "a-loading",
+   "a-long-content",
+   "a-no-medicines",
+   "a-notes-typing",
+   "a-offline",
+   "a-offline-action",
+   "a-order-details",
+   "a-release-failed",
+   "a-releasing",
+   "a-rx-viewer",
+   "a-scrolled",
+   "a-top",
+   "c-callback",
+   "c-callback-error",
+   "c-callback-failed",
+   "c-callback-refused",
+   "c-skip-ha",
+   "d-alt-days",
+   "d-cream",
+   "d-default",
+   "d-disable-sheet",
+   "d-disabled",
+   "d-discard-sheet",
+   "d-drops",
+   "d-duration-picker",
+   "d-error-dose",
+   "d-error-other",
+   "d-every-x-hours",
+   "d-food-selected",
+   "d-header-white",
+   "d-inhaler",
+   "d-injection-default",
+   "d-monthly",
+   "d-notes-keyboard",
+   "d-rx-failed",
+   "d-scrolled",
+   "d-sos-on",
+   "d-sos-only",
+   "d-syrup",
+   "d-weekly",
+   "e-availability-ended",
+   "e-callback-scheduled",
+   "g0-calling-pilot",
+   "g1-generic-confirm",
+   "g2-checking-ha",
+   "g3b-after-hangup",
+   "g3b-forwarded",
+   "home_active",
+   "home_add-failed",
+   "home_add-wheel",
+   "home_added",
+   "home_adding",
+   "home_end-confirmation",
+   "home_idle-expired",
+   "home_logout-confirm",
+   "home_manually-ended",
+   "home_near-expiry",
+   "home_no-cases",
+   "home_offline",
+   "home_profile",
+   "home_profile-case-open",
+   "home_request-failed",
+   "home_requesting",
+   "home_setting",
+   "home_setup-failed",
+   "home_setup-wheel",
+   "home_stop-pending",
+   "home_unknown-result",
+   "offer_enable-failed",
+   "offer_enabling",
+   "offer_face-id",
+   "offer_fingerprint",
+   "offer_offline",
+   "offer_screen-lock",
+   "offer_unavailable",
+   "otp_code-expired",
+   "otp_cooldown-reconciling",
+   "otp_couldnt-verify",
+   "otp_default",
+   "otp_empty-tap",
+   "otp_expired-and-resend-limited",
+   "otp_locked",
+   "otp_new-code-sent",
+   "otp_offline",
+   "otp_resend-available",
+   "otp_resend-failed",
+   "otp_resending",
+   "otp_too-many-resends",
+   "otp_too-short",
+   "otp_two-tries-left",
+   "otp_verifying",
+   "otp_wrong-code",
+   "s-10-medicines",
+   "s-medicine-disabled",
+   "s-optional-empty",
+   "s7a-calling",
+   "s7b-still-on-call",
+   "s7d-result-missing",
+   "s7d-result-missing-pilot",
+   "s7d-unavailable-sheet",
+   "s7e-leave-sheet",
+   "s7f-submitted",
+   "sign-in_couldnt-send",
+   "sign-in_default",
+   "sign-in_empty-tap",
+   "sign-in_inactive",
+   "sign-in_keyboard-open",
+   "sign-in_not-registered",
+   "sign-in_offline",
+   "sign-in_pasted-cleaned",
+   "sign-in_sending",
+   "sign-in_too-many-tries",
+   "sign-in_too-short",
+   "sign-in_wrong-first-digit",
+   "t01-ready",
+   "t02-calling",
+   "t03-not-through",
+   "t04-doctor-missed",
+   "t05-result-wait",
+   "t06-ended-early",
+   "t08a-valid-cat4",
+   "t08b-valid-forward",
+   "t08c-confirm-blocked",
+   "t09-patient-unavailable",
+   "t10a-confirmed",
+   "t10b-forwarded",
+   "t11-calling-transfer",
+   "t12-transfer-ready",
+   "t13-connecting-ha",
+   "t14-transferred",
+   "t15-after-hangup",
+   "t15-ha-no-join",
+   "t16-transfer-missed",
+   "t16b-transfer-missed-patient",
+   "t16c-transfer-missed-unknown",
+   "t17-skip-ha-wait",
+   "unlock_cancelled",
+   "unlock_face",
+   "unlock_fingerprint",
+   "unlock_pending",
+   "unlock_platform-retry",
+   "unlock_screen-lock",
+   "unlock_unavailable"
+  ],
+  "about": "changed = the state's elements or values changed; picturesChanged = its approved pictures (screens/pictures) changed."
+ },
+ "decided": {
+  "added": [
+   "be-01",
+   "case-132",
+   "case-133",
+   "case-134",
+   "case-135",
+   "d30",
+   "d31",
+   "d32",
+   "ds-01",
+   "ds-02",
+   "ds-03",
+   "ds-04",
+   "ds-05",
+   "ds-06",
+   "ds-07",
+   "ds-08",
+   "ds-09",
+   "ds-10",
+   "ds-11",
+   "ds-12",
+   "ds-13",
+   "ds-14",
+   "ds-15",
+   "ds-16",
+   "ds-17",
+   "ds-18",
+   "ds-19",
+   "ds-20",
+   "ds-21",
+   "ds-22",
+   "ds-23",
+   "ds-24",
+   "ds-25",
+   "ds-26",
+   "ds-27",
+   "ds-28",
+   "ds-29",
+   "ds-30",
+   "ds-31",
+   "ds-32",
+   "ds-33",
+   "ds-34",
+   "home-43",
+   "home-44",
+   "home-45",
+   "home-46",
+   "home-47",
+   "home-48",
+   "home-49",
+   "home-50",
+   "home-51",
+   "home-52",
+   "home-53",
+   "home-54",
+   "home-55",
+   "home-56",
+   "home-57",
+   "home-58",
+   "offer-15",
+   "offer-16",
+   "otp-36",
+   "otp-37",
+   "otp-38",
+   "rx-34",
+   "unlock-11"
+  ],
+  "changed": [
+   "case-100",
+   "case-101",
+   "case-102",
+   "case-103",
+   "case-104",
+   "case-105",
+   "case-106",
+   "case-107",
+   "case-108",
+   "case-109",
+   "case-110",
+   "case-111",
+   "case-112",
+   "case-113",
+   "case-114",
+   "case-115",
+   "case-116",
+   "case-117",
+   "case-118",
+   "case-119",
+   "case-120",
+   "case-121",
+   "case-122",
+   "case-123",
+   "case-124",
+   "case-125",
+   "case-126",
+   "case-127",
+   "case-128",
+   "case-129",
+   "case-130",
+   "case-131",
+   "case-42",
+   "case-70",
+   "case-79",
+   "case-80",
+   "case-81",
+   "case-82",
+   "case-83",
+   "case-84",
+   "case-85",
+   "case-86",
+   "case-87",
+   "case-88",
+   "case-89",
+   "case-90",
+   "case-91",
+   "case-92",
+   "case-93",
+   "case-94",
+   "case-95",
+   "case-96",
+   "case-97",
+   "case-98",
+   "case-99",
+   "d05",
+   "d07",
+   "d08",
+   "d11",
+   "d17",
+   "d19",
+   "d22",
+   "d25",
+   "d26",
+   "home-06",
+   "home-07",
+   "home-08",
+   "home-09",
+   "home-10",
+   "home-11",
+   "home-12",
+   "home-13",
+   "home-14",
+   "home-15",
+   "home-16",
+   "home-17",
+   "home-18",
+   "home-19",
+   "home-20",
+   "home-21",
+   "home-22",
+   "home-23",
+   "home-24",
+   "home-25",
+   "home-26",
+   "home-27",
+   "home-28",
+   "home-29",
+   "home-30",
+   "home-31",
+   "home-32",
+   "home-33",
+   "home-34",
+   "home-35",
+   "home-36",
+   "home-37",
+   "home-38",
+   "home-39",
+   "home-40",
+   "home-41",
+   "home-42",
+   "o12",
+   "o19",
+   "o20",
+   "offer-02",
+   "offer-03",
+   "offer-04",
+   "offer-05",
+   "offer-06",
+   "offer-07",
+   "offer-08",
+   "offer-09",
+   "offer-10",
+   "offer-11",
+   "offer-12",
+   "offer-13",
+   "offer-14",
+   "otp-03",
+   "otp-04",
+   "otp-12",
+   "otp-13",
+   "otp-14",
+   "otp-15",
+   "otp-16",
+   "otp-17",
+   "otp-18",
+   "otp-19",
+   "otp-20",
+   "otp-21",
+   "otp-22",
+   "otp-23",
+   "otp-24",
+   "otp-25",
+   "otp-26",
+   "otp-27",
+   "otp-28",
+   "otp-29",
+   "otp-30",
+   "otp-31",
+   "otp-32",
+   "otp-33",
+   "otp-34",
+   "otp-35",
+   "rx-11",
+   "rx-13",
+   "rx-18",
+   "unlock-01",
+   "unlock-04",
+   "unlock-05",
+   "unlock-06",
+   "unlock-07",
+   "unlock-08",
+   "unlock-09",
+   "unlock-10"
+  ],
+  "removed": []
+ },
+ "deprecated": {
+  "about": "Names kept for one more kit. The renamed blocks have no file under the old name (no stub files); the deprecated copy keys are still in foundation/messages.ts.",
+  "blocks": [
+   {
+    "name": "panel",
+    "replacedBy": "entry-panel",
+    "removeIn": "next kit"
+   },
+   {
+    "name": "lk",
+    "replacedBy": "link",
+    "removeIn": "next kit"
+   },
+   {
+    "name": "adjust-row",
+    "replacedBy": "lbl-row",
+    "removeIn": "next kit"
+   },
+   {
+    "name": "helper",
+    "replacedBy": "hint",
+    "removeIn": "next kit"
+   }
+  ],
+  "messages": [
+   {
+    "name": "home.adjust",
+    "replacedBy": [
+     "home.quickPicks",
+     "home.custom"
+    ],
+    "removeIn": "next kit"
+   },
+   {
+    "name": "home.minimum",
+    "replacedBy": [
+     "home.addHint"
+    ],
+    "removeIn": "next kit"
+   },
+   {
+    "name": "home.expiredPending",
+    "replacedBy": [],
+    "removeIn": "next kit"
+   },
+   {
+    "name": "home.titleEnded",
+    "replacedBy": [],
+    "removeIn": "next kit"
+   },
+   {
+    "name": "offer.faceIdLine",
+    "replacedBy": [
+     "offer.faceIdSub"
+    ],
+    "removeIn": "next kit"
+   },
+   {
+    "name": "offer.fingerprintLine",
+    "replacedBy": [
+     "offer.fingerprintSub"
+    ],
+    "removeIn": "next kit"
+   },
+   {
+    "name": "offer.screenLockLine",
+    "replacedBy": [
+     "offer.screenLockSub"
+    ],
+    "removeIn": "next kit"
+   },
+   {
+    "name": "unlock.notYou",
+    "replacedBy": [
+     "unlock.useOtp"
+    ],
+    "removeIn": "next kit"
+   },
+   {
+    "name": "unlock.switchAccount",
+    "replacedBy": [
+     "unlock.useOtp"
+    ],
+    "removeIn": "next kit"
+   }
+  ]
+ }
+}
