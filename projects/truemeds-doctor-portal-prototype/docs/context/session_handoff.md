@@ -1130,3 +1130,11 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
   - the viewer shows no version.
 - **Next:** Apurva answers section F, then step 2 (check DS10 and DS23).
 
+
+## 2026-12-01 — Kit release checklist: Apurva's answers to the doubts
+
+- Recorded in `docs/proposals/2026-12-01-kit-release-checklist.md`, section F, "Answers so far".
+- Decided: F1 (Apurva and Claude approve design values), F2 (4 digits, no follow-up), F5 (keep `changes/`), F6 light theme only.
+- Recommended, waiting for Apurva's yes: F3 (old block names only in `changes.json`), F4 (keep the 9 removed copy keys one more kit, marked deprecated), F6 text size capped at 1.3, F8 one kit with pictures.
+- F7: waiting for the backend team (finished text or `{placeholders}`). Goes in `OPEN.md` until then.
+- Next: once F3, F4 and F8 are confirmed, start to-do step 2 (check DS10 at 360 and DS23).

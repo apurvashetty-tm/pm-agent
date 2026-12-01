@@ -156,3 +156,16 @@ Each row ends as a token named in the block's spec. Existing tokens: `duration.f
 6. **Font size and theme (DS6).** Light theme only? What is the largest phone text size the app must support? Your product call.
 7. **Finished text or `{placeholders}` from the backend.** The backend team has to agree. Do you take this to them, or should we write "templates with `{placeholders}`, same keys" as the assumption in `OPEN.md`, with the backend as owner?
 8. **Release timing.** Picture rendering for every state of 66 blocks is the biggest job. Do you want everything in one kit, as their rules ask? Or one kit now with the data (versions, changes, DS answers, layers) and the full picture set in the next one?
+
+### Answers so far (Apurva, 2026-12-01)
+
+| # | Answer | Status |
+| --- | --- | --- |
+| F1 | Apurva and Claude approve design values together, as `[RECOMMENDED]` with the source written next to each. No separate design-team sign-off. | Decided |
+| F2 | Answer DS18 with "The code is 4 digits (`otp-01`, D-32). Boxes don't shrink." No follow-up question to the app team. | Decided |
+| F3 | Explained in simple words. Recommendation: the old name appears only in `changes.json` as `deprecated`, pointing at the new name, with no file under the old name. It is removed in the kit after this one. | Waiting for Apurva's yes |
+| F4 | Explained in simple words. Recommendation: keep all 9 keys for this one kit, each marked `deprecated` with what replaces it (or "no longer shown"). Remove them in the kit after this one. The release then breaks nothing in copy. | Waiting for Apurva's yes |
+| F5 | Keep `changes/` and announce it at the top of `CHANGES.md`. | Decided |
+| F6 | Light theme only: the design system has no dark colour set, so dark mode would mean a second set of colours for every block and a second set of every picture. Text size: Claude's call (Apurva delegated it). `[RECOMMENDED]` follow the phone's text size up to 1.3 times normal, and cap it there; check every screen at 360 and 1.3. Revisit after the pilot. | Light: decided. Text size: recommended |
+| F7 | Apurva has already told the backend team that the messages come from the backend. Still needed from them: one line saying whether they send finished sentences or sentences with `{placeholders}` that the app fills in. Until they answer, `OPEN.md` carries it with the backend team as owner. | Waiting for the backend team |
+| F8 | Explained in simple words. Recommendation: one kit, pictures included (Apurva wants one clean handover). | Waiting for Apurva's yes |
