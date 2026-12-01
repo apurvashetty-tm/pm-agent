@@ -131,7 +131,7 @@ const openOq = [];
 oqBlocks.forEach(b => {
   const id = (b.match(/^OQ-\d+/) || [])[0]; if (!id) return;
   const head = b.split('\n')[0];
-  const answered = /ANSWERED|CLOSED/.test(head) || /\*\*Status:\*\*\s*Answered/i.test(b) || /Answered by D-/.test(b);
+  const answered = /ANSWERED|CLOSED|prototype only/.test(head) || /\*\*Status:\*\*\s*Answered/i.test(b) || /Answered by D-/.test(b);
   if (!answered) openOq.push(id);
 });
 const tenAndNine = sec('10.') + sec('9.');
@@ -177,7 +177,7 @@ const map = s => {
   if (/^home_/.test(s) || s === 'e-availability-ended') return '5.5';
   if (/^(t11|t12|t08b)-/.test(s)) return 'A';
   if (/^d-/.test(s)) return '5.10';
-  if (['a-rx-viewer', 'a-notes-typing'].includes(s)) return '5.11';
+  if (['a-rx-viewer', 'a-rx-viewer-several', 'a-notes-typing'].includes(s)) return '5.11';
   if (/^c-callback/.test(s) || ['e-callback-scheduled', 't09-patient-unavailable', 's7d-unavailable-sheet'].includes(s)) return '5.9';
   if (/^(g\d|t1[3-7]|t10b)/.test(s) || s === 'c-skip-ha') return '5.8';
   if (['t01-ready', 'a-top', 'a-scrolled', 'a-long-content', 'a-order-details', 'a-loading', 'a-load-failed', 'a-no-medicines', 'a-offline', 'a-offline-action', 'a-leave-sheet', 's7e-leave-sheet', 'a-releasing', 'a-release-failed', 'a-back-blocked'].includes(s) || /^s-/.test(s)) return '5.6';

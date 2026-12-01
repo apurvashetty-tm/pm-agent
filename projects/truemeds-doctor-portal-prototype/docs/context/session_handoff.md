@@ -972,3 +972,140 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - **Rulings (RULINGS 00:35):** B-play dispute = test bug, fixed in `tests/codex/run-B/journeys.mjs`; t13 @390 diff accepted (13 keeps the neutral script in launch B, D-102); c-skip-ha diff accepted; B's mock assumptions → OQ-038.
 - **Open:** re-render `t13-connecting-ha_w390`, `c-skip-ha-b1`, `c-skip-ha-16` (backlog §2l); Apurva's phone walkthrough (A1 eye checks + B-R07/09/10/11 + Q-B).
 - **Next:** review `signin-d101`, then the kit run; then SUMMARY and the walkthrough.
+
+## 2026-11-10 (11:00) · Released to main; deploy 1 live
+- **Chain finished:** A2, B, signin-d101 and handoff-kit-all done and reviewed (kit: 7 journeys, 149 states, 138 blocks, D-103 viewer; own headless check clean).
+- **Merged to `main` (Claude, on Apurva's go-ahead):** #38 shared git rules (+ ops log), #39 design tokens (no other project uses the central design system), #40 deliverables (everything except run evidence, from `deliver/truemeds-doctor-portal-prototype`).
+- **Netlify:** new site **https://truemeds-doctor-app-preview.netlify.app** (base `app/`, kit copied to `/kit/` at build) — deploy 1 = its first build, 26 s, no errors. Checked live: app + review panel, `?demo=1`, `/kit` → viewer, 8 screen tabs, all 6 downloads 200, DECIDED reachable. Old `doctor-portal-prototype` site: builds stopped, live copy as on 6 Nov.
+- **Next:** Apurva's engineer walkthrough with the kit; deploy 2 (final) after his approval; archive tag after approval of everything; GitLab copy last. Optional: turn off deploy previews on the new site (as on the other two).
+
+## 2026-11-10 · Run d104 (unattended) — D-104 re-offer built; calling-flow page ready for the preview site
+- **Built:** the offer is shown again at each OTP sign-in until faster sign-in is turned on, at most `fasterOfferMax` times (new setting, 3).
+  - `app/core/faster-signin.js` now keeps a count, `offerCount`; an old stored `offered: true` reads as 1.
+  - Each live showing counts once, including "not available" (`app/screens/faster-signin-offer.js`).
+  - Turned on once means never offered again (`turnedOn`, a reading of D-104, NEEDS-APURVA to confirm).
+  - The review panel's settings row line went from 16 to 15 px (`app/shell/shell.css`) so the panel stays inside 1280 × 800 with one more setting.
+- **Kit:** o28 (OQ-023) moved from OPEN to DECIDED; offer-15 is `fasterOfferMax`; kit regenerated. `app-logic.md` §2 stale `[OPEN OQ-023]` text fixed.
+- **Preview site:** the `app/netlify.toml` build now runs `scripts/copy-calling-flow.sh`, which copies the page, messages.js, the case pictures and a favicon (all git-ignored). The temp-copy build check passed: no 404s, no console errors, pictures load. **Not deployed.**
+- **Checks:** all pass. See `docs/renders/2026-11-10-d104/REPORT.md`. Codex review found no blockers.
+- **Next:** the main thread reviews d104; `/calling-flow/` goes live with the next `[deploy]`.
+
+## 2026-11-10 · Run wheel-keyboard (unattended) — F-04 swipe wheel, F-05 keyboard
+- **F-04 wheel:** each column (Home setup and the Add time sheet) is now a real wheel, in the new file `app/screens/wheel.js`:
+  - touch swipe with momentum, mouse drag, mouse wheel and trackpad; it snaps to one row, and the row in the band is the value;
+  - tapping the row above or below, and the arrow keys, each move one step;
+  - busy (Setting… / Adding…) locks it; the 15-minute minimum and 15-minute steps are unchanged;
+  - when both columns move at once, the last one to stop sets both values; Set availability / Add tapped before the wheel stops uses the value in the band.
+  - Same look: the Home pictures compare within 1 %.
+- **F-05 keyboard:** new `app/shell/keyboard.js`, mounted from `boot.js`, does this once for every screen:
+  - on a phone, the app is sized to the space above the keyboard (`window.visualViewport`);
+  - on focus, the field (with its label and helper) and the screen's main button scroll into that space, the button at least 16 px clear of the keyboard;
+  - the OTP screen scrolls as one while the real keyboard is open (`html.phone-kb` in `otp.css`).
+  - Desktop, capture and pinch-zoom are unchanged. On the case page and Prescribe the bar still hides while typing (D-81).
+- **Kit:** plain-words rules added: Home "Availability wheel"; "Keyboard" on OTP, case, Prescribe and Sign-in (d30). Kit regenerated.
+- **Checks:** all pass; new `tests/wheel-keyboard.mjs` 15 / 15. Codex: 2 blockers + 1 should-fix fixed; the second review found no blockers. Report: `docs/renders/2026-11-10-wheel-keyboard/REPORT.md`.
+- **Next:** Apurva checks both on his phone through the local link (`scripts/serve.sh`) — an Android Chrome and an iOS Safari look, which headless tests can't give; then the final deploy (on request only).
+
+## 2026-11-10 · Run d105 (unattended) — D-105 returning unlock with two buttons, D-104 / wheel leftovers
+- **Unlock:** two buttons (Unlock · Use OTP instead); "Not you? Switch account" removed (screen file, prototype, copy registry, kit, PRD §5.4). Use OTP instead and the 3-failure fallback open Sign-in with the remembered number filled in, no SMS until Send OTP; that Sign-in is the normal root (no special back). New state-map behaviour row `unlock.sign-in-prefilled`.
+- **Pictures:** 14 unlock pictures re-rendered in `ui-screens/returning-unlock/` (only the bar changes) — **awaiting Apurva's approval**: `docs/renders/2026-11-10-d105/before-after-390.png` / `-360.png`. `REVIEW.html` rebuilt (was stale since D-91 / D-93).
+- **Leftovers:** D-104 wording in the state map, review state names and the OTP comment; app-logic §3 wheel behaviour line.
+- **Checks:** entry-journeys 61/61, run-checks 95/95, step-1 compare exact 80 / accepted 6 / failed 0, kit --check + handoff 38/38, PRD 17/17, all guards pass. Codex 0 blockers, 0 should-fix. Report: `docs/renders/2026-11-10-d105/REPORT.md`.
+- **Next:** Apurva approves the unlock pictures and checks Use OTP instead on his phone; then release D1 → D2 (final deploy, on request only).
+
+## 2026-11-11 (18:10) · Scheduled check-in — r2-build and r3-rest-audit reviewed; chain finished
+- **r2-build passed** (D-106–D-109 on sign-in, OTP, offer, unlock, Home + sheets): 29 final checks exit 0, visible gaps 126 / 126, r2 tests 27 / 27 incl. the OTP / sign-in keyboard fix, Codex 0 blockers. Readings accepted except reading 2 (Add time greyed < 15 min / none on ended) → Apurva. Checklist P5 corrected to 8.
+- **r3-rest-audit accepted as a report:** 24 drift fixes on case, Prescribe, sheets, Profile, Rx viewer (~2–2.5 h run). Not queued: Q1–Q4, Q6–Q9 change it.
+- **Queue finished.** `docs/runs/SUMMARY.md` written; NEEDS-APURVA in `docs/runs/CHECKIN.md` (10 yes / no).
+- **Next:** Apurva answers the questions and does the phone walkthrough (F2); main thread writes the r3 fix-run brief; shared design-system commit (RULES + checker) still needs a PR (connector signed out); deploy only on request.
+
+## 2026-11-25 · Duration numbers (D-110)
+- **Changed:** `app/screens/prescribe.js` (numbers 1–12), decision log D-110, `docs/runs/CHECKIN.md` Q1 answered. Uncommitted.
+- **Checked:** run-checks 95/95; picker tapped through at 360 and 390 (Chromium, capture mode): values and printed line correct.
+- **Not done (fix run):** picker margins (P1), other places that still describe the old list (PRD, app-logic, kit), re-rendered pictures, kit regeneration and compare.
+- **Next:** Apurva looks at it locally; remaining answers in CHECKIN; PR #41; fix run.
+
+## 2026-11-25 · Team is building from kit v1
+- **[USER-PROVIDED]** The engineers took the kit from the preview site and started building. Every change now needs an easy input: the difference from the kit they have.
+- **Baseline (kit v1):** commit `963c2b5` (deploy 1, PR #40, 10 Nov). Checked 2026-11-25: 169 of 171 text files on the live `/kit` are byte-identical to it; the other two (`.gitignore`, the skill) aren't served. Pictures and zips not compared.
+- **Gap:** `handoff/CHANGES.md` lists state names between kit generations, not a v1 → v2 change list an engineer can work from. Proposed: one change pack (per screen: before / after picture, what to change, exact values and copy), generated against `963c2b5`.
+- 15 days dropped the same day (D-110); numbers are 1–12. run-checks 95/95 again.
+- **Next:** Apurva OKs the change pack (format + build); then audit picks, PR #41, fix run, pack regenerated after it, release.
+
+## 2026-11-25 (later) · Status dig (read only) and delivery format
+- **Apurva:** the team gets the **upgraded kit plus the diff inside it**, not a separate change pack (replaces the proposal above).
+- **Checked:** PR #41's `design-system/` files are identical to this branch's, and not on `main`; mergeable. r2-build has updated design system, rules, app, references, pictures, copy, kit and PRD on this branch only. r3 is an audit only: 24 fixes not built.
+- **Ahead of process:** D-110 was edited straight into `app/`; app-logic, references, pictures, PRD and kit must follow in the fix run.
+- **Next:** Apurva checks r2 pictures (`docs/renders/2026-11-11-r2-build/all-screens.png`), then the open audit questions, PR #41, fix run, approval, kit with v1 → v2 diff, release.
+
+## 2026-11-26 · Overnight build r4 (D-110, D-111)
+- Report: `docs/renders/2026-11-25-r4-rest-build/REPORT.md`. Built, rendered, audited; kit carries one diff against the 10 November kit; PRD file v0.7. Checks green (see the report for the two re-runs).
+- **2026-11-26 · D-112 (Apurva):** a new OTP sign-in opens a fresh Home (old availability / "ended" notice / request cleared). `session.js` `freshSignIn()`, `otp.js`; app-logic §3; kit row H10; work-screens 18/18, entry 61/61. Kept as is (Apurva): "Available until {time}" preview on ended Home.
+- **2026-11-26 · D-113 (Apurva):** no "0:00" row on Home expired-pending; ended notices "… / Set it again to get new cases." Kit H11; 6 Home pictures re-rendered.
+- **2026-11-26 · D-114 (Apurva):** "Availability ended" Home screen removed; Requesting… stays through expiry; no case → toast "No cases right now." → ended Home. 148 pictures; kit H11.
+- **2026-11-26 · D-115 (Apurva):** Add time always tappable (says why when nothing fits); shift hours only when the backend sends them (review panel switch). 2 new Home pictures, 150 states; kit H4, H12. CHECKIN 2 and 13 closed.
+- **2026-11-26 · D-111 approved (Apurva: "Approve all").** Kit draft line removed; case and Prescribe pictures approved. Still open: CHECKIN 1 (r2 sign-in/OTP/offer/unlock/Home pictures), 12 (loading Back).
+- **Next:** Apurva's sanity check (pictures, phone) and CHECKIN 1, 2, D-111, 11–13; then PR #41 + D-111's design-system edits (shared), project PR, release only when asked.
+
+## 2026-11-26 · Kit rules from the app team; block map; learning saved
+- **D-116 (Apurva):** phone Back while a case loads opens "Leave this case?" (Release / Stay). Committed `e1a64a0`.
+- **[USER-PROVIDED] App team kit rules:** a `kit.json` version for every kit; `CHANGES.md` and `changes.json`; no silent renames (old → new, marked breaking); plain-data `tokens.ts`, `messages.ts` and `icons.ts`; every block state with a picture; answers in `DECIDED.md`; post the version and a summary. Their details page (claude.ai artifact) can't be opened yet. **Apurva asked them for access; wait before building kit 2.0.0.**
+- **Block map:** `docs/proposals/2026-11-26-kit-v1-block-map.md`. It covers all 18 renamed or removed blocks since `963c2b5`, matched by screen position and copy key. 14 blocks were merged into `entry-band`, `srow` and others, so they can't go back to their old names. Recommended: keep the new names, ship the map, and release as 2.0.0 marked breaking (aliases optional).
+- **Learning:** `knowledge/learnings/2026-11-26-handoff-kit-is-a-contract.md`.
+- **Next:** read the app team's page, then build kit 2.0.0:
+  - `kit.json`, `changes.json` and this map;
+  - an automatic check against `scripts/kit-changes/v1.json`;
+  - block-state pictures.
+
+  Don't merge until Apurva says so.
+
+## 2026-11-29 · Cases from the team meeting: unassign, inactivity, several prescriptions; wording rule
+- **D-117 (Apurva):** a Super Doctor can unassign only before Call patient or while the call is stuck (7b / 7d). The case goes back to the pool; the doctor lands on Home with availability running and the notice "You’ve been unassigned from this case." Review story: "Super Doctor unassigns". Picture `home_unassigned`. Kit H13.
+- **D-118 (Apurva):** 10 minutes without activity, before Confirm, releases the case to the pool (also after a valid call).
+  - Any touch counts; the clock is held during a live call or a system wait.
+  - No warning; availability keeps running; Home notice "This case was released because there was no activity."
+  - Picture `home_released-inactive`; setting `inactivityRelease`. Kit H14. OQ-025 partly answered.
+- **D-119:** several prescriptions in one viewer, with "Prescription 1 of 2" and Previous / Next in a bar under the document. Review case "Two prescriptions (PDF + photo)". Picture `a-rx-viewer-several`. Kit C9.
+- **D-120 (Apurva):** all wording comes from the backend. App-side only: offline messages, number/OTP format errors and one generic fallback. Kit 2.0.0 is to mark each key.
+- **States:** 153. Work-screen checks 30/30. The full check set and kit rebuild were run (see the commit).
+- **Backlog:** Super Doctor portal "End this doctor's availability" tick (later).
+- **Phone testing:** the preview was served on the Wi-Fi (`http://192.168.1.8:8080`) so the QR code works; switch it back to this Mac only when done.
+- **Not merged.** Waiting on:
+  - the app team's details page (kit 2.0.0);
+  - the phone check (11 Nov pictures approved, D-121).
+
+## 2026-11-29 (later) · Review round: Claude + Codex, fixes
+- **Reviews:** Codex correctness review (`docs/reviews/2026-11-29-since-kit-v1/codex-review.log`) and a Claude consistency review. All findings fixed except the kit's version / changes.json / old → new map, which is the kit release (waiting for the app team's layer list and DS2–DS16).
+- **Apurva's calls:**
+  - "Still on the call?" holds the 10-minute clock.
+  - A failed Confirm still counts toward the 10 minutes.
+  - Loading counts toward the 10 minutes.
+  - Notices read "your last case".
+  - The drawn sample-prescription parts are listed in the kit as not built.
+- **Code fixes:**
+  - An unassign accepted offline is applied before a late call result.
+  - Set availability is capped at the shift end when the save lands.
+  - No "Time added" after availability ran out.
+  - Any "Xam-Ypm" shift is read.
+  - No double-tap zoom from two swipes.
+  - A missing message shows the fallback (`common.fallback`) in demo and the installed app.
+- **Several prescriptions:** the review case now has three (clinic PDF, handwritten-prescription photo, medicine-strip photo), in every scenario; the picture shows 2 of 3.
+- **Docs:**
+  - D-120 is in the rules, PRD and kit (row A5).
+  - Stale H7 removed; counts fixed (153); wording table line breaks fixed.
+  - PRD has an inactivity setting row.
+  - Feedback map has a several-prescriptions row.
+  - The draft message to the app team is `docs/proposals/2026-11-29-kit-questions-for-app-team.md` (not sent).
+- **Checks:** all green.
+  - layout-app needed a Node server, as usual.
+- **Phone check (2026-11-30):** Apurva checked the several-prescriptions viewer on the phone: "that also looks fine". The 11 Nov screens were already approved (D-121). The preview is back on this Mac only (127.0.0.1:8080).
+- **Next:** Apurva sends the app team message; kit release once their lists arrive; merge when Apurva says.
+
+## 2026-12-01 · Preview site keeps the 10 Nov kit at /kit
+- **Apurva:** deploy the updated prototype while the app team answers, but keep /kit on the 10 Nov kit (the one they have) until the next kit is released.
+- **Changed:** `scripts/copy-kit.sh` (new) copies `handoff/` as it was at commit 65cabc7 (deploy 1, kit "2026-11-10", 149 states) into `app/kit/`; `app/netlify.toml` build uses it instead of `cp -R ../handoff kit`.
+- **Checked:** run locally, `app/kit/` holds the 10 Nov kit (README says 149 approved states; viewer present; git-ignored).
+- **Not checked:** a shallow clone on Netlify. The script fetches the one commit if it is missing; check /kit after the first deploy.
+- **At the next kit release:** point `KIT_COMMIT` at the release commit.
+- **Next:** merge in order (PR #41, design-system PR, project PR) and deploy with `[deploy]` only when Apurva says.
+

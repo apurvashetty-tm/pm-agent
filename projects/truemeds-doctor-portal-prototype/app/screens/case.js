@@ -13,7 +13,7 @@ import { clock } from "../core/clock.js";
 import { value } from "../core/settings.js";
 import { event } from "../core/events.js";
 import { EV } from "../core/call-events.js";
-import { work, saveWork, currentCase, openCase, updateMedicine, releaseCase, countConfirmed, availability, keepRecord, addHold } from "../core/session.js";
+import { work, saveWork, currentCase, openCase, updateMedicine, releaseCase, unassignCase, releaseInactive, countConfirmed, availability, keepRecord, addHold } from "../core/session.js";
 import { route, scriptKey, startAttempt, stillTalking, callEnded, submitConfirm, submitForward, confirmLive, skipHa, closeUnavailable, stepCall } from "../core/call-engine.js";
 import { defaultAttempt } from "../data/story-schema.js";
 import { icon, paint, btn, busyBtn, notice, statusLine, actionBar, sheet, toast, caseHeader, medicineRow, focusSheet, revealAboveKeyboard, watchKeyboard } from "./parts.js";
@@ -34,7 +34,7 @@ const CB15 = { day: "today", time: "15:00" };   // the pictures' callback choice
 // the reviewer changes the Call simulator; scenario: the picture's case (capture only — review keeps the story's case).
 const CASE_FX = {
   "t01-ready": {}, "a-top": {}, "a-scrolled": { scroll: true }, "a-order-details": { expanded: true },
-  "a-rx-viewer": { overlay: "rx" }, "d-rx-failed": { overlay: "rx", rxFailed: true },
+  "a-rx-viewer": { overlay: "rx" }, "a-rx-viewer-several": { overlay: "rx", kind: "two-prescriptions", rxAt: 1 }, "d-rx-failed": { overlay: "rx", rxFailed: true },
   "a-notes-typing": { typing: "symptoms", symptoms: TYPED.symptoms },
   "a-leave-sheet": { overlay: "leave" }, "s7e-leave-sheet": { overlay: "leave" }, "a-releasing": { overlay: "leave", releasing: true },
   "a-release-failed": { bar: "release-failed" }, "a-loading": { loading: true }, "a-load-failed": { loadFailed: true },
@@ -302,7 +302,7 @@ export function render(host, id, { mode, params = {} }) {
     if (ui.loadFailed) kids = [btn(MSG("common.tryAgain"), `tm-btn--primary ${lg}`, onRetryLoad)];
     else if (closed()) {
       const ended = availability().state === "none";
-      kids = ended ? [btn(MSG("case.backToHome"), `tm-btn--primary ${lg}`, () => toHome(), { id: "concept-back-home" })]
+      kids = ended ? [h("p", { class: "bar-caption", text: MSG("case.availabilityEnded") }), btn(MSG("case.backToHome"), `tm-btn--primary ${lg}`, () => toHome(), { id: "concept-back-home" })]
         : [btn([MSG("case.requestNext"), " ", icon("arrow-right")], `tm-btn--primary ${lg}`, () => toHome(true), { id: "next-order-btn" }), btn(MSG("case.backToHome"), `tm-btn--quiet ${lg}`, () => toHome(), { id: "concept-back-home" })];
     } else if (c.stage === "calling") kids = [statusLine(MSG("call.calling", { name: first() }))];   // D-74: no Callback, no End call on a live call (CW-A1)
     else if (c.stage === "result-wait") kids = [statusLine(MSG("call.resultWait"))];   // 5 and 7c (D-91)
@@ -340,7 +340,7 @@ export function render(host, id, { mode, params = {} }) {
   }
   function overlayEl() {
     if (ui.overlay === "leave") return leaveSheet();
-    if (ui.overlay === "rx") return rxViewer(c, { mode, failed: ui.rxFailed, onClose: closeOverlay, onRetry: onRxRetry, later: life.later });
+    if (ui.overlay === "rx") return rxViewer(c, { mode, failed: ui.rxFailed, onClose: closeOverlay, onRetry: onRxRetry, later: life.later, start: live ? 0 : fx.rxAt || 0 });
     if (ui.overlay === "callback") return callbackSheet(ui.cb, { onDay: (x) => pickCb({ day: x }), onTime: (x) => pickCb({ time: x }), onConfirm: onCallbackConfirm, onClose: closeOverlay });
     if (ui.overlay === "unavailable") return unavailableSheet({ onReason: onUnavailableReason, onClose: closeOverlay });
     if (ui.overlay === "skip") return skipHaSheet({ onReason: onSkipReason, onClose: closeOverlay });
@@ -361,14 +361,19 @@ export function render(host, id, { mode, params = {} }) {
     scroller.replaceChildren(...content.filter(Boolean));
     scroller.scrollTop = top;
     const overlay = overlayEl();
+    const leftPrescribe = ui.overlay !== "prescribe" && !!prescribeEl;
     if (ui.overlay !== "prescribe") prescribeEl = null;
     const kb = ui.typing ? mockTextKeyboard() : null;
-    root.replaceChildren(head, scroller, ui.loading ? "" : bar(), overlay || "", ui.overlay === "prescribe" ? prescribeEl || (prescribeEl = makePrescribe()) : "", kb || "");
+    const barEl = ui.loading ? null : bar();
+    // An open overlay (Prescribe, Rx viewer, a sheet) keeps the keyboard and the screen reader inside it (D-20, RULES §9.8).
+    [head, scroller, barEl].forEach((e) => { if (e) e.inert = !!(overlay || ui.overlay === "prescribe"); });
+    root.replaceChildren(head, scroller, barEl || "", overlay || "", ui.overlay === "prescribe" ? prescribeEl || (prescribeEl = makePrescribe()) : "", kb || "");
     root.classList.toggle("is-closed", closed());
     root.classList.toggle("kb-open", !!kb);
     root.classList.toggle("is-loading", ui.loading);
     paint(root);
     if (focused) focused.focus({ preventScroll: true });
+    if (leftPrescribe && !capture && !ui.overlay) { const row = scroller.querySelector(`[data-med-id="${ui.medId}"]`); if (row) row.focus({ preventScroll: true }); }   // D-30: back to that medicine's row
     if (overlay && ["leave", "callback", "unavailable", "skip"].includes(ui.overlay) && !capture && overlay !== lastSheet) focusSheet(overlay);
     lastSheet = overlay;
   }
@@ -511,6 +516,7 @@ export function render(host, id, { mode, params = {} }) {
   }
   // One poll (B7): offline pauses it; a stage change redraws (Prescribe stays on top; the case redraws when it closes).
   function poll() {
+    if (checkUnassign()) return;
     if (!c.call || offline() || ui.confirming) return;
     const before = c.stage;
     let changed = false;
@@ -527,11 +533,50 @@ export function render(host, id, { mode, params = {} }) {
     if (ui.overlay !== "prescribe") draw();
   }
 
+  // Super Doctor unassign (D-117, review story "Super Doctor unassigns"). The backend allows it only before Call patient (Ready,
+  // no call yet) or while the call is stuck (7b "Still on the call?", 7d result not received); at any other stage it refuses.
+  // The case closes (any sheet with it); Home shows "You’ve been unassigned from your last case." Offline: seen when the app is back.
+  // An unassign accepted while the phone was offline (Codex review 2026-11-29) is remembered on the case and applied on
+  // reconnect before any late call result can move the case on (poll() checks it first).
+  const openedAt = clock.now();
+  function checkUnassign() {
+    if (closed() || ui.confirming || mode === "demo") return false;
+    const u = story().unassign;
+    const beforeCall = u === "before-call" && c.stage === "ready" && !c.attempted && !c.call && clock.now() - openedAt >= v("unassignDelay");
+    const stuck = u === "when-stuck" && ["still-on-call", "result-missing"].includes(c.stage);
+    if ((beforeCall || stuck) && !c.unassignPending) { c.unassignPending = true; saveWork(); }
+    if (!c.unassignPending || offline()) return false;
+    unassignCase(); resetNav(); push(null, { s: "home_active", live: true });
+    return true;
+  }
+
+  // Inactivity (D-118): before Confirm is sent, 10 minutes without activity on the doctor's turn → the backend releases the case to
+  // the pool; Home says "Your last case was released because there was no activity." Any touch, scroll or key in the case counts.
+  // The clock is held while a call is live or the app waits for the system (the doctor is on the phone, or nothing is theirs to do).
+  // Server-side in production, so a closed app or a dead phone is covered; offline, the app learns it when it is back.
+  // "Still on the call?" (7b) is held too (Apurva, 2026-11-29): the doctor may still be talking; the 3-minute question keeps
+  // them moving, and a truly stuck case is the Super Doctor's to unassign (D-117). Loading counts (phone Back offers Release).
+  const HELD = ["calling", "live", "still-on-call", "checking-ha", "transferring", "forwarded-live", "skip-ha-wait", "result-wait"];
+  if (!c.lastActive) c.lastActive = c.openedAt || clock.now();
+  let savedActive = 0, wasHeld = HELD.includes(c.stage);
+  const touched = () => { c.lastActive = clock.now(); if (Date.now() - savedActive > 1000) { savedActive = Date.now(); saveWork(); } };
+  if (!capture) ["pointerdown", "keydown", "wheel", "touchmove"].forEach((t) => host.addEventListener(t, touched, { capture: true, passive: true }));
+  function checkInactive() {
+    if (closed() || ui.confirming || c.confirmPending || mode === "demo" || window.__tmNoInactivity) return;   // test switch: tests/codex/run-A/harness.mjs
+    if (HELD.includes(c.stage)) { c.lastActive = clock.now(); wasHeld = true; return; }
+    if (wasHeld) { wasHeld = false; c.lastActive = clock.now(); return; }   // the doctor's turn starts now (also after a jump in time)
+    if (offline() || clock.now() - c.lastActive < v("inactivityRelease")) return;
+    releaseInactive(); resetNav(); push(null, { s: "home_active", live: true });
+  }
+
   // Phone back (plan B13): closes an overlay first; Ready / 3 / 4 → the leave sheet; during a call → the toast; closed → Home.
   setScreenBack(() => {
     if (ui.overlay === "prescribe" && prescribeEl && prescribeEl.requestClose) { prescribeEl.requestClose(); return; }
     if (ui.overlay) { closeOverlay(); return; }
     if (closed()) { toHome(); return; }
+    // Loading (D-116, Apurva): no Back button on screen, but the phone's back still gets out — the "Leave this case?" sheet
+    // (Release case), so a doctor is never stuck on a case that doesn't load.
+    if (ui.loading && !c.attempted) { ui.bar = null; ui.overlay = "leave"; draw(); return; }
     if (backAllowed()) { onBack(); return; }
     ui.toastUntil = Date.now() + v("toastDuration"); draw();
   });
@@ -556,6 +601,8 @@ export function render(host, id, { mode, params = {} }) {
   if (!capture) life.every(() => { if (ui.toastUntil && Date.now() >= ui.toastUntil) { ui.toastUntil = 0; if (ui.overlay !== "prescribe") draw(); } }, 250);
   if (!capture) {
     life.every(poll, 250);   // reads the app clock each time (B8); the simulated partner lag is in the engine
+    life.every(checkUnassign, 250);
+    life.every(checkInactive, 250);
     const off = clock.onJump(() => { if (!life.alive()) { off(); return; } poll(); });   // a fast-forward polls straight away
   }
   if (ui.releasing && !capture) { ui.releasing = false; onRelease(false); }   // a-releasing opened live: the request is in flight
@@ -564,7 +611,7 @@ export function render(host, id, { mode, params = {} }) {
 
   watchKeyboard(root, life.alive);
   draw();
-  if (!live && fx.scroll) requestAnimationFrame(() => { scroller.scrollTop = 420; });   // a-scrolled: the picture's scroll position (case.html: 420)
+  if (!live && fx.scroll) requestAnimationFrame(() => requestAnimationFrame(() => document.fonts.ready.then(() => requestAnimationFrame(() => { scroller.scrollTop = 420; }))));   // a-scrolled: the picture's scroll position (case.html: 420)
   if (ui.typing === "symptoms") { symptoms.focus({ preventScroll: true }); requestAnimationFrame(() => revealAboveKeyboard(scroller, symptoms.closest(".tm-field"), root.querySelector(".mock-kbd"))); }
   return { journey: d ? "prescribe" : ["ready", "loading"].includes(c.stage) || closed() ? "caseView" : "call" };
 }

@@ -196,7 +196,6 @@
   "states": [
    "case/a-leave-sheet",
    "case/a-load-failed",
-   "case/a-loading",
    "case/a-long-content",
    "case/a-no-medicines",
    "case/a-notes-typing",
@@ -309,6 +308,18 @@
  },
  {
   "kind": "aria-label",
+  "text": "Date",
+  "cls": "tm-chip-group",
+  "tag": "div",
+  "states": [
+   "case/c-callback",
+   "case/c-callback-error",
+   "case/c-callback-failed",
+   "case/c-callback-refused"
+  ]
+ },
+ {
+  "kind": "aria-label",
   "text": "Duration number",
   "cls": "ps-grid",
   "tag": "div",
@@ -382,20 +393,6 @@
    "case/t06-ended-early",
    "case/t08a-valid-cat4",
    "case/t08c-confirm-blocked"
-  ]
- },
- {
-  "kind": "aria-label",
-  "text": "Edit Amlodipine",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/a-confirm-busy",
-   "case/e-availability-ended",
-   "case/e-callback-scheduled",
-   "case/s7f-submitted",
-   "case/t09-patient-unavailable",
-   "case/t10a-confirmed"
   ]
  },
  {
@@ -478,35 +475,12 @@
  },
  {
   "kind": "aria-label",
-  "text": "Edit Antacid Suspension",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/a-confirm-busy",
-   "case/e-availability-ended",
-   "case/e-callback-scheduled",
-   "case/s7f-submitted",
-   "case/t09-patient-unavailable",
-   "case/t10a-confirmed"
-  ]
- },
- {
-  "kind": "aria-label",
   "text": "Edit Aspirin",
   "cls": "tm-row medicine-item",
   "tag": "div",
   "states": [
    "case/d-cream",
    "case/t08b-valid-forward"
-  ]
- },
- {
-  "kind": "aria-label",
-  "text": "Edit Aspirin",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/t10b-forwarded"
   ]
  },
  {
@@ -571,35 +545,12 @@
  },
  {
   "kind": "aria-label",
-  "text": "Edit Atorvastatin",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/a-confirm-busy",
-   "case/e-availability-ended",
-   "case/e-callback-scheduled",
-   "case/s7f-submitted",
-   "case/t09-patient-unavailable",
-   "case/t10a-confirmed"
-  ]
- },
- {
-  "kind": "aria-label",
   "text": "Edit Betamethasone Cream",
   "cls": "tm-row medicine-item",
   "tag": "div",
   "states": [
    "case/d-cream",
    "case/t08b-valid-forward"
-  ]
- },
- {
-  "kind": "aria-label",
-  "text": "Edit Betamethasone Cream",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/t10b-forwarded"
   ]
  },
  {
@@ -621,20 +572,6 @@
    "case/t16b-transfer-missed-patient",
    "case/t16c-transfer-missed-unknown",
    "case/t17-skip-ha-wait"
-  ]
- },
- {
-  "kind": "aria-label",
-  "text": "Edit Calcium + Vit D3",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/g3b-after-hangup",
-   "case/g3b-forwarded",
-   "case/t13-connecting-ha",
-   "case/t14-transferred",
-   "case/t15-after-hangup",
-   "case/t15-ha-no-join"
   ]
  },
  {
@@ -672,15 +609,6 @@
   "states": [
    "case/d-cream",
    "case/t08b-valid-forward"
-  ]
- },
- {
-  "kind": "aria-label",
-  "text": "Edit Hydrochlorothiazide",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/t10b-forwarded"
   ]
  },
  {
@@ -724,20 +652,6 @@
  },
  {
   "kind": "aria-label",
-  "text": "Edit Levothyroxine",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/g3b-after-hangup",
-   "case/g3b-forwarded",
-   "case/t13-connecting-ha",
-   "case/t14-transferred",
-   "case/t15-after-hangup",
-   "case/t15-ha-no-join"
-  ]
- },
- {
-  "kind": "aria-label",
   "text": "Edit Losartan",
   "cls": "tm-row medicine-item",
   "tag": "div",
@@ -745,15 +659,6 @@
    "case/d-cream",
    "case/s-10-medicines",
    "case/t08b-valid-forward"
-  ]
- },
- {
-  "kind": "aria-label",
-  "text": "Edit Losartan",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/t10b-forwarded"
   ]
  },
  {
@@ -781,7 +686,6 @@
    "case/d-alt-days",
    "case/d-default",
    "case/d-disable-sheet",
-   "case/d-disabled",
    "case/d-discard-sheet",
    "case/d-duration-picker",
    "case/d-error-dose",
@@ -818,15 +722,10 @@
  {
   "kind": "aria-label",
   "text": "Edit Metformin",
-  "cls": "tm-row medicine-item tm-row--readonly",
+  "cls": "tm-row medicine-item disabled",
   "tag": "div",
   "states": [
-   "case/a-confirm-busy",
-   "case/e-availability-ended",
-   "case/e-callback-scheduled",
-   "case/s7f-submitted",
-   "case/t09-patient-unavailable",
-   "case/t10a-confirmed"
+   "case/d-disabled"
   ]
  },
  {
@@ -875,20 +774,6 @@
    "case/t16b-transfer-missed-patient",
    "case/t16c-transfer-missed-unknown",
    "case/t17-skip-ha-wait"
-  ]
- },
- {
-  "kind": "aria-label",
-  "text": "Edit Sodium Chloride Eye Drops",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/g3b-after-hangup",
-   "case/g3b-forwarded",
-   "case/t13-connecting-ha",
-   "case/t14-transferred",
-   "case/t15-after-hangup",
-   "case/t15-ha-no-join"
   ]
  },
  {
@@ -962,20 +847,6 @@
  },
  {
   "kind": "aria-label",
-  "text": "Edit Vitamin B12",
-  "cls": "tm-row medicine-item tm-row--readonly",
-  "tag": "div",
-  "states": [
-   "case/a-confirm-busy",
-   "case/e-availability-ended",
-   "case/e-callback-scheduled",
-   "case/s7f-submitted",
-   "case/t09-patient-unavailable",
-   "case/t10a-confirmed"
-  ]
- },
- {
-  "kind": "aria-label",
   "text": "Every 12 hours",
   "cls": "tm-chip tm-chip--lg",
   "tag": "button",
@@ -1019,6 +890,21 @@
    "home/logout-confirm",
    "home/profile",
    "home/profile-case-open"
+  ]
+ },
+ {
+  "kind": "aria-label",
+  "text": "Hello, Dr. Kunal",
+  "cls": "screen unlock-screen tm",
+  "tag": "main",
+  "states": [
+   "unlock/cancelled",
+   "unlock/face",
+   "unlock/fingerprint",
+   "unlock/pending",
+   "unlock/platform-retry",
+   "unlock/screen-lock",
+   "unlock/unavailable"
   ]
  },
  {
@@ -1140,18 +1026,26 @@
   "states": [
    "home/add-failed",
    "home/add-wheel",
-   "home/adding",
    "home/idle-expired",
    "home/manually-ended",
-   "home/setting",
    "home/setup-failed",
    "home/setup-wheel"
   ]
  },
  {
   "kind": "aria-label",
+  "text": "Hours",
+  "cls": "wheel is-busy",
+  "tag": "div",
+  "states": [
+   "home/adding",
+   "home/setting"
+  ]
+ },
+ {
+  "kind": "aria-label",
   "text": "Loading case",
-  "cls": "concept-new",
+  "cls": "case-skeleton",
   "tag": "div",
   "states": [
    "case/a-loading"
@@ -1165,12 +1059,20 @@
   "states": [
    "home/add-failed",
    "home/add-wheel",
-   "home/adding",
    "home/idle-expired",
    "home/manually-ended",
-   "home/setting",
    "home/setup-failed",
    "home/setup-wheel"
+  ]
+ },
+ {
+  "kind": "aria-label",
+  "text": "Minutes",
+  "cls": "wheel is-busy",
+  "tag": "div",
+  "states": [
+   "home/adding",
+   "home/setting"
   ]
  },
  {
@@ -1530,15 +1432,6 @@
  },
  {
   "kind": "aria-label",
-  "text": "Ongoing, 6 months",
-  "cls": "tm-chip tm-chip--lg",
-  "tag": "button",
-  "states": [
-   "case/d-duration-picker"
-  ]
- },
- {
-  "kind": "aria-label",
   "text": "Profile",
   "cls": "tm-btn tm-btn--quiet tm-btn--icon",
   "tag": "button",
@@ -1566,37 +1459,14 @@
  },
  {
   "kind": "aria-label",
-  "text": "Returning doctor quick unlock",
-  "cls": "screen",
-  "tag": "main",
+  "text": "Time",
+  "cls": "tm-chip-grid tm-chip-grid--3",
+  "tag": "div",
   "states": [
-   "unlock/cancelled",
-   "unlock/face",
-   "unlock/fingerprint",
-   "unlock/pending",
-   "unlock/platform-retry",
-   "unlock/screen-lock",
-   "unlock/unavailable"
-  ]
- },
- {
-  "kind": "aria-label",
-  "text": "Truemeds doctor sign-in screen",
-  "cls": "login-phone tm",
-  "tag": "section",
-  "states": [
-   "sign-in/couldnt-send",
-   "sign-in/default",
-   "sign-in/empty-tap",
-   "sign-in/inactive",
-   "sign-in/keyboard-open",
-   "sign-in/not-registered",
-   "sign-in/offline",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-many-tries",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
+   "case/c-callback",
+   "case/c-callback-error",
+   "case/c-callback-failed",
+   "case/c-callback-refused"
   ]
  },
  {
@@ -1840,6 +1710,15 @@
  },
  {
   "kind": "text",
+  "text": "(max",
+  "cls": "",
+  "tag": "div",
+  "states": [
+   "case/d-sos-on"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "(ml)",
   "cls": "tm-muted",
   "tag": "span",
@@ -1884,15 +1763,6 @@
   "tag": "span",
   "states": [
    "case/d-inhaler"
-  ]
- },
- {
-  "kind": "text",
-  "text": "+ Add time",
-  "cls": "tm-btn tm-btn--secondary add-link",
-  "tag": "button",
-  "states": [
-   "home/near-expiry"
   ]
  },
  {
@@ -1968,33 +1838,38 @@
   "cls": "",
   "tag": "div",
   "states": [
+   "otp/expired-and-resend-limited",
+   "otp/locked",
+   "otp/too-many-resends"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": ".",
+  "cls": "mock-kbd__key",
+  "tag": "div",
+  "states": [
    "case/d-error-other"
   ]
  },
  {
   "kind": "text",
-  "text": "0",
-  "cls": "login-key",
-  "tag": "span",
+  "text": "/day) ·",
+  "cls": "",
+  "tag": "div",
   "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
+   "case/d-inhaler",
+   "case/d-sos-on",
+   "case/d-sos-only"
   ]
  },
  {
   "kind": "text",
   "text": "0",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/d-error-other",
-   "home/setting",
-   "home/setup-failed",
-   "home/setup-wheel",
    "otp/code-expired",
    "otp/cooldown-reconciling",
    "otp/couldnt-verify",
@@ -2009,7 +1884,13 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
   ]
  },
  {
@@ -2051,7 +1932,7 @@
  },
  {
   "kind": "text",
-  "text": "0-0-0 · 6 months",
+  "text": "0-0-0 ·",
   "cls": "",
   "tag": "div",
   "states": [
@@ -2060,7 +1941,7 @@
  },
  {
   "kind": "text",
-  "text": "0-1-1 drops · 7 days",
+  "text": "0-1-",
   "cls": "",
   "tag": "div",
   "states": [
@@ -2069,7 +1950,7 @@
  },
  {
   "kind": "text",
-  "text": "0-10-10 ml · 7 days",
+  "text": "0-10-",
   "cls": "",
   "tag": "div",
   "states": [
@@ -2079,7 +1960,7 @@
  {
   "kind": "text",
   "text": "0:00",
-  "cls": "tm-value-display time",
+  "cls": "tm-value-display srow__value time",
   "tag": "p",
   "states": [
    "home/expired-pending"
@@ -2103,21 +1984,7 @@
  {
   "kind": "text",
   "text": "1",
-  "cls": "login-key",
-  "tag": "span",
-  "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
-  ]
- },
- {
-  "kind": "text",
-  "text": "1",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/d-error-other",
@@ -2135,7 +2002,13 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
   ]
  },
  {
@@ -2184,11 +2057,20 @@
  },
  {
   "kind": "text",
-  "text": "1 dose once a month · 3 months",
-  "cls": "",
-  "tag": "div",
+  "text": "1 dose",
+  "cls": "ps-keep",
+  "tag": "span",
   "states": [
    "case/d-injection-default"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "1 drops",
+  "cls": "ps-keep",
+  "tag": "span",
+  "states": [
+   "case/d-drops"
   ]
  },
  {
@@ -2209,43 +2091,20 @@
  },
  {
   "kind": "text",
-  "text": "1 tablet as needed (max 1 tablet/day) · 6 months",
-  "cls": "",
-  "tag": "div",
+  "text": "1 tablet",
+  "cls": "ps-keep",
+  "tag": "span",
   "states": [
+   "case/d-alt-days",
+   "case/d-every-x-hours",
+   "case/d-monthly",
+   "case/d-sos-on",
    "case/d-sos-only"
   ]
  },
  {
   "kind": "text",
-  "text": "1 tablet every 6 hours · 6 months",
-  "cls": "",
-  "tag": "div",
-  "states": [
-   "case/d-every-x-hours"
-  ]
- },
- {
-  "kind": "text",
-  "text": "1 tablet on alternate days · 6 months",
-  "cls": "",
-  "tag": "div",
-  "states": [
-   "case/d-alt-days"
-  ]
- },
- {
-  "kind": "text",
-  "text": "1 tablet once a month · 6 months",
-  "cls": "",
-  "tag": "div",
-  "states": [
-   "case/d-monthly"
-  ]
- },
- {
-  "kind": "text",
-  "text": "1-0-1 + SOS 1 tablet (max 1 tablet/day) · 6 months",
+  "text": "1-0-1 + SOS",
   "cls": "",
   "tag": "div",
   "states": [
@@ -2254,35 +2113,19 @@
  },
  {
   "kind": "text",
-  "text": "1-0-1 · 6 months",
+  "text": "1-0-1 ·",
   "cls": "",
   "tag": "div",
   "states": [
    "case/d-default",
    "case/d-disable-sheet",
    "case/d-disabled",
+   "case/d-discard-sheet",
    "case/d-duration-picker",
+   "case/d-food-selected",
    "case/d-header-white",
    "case/d-notes-keyboard",
    "case/d-scrolled"
-  ]
- },
- {
-  "kind": "text",
-  "text": "1-0-1 · 6 months · Before food",
-  "cls": "",
-  "tag": "div",
-  "states": [
-   "case/d-food-selected"
-  ]
- },
- {
-  "kind": "text",
-  "text": "1-0-1 · 6 months · Take after dinner",
-  "cls": "",
-  "tag": "div",
-  "states": [
-   "case/d-discard-sheet"
   ]
  },
  {
@@ -2292,6 +2135,15 @@
   "tag": "button",
   "states": [
    "case/d-duration-picker",
+   "case/d-syrup"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "10 ml",
+  "cls": "ps-keep",
+  "tag": "span",
+  "states": [
    "case/d-syrup"
   ]
  },
@@ -2330,6 +2182,15 @@
  },
  {
   "kind": "text",
+  "text": "11",
+  "cls": "tm-chip tm-chip--lg",
+  "tag": "button",
+  "states": [
+   "case/d-duration-picker"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "11:00 AM",
   "cls": "tm-chip tm-chip--lg",
   "tag": "button",
@@ -2354,6 +2215,15 @@
  },
  {
   "kind": "text",
+  "text": "12",
+  "cls": "tm-chip tm-chip--lg",
+  "tag": "button",
+  "states": [
+   "case/d-duration-picker"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "12 h",
   "cls": "tm-chip tm-chip--lg",
   "tag": "button",
@@ -2373,7 +2243,7 @@
  {
   "kind": "text",
   "text": "123",
-  "cls": "",
+  "cls": "mock-kbd__key mock-kbd__key--w2",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -2390,15 +2260,6 @@
    "case/c-callback-error",
    "case/c-callback-failed",
    "case/c-callback-refused"
-  ]
- },
- {
-  "kind": "text",
-  "text": "14",
-  "cls": "tm-chip tm-chip--lg",
-  "tag": "button",
-  "states": [
-   "case/d-duration-picker"
   ]
  },
  {
@@ -2424,15 +2285,6 @@
    "home/setting",
    "home/setup-failed",
    "home/setup-wheel"
-  ]
- },
- {
-  "kind": "text",
-  "text": "15",
-  "cls": "tm-chip tm-chip--lg",
-  "tag": "button",
-  "states": [
-   "case/d-duration-picker"
   ]
  },
  {
@@ -2472,21 +2324,7 @@
  {
   "kind": "text",
   "text": "2",
-  "cls": "login-key",
-  "tag": "span",
-  "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
-  ]
- },
- {
-  "kind": "text",
-  "text": "2",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/d-error-other",
@@ -2504,7 +2342,13 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
   ]
  },
  {
@@ -2553,9 +2397,9 @@
  },
  {
   "kind": "text",
-  "text": "2 capsules once a week · 6 months",
-  "cls": "",
-  "tag": "div",
+  "text": "2 capsules",
+  "cls": "ps-keep",
+  "tag": "span",
   "states": [
    "case/d-weekly"
   ]
@@ -2578,9 +2422,9 @@
  },
  {
   "kind": "text",
-  "text": "2 puffs as needed (max 8 puffs/day) · 6 months",
-  "cls": "",
-  "tag": "div",
+  "text": "2 puffs",
+  "cls": "ps-keep",
+  "tag": "span",
   "states": [
    "case/d-inhaler"
   ]
@@ -2618,40 +2462,10 @@
  {
   "kind": "text",
   "text": "3",
-  "cls": "login-key",
-  "tag": "span",
-  "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
-  ]
- },
- {
-  "kind": "text",
-  "text": "3",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/d-error-other",
-   "home/active",
-   "home/add-failed",
-   "home/add-wheel",
-   "home/added",
-   "home/adding",
-   "home/end-confirmation",
-   "home/expired-pending",
-   "home/idle-expired",
-   "home/manually-ended",
-   "home/near-expiry",
-   "home/no-cases",
-   "home/offline",
-   "home/request-failed",
-   "home/requesting",
-   "home/stop-pending",
-   "home/unknown-result",
    "otp/code-expired",
    "otp/cooldown-reconciling",
    "otp/couldnt-verify",
@@ -2666,7 +2480,48 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "3",
+  "cls": "tm-value-display srow__value",
+  "tag": "span",
+  "states": [
+   "home/active",
+   "home/add-failed",
+   "home/add-wheel",
+   "home/added",
+   "home/adding",
+   "home/end-confirmation",
+   "home/expired-pending",
+   "home/logout-confirm",
+   "home/near-expiry",
+   "home/no-cases",
+   "home/offline",
+   "home/profile",
+   "home/profile-case-open",
+   "home/request-failed",
+   "home/requesting",
+   "home/stop-pending",
+   "home/unknown-result"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "3",
+  "cls": "srow__value",
+  "tag": "span",
+  "states": [
+   "home/idle-expired",
+   "home/manually-ended"
   ]
  },
  {
@@ -2731,6 +2586,16 @@
  {
   "kind": "text",
   "text": "3 months",
+  "cls": "ps-keep",
+  "tag": "span",
+  "states": [
+   "case/d-error-other",
+   "case/d-injection-default"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "3 months",
   "cls": "ps-dur-val",
   "tag": "span",
   "states": [
@@ -2773,13 +2638,10 @@
  {
   "kind": "text",
   "text": "30:00",
-  "cls": "tm-value-display time",
+  "cls": "tm-value-display srow__value time",
   "tag": "p",
   "states": [
    "home/active",
-   "home/add-failed",
-   "home/add-wheel",
-   "home/adding",
    "home/end-confirmation",
    "home/no-cases",
    "home/offline",
@@ -2791,7 +2653,7 @@
  {
   "kind": "text",
   "text": "35:00",
-  "cls": "tm-value-display time",
+  "cls": "tm-value-display srow__value time",
   "tag": "p",
   "states": [
    "home/added"
@@ -2838,22 +2700,21 @@
  },
  {
   "kind": "text",
-  "text": "4",
-  "cls": "login-key",
-  "tag": "span",
+  "text": "3:30 PM",
+  "cls": "",
+  "tag": "b",
   "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
+   "home/idle-expired",
+   "home/manually-ended",
+   "home/setting",
+   "home/setup-failed",
+   "home/setup-wheel"
   ]
  },
  {
   "kind": "text",
   "text": "4",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/d-error-other",
@@ -2871,7 +2732,13 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
   ]
  },
  {
@@ -2979,21 +2846,7 @@
  {
   "kind": "text",
   "text": "5",
-  "cls": "login-key",
-  "tag": "span",
-  "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
-  ]
- },
- {
-  "kind": "text",
-  "text": "5",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/d-error-other",
@@ -3011,7 +2864,13 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
   ]
  },
  {
@@ -3160,9 +3019,12 @@
  {
   "kind": "text",
   "text": "5:00",
-  "cls": "tm-value-display time time--warning",
+  "cls": "tm-value-display srow__value time",
   "tag": "p",
   "states": [
+   "home/add-failed",
+   "home/add-wheel",
+   "home/adding",
    "home/near-expiry"
   ]
  },
@@ -3181,21 +3043,7 @@
  {
   "kind": "text",
   "text": "6",
-  "cls": "login-key",
-  "tag": "span",
-  "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
-  ]
- },
- {
-  "kind": "text",
-  "text": "6",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/d-error-other",
@@ -3213,7 +3061,13 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
   ]
  },
  {
@@ -3232,6 +3086,40 @@
   "tag": "button",
   "states": [
    "case/d-every-x-hours"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "6 hours",
+  "cls": "ps-keep",
+  "tag": "span",
+  "states": [
+   "case/d-every-x-hours"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "6 months",
+  "cls": "ps-keep",
+  "tag": "span",
+  "states": [
+   "case/d-alt-days",
+   "case/d-default",
+   "case/d-disable-sheet",
+   "case/d-disabled",
+   "case/d-discard-sheet",
+   "case/d-duration-picker",
+   "case/d-error-dose",
+   "case/d-every-x-hours",
+   "case/d-food-selected",
+   "case/d-header-white",
+   "case/d-inhaler",
+   "case/d-monthly",
+   "case/d-notes-keyboard",
+   "case/d-scrolled",
+   "case/d-sos-on",
+   "case/d-sos-only",
+   "case/d-weekly"
   ]
  },
  {
@@ -3260,21 +3148,7 @@
  {
   "kind": "text",
   "text": "7",
-  "cls": "login-key",
-  "tag": "span",
-  "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
-  ]
- },
- {
-  "kind": "text",
-  "text": "7",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/d-error-other",
@@ -3292,7 +3166,13 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
   ]
  },
  {
@@ -3331,6 +3211,17 @@
  {
   "kind": "text",
   "text": "7 days",
+  "cls": "ps-keep",
+  "tag": "span",
+  "states": [
+   "case/d-cream",
+   "case/d-drops",
+   "case/d-syrup"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "7 days",
   "cls": "ps-dur-val",
   "tag": "span",
   "states": [
@@ -3342,21 +3233,7 @@
  {
   "kind": "text",
   "text": "8",
-  "cls": "login-key",
-  "tag": "span",
-  "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
-  ]
- },
- {
-  "kind": "text",
-  "text": "8",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/d-error-other",
@@ -3374,7 +3251,13 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
   ]
  },
  {
@@ -3396,6 +3279,15 @@
  },
  {
   "kind": "text",
+  "text": "8",
+  "cls": "tm-chip tm-chip--lg",
+  "tag": "button",
+  "states": [
+   "case/d-duration-picker"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "8 h",
   "cls": "tm-chip tm-chip--lg",
   "tag": "button",
@@ -3405,22 +3297,17 @@
  },
  {
   "kind": "text",
-  "text": "9",
-  "cls": "login-key",
+  "text": "8 puffs",
+  "cls": "ps-keep",
   "tag": "span",
   "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
+   "case/d-inhaler"
   ]
  },
  {
   "kind": "text",
   "text": "9",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/d-error-other",
@@ -3438,7 +3325,22 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "9",
+  "cls": "tm-chip tm-chip--lg",
+  "tag": "button",
+  "states": [
+   "case/d-duration-picker"
   ]
  },
  {
@@ -3489,7 +3391,7 @@
  },
  {
   "kind": "text",
-  "text": "Add 30 minutes",
+  "text": "Add 30 min",
   "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block",
   "tag": "button",
   "states": [
@@ -3499,7 +3401,27 @@
  },
  {
   "kind": "text",
-  "text": "Add availability",
+  "text": "Add time",
+  "cls": "tm-btn tm-btn--secondary add-time",
+  "tag": "button",
+  "states": [
+   "home/active",
+   "home/add-failed",
+   "home/add-wheel",
+   "home/added",
+   "home/adding",
+   "home/end-confirmation",
+   "home/near-expiry",
+   "home/no-cases",
+   "home/offline",
+   "home/request-failed",
+   "home/requesting",
+   "home/unknown-result"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "Add time",
   "cls": "tm-sheet__title",
   "tag": "h2",
   "states": [
@@ -3545,22 +3467,6 @@
    "case/d-sos-only",
    "case/d-syrup",
    "case/d-weekly"
-  ]
- },
- {
-  "kind": "text",
-  "text": "Adjust duration",
-  "cls": "adjust",
-  "tag": "p",
-  "states": [
-   "home/add-failed",
-   "home/add-wheel",
-   "home/adding",
-   "home/idle-expired",
-   "home/manually-ended",
-   "home/setting",
-   "home/setup-failed",
-   "home/setup-wheel"
   ]
  },
  {
@@ -3848,7 +3754,7 @@
  },
  {
   "kind": "text",
-  "text": "Apply 0-1-1 · 7 days",
+  "text": "Apply 0-1-1 ·",
   "cls": "",
   "tag": "div",
   "states": [
@@ -3952,6 +3858,15 @@
  },
  {
   "kind": "text",
+  "text": "Availability ended",
+  "cls": "entry-band__title",
+  "tag": "h1",
+  "states": [
+   "home/expired-pending"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "Availability ends soon. You can still request a case.",
   "cls": "",
   "tag": "span",
@@ -3961,8 +3876,21 @@
  },
  {
   "kind": "text",
+  "text": "Available until",
+  "cls": "until",
+  "tag": "p",
+  "states": [
+   "home/idle-expired",
+   "home/manually-ended",
+   "home/setting",
+   "home/setup-failed",
+   "home/setup-wheel"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "Back to Home",
-  "cls": "tm-btn tm-btn--lg tm-btn--block tm-btn--primary",
+  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block",
   "tag": "button",
   "states": [
    "case/e-availability-ended"
@@ -3971,7 +3899,7 @@
  {
   "kind": "text",
   "text": "Back to Home",
-  "cls": "tm-btn tm-btn--lg tm-btn--block tm-btn--quiet",
+  "cls": "tm-btn tm-btn--quiet tm-btn--lg tm-btn--block",
   "tag": "button",
   "states": [
    "case/e-callback-scheduled",
@@ -4095,7 +4023,7 @@
  {
   "kind": "text",
   "text": "Call again",
-  "cls": "tm-btn tm-btn--lg tm-btn--primary tm-btn--block concept-new",
+  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block",
   "tag": "button",
   "states": [
    "case/c-callback",
@@ -4119,7 +4047,7 @@
  {
   "kind": "text",
   "text": "Call ended",
-  "cls": "tm-btn tm-btn--lg tm-btn--secondary",
+  "cls": "tm-btn tm-btn--secondary tm-btn--lg",
   "tag": "button",
   "states": [
    "case/s7b-still-on-call"
@@ -4128,8 +4056,8 @@
  {
   "kind": "text",
   "text": "Call patient",
-  "cls": "",
-  "tag": "span",
+  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block",
+  "tag": "button",
   "states": [
    "case/a-leave-sheet",
    "case/a-long-content",
@@ -4150,12 +4078,14 @@
    "case/d-drops",
    "case/d-duration-picker",
    "case/d-error-dose",
+   "case/d-error-other",
    "case/d-every-x-hours",
    "case/d-food-selected",
    "case/d-header-white",
    "case/d-inhaler",
    "case/d-injection-default",
    "case/d-monthly",
+   "case/d-notes-keyboard",
    "case/d-rx-failed",
    "case/d-scrolled",
    "case/d-sos-on",
@@ -4185,7 +4115,7 @@
  {
   "kind": "text",
   "text": "Callback",
-  "cls": "tm-btn tm-btn--lg tm-btn--secondary",
+  "cls": "tm-btn tm-btn--secondary tm-btn--lg",
   "tag": "button",
   "states": [
    "case/c-callback",
@@ -4210,7 +4140,7 @@
  {
   "kind": "text",
   "text": "Calling Ramesh…",
-  "cls": "tm-status-line concept-new",
+  "cls": "tm-status-line",
   "tag": "div",
   "states": [
    "case/a-back-blocked",
@@ -4221,7 +4151,7 @@
  {
   "kind": "text",
   "text": "Calling Sunita…",
-  "cls": "tm-status-line concept-new",
+  "cls": "tm-status-line",
   "tag": "div",
   "states": [
    "case/g0-calling-pilot",
@@ -4269,7 +4199,7 @@
  {
   "kind": "text",
   "text": "Change",
-  "cls": "lk",
+  "cls": "tm-link lk",
   "tag": "a",
   "states": [
    "otp/code-expired",
@@ -4309,7 +4239,7 @@
  {
   "kind": "text",
   "text": "Checking for a Health Advisor…",
-  "cls": "tm-status-line concept-new",
+  "cls": "tm-status-line case-status--slot",
   "tag": "div",
   "states": [
    "case/g2-checking-ha"
@@ -4318,8 +4248,8 @@
  {
   "kind": "text",
   "text": "Checking whether your case request went through…",
-  "cls": "status-text",
-  "tag": "span",
+  "cls": "tm-status-line",
+  "tag": "div",
   "states": [
    "home/unknown-result"
   ]
@@ -4434,19 +4364,6 @@
  },
  {
   "kind": "text",
-  "text": "Choose how long you’re available today.",
-  "cls": "sub",
-  "tag": "p",
-  "states": [
-   "home/idle-expired",
-   "home/manually-ended",
-   "home/setting",
-   "home/setup-failed",
-   "home/setup-wheel"
-  ]
- },
- {
-  "kind": "text",
   "text": "Choose how much time to add.",
   "cls": "tm-sheet__subtitle",
   "tag": "p",
@@ -4468,7 +4385,7 @@
  {
   "kind": "text",
   "text": "Confirm & forward",
-  "cls": "tm-btn tm-btn--lg tm-btn--primary tm-btn--block concept-new",
+  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block",
   "tag": "button",
   "states": [
    "case/s7d-result-missing-pilot",
@@ -4481,10 +4398,9 @@
  {
   "kind": "text",
   "text": "Confirm & transfer",
-  "cls": "tm-btn tm-btn--lg tm-btn--primary tm-btn--block concept-new",
+  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block",
   "tag": "button",
   "states": [
-   "case/c-skip-ha",
    "case/t12-transfer-ready"
   ]
  },
@@ -4503,45 +4419,25 @@
  {
   "kind": "text",
   "text": "Confirm prescription",
-  "cls": "",
-  "tag": "span",
+  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block",
+  "tag": "button",
   "states": [
    "case/a-confirm-failed",
+   "case/c-skip-ha",
+   "case/g1-generic-confirm",
+   "case/s7d-result-missing",
+   "case/s7d-unavailable-sheet",
    "case/t08a-valid-cat4",
    "case/t08c-confirm-blocked"
   ]
  },
  {
   "kind": "text",
-  "text": "Confirm prescription",
-  "cls": "tm-btn tm-btn--lg tm-btn--primary tm-btn--block concept-new",
-  "tag": "button",
-  "states": [
-   "case/g1-generic-confirm",
-   "case/s7d-result-missing",
-   "case/s7d-unavailable-sheet"
-  ]
- },
- {
-  "kind": "text",
   "text": "Confirming…",
-  "cls": "tm-btn tm-btn--lg tm-btn--primary tm-btn--block tm-btn--busy",
+  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block tm-btn--busy",
   "tag": "button",
   "states": [
    "case/a-confirm-busy"
-  ]
- },
- {
-  "kind": "text",
-  "text": "Consult on your schedule",
-  "cls": "tm-text-title-lg",
-  "tag": "h1",
-  "states": [
-   "home/idle-expired",
-   "home/manually-ended",
-   "home/setting",
-   "home/setup-failed",
-   "home/setup-wheel"
   ]
  },
  {
@@ -4602,15 +4498,6 @@
  },
  {
   "kind": "text",
-  "text": "Couldn’t load the prescription.",
-  "cls": "",
-  "tag": "span",
-  "states": [
-   "case/d-rx-failed"
-  ]
- },
- {
-  "kind": "text",
   "text": "Couldn’t load this case.",
   "cls": "",
   "tag": "span",
@@ -4647,7 +4534,7 @@
  },
  {
   "kind": "text",
-  "text": "Couldn’t schedule the callback. Your time is kept.",
+  "text": "Couldn’t schedule the callback. Your chosen time is kept.",
   "cls": "",
   "tag": "span",
   "states": [
@@ -4665,7 +4552,7 @@
  },
  {
   "kind": "text",
-  "text": "Couldn’t send the code.",
+  "text": "Couldn’t send the OTP.",
   "cls": "",
   "tag": "span",
   "states": [
@@ -4706,6 +4593,22 @@
   "tag": "p",
   "states": [
    "case/d-cream"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "Custom",
+  "cls": "lbl",
+  "tag": "p",
+  "states": [
+   "home/add-failed",
+   "home/add-wheel",
+   "home/adding",
+   "home/idle-expired",
+   "home/manually-ended",
+   "home/setting",
+   "home/setup-failed",
+   "home/setup-wheel"
   ]
  },
  {
@@ -4860,9 +4763,10 @@
  {
   "kind": "text",
   "text": "Disabled",
-  "cls": "tm-tag tm-tag--md tm-tag--fixed tm-tag--neutral",
+  "cls": "tm-tag tm-tag--md tm-tag--neutral tm-tag--fixed",
   "tag": "span",
   "states": [
+   "case/d-disabled",
    "case/s-medicine-disabled"
   ]
  },
@@ -5178,11 +5082,7 @@
    "case/g3b-forwarded",
    "case/s7a-calling",
    "case/s7b-still-on-call",
-   "case/s7d-result-missing",
-   "case/s7d-result-missing-pilot",
-   "case/s7d-unavailable-sheet",
    "case/t02-calling",
-   "case/t05-result-wait",
    "case/t11-calling-transfer",
    "case/t12-transfer-ready",
    "case/t13-connecting-ha",
@@ -5193,7 +5093,7 @@
  {
   "kind": "text",
   "text": "Ending availability",
-  "cls": "tm-text-title-lg",
+  "cls": "entry-band__title",
   "tag": "h1",
   "states": [
    "home/stop-pending"
@@ -5352,6 +5252,15 @@
  },
  {
   "kind": "text",
+  "text": "Fever since 2 days",
+  "cls": "",
+  "tag": "textarea",
+  "states": [
+   "case/a-notes-typing"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "Finish this case first.",
   "cls": "tm-toast",
   "tag": "div",
@@ -5434,7 +5343,7 @@
  {
   "kind": "text",
   "text": "Getting call result…",
-  "cls": "tm-status-line concept-new",
+  "cls": "tm-status-line",
   "tag": "div",
   "states": [
    "case/t05-result-wait",
@@ -5462,7 +5371,7 @@
  {
   "kind": "text",
   "text": "Hello, Dr. Kunal",
-  "cls": "tm-text-title-lg",
+  "cls": "entry-band__title",
   "tag": "h1",
   "states": [
    "unlock/cancelled",
@@ -5633,7 +5542,7 @@
  {
   "kind": "text",
   "text": "Let’s check in on your patients today.",
-  "cls": "",
+  "cls": "entry-band__sub sub",
   "tag": "p",
   "states": [
    "unlock/cancelled",
@@ -5949,19 +5858,6 @@
  },
  {
   "kind": "text",
-  "text": "Minimum 15 minutes",
-  "cls": "helper",
-  "tag": "p",
-  "states": [
-   "home/idle-expired",
-   "home/manually-ended",
-   "home/setting",
-   "home/setup-failed",
-   "home/setup-wheel"
-  ]
- },
- {
-  "kind": "text",
   "text": "Minutes",
   "cls": "",
   "tag": "span",
@@ -6077,7 +5973,7 @@
  },
  {
   "kind": "text",
-  "text": "New code sent",
+  "text": "New code sent.",
   "cls": "",
   "tag": "span",
   "states": [
@@ -6088,7 +5984,7 @@
   "kind": "text",
   "text": "New to Truemeds?",
   "cls": "login-signup",
-  "tag": "div",
+  "tag": "p",
   "states": [
    "sign-in/couldnt-send",
    "sign-in/default",
@@ -6096,6 +5992,21 @@
    "sign-in/not-registered",
    "sign-in/offline",
    "sign-in/too-many-tries"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "No SMS to wait for.",
+  "cls": "pt-d",
+  "tag": "p",
+  "states": [
+   "offer/enable-failed",
+   "offer/enabling",
+   "offer/face-id",
+   "offer/fingerprint",
+   "offer/offline",
+   "offer/screen-lock",
+   "offer/unavailable"
   ]
  },
  {
@@ -6123,21 +6034,6 @@
   "tag": "span",
   "states": [
    "case/a-no-medicines"
-  ]
- },
- {
-  "kind": "text",
-  "text": "No more waiting for SMS codes",
-  "cls": "pt-t",
-  "tag": "p",
-  "states": [
-   "offer/enable-failed",
-   "offer/enabling",
-   "offer/face-id",
-   "offer/fingerprint",
-   "offer/offline",
-   "offer/screen-lock",
-   "offer/unavailable"
   ]
  },
  {
@@ -6170,21 +6066,6 @@
   "tag": "span",
   "states": [
    "case/s7d-unavailable-sheet"
-  ]
- },
- {
-  "kind": "text",
-  "text": "Not you?",
-  "cls": "tm-btn tm-btn--quiet account",
-  "tag": "button",
-  "states": [
-   "unlock/cancelled",
-   "unlock/face",
-   "unlock/fingerprint",
-   "unlock/pending",
-   "unlock/platform-retry",
-   "unlock/screen-lock",
-   "unlock/unavailable"
   ]
  },
  {
@@ -6288,7 +6169,7 @@
  },
  {
   "kind": "text",
-  "text": "Once a month · 3 months",
+  "text": "Once a month ·",
   "cls": "",
   "tag": "div",
   "states": [
@@ -6763,7 +6644,6 @@
    "case/d-cream",
    "case/d-default",
    "case/d-disable-sheet",
-   "case/d-disabled",
    "case/d-discard-sheet",
    "case/d-drops",
    "case/d-duration-picker",
@@ -6845,8 +6725,8 @@
  },
  {
   "kind": "text",
-  "text": "Prescriptions today",
-  "cls": "",
+  "text": "Prescriptions written today",
+  "cls": "srow__label",
   "tag": "span",
   "states": [
    "home/active",
@@ -6857,15 +6737,15 @@
    "home/end-confirmation",
    "home/expired-pending",
    "home/idle-expired",
+   "home/logout-confirm",
    "home/manually-ended",
    "home/near-expiry",
    "home/no-cases",
    "home/offline",
+   "home/profile",
+   "home/profile-case-open",
    "home/request-failed",
    "home/requesting",
-   "home/setting",
-   "home/setup-failed",
-   "home/setup-wheel",
    "home/stop-pending",
    "home/unknown-result"
   ]
@@ -7264,6 +7144,22 @@
  },
  {
   "kind": "text",
+  "text": "Quick picks",
+  "cls": "lbl",
+  "tag": "p",
+  "states": [
+   "home/add-failed",
+   "home/add-wheel",
+   "home/adding",
+   "home/idle-expired",
+   "home/manually-ended",
+   "home/setting",
+   "home/setup-failed",
+   "home/setup-wheel"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "Ramesh Gupta",
   "cls": "tm-header-task__title",
   "tag": "h1",
@@ -7369,16 +7265,8 @@
   "tag": "button",
   "states": [
    "case/a-leave-sheet",
+   "case/a-no-medicines",
    "case/s7e-leave-sheet"
-  ]
- },
- {
-  "kind": "text",
-  "text": "Release case",
-  "cls": "tm-btn tm-btn--lg tm-btn--primary tm-btn--block concept-new",
-  "tag": "button",
-  "states": [
-   "case/a-no-medicines"
   ]
  },
  {
@@ -7409,6 +7297,7 @@
    "home/add-failed",
    "home/add-wheel",
    "home/added",
+   "home/adding",
    "home/end-confirmation",
    "home/expired-pending",
    "home/near-expiry",
@@ -7420,8 +7309,8 @@
  },
  {
   "kind": "text",
-  "text": "Request a case whenever you have a moment.",
-  "cls": "sub",
+  "text": "Request a case now, or whenever you’re ready.",
+  "cls": "entry-band__sub sub",
   "tag": "p",
   "states": [
    "home/active",
@@ -7441,7 +7330,7 @@
  {
   "kind": "text",
   "text": "Request next case",
-  "cls": "tm-btn tm-btn--lg tm-btn--primary tm-btn--block",
+  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block",
   "tag": "button",
   "states": [
    "case/e-callback-scheduled",
@@ -7475,7 +7364,7 @@
  {
   "kind": "text",
   "text": "Resend code",
-  "cls": "",
+  "cls": "tm-link",
   "tag": "button",
   "states": [
    "otp/code-expired",
@@ -7564,7 +7453,7 @@
   "kind": "text",
   "text": "Select reason",
   "cls": "tm-sheet__label",
-  "tag": "p",
+  "tag": "div",
   "states": [
    "case/c-skip-ha",
    "case/d-disable-sheet",
@@ -7610,7 +7499,7 @@
   "kind": "text",
   "text": "Sent to",
   "cls": "",
-  "tag": "p",
+  "tag": "span",
   "states": [
    "otp/code-expired",
    "otp/cooldown-reconciling",
@@ -7654,9 +7543,40 @@
  },
  {
   "kind": "text",
+  "text": "Sign in with a glance",
+  "cls": "pt-t",
+  "tag": "p",
+  "states": [
+   "offer/face-id"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "Sign in with one touch",
+  "cls": "pt-t",
+  "tag": "p",
+  "states": [
+   "offer/enable-failed",
+   "offer/enabling",
+   "offer/fingerprint",
+   "offer/offline",
+   "offer/unavailable"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "Sign in with your PIN or pattern",
+  "cls": "pt-t",
+  "tag": "p",
+  "states": [
+   "offer/screen-lock"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "Sign up",
-  "cls": "login-signup-label",
-  "tag": "span",
+  "cls": "tm-link login-signup-label",
+  "tag": "a",
   "states": [
    "sign-in/couldnt-send",
    "sign-in/default",
@@ -7669,7 +7589,7 @@
  {
   "kind": "text",
   "text": "Skip HA",
-  "cls": "tm-btn tm-btn--lg tm-btn--secondary",
+  "cls": "tm-btn tm-btn--secondary tm-btn--lg",
   "tag": "button",
   "states": [
    "case/c-skip-ha",
@@ -7685,17 +7605,8 @@
  },
  {
   "kind": "text",
-  "text": "Skip the Health Advisor call",
-  "cls": "tm-sheet__title",
-  "tag": "h2",
-  "states": [
-   "case/c-skip-ha"
-  ]
- },
- {
-  "kind": "text",
-  "text": "Skip the OTP next time",
-  "cls": "tm-text-title-lg",
+  "text": "Skip OTPs next time",
+  "cls": "entry-band__title",
   "tag": "h1",
   "states": [
    "offer/enable-failed",
@@ -7705,6 +7616,15 @@
    "offer/offline",
    "offer/screen-lock",
    "offer/unavailable"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "Skip the Health Advisor call",
+  "cls": "tm-sheet__title",
+  "tag": "h2",
+  "states": [
+   "case/c-skip-ha"
   ]
  },
  {
@@ -7745,6 +7665,19 @@
  },
  {
   "kind": "text",
+  "text": "Start taking cases",
+  "cls": "entry-band__title",
+  "tag": "h1",
+  "states": [
+   "home/idle-expired",
+   "home/manually-ended",
+   "home/setting",
+   "home/setup-failed",
+   "home/setup-wheel"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "Stay",
   "cls": "tm-btn tm-btn--quiet tm-btn--lg tm-btn--block",
   "tag": "button",
@@ -7766,7 +7699,7 @@
  {
   "kind": "text",
   "text": "Still talking",
-  "cls": "tm-btn tm-btn--lg tm-btn--secondary",
+  "cls": "tm-btn tm-btn--secondary tm-btn--lg",
   "tag": "button",
   "states": [
    "case/s7b-still-on-call"
@@ -7801,21 +7734,6 @@
  },
  {
   "kind": "text",
-  "text": "Switch account",
-  "cls": "",
-  "tag": "strong",
-  "states": [
-   "unlock/cancelled",
-   "unlock/face",
-   "unlock/fingerprint",
-   "unlock/pending",
-   "unlock/platform-retry",
-   "unlock/screen-lock",
-   "unlock/unavailable"
-  ]
- },
- {
-  "kind": "text",
   "text": "Syrup",
   "cls": "tm-header-edit__subtitle",
   "tag": "p",
@@ -7844,6 +7762,15 @@
    "case/d-scrolled",
    "case/d-sos-on",
    "case/d-sos-only"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "Take after dinner",
+  "cls": "",
+  "tag": "textarea",
+  "states": [
+   "case/d-discard-sheet"
   ]
  },
  {
@@ -7942,7 +7869,7 @@
  },
  {
   "kind": "text",
-  "text": "This code has expired. Request a new code in 9:42, or call Doctor Ops.",
+  "text": "This code has expired. Request a new code in 9:42, or",
   "cls": "",
   "tag": "div",
   "states": [
@@ -7973,8 +7900,8 @@
  {
   "kind": "text",
   "text": "Time remaining",
-  "cls": "timer-label",
-  "tag": "span",
+  "cls": "srow__label",
+  "tag": "p",
   "states": [
    "home/active",
    "home/add-failed",
@@ -8037,7 +7964,7 @@
  },
  {
   "kind": "text",
-  "text": "Too many wrong tries. Try again in 14:52, or call Doctor Ops.",
+  "text": "Too many wrong tries. Try again in 14:52, or",
   "cls": "",
   "tag": "div",
   "states": [
@@ -8056,7 +7983,7 @@
  {
   "kind": "text",
   "text": "Transferring…",
-  "cls": "tm-btn tm-btn--lg tm-btn--primary tm-btn--block tm-btn--busy concept-new",
+  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block tm-btn--busy",
   "tag": "button",
   "states": [
    "case/t13-connecting-ha"
@@ -8089,11 +8016,10 @@
  {
   "kind": "text",
   "text": "Try again",
-  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block concept-new",
+  "cls": "tm-btn tm-btn--primary tm-btn--lg tm-btn--block",
   "tag": "button",
   "states": [
-   "case/a-load-failed",
-   "case/d-rx-failed"
+   "case/a-load-failed"
   ]
  },
  {
@@ -8144,43 +8070,12 @@
  {
   "kind": "text",
   "text": "Unavailable",
-  "cls": "tm-btn tm-btn--lg tm-btn--destructive",
+  "cls": "tm-btn tm-btn--destructive tm-btn--lg",
   "tag": "button",
   "states": [
    "case/s7d-result-missing",
    "case/s7d-result-missing-pilot",
    "case/s7d-unavailable-sheet"
-  ]
- },
- {
-  "kind": "text",
-  "text": "Unlock the app with a glance, not an OTP.",
-  "cls": "pt-d",
-  "tag": "p",
-  "states": [
-   "offer/face-id"
-  ]
- },
- {
-  "kind": "text",
-  "text": "Unlock the app with one touch, not an OTP.",
-  "cls": "pt-d",
-  "tag": "p",
-  "states": [
-   "offer/enable-failed",
-   "offer/enabling",
-   "offer/fingerprint",
-   "offer/offline",
-   "offer/unavailable"
-  ]
- },
- {
-  "kind": "text",
-  "text": "Unlock the app with your PIN or pattern, not an OTP.",
-  "cls": "pt-d",
-  "tag": "p",
-  "states": [
-   "offer/screen-lock"
   ]
  },
  {
@@ -8223,8 +8118,19 @@
  },
  {
   "kind": "text",
+  "text": "Up to 10 hours in total",
+  "cls": "hint",
+  "tag": "p",
+  "states": [
+   "home/add-failed",
+   "home/add-wheel",
+   "home/adding"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "Use Face ID instead of waiting for an OTP.",
-  "cls": "sub",
+  "cls": "entry-band__sub sub",
   "tag": "p",
   "states": [
    "offer/face-id"
@@ -8265,7 +8171,7 @@
  {
   "kind": "text",
   "text": "Use your fingerprint instead of waiting for an OTP.",
-  "cls": "sub",
+  "cls": "entry-band__sub sub",
   "tag": "p",
   "states": [
    "offer/enable-failed",
@@ -8278,7 +8184,7 @@
  {
   "kind": "text",
   "text": "Use your screen lock instead of an OTP.",
-  "cls": "sub",
+  "cls": "entry-band__sub sub",
   "tag": "p",
   "states": [
    "offer/screen-lock"
@@ -8331,7 +8237,7 @@
  {
   "kind": "text",
   "text": "Verify your number",
-  "cls": "tm-text-title-lg",
+  "cls": "entry-band__title",
   "tag": "h1",
   "states": [
    "otp/code-expired",
@@ -8551,7 +8457,7 @@
  {
   "kind": "text",
   "text": "Waiting for the call to end…",
-  "cls": "tm-status-line concept-new",
+  "cls": "tm-status-line",
   "tag": "div",
   "states": [
    "case/g3b-forwarded",
@@ -8600,7 +8506,7 @@
  {
   "kind": "text",
   "text": "Welcome, Doctor",
-  "cls": "",
+  "cls": "entry-band__title",
   "tag": "h1",
   "states": [
    "sign-in/couldnt-send",
@@ -8619,7 +8525,7 @@
  },
  {
   "kind": "text",
-  "text": "We’ll send you a verification code by SMS.",
+  "text": "We’ll send you an OTP by SMS.",
   "cls": "tm-field__helper",
   "tag": "div",
   "states": [
@@ -8667,11 +8573,44 @@
  },
  {
   "kind": "text",
+  "text": "You can add time or stop anytime.",
+  "cls": "entry-band__sub sub",
+  "tag": "p",
+  "states": [
+   "home/idle-expired",
+   "home/manually-ended",
+   "home/setting",
+   "home/setup-failed",
+   "home/setup-wheel"
+  ]
+ },
+ {
+  "kind": "text",
   "text": "You can log out after this case is closed.",
   "cls": "",
   "tag": "span",
   "states": [
    "home/profile-case-open"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "You can take cases",
+  "cls": "entry-band__title",
+  "tag": "h1",
+  "states": [
+   "home/active",
+   "home/add-failed",
+   "home/add-wheel",
+   "home/added",
+   "home/adding",
+   "home/end-confirmation",
+   "home/near-expiry",
+   "home/no-cases",
+   "home/offline",
+   "home/request-failed",
+   "home/requesting",
+   "home/unknown-result"
   ]
  },
  {
@@ -8703,21 +8642,21 @@
  },
  {
   "kind": "text",
-  "text": "You won’t get new cases.",
-  "cls": "sub",
-  "tag": "p",
-  "states": [
-   "home/expired-pending",
-   "home/stop-pending"
-  ]
- },
- {
-  "kind": "text",
-  "text": "You won’t receive new cases after this. A case already assigned to you stays with you.",
+  "text": "You won’t get new cases after this. A case already assigned to you stays with you.",
   "cls": "tm-sheet__subtitle",
   "tag": "p",
   "states": [
    "home/end-confirmation"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "You won’t get new cases.",
+  "cls": "entry-band__sub sub",
+  "tag": "p",
+  "states": [
+   "home/expired-pending",
+   "home/stop-pending"
   ]
  },
  {
@@ -8740,11 +8679,11 @@
  },
  {
   "kind": "text",
-  "text": "Your availability has ended",
-  "cls": "tm-text-title-lg",
-  "tag": "h1",
+  "text": "Your availability has ended.",
+  "cls": "bar-caption",
+  "tag": "p",
   "states": [
-   "home/expired-pending"
+   "case/e-availability-ended"
   ]
  },
  {
@@ -8781,7 +8720,7 @@
  {
   "kind": "text",
   "text": "Your partner in thoughtful, affordable care.",
-  "cls": "",
+  "cls": "entry-band__sub sub",
   "tag": "p",
   "states": [
    "sign-in/couldnt-send",
@@ -8827,26 +8766,6 @@
  },
  {
   "kind": "text",
-  "text": "You’re available for consultations",
-  "cls": "tm-text-title-lg",
-  "tag": "h1",
-  "states": [
-   "home/active",
-   "home/add-failed",
-   "home/add-wheel",
-   "home/added",
-   "home/adding",
-   "home/end-confirmation",
-   "home/near-expiry",
-   "home/no-cases",
-   "home/offline",
-   "home/request-failed",
-   "home/requesting",
-   "home/unknown-result"
-  ]
- },
- {
-  "kind": "text",
   "text": "You’re offline. Check your connection.",
   "cls": "",
   "tag": "span",
@@ -8876,7 +8795,7 @@
  },
  {
   "kind": "text",
-  "text": "You’ve asked for too many codes. Use the last one, or call Doctor Ops.",
+  "text": "You’ve asked for too many codes. Use the last one, or",
   "cls": "",
   "tag": "div",
   "states": [
@@ -8886,7 +8805,7 @@
  {
   "kind": "text",
   "text": "a",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -8917,8 +8836,18 @@
  },
  {
   "kind": "text",
-  "text": "b",
+  "text": "as needed (max",
   "cls": "",
+  "tag": "div",
+  "states": [
+   "case/d-inhaler",
+   "case/d-sos-only"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "b",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -8928,7 +8857,7 @@
  {
   "kind": "text",
   "text": "c",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -8937,8 +8866,19 @@
  },
  {
   "kind": "text",
-  "text": "d",
+  "text": "call Doctor Ops",
   "cls": "",
+  "tag": "a",
+  "states": [
+   "otp/expired-and-resend-limited",
+   "otp/locked",
+   "otp/too-many-resends"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "d",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -8948,7 +8888,7 @@
  {
   "kind": "text",
   "text": "e",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -8957,8 +8897,17 @@
  },
  {
   "kind": "text",
-  "text": "f",
+  "text": "every",
   "cls": "",
+  "tag": "div",
+  "states": [
+   "case/d-every-x-hours"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "f",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -8968,7 +8917,7 @@
  {
   "kind": "text",
   "text": "g",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -8978,7 +8927,7 @@
  {
   "kind": "text",
   "text": "h",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -8988,7 +8937,7 @@
  {
   "kind": "text",
   "text": "i",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -8998,7 +8947,7 @@
  {
   "kind": "text",
   "text": "j",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9008,7 +8957,7 @@
  {
   "kind": "text",
   "text": "k",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9018,7 +8967,7 @@
  {
   "kind": "text",
   "text": "l",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9028,7 +8977,7 @@
  {
   "kind": "text",
   "text": "m",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9038,7 +8987,7 @@
  {
   "kind": "text",
   "text": "n",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9048,7 +8997,7 @@
  {
   "kind": "text",
   "text": "o",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9057,8 +9006,36 @@
  },
  {
   "kind": "text",
-  "text": "p",
+  "text": "on alternate days ·",
   "cls": "",
+  "tag": "div",
+  "states": [
+   "case/d-alt-days"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "once a month ·",
+  "cls": "",
+  "tag": "div",
+  "states": [
+   "case/d-injection-default",
+   "case/d-monthly"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "once a week ·",
+  "cls": "",
+  "tag": "div",
+  "states": [
+   "case/d-weekly"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "p",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9068,7 +9045,7 @@
  {
   "kind": "text",
   "text": "q",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9078,7 +9055,7 @@
  {
   "kind": "text",
   "text": "r",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9088,7 +9065,7 @@
  {
   "kind": "text",
   "text": "return",
-  "cls": "",
+  "cls": "mock-kbd__key mock-kbd__key--w2",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9098,7 +9075,7 @@
  {
   "kind": "text",
   "text": "s",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9108,7 +9085,7 @@
  {
   "kind": "text",
   "text": "space",
-  "cls": "",
+  "cls": "mock-kbd__key mock-kbd__key--w6",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9118,7 +9095,7 @@
  {
   "kind": "text",
   "text": "t",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9128,7 +9105,7 @@
  {
   "kind": "text",
   "text": "u",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9147,7 +9124,7 @@
  {
   "kind": "text",
   "text": "v",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9157,7 +9134,7 @@
  {
   "kind": "text",
   "text": "w",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9167,7 +9144,7 @@
  {
   "kind": "text",
   "text": "x",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9177,7 +9154,7 @@
  {
   "kind": "text",
   "text": "y",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9187,7 +9164,7 @@
  {
   "kind": "text",
   "text": "z",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9197,7 +9174,7 @@
  {
   "kind": "text",
   "text": "·",
-  "cls": "",
+  "cls": "entry-band__sub sub",
   "tag": "p",
   "states": [
    "otp/code-expired",
@@ -9217,6 +9194,35 @@
    "otp/two-tries-left",
    "otp/verifying",
    "otp/wrong-code"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "·",
+  "cls": "",
+  "tag": "div",
+  "states": [
+   "case/d-drops",
+   "case/d-every-x-hours",
+   "case/d-syrup"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "· Before food",
+  "cls": "",
+  "tag": "div",
+  "states": [
+   "case/d-food-selected"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "· Take after dinner",
+  "cls": "",
+  "tag": "div",
+  "states": [
+   "case/d-discard-sheet"
   ]
  },
  {
@@ -9248,9 +9254,11 @@
   "cls": "pcb-text",
   "tag": "div",
   "states": [
+   "case/c-skip-ha",
    "case/g0-calling-pilot",
    "case/g1-generic-confirm",
-   "case/g2-checking-ha"
+   "case/g2-checking-ha",
+   "case/t13-connecting-ha"
   ]
  },
  {
@@ -9259,10 +9267,8 @@
   "cls": "pcb-text",
   "tag": "div",
   "states": [
-   "case/c-skip-ha",
    "case/t11-calling-transfer",
-   "case/t12-transfer-ready",
-   "case/t13-connecting-ha"
+   "case/t12-transfer-ready"
   ]
  },
  {
@@ -9313,7 +9319,7 @@
  {
   "kind": "text",
   "text": "⇧",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
    "case/a-notes-typing",
@@ -9323,26 +9329,10 @@
  {
   "kind": "text",
   "text": "⌫",
-  "cls": "login-key login-key--quiet",
-  "tag": "span",
-  "states": [
-   "sign-in/empty-tap",
-   "sign-in/keyboard-open",
-   "sign-in/pasted-cleaned",
-   "sign-in/sending",
-   "sign-in/too-short",
-   "sign-in/wrong-first-digit"
-  ]
- },
- {
-  "kind": "text",
-  "text": "⌫",
-  "cls": "",
+  "cls": "mock-kbd__key",
   "tag": "div",
   "states": [
-   "case/a-notes-typing",
    "case/d-error-other",
-   "case/d-notes-keyboard",
    "otp/code-expired",
    "otp/cooldown-reconciling",
    "otp/couldnt-verify",
@@ -9357,7 +9347,23 @@
    "otp/too-short",
    "otp/two-tries-left",
    "otp/verifying",
-   "otp/wrong-code"
+   "otp/wrong-code",
+   "sign-in/empty-tap",
+   "sign-in/keyboard-open",
+   "sign-in/pasted-cleaned",
+   "sign-in/sending",
+   "sign-in/too-short",
+   "sign-in/wrong-first-digit"
+  ]
+ },
+ {
+  "kind": "text",
+  "text": "⌫",
+  "cls": "mock-kbd__key mock-kbd__key--w2",
+  "tag": "div",
+  "states": [
+   "case/a-notes-typing",
+   "case/d-notes-keyboard"
   ]
  }
 ]

@@ -20,6 +20,7 @@ import { EV } from "./call-events.js";
 import { CALL_KEYS } from "../data/story-schema.js";
 import { mountDrawer } from "../review/drawer.js";
 import { REVIEW_TEXT as T } from "../review/labels.js";
+import { mountKeyboardAvoid } from "../shell/keyboard.js";
 
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const q = resolveMode(location.search, { standalone });
@@ -117,7 +118,7 @@ function startState(opening) {
   return (opening && mode !== "capture" && onOpen(ctx)) || "sign-in_default";
 }
 // Story starts at Home or straight in a case (plan §4 play link): the picture moment for the story's availability answer, then live.
-const HOME_START = { normal: "home_active", "near-expiry": "home_near-expiry", ending: "home_near-expiry", "ended-with-request": "home_expired-pending" };
+const HOME_START = { normal: "home_active", "near-expiry": "home_near-expiry", ending: "home_near-expiry" };
 function startParams(s, opening = false) {
   if (s) return { s };
   // Opening the app with a case open goes straight back into it, whatever the story's start (plan B12, app-logic §4, OQ-025):
@@ -130,7 +131,7 @@ function startParams(s, opening = false) {
 // Behaviour-only step-1 states have no picture: Jump opens the screen where the behaviour shows (app-logic §2,
 // feedback-state-map rows). Later steps' behaviour states keep their card until their step builds them.
 const BEHAVIOUR_SCREEN = {
-  "offer.shown": "offer_fingerprint",        // offered once after the first sign-in
+  "offer.shown": "offer_fingerprint",        // after an OTP sign-in, at most fasterOfferMax times (D-104)
   "offer.cancelled": "offer_fingerprint",    // prompt cancelled → back on the offer, unchanged, no message
   "offer.enabled": "home_setup-wheel",       // turned on → Home (stub until step 2)
   "offer.not-now": "home_setup-wheel",       // Not now → Home
@@ -139,6 +140,7 @@ const BEHAVIOUR_SCREEN = {
   "signin.locked-number": "otp_locked",      // sign-in on a locked number → OTP locked
   "signin.too-long": "sign-in_too-short",    // D-101 o04: type past 10 digits → "That’s more than 10 digits…"
   "signin.back-from-otp": "otp_default",     // D-101 o10: Change → sign-in with the number kept
+  "home.expired-pending": "home_requesting",  // D-114: time ran out during Requesting… → the loader stays (no screen of its own)
   "home.setup": "home_setup-wheel",          // step 2: set availability (wheel + presets)
   "home.add-open": "home_add-wheel",         // step 2: the Add time sheet
   "case.back-before-call": "a-leave-sheet",  // step 3: Back before a call → "Leave this case?"
@@ -215,5 +217,6 @@ if (mode === "review" || mode === "play") {
   setLogKeeper((t) => storage.set("log", [...(storage.get("log") || []), t].slice(-LOG_KEPT)));
 }
 attachPhoneBack();
+mountKeyboardAvoid({ mode, frame: document.getElementById("frame") });   // F-05: field + main button above the phone's keyboard
 start(null, startParams(q.s, true));
 window.__tm = { store, get server() { return server; }, runCalls, clock, story: () => story };

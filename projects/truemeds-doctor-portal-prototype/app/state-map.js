@@ -541,17 +541,6 @@ window.TM_STATE_MAP = {
    "notes": []
   },
   {
-   "id": "home_expired-pending",
-   "kind": "picture",
-   "picture": "home/home_expired-pending",
-   "step": 2,
-   "lookAhead": [],
-   "version": "B",
-   "calling": [],
-   "behaviour": "home.expired-pending",
-   "notes": []
-  },
-  {
    "id": "home_idle-expired",
    "kind": "picture",
    "picture": "home/home_idle-expired",
@@ -560,6 +549,17 @@ window.TM_STATE_MAP = {
    "version": "B",
    "calling": [],
    "behaviour": null,
+   "notes": []
+  },
+  {
+   "id": "home_limit-reached",
+   "kind": "picture",
+   "picture": "home/home_limit-reached",
+   "step": 2,
+   "lookAhead": [],
+   "version": "B",
+   "calling": [],
+   "behaviour": "home.limit-reached",
    "notes": []
   },
   {
@@ -618,6 +618,17 @@ window.TM_STATE_MAP = {
    "notes": []
   },
   {
+   "id": "home_outside-shift",
+   "kind": "picture",
+   "picture": "home/home_outside-shift",
+   "step": 2,
+   "lookAhead": [],
+   "version": "B",
+   "calling": [],
+   "behaviour": "home.outside-shift",
+   "notes": []
+  },
+  {
    "id": "home_profile",
    "kind": "picture",
    "picture": "home/home_profile",
@@ -639,6 +650,17 @@ window.TM_STATE_MAP = {
    "version": "B",
    "calling": [],
    "behaviour": null,
+   "notes": []
+  },
+  {
+   "id": "home_released-inactive",
+   "kind": "picture",
+   "picture": "home/home_released-inactive",
+   "step": 2,
+   "lookAhead": [],
+   "version": "B",
+   "calling": [],
+   "behaviour": "home.released-inactive",
    "notes": []
   },
   {
@@ -705,6 +727,17 @@ window.TM_STATE_MAP = {
    "version": "B",
    "calling": [],
    "behaviour": "home.stop-pending",
+   "notes": []
+  },
+  {
+   "id": "home_unassigned",
+   "kind": "picture",
+   "picture": "home/home_unassigned",
+   "step": 2,
+   "lookAhead": [],
+   "version": "B",
+   "calling": [],
+   "behaviour": "home.unassigned",
    "notes": []
   },
   {
@@ -910,6 +943,17 @@ window.TM_STATE_MAP = {
    "id": "a-rx-viewer",
    "kind": "picture",
    "picture": "case/a-rx-viewer",
+   "step": 3,
+   "lookAhead": [],
+   "version": "B",
+   "calling": [],
+   "behaviour": null,
+   "notes": []
+  },
+  {
+   "id": "a-rx-viewer-several",
+   "kind": "picture",
+   "picture": "case/a-rx-viewer-several",
    "step": 3,
    "lookAhead": [],
    "version": "B",
@@ -1819,7 +1863,28 @@ window.TM_STATE_MAP = {
    "version": "B"
   },
   {
+   "id": "unlock.auto-prompt",
+   "kind": "behaviour",
+   "step": 1,
+   "picture": null,
+   "version": "B"
+  },
+  {
+   "id": "unlock.sign-in-prefilled",
+   "kind": "behaviour",
+   "step": 1,
+   "picture": null,
+   "version": "B"
+  },
+  {
    "id": "home.add-open",
+   "kind": "behaviour",
+   "step": 2,
+   "picture": null,
+   "version": "B"
+  },
+  {
+   "id": "home.expired-pending",
    "kind": "behaviour",
    "step": 2,
    "picture": null,
@@ -1848,6 +1913,13 @@ window.TM_STATE_MAP = {
   },
   {
    "id": "case.closed-availability-ended",
+   "kind": "behaviour",
+   "step": 3,
+   "picture": null,
+   "version": "B"
+  },
+  {
+   "id": "case.rx-several",
    "kind": "behaviour",
    "step": 3,
    "picture": null,

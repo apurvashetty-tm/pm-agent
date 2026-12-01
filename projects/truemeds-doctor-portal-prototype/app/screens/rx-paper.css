@@ -31,3 +31,23 @@
 .rx-paper-sig-reg { font-size: 9px; color: #9ca3af; font-family: var(--tm-font); }
 .rx-paper-stamp { margin-top: 10px; padding: 6px 10px; border: 2px solid #1b69de; border-radius: 4px; text-align: center; display: inline-block; }
 .rx-paper-stamp-text { font-size: 9px; font-weight: 700; color: #1b69de; font-family: var(--tm-font); letter-spacing: 0.05em; }
+
+/* Phone photos the customer uploaded (D-119 samples): drawn, no real patient data. Same exemption as the paper above. */
+.rx-paper-photo { background: #8a6a4c; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); padding: 28px 18px 34px; font-family: var(--tm-font); }
+.rx-paper-photo--table { background: radial-gradient(circle at 30% 20%, #a07e5c 0%, #7c5c40 70%, #6a4d35 100%); }
+.rx-paper-photo--dark { background: radial-gradient(circle at 60% 30%, #5b616e 0%, #3a3f47 75%, #2c3036 100%); padding: 56px 20px; }
+.rx-paper-hand { background: #fbf8ef; padding: 18px 18px 22px; transform: rotate(-2.5deg); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); background-image: repeating-linear-gradient(transparent 0 25px, #d9e3f0 25px 26px); font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; color: #1f2f6b; }
+.rx-paper-hand-head { border-bottom: 1.5px solid #1f2f6b; padding-bottom: 6px; margin-bottom: 10px; font-family: Georgia, serif; color: #1a1a1a; }
+.rx-paper-hand-doctor { font-size: 15px; font-weight: 700; }
+.rx-paper-hand-quals { font-size: 10px; color: #4b5563; }
+.rx-paper-hand-patient { font-size: 14px; margin-bottom: 6px; }
+.rx-paper-hand-rx { font-size: 26px; line-height: 1; margin: 4px 0 6px; }
+.rx-paper-hand-list { margin: 0; padding-left: 20px; }
+.rx-paper-hand-med { font-size: 15px; line-height: 26px; }
+.rx-paper-hand-sign { margin-top: 18px; text-align: right; font-size: 20px; transform: rotate(-6deg); }
+.rx-paper-strip { background: linear-gradient(160deg, #eef0f3 0%, #c9ced6 45%, #e6e9ee 70%, #b9bfc8 100%); border-radius: 10px; padding: 14px 14px 12px; transform: rotate(4deg); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5); color: #1d3f8f; }
+.rx-paper-strip-name { font-size: 17px; font-weight: 800; letter-spacing: 0.01em; }
+.rx-paper-strip-form { font-size: 11px; font-weight: 600; color: #b42318; margin-top: 2px; }
+.rx-paper-strip-pockets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 12px; }
+.rx-paper-strip-pocket { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e4e7ec 40%, #aab1bc 100%); box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.25); }
+.rx-paper-strip-batch { font-size: 9px; color: #374151; font-family: ui-monospace, Menlo, monospace; }

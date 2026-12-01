@@ -188,17 +188,20 @@ Every entry must include:
 **Question:** Telemedicine Practice Guidelines: a consultation the doctor starts needs explicit, recorded patient consent. Does the patient's order count as the patient starting it?
 **Safe placeholder:** Not built. Needs Legal before the order page changes.
 
-### OQ-023 — When to offer faster sign-in again after "Not now"
+### OQ-023 — When to offer faster sign-in again after "Not now" [ANSWERED — Apurva, 2026-11-10, D-104]
 **Question:** After a doctor taps "Not now" on the faster sign-in offer (D-45), when is it offered again? Options: after the next N OTP sign-ins on the same device (e.g. 3); after N days; never (Profile only).
 **Safe placeholder:** Never re-offer automatically; Profile always has the switch (D-45). Needs product + SMS-cost input.
+**Answered by D-104:** offered again at each OTP sign-in until turned on, at most 3 times in total (a setting); then only Profile.
 
 
 ### OQ-024 — Releasing a case [DECIDED — Apurva, 2026-10-24, D-58 point 20; backend still needed]
 Release was discussed, never agreed; parked with `a-leave-sheet`. If adopted later: D-48 described Back before the first attempted call releasing the case to the queue. Needs an unassign action that is only allowed while no call has been attempted, is safe to retry, and returns the case to the pool immediately. Who else is notified, and whether released cases go to the front of the queue, is Engineering/Ops to confirm.
 **Update 2026-11-01 (D-80):** Release only before the call (Ready, or after results 3 / 4). Backend must refuse a release once our click-to-call request for the case has been accepted by the partner, unless the result is 3 or 4. A released case with no medicines goes to Ops, not the queue. Ops to track release rate per doctor.
 
-### OQ-025 — Restoring an open case; doctor never returns [OPEN — Engineering]
+### OQ-025 — Restoring an open case; doctor never returns [PARTLY ANSWERED — D-118; restoring still Engineering]
 D-48: reopening the app goes straight back into an open case. Needs the server to report the doctor's open case on launch. Also: if a case is assigned and the doctor never returns or calls (app killed, phone dead), when is it released automatically, and by whom?
+
+**Answered in part by D-118 (Apurva, 2026-11-29):** a doctor who never returns loses the case after 10 minutes without activity on their turn; the backend releases it to the pool. Restoring an open case on launch is still Engineering.
 
 ### OQ-026 — "Order" in case-page data and locked CTAs [ANSWERED — Apurva, 2026-10-14, D-50]
 Order ID line stays ("Order 12345 · ₹1,240" — shared reference between customer order and doctor case). CTAs renamed: Confirm prescription / Confirm & transfer / Confirm & forward / Skip HA call. **Open for Engineering:** how the four paths are tracked (separate events vs one event with a flow field) — required: each path distinguishable, never derived from the label.

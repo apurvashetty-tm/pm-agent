@@ -7,7 +7,7 @@
   "container": {
    "states": {
     "default": {
-     "seenIn": "c-callback",
+     "seenIn": "a-rx-viewer-several",
      "styles": [
       {
        "property": "display",
@@ -17,7 +17,7 @@
       },
       {
        "property": "grid-template-columns",
-       "value": "minmax(0, 1fr)",
+       "value": "1fr 1fr",
        "tokens": [],
        "layout": true
       },
@@ -52,6 +52,7 @@
  ],
  "pictures": [],
  "usedIn": [
+  "a-rx-viewer-several",
   "c-callback",
   "c-callback-error",
   "c-callback-failed",

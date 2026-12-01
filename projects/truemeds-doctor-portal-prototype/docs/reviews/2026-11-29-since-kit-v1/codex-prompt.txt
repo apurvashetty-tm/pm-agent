@@ -1,0 +1,14 @@
+You are reviewing a mobile-web prototype of a doctor app (plain JavaScript, no framework) for CORRECTNESS AGAINST ITS SPEC ONLY. Read-only. Do not edit files.
+
+Scope: the code changes in app/ since commit 963c2b5 (run `git diff 963c2b5..HEAD -- app/` from this folder). The spec is:
+- docs/context/decision_log.md, entries D-110 to D-121 (the newest decisions; they win over older text)
+- ui-screens/app-logic.md (the app's rules)
+- ui-screens/feedback/messages.json (all wording; the app must take every word from here)
+
+Focus especially on:
+1. Super Doctor unassign (D-117): app/screens/case.js checkUnassign, app/core/session.js unassignCase, app/screens/home.js topNotice.
+2. Inactivity release (D-118): case.js checkInactive (10 minutes; doctor's turn only; clock held during calls / system waits; never after Confirm), session.js releaseInactive.
+3. Several prescriptions (D-119): app/screens/rx-viewer.js.
+4. Fresh sign-in (D-112), Add time / shift hours (D-115), phone back while loading (D-116), expired-pending removal (D-114).
+
+For each finding give: file:line, what is wrong, the spec line it breaks, a concrete scenario (steps → wrong result), and severity (blocker / should-fix / minor). Report only real defects you can tie to the spec or to a crash; no style comments, no suggestions for new features. If you find nothing in an area, say so in one line. End with a one-line verdict.

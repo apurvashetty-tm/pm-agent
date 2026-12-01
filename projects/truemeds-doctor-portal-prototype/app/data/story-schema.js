@@ -28,10 +28,14 @@ export const STORY_FIELDS = {
   offer:       ["enabled", "cancelled", "enable-failed", "unavailable"],
   // the phone prompt's answer on returning unlock; "failed" = one failed try (3 → OTP)
   unlock:      ["success", "cancelled", "failed", "unavailable"],
-  availability:["normal", "near-expiry", "ending", "ended-with-request"],
+  availability:["normal", "near-expiry", "ending"],
   request:     ["accepted", "failed", "no-cases"],
-  caseKind:    ["normal", "ten-medicines", "long-names", "empty", "rx-failed", "release-refused"],
+  caseKind:    ["normal", "ten-medicines", "long-names", "empty", "rx-failed", "release-refused", "two-prescriptions"],
   prescribe:   ["saved", "pending-blocks-confirm", "confirm-busy", "confirm-failed", "dose-error", "disabled"],
+  // shift hours sent by the backend (D-115); "none" = not sent → no shift limit (24×7). Test values for review.
+  shift:       ["none", "10am-10pm", "10pm-6am"],
+  // a Super Doctor unassigns the open case (D-117): only before Call patient, or when the call is stuck (7b / 7d). Review tool.
+  unassign:    ["never", "before-call", "when-stuck"],
 };
 
 // Call attempts: each attempt is one set of simulator choices (CALL_CHOICES). 1 to 3 attempts per story, played in order.
@@ -43,6 +47,6 @@ export const DEFAULT_STORY = {
   v: 2,
   start: "sign-in", scenario: "cat4", offline: "no",
   signIn: "sent", otp: "correct", device: "fingerprint", offer: "enabled", unlock: "success",
-  availability: "normal", request: "accepted", caseKind: "normal", prescribe: "saved",
+  availability: "normal", request: "accepted", caseKind: "normal", prescribe: "saved", shift: "none", unassign: "never",
   calls: [defaultAttempt()],
 };

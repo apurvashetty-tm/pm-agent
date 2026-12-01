@@ -80,7 +80,7 @@ LABELS = {
     'returning-unlock/unlock_screen-lock': 'Open with screen lock (phone prompt)',
     'returning-unlock/unlock_pending': 'Phone prompt open, waiting',
     'returning-unlock/unlock_cancelled': 'Prompt cancelled: back to unlock, no message',
-    'returning-unlock/unlock_platform-retry': 'Failed prompt: retry, "Not you? Switch account"',
+    'returning-unlock/unlock_platform-retry': 'Failed prompt: retry (3 failures → sign-in, number filled in, D-105)',
     'returning-unlock/unlock_unavailable': '"Faster sign-in isn\'t available" -> Use OTP instead',
     # home
     'home/home_setup-wheel': 'Set availability: presets and wheel, 15-min steps',
@@ -102,6 +102,8 @@ LABELS = {
     'home/home_expired-pending': 'Availability ended while a request is pending',
     'home/home_idle-expired': 'Availability ended while idle (top notice)',
     'home/home_manually-ended': 'Ended by the doctor (top notice)',
+    'home/home_unassigned': 'Unassigned by a Super Doctor (top notice, D-117)',
+    'home/home_released-inactive': 'Case released for inactivity (top notice, D-118)',
     'home/home_profile': 'Profile page: name, earnings, faster sign-in, Log out',
     'home/home_profile-case-open': 'Profile with a case open: Log out replaced by text',
     'home/home_logout-confirm': 'Log out sheet: Log out / Stay signed in',
@@ -218,7 +220,7 @@ SECTIONS = {
     2: [
         ('Availability', ['home/home_setup-wheel', 'home/home_setting', 'home/home_setup-failed', 'home/home_active']),
         ('Request a case', ['home/home_requesting', 'home/home_request-failed', 'home/home_no-cases',
-                            'home/home_unknown-result', 'home/home_offline']),
+                            'home/home_unknown-result', 'home/home_offline', 'home/home_unassigned', 'home/home_released-inactive']),
         ('Add time', ['home/home_near-expiry', 'home/home_add-wheel', 'home/home_adding', 'home/home_add-failed',
                       'home/home_added']),
         ('End or expiry', ['home/home_end-confirmation', 'home/home_stop-pending', 'home/home_expired-pending',
