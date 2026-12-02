@@ -15,5 +15,6 @@ Kit 2026-12-02 (previous 2026-11-10) · breaking: yes
 - 9 copy keys deprecated (still in messages.ts, removed in the next kit), each with what replaces it. New: foundation/message-source.ts — "backend" or "app" per key (plain data).
 - New at the root: kit.json and changes.json (everything above as data). CHANGES.md: one section per version, newest first, 10 Nov history restored. changes/ keeps the before / after pictures of each changed screen. No folder or foundation file renamed or moved; block files did change (renames and merges above).
 - Pictures: close-ups only where a state looks different, on blocks the doctor can tap (59, generated from the prototype); every state is still written down. Text, icons, logo and layout: see the screen pictures. List: components/pictures/pictures.md.
+- QA-CHECKLIST.md: one manual test per Must / Looks change, with how to reach it in the app and what you should see; tick Pass as you go.
 Viewer → Start here → Download the whole kit (.zip)
 ```

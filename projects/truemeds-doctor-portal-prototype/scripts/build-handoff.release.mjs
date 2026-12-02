@@ -14,7 +14,7 @@ import crypto from "node:crypto";
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex").slice(0, 16);
 const J = (ROOT, f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
 export const RELEASE_FILES = (ROOT) => [
-  "scripts/build-handoff.release.mjs", "scripts/build-closeups.mjs", "scripts/kit-changes/release.json", "scripts/kit-changes/kit-2026-11-10.json", "scripts/kit-changes/history-2026-11-10.md",
+  "scripts/build-handoff.release.mjs", "scripts/build-closeups.mjs", "scripts/kit-changes/release.json", "scripts/kit-changes/kit-2026-11-10.json", "scripts/kit-changes/history-2026-11-10.md", "scripts/kit-changes/qa.json",
   ...fs.readdirSync(path.join(ROOT, "scripts/kit-changes/closeups")).map((f) => `scripts/kit-changes/closeups/${f}`),
 ].map((f) => path.join(ROOT, f));
 export const release = (ROOT) => J(ROOT, "scripts/kit-changes/release.json");
@@ -211,6 +211,7 @@ export function changesMdRelease(ROOT, rel, sinceV1Body, ch, closeUpCount) {
     `- \`kit.json\` (the version) and \`changes.json\` (every change below as data, generated with the kit) are new at the root. No folder and no foundation file was renamed or moved. **Block files did change:** 4 renamed and 14 merged; their old files are gone, with no stub files (old → new, with part maps, in \`changes.json\` → \`blocks\`).`,
     "- The `changes/` folder holds before / after pictures of each screen that changed. It stays in the kit.",
     `- **Close-up pictures only where a state looks different, on blocks the doctor can tap** (${closeUpCount} in \`components/pictures/\`, generated from the prototype); every state of every block is still written down in its spec. Blocks that never change (text, icons, logo, layout): see the screen pictures. The list: \`components/pictures/pictures.md\`.`,
+    "- **Testing what changed:** `QA-CHECKLIST.md` gives every Must and Looks row below as a manual check (how to reach it in the app, what you should see, a link to the state in the viewer, a box to tick).",
     "",
     `## ${rel.version}`, "",
     `Previous: ${rel.previous}. Breaking: ${rel.breaking ? "yes" : "no"}. As data: \`changes.json\`.`, "",
@@ -229,4 +230,58 @@ export function changesMdRelease(ROOT, rel, sinceV1Body, ch, closeUpCount) {
   const body = sinceV1Body.replace(/^# CHANGES\s*\n/, "").replace(/^## /gm, "### ");
   const hist = fs.readFileSync(path.join(ROOT, "scripts/kit-changes/history-2026-11-10.md"), "utf8").trimEnd();
   return [...top, "### Screens, wording and values since 2026-11-10", "", body.trimEnd(), "", hist, ""].join("\n");
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// QA-CHECKLIST.md: every Must / Looks row of this version's CHANGES.md as a manual test, from scripts/kit-changes/qa.json.
+// Rows are read from the generated CHANGES.md text (same sections, same sequence); states must be real picture states.
+// ---------------------------------------------------------------------------------------------------------------------
+export const QA_PROTOTYPE = "?s=";
+export function qaChecklist(ROOT, rel, changesText, tabOf, die) {
+  const Q = J(ROOT, "scripts/kit-changes/qa.json").rows;
+  const mine = changesText.split(/^## /m).find((x) => x.startsWith(`${rel.version}\n`));
+  if (!mine) die(`QA checklist: no section ${rel.version} in CHANGES.md`);
+  const sections = [];
+  let cur = null;
+  for (const line of mine.split("\n")) {
+    const h = line.match(/^### (.+)$/);
+    if (h) { cur = { title: h[1].replace(/\s*\(design system answers[^)]*\)/, "").replace(/^Screens, wording and values since .*$/, ""), rows: [] }; sections.push(cur); continue; }
+    const r = line.match(/^\| ([A-Z]\d+) \| (.+) \| (Must|Looks|No work) \|$/);
+    if (r && cur) cur.rows.push({ id: r[1], change: r[2], kind: r[3] });
+  }
+  const used = sections.filter((x) => x.rows.length);
+  const all = used.flatMap((x) => x.rows);
+  const problems = [];
+  const ids = new Set(all.map((r) => r.id));
+  for (const k of Object.keys(Q)) if (!ids.has(k)) problems.push(`qa.json has ${k}, which is not a row of CHANGES.md ${rel.version}`);
+  const cell = (t) => String(t).replace(/\|/g, "\\|").replace(/\n/g, " ");
+  const counts = { Must: 0, Looks: 0, skipped: [] };
+  const L = ["# QA checklist", "",
+    `**Kit ${rel.version}** · previous ${rel.previous}. A manual test for every **Must** and **Looks** row in \`CHANGES.md\` (${rel.version} section), in the same sections and sequence. Run it on your app after applying the changes.`, "",
+    "**How to use it.** One row per change (a row with several checks has one line per check: K3a, K3b…). Reach the state the way the doctor would (**How to reach it**), compare with **What you should see**, and tick **Pass** (☐ → ☑) in your copy. **Looks** rows are spacing or size: compare your screen with that state's picture in the kit viewer at the same width (390, or 360).", "",
+    "**See it.** *kit: <state>* opens the kit viewer at that state (picture, spacing, text; works from the unzipped kit folder). *prototype* gives the state to add to the web prototype's address: the hosted kit's address without `/kit`, then `?s=<state>`; it opens that state with a panel beside it. The numbers are points, as in the kit.", "",
+    "Some checks need help from the backend team (a changed text, shift hours, a Super Doctor unassigning a case, a failure). Accessibility checks use the phone's screen reader (TalkBack or VoiceOver) and its text-size setting.", ""];
+  for (const sec of used) {
+    const rows = [];
+    for (const r of sec.rows) {
+      if (r.kind === "No work") { counts.skipped.push(r.id); continue; }
+      counts[r.kind]++;
+      const q = Q[r.id];
+      if (!q) { problems.push(`${r.id} (${r.kind}) has no entry in qa.json`); continue; }
+      const list = Array.isArray(q) ? q : [q];
+      list.forEach((c, i) => {
+        if (!c.states?.length || !c.steps || !c.expect) problems.push(`${r.id}: states, steps and expect are required`);
+        for (const s of c.states || []) if (!tabOf(s)) problems.push(`${r.id}: no state ${s} in the kit / prototype`);
+        const see = (c.states || []).filter(tabOf).map((s) => `[kit: ${s}](viewer/index.html#screens/${tabOf(s)}/${s}) · prototype \`${QA_PROTOTYPE}${s}\``).join("<br>");
+        const id = list.length > 1 ? `${r.id}${String.fromCharCode(97 + i)}` : r.id;
+        const what = list.length > 1 ? `**${cell(c.check)}** ${i === 0 ? r.change : `(${r.id}, see ${r.id}a)`}` : r.change;
+        rows.push(`| ${id} | ${what} | ${cell(c.steps)} | ${cell(c.expect)} | ${see} | ${r.kind} | ☐ |`);
+      });
+    }
+    if (!rows.length) continue;
+    L.push(`## ${sec.title || "Screens"}`, "", "| # | Check (what changed) | How to reach it | What you should see | See it | Kind | Pass |", "|---|---|---|---|---|---|---|", ...rows, "");
+  }
+  L.push(`**Not tested here (No work: a file or part was renamed, nothing to see in the app):** ${counts.skipped.join(", ") || "none"}.`, "");
+  if (problems.length) die(`QA checklist: ${problems.join("; ")}`);
+  return { text: L.join("\n"), must: counts.Must, looks: counts.Looks, skipped: counts.skipped };
 }

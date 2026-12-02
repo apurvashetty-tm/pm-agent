@@ -6,6 +6,7 @@
 - `kit.json` (the version) and `changes.json` (every change below as data, generated with the kit) are new at the root. No folder and no foundation file was renamed or moved. **Block files did change:** 4 renamed and 14 merged; their old files are gone, with no stub files (old → new, with part maps, in `changes.json` → `blocks`).
 - The `changes/` folder holds before / after pictures of each screen that changed. It stays in the kit.
 - **Close-up pictures only where a state looks different, on blocks the doctor can tap** (59 in `components/pictures/`, generated from the prototype); every state of every block is still written down in its spec. Blocks that never change (text, icons, logo, layout): see the screen pictures. The list: `components/pictures/pictures.md`.
+- **Testing what changed:** `QA-CHECKLIST.md` gives every Must and Looks row below as a manual check (how to reach it in the app, what you should see, a link to the state in the viewer, a box to tick).
 
 ## 2026-12-02
 

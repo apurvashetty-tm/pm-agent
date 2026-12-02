@@ -5,6 +5,7 @@
  "about": "Generated with the kit: this kit compared with the 10 Nov kit (version 2026-11-10, as sent). Names are the names used in code: tokens = paths in foundation/tokens.ts (tokens.<name>), messages = keys in foundation/messages.ts, icons = keys in foundation/icons.ts, blocks = components/<block>.json, screens = state ids in screens/<screen>.json, decided = ids in DECIDED.md. Deprecated names stay in this kit and are removed in the next one.",
  "paths": {
   "added": [
+   "QA-CHECKLIST.md",
    "changes.json",
    "changes/case.jpg",
    "changes/faster-signin-offer.jpg",

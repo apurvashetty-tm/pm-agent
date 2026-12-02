@@ -21,7 +21,7 @@
   "../../design-system/tokens/extras.json": "717a3cbb1588f294af87f018f784f58b6cbee42484741f111b840b708da81ea6",
   "../../design-system/tokens/truemeds.json": "cfcc6938e295ad6f618f8b4a862226f4a55e3101cbccce01014214259550099a",
   "../../design-system/src/components.css": "462af02519a0a7ae31d839e19a5a264df0c94633117183114a7765231ec57784",
-  "scripts/build-handoff.mjs": "7aec6bb234c320aa928512fed6d0efd08cd4a38cf527f1e444aa470e501ea7d6",
+  "scripts/build-handoff.mjs": "afae2f6984f3347d4e403c5b548b9d13800b6c95d154f1b74def1391d34c485b",
   "scripts/build-handoff.py": "08bbc66c33c6b7228382a8b5a27b93c3d87785f7e6e3ebc9c797370e9593f6a8",
   "scripts/build-handoff.journeys.mjs": "267090dfda287be4150b687a704a3448d897b036b9c7a2f72db4ba584950dab0",
   "scripts/build-handoff.when.mjs": "60c5e648a608e98a1a149591a02594756db43598476a54fd4e6ebc7c6a2e6ede",
@@ -31,11 +31,12 @@
   "scripts/kit-changes/layers.json": "b6baacc0d3afddf8f40f28e6f34c23bc28aedb2cfd790273d1c0c15025452f0b",
   "scripts/kit-changes/blocks.json": "aabe24e9a5d66ad5c7b36dad1c0e986bfb9c489e00045c5aa0670bd0aebf240b",
   "scripts/kit-changes/messages-deprecated.json": "d3974c7e6e36d0ee4b51bbd42e4a84a41cc43cd14d9cfea08a52e543ca3f3840",
-  "scripts/build-handoff.release.mjs": "0559d3fa46aceff32e7ff9a822d241a72b6318c3e4c4ff2ce5bdf2ddb8b5d7d0",
+  "scripts/build-handoff.release.mjs": "d038cfaa451a2ac58f5fd519718df1e0f669e44ef43b0f7741ad22e10c67f51a",
   "scripts/build-closeups.mjs": "adbfe0569a8d5800943e2cef3ea7c38885bb837378b6f97cefb52f29be86a86e",
   "scripts/kit-changes/release.json": "a198123dff980988e3bb2e947adbb946e86d01dc31d25a1723ff293e64b3d875",
   "scripts/kit-changes/kit-2026-11-10.json": "160287007e9f1099ffc524a46a8fe034e9df75ad3cf8d9eb9112ab739bf4576f",
   "scripts/kit-changes/history-2026-11-10.md": "1fd06f7f180d6e09d734b63ab8804cf00f2c349be43e67121404a572aab83032",
+  "scripts/kit-changes/qa.json": "01c6fc4221c36b75d71cc6497404c9e3167133763146b7aeeb1293d512d2032b",
   "scripts/kit-changes/closeups/button_destructive-default.png": "0db3004f8a5d347d5cabb320bee2cb664b24db9be18c3bedf0f9a55fbaa94ba8",
   "scripts/kit-changes/closeups/button_destructive-disabled.png": "52b8d1ad44e423670c4f15e0be8b89d279608fa9befc71ccbfb491d491b7aade",
   "scripts/kit-changes/closeups/button_destructive-focus.png": "de0726def307c27eeb5d4c327102edc1060d2b5a2ebf2e8cd7c7bad2bbb2f998",
@@ -487,9 +488,10 @@
   "dsAnswers": "6588b8a2757040762e7b98ff7872007ad2a817826743c04b88e2b7ef45d53e8f"
  },
  "outputs": {
-  "CHANGES.md": "55a30496efcce42deb8d766ba3a1fc003cbb52b2f006b40a5897fb3a3e9d727c",
+  "CHANGES.md": "4162214fe49484beafbd849bec158bb5fb3f43e4284101abc857cb2299106f6c",
   "DECIDED.md": "07898c651b4e854d1fad22f33ea284675e9ff9d1d2246ea75818c82e6fc092fe",
   "OPEN.md": "5f18b442b775e825d5c8d4e3e67f2b48ee330c04142d73d4dbb11a9b1983120d",
+  "QA-CHECKLIST.md": "51dd22b6d6ee7ab9adca3ef7fdb6bd7cbedd682b12ab467fd19f4a50511fd0ff",
   "changes/case.jpg": "8efa3dcacb931ed7ff326e7768f67cd3688ca1fa2b8d213f8fd5cd82fdbbd1e6",
   "changes/faster-signin-offer.jpg": "13484d4028778e1ffa9eaac9e203de2c6e7dfa93ae9c1b1957e406ef8f89e737",
   "changes/home.jpg": "fb00a9271320072ff2ae0bcae7136e17988dc97155e78bb68998c0c4b5762d17",
@@ -497,7 +499,7 @@
   "changes/prescribe.jpg": "7b96457e9b3efbbc027e27695fecfe57e27bd0a44d7fb06317ae5b72f6964936",
   "changes/returning-unlock.jpg": "410bb071ddad542cdf4d590a12c900f35d07a77ec8db574806460ac1af56939a",
   "changes/sign-in.jpg": "2d6d15b15269506f8c3db9290957804e77b9b30d3053ebf1138fa2cad687f74c",
-  "changes.json": "e6c26356e3558c472548dbdbaaf1b4bb538e9e8edb6aa04e0b2a74ef2f59aa40",
+  "changes.json": "362c3167d023eb86a9fff4fc608408aed0520039f7d90ed5be59c10fb00843eb",
   "components/actionbar.json": "b8a9f817c1e0880117f1e6d9236aefe878d64d877f0b58389c3cec4727126a31",
   "components/bar-caption.json": "a94405e210d4149c50cc4bca117537461fa8a2e32d942817d80d0183ddf5285a",
   "components/btn-pair.json": "cf048d369000582eacc7c7445ccac5cd56d83d25d08798cd9bf5c07f04001cb9",
@@ -1042,7 +1044,7 @@
   "viewer/downloads/logo.zip": "9df817dc4ec63968337250be0373cac9b7e49836c482dc4a94b31b6c0d70d5f1",
   "viewer/downloads/messages.ts": "97649741cfe3688f7ce82239dbfe005ee258abd46b467ac0a495043b45a9242c",
   "viewer/downloads/tokens.ts": "87b2cda547e2a99cda9e0ac5f370c5771ce9e9fb4fe52e68b759710655e4e4d0",
-  "viewer/downloads/truemeds-doctor-app-kit.zip": "8bb1b0af3bb113d607be65a3571ac53925051aefdfabf2326f634d6be4a536d9",
+  "viewer/downloads/truemeds-doctor-app-kit.zip": "6c195a54b5af4d7c10868f55a8c1c272772680806b2ebdb3d37d266b7e60393b",
   "viewer/fonts/plus-jakarta-sans-latin-wght-italic.woff2": "bb113d8f5be89636a9a31ffa0966762126546b98be171d6fa81115abb2cd5352",
   "viewer/fonts/plus-jakarta-sans-latin-wght-normal.woff2": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79",
   "viewer/index.html": "a8d29e54eadecd9c39680bd8a120bfc81bf08720ec843c42f88c0259499cbfc7",
@@ -1197,7 +1199,7 @@
   "viewer/shots/built-390_unlock_screen-lock.png": "c2ca26379b7818a9181335576e7f4432c3360b7e46c317a0717c523f75a06100",
   "viewer/shots/built-390_unlock_unavailable.png": "51f6df2cc13b70bba70eecd023b4c00d85b872559ae0660e52ae2047f7e75e43",
   "viewer/truemeds.css": "15c247ccbd900583c07926c08992e9ad6b4396bde17856f128863e93ea7833b0",
-  "viewer/viewer.js": "3a6ec1c46671f58ceeaa03fff01b18e1f2d68b66804cbf8d6ce7d321f6e67fe9"
+  "viewer/viewer.js": "7b078b0e015496510d41f3d7499d3eb569009ec766cbca6557727b6059e3c475"
  },
  "snapshot": {
   "tokens": {
