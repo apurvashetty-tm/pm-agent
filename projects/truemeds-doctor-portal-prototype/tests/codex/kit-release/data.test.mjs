@@ -175,18 +175,19 @@ test('C: all DS decisions cite sources and approved new values', () => {
   assert.doesNotMatch(ds(21), /\b4000\b/);
   assert.match(ds(23), /Opens Prescribe\./);
   assert.match(ds(23), /\bcase\.editMedicineHint\b/);
-  assert.match(ds(31), /no swipe[- ]down/i);
+  // D-123 day (2026-12-02): swipe-down is no longer an open item; DS31 states how a sheet closes.
+  assert.match(ds(31), /closes with ✕, a tap outside or the phone's Back/i);
   assert.match(decided.get('be-01') ?? '', /generic fallback/i);
   assert.match(decided.get('be-01') ?? '', /\bD-120\b/);
 });
 
-test('C: backend text format and swipe-down have named owners in OPEN', () => {
-  const open = entries('handoff/OPEN.md');
-  assert.match(open.get('o28') ?? '', /finished text/i);
-  assert.match(open.get('o28') ?? '', /\{placeholders\}/);
-  assert.match(open.get('o28') ?? '', /owner[^\n]*backend team/i);
-  assert.match(open.get('o29') ?? '', /swipe[- ]down/i);
-  assert.match(open.get('o29') ?? '', /owner[^\n]*\bDesign\b/i);
+// Was "named owners in OPEN"; decided on 2026-12-02 (D-123): the text format is in DECIDED as be-02, and nothing is open.
+test('C: backend text format is decided as templates (be-02, D-123); OPEN has no backend or design-system item', () => {
+  const decided = entries('handoff/DECIDED.md'), open = entries('handoff/OPEN.md');
+  assert.match(decided.get('be-02') ?? '', /templates?/i);
+  assert.match(decided.get('be-02') ?? '', /\{placeholders\}/);
+  assert.match(decided.get('be-02') ?? '', /\bD-123\b/);
+  assert.ok(!open.has('o28') && !open.has('o29'), 'o28 / o29 closed');
 });
 
 test('D: exact renames and merges retire old names and point at real kit parts', () => {

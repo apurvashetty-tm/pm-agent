@@ -42,27 +42,9 @@ Nothing open for this screen.
 
 ## Design system (DS1–DS34)
 
-| # | Question | Who answers |
-|---|---|---|
-| [o29](#o29) | Do sheets close with a swipe down? (DS31) | Design (owner: Design) |
-
-<a id="o29"></a>
-### o29 · Do sheets close with a swipe down? (DS31)
-
-- **Current assumption:** First release: ✕, a tap outside and the phone's Back close a sheet. No swipe-down; it is added later. — *Source: DS31*
-- **Who answers:** Design (owner: Design)
-- **References:** D-81
+Nothing open for this screen.
 
 ## Backend wording
 
-| # | Question | Who answers |
-|---|---|---|
-| [o28](#o28) | Does the backend send finished text, or templates with {placeholders} that the app fills in? | Backend team (owner: backend team) |
-
-<a id="o28"></a>
-### o28 · Does the backend send finished text, or templates with {placeholders} that the app fills in?
-
-- **Current assumption:** Build the screens against the keys in `messages.ts` and keep `{placeholders}` filled by the app, as the kit does today. — *Source: kit release 2026-12-01*
-- **Who answers:** Backend team (owner: backend team)
-- **References:** D-120
+Nothing open for this screen.
 

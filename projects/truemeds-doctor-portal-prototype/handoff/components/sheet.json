@@ -1187,7 +1187,7 @@
  "interactive": true,
  "stateSpec": {
   "default": {
-   "look": "Page dimmed behind; rounded top corners, no drag handle; title 20/28 semibold left, ✕ right (48 target, glyph on the 16 margin); pinned actions. Closes with ✕, a tap outside or the phone's Back; no swipe-down in this release.",
+   "look": "Page dimmed behind; rounded top corners, no drag handle; title 20/28 semibold left, ✕ right (48 target, glyph on the 16 margin); pinned actions. Closes with ✕, a tap outside or the phone's Back.",
    "tokens": [
     "tokens.color.surface.primary",
     "tokens.radius.lg",

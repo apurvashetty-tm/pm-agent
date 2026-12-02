@@ -220,7 +220,7 @@ export function changesMdRelease(ROOT, rel, sinceV1Body, ch, closeUpCount) {
     "| K1 | **A toast stays 10 seconds**: new token `duration.toast` = 10000. | Must |",
     `| K2 | Every block has a \`layer\` (atom, molecule, template, app, not-built); \`rx\` is a molecule now (merged into \`srow\`, DS24). | No work |`,
     "| K3 | Every design-system block lists every state (default, pressed, focus, disabled, plus busy / error / selected / read-only where they apply) in `stateSpec`, \"no change\" where it looks like default; motion has its duration and easing tokens. | Must |",
-    "| K4 | All 34 answers are in `DECIDED.md` under `ds-01` … `ds-34`, each with your question id and its source; the backend answer under `be-01`. Open: `o28` (backend text format, owner backend team), `o29` (sheet swipe-down, owner Design). | Must |",
+    "| K4 | All 34 answers are in `DECIDED.md` under `ds-01` … `ds-34`, each with your question id and its source; the backend answers under `be-01` (missing text) and `be-02` (text arrives as templates with `{placeholders}`, D-123). | Must |",
     "| K5 | `foundation/message-source.ts` (and `.json`): who sends each text, `\"backend\"` or `\"app\"` (D-120). | Must |",
     `| K6 | Renamed blocks (deprecated, removed in the next kit): ${ch.blocks.renamed.map((r) => `\`${r.from}\` → \`${r.to}\``).join(", ")}. Merged: ${ch.blocks.merged.map((m) => `\`${m.from}\` → \`${m.to}\``).join(", ")}; part maps in \`changes.json\`. | No work |`,
     `| K7 | ${n(ch.messages.deprecated)} copy keys are deprecated (still in \`messages.ts\`, removed in the next kit): ${ch.messages.deprecated.map((d) => `\`${d.key}\``).join(", ")}. New: \`case.editMedicineHint\` ("Opens Prescribe."). | No work |`,
