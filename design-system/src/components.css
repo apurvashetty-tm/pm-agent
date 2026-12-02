@@ -84,14 +84,16 @@ h1, .tm-text-title-lg, .tm-text-h1 { text-wrap: balance; }
 /* Destructive outline uses the strong error border (non-text contrast, WCAG 1.4.11): the subtle border was too faint for a full-width button. */
 .tm-btn--destructive { background: var(--tm-surface-primary); color: var(--tm-feedback-error-content); box-shadow: inset 0 0 0 var(--tm-border-width-default) var(--tm-border-error-strong); }
 .tm-btn--destructive:hover { background: var(--tm-feedback-error-surface); }
+.tm-btn--destructive:active { background: var(--tm-feedback-error-surface); }   /* pressed (2026-12-01, DS2) */
 
 /* Quiet (RULES §9.1) — leave / cancel / dismiss / "not now", and icon chrome (close, help). Grey text, no border, no fill.
    Replaces tertiary, ghost and link-styled buttons. SALT's ghost is brand blue and reads as the main action. */
 .tm-btn--quiet { background: transparent; color: var(--tm-content-secondary); }
 .tm-btn--quiet:hover { background: var(--tm-surface-secondary); color: var(--tm-content-primary); }
+.tm-btn--quiet:active { background: var(--tm-surface-secondary); color: var(--tm-content-primary); }   /* pressed (2026-12-01, DS2) */
 /* [PROPOSED] On-dark icon/text button — controls on a dark surface (e.g. the Rx document viewer). Light content, no fill. */
 .tm-btn--on-dark { background: transparent; color: var(--tm-content-inverse); }
-.tm-btn--on-dark:hover { background: var(--tm-surface-brand-strong); }
+.tm-btn--on-dark:hover, .tm-btn--on-dark:active { background: var(--tm-surface-brand-strong); }   /* pressed (2026-12-01, DS2) */
 
 /* Call end (RULES §9.1) — ONLY for ending a live call (the phone convention). Solid red. Never for other destructive actions. */
 .tm-btn--call-end { background: var(--tm-surface-error-strong); color: var(--tm-content-inverse); }
@@ -105,6 +107,8 @@ h1, .tm-text-title-lg, .tm-text-h1 { text-wrap: balance; }
   box-shadow: none; cursor: not-allowed;
 }
 .tm-btn--ghost:disabled, .tm-btn--link:disabled, .tm-btn--quiet:disabled, .tm-btn--tertiary:disabled { background: transparent; }
+/* On-dark disabled (2026-12-01, DS8 / DS30, e.g. the viewer's zoom at its limit): no fill, the light icon dimmed. */
+.tm-btn--on-dark:disabled, .tm-btn--on-dark[aria-disabled="true"] { background: transparent; color: var(--tm-content-inverse); opacity: var(--tm-opacity-disabled); }
 .tm-btn:focus-visible { outline: var(--tm-focus-ring-width) solid var(--tm-border-focus); outline-offset: var(--tm-focus-ring-offset); }
 
 /* Inline link (D-107 variant 3 / D-108, 2026-11-11): a link that is the action of a line of text ("Change", "Sign up",
@@ -208,6 +212,7 @@ h1, .tm-text-title-lg, .tm-text-h1 { text-wrap: balance; }
   font-family: var(--tm-font); font-size: var(--tm-font-size-body-xs); line-height: var(--tm-font-lineheight-xs);
   font-weight: var(--tm-font-weight-semibold); cursor: pointer;
 }
+.tm-chip:not([aria-pressed="true"]):not(.tm-chip--selected):not(:disabled):active { background: var(--tm-surface-secondary); }   /* pressed, not selected (2026-12-01, DS2) */
 .tm-chip[aria-pressed="true"], .tm-chip--selected { background: var(--tm-surface-brand-subtle); border-color: var(--tm-border-selected); color: var(--tm-content-brand); }
 .tm-chip:disabled { color: var(--tm-content-disabled); border-color: var(--tm-border-disabled); cursor: not-allowed; }
 /* [PROPOSED] Size lg — touch-size chip (about 46px tall, 14px label) for pick-one choices people tap during a call or on the move
@@ -341,6 +346,7 @@ h1, .tm-text-title-lg, .tm-text-h1 { text-wrap: balance; }
 .tm-toggle, .tm-check input.tm-toggle { appearance: none; width: var(--tm-toggle-width); height: var(--tm-toggle-height); border-radius: var(--tm-radius-full); background: var(--tm-border-default); position: relative; cursor: pointer; transition: background-color var(--tm-duration-fast) var(--tm-easing-standard); margin: 0; }
 .tm-toggle::after { content: ""; position: absolute; top: var(--tm-space-2xs); left: var(--tm-space-2xs); width: var(--tm-toggle-knob); height: var(--tm-toggle-knob); border-radius: var(--tm-radius-full); background: var(--tm-surface-primary); box-shadow: var(--tm-shadow-tertiary); transition: transform var(--tm-duration-fast) var(--tm-easing-standard); }
 .tm-toggle:checked, .tm-check input.tm-toggle:checked { background: var(--tm-surface-brand-default); }   /* second selector: inside .tm-check the base rule out-ranks plain :checked */
+.tm-toggle:disabled { opacity: var(--tm-opacity-disabled); cursor: not-allowed; }   /* disabled: the whole toggle at 50 % (2026-12-01, DS5) */
 .tm-toggle:checked::after { transform: translateX(calc(var(--tm-toggle-width) - var(--tm-toggle-knob) - 2 * var(--tm-space-2xs))); }
 
 /* ---------- App bar / header [SALT: header + tm_core_shadow_header] ---------- */
@@ -396,7 +402,7 @@ h1, .tm-text-title-lg, .tm-text-h1 { text-wrap: balance; }
   padding: var(--tm-space-md) var(--tm-space-lg); border: var(--tm-border-width-default) solid var(--tm-border-default); border-radius: var(--tm-radius-md);
   background: var(--tm-surface-primary); font-family: var(--tm-font); cursor: pointer; }
 .tm-option + .tm-option { margin-top: var(--tm-space-sm); }
-.tm-option:hover { background: var(--tm-surface-secondary); }
+.tm-option:hover, .tm-option:active { background: var(--tm-surface-secondary); }   /* pressed (2026-12-01, DS26) */
 .tm-option__title { font-size: var(--tm-font-size-body-lg); line-height: var(--tm-font-lineheight-md); font-weight: var(--tm-font-weight-semibold); color: var(--tm-content-primary); }
 .tm-option__desc { font-size: var(--tm-font-size-body-md); line-height: var(--tm-font-lineheight-sm); color: var(--tm-content-secondary); }
 @media (min-width: 768px) { .tm-sheet { max-width: var(--tm-layout-sheet-max); margin: 0 auto; } }   /* raw-ok: @media width (CSS cannot read tokens there) */
@@ -426,6 +432,9 @@ h1, .tm-text-title-lg, .tm-text-h1 { text-wrap: balance; }
 /* Two secondaries side by side: equal width, no icons, label fits on one line at 360px (otherwise stack). */
 .tm-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--tm-space-sm); }
 .tm-btn-pair > .tm-btn { width: 100%; }   /* raw-ok: 100% fill (geometry) */
+/* Stacked pair (2026-12-01, DS10): when either label doesn't fit on one line, both buttons stack full width, same order, 8 apart.
+   The app sets --stack after measuring (labels never wrap or shrink). */
+.tm-btn-pair--stack { grid-template-columns: 1fr; }
 /* Button icon size steps with the button size, on the icon scale (16 / 20 / 24) — RULES §9.1, Apurva 2026-11-02.
    56px action buttons (18px label, .tm-btn--lg) → 20px · 48px compact buttons (16px label) → 16px.
    Wins over a size variant in the markup, so a screen can't resize a button icon. Icons outside buttons keep their own sizes. */
