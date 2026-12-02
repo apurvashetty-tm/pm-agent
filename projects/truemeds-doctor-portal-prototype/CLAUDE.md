@@ -163,6 +163,12 @@ Use these labels consistently:
 
 ---
 
+## Kit releases (app team)
+
+The app team gets each released hand-off kit in GitLab: [tm-app-design-system-kit](https://gitlab.com/truemeds-dev-team/truemeds-dev-react/tm-app-design-system-kit) (private, org). One commit + one tag `kit-<version>` per kit; GitLab's compare between two tags shows exactly what changed. Release order: build and check the kit → merge the `[deploy]` PR (live `/kit`) → `bash projects/truemeds-doctor-portal-prototype/scripts/push-kit-gitlab.sh` (pushes the kit on `origin/main`; `--dry-run` first if unsure) → Apurva posts the group message. A pushed version is never changed: fix forward with a new version. Needs `glab` signed in on the Mac (`glab auth login`).
+
+---
+
 ## Confluence
 
 Markdown in `docs/` is the source of truth; the Confluence page ([Portal space, "Truemeds For Doctors – App PRD"](https://truemeds.atlassian.net/wiki/spaces/Portal/pages/2156789762/Truemeds+For+Doctors+App+PRD), page id 2156789762) is generated from `docs/prd/PRD.confluence.md`; the older PROD-space page 1891303437 ("Truemeds Doctor Portal — PRD", July 2026) is not updated any more. The page is for stakeholder review/commenting. Never sync to Confluence unless explicitly told "sync" — edits made directly on Confluence during a review round are not automatically pulled back into this repo.
