@@ -1107,5 +1107,79 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - **Checked:** run locally, `app/kit/` holds the 10 Nov kit (README says 149 approved states; viewer present; git-ignored).
 - **Not checked:** a shallow clone on Netlify. The script fetches the one commit if it is missing; check /kit after the first deploy.
 - **At the next kit release:** point `KIT_COMMIT` at the release commit.
-- **Next:** merge in order (PR #41, design-system PR, project PR) and deploy with `[deploy]` only when Apurva says.
+- **Next:** see the deploy entry below.
 
+## 2026-12-01 · Merged and deployed (deploy 2)
+- **Apurva:** "Yes, merge and deploy".
+- **Merged to main (merge commits):** #41 (design system: visible gaps), #43 (design system: D-111 edits + learning "hand-off kit is a contract"; no other project links the design system), #44 `[deploy]` (doctor portal deliverables, branch `deliver/truemeds-doctor-portal-prototype` from main; run evidence `docs/renders/**` and `*.log` left out).
+- **Live:** https://truemeds-doctor-app-preview.netlify.app built in about a minute. Checked: new copy is live; `?s=a-rx-viewer-several` shows "Prescription 2 of 3" with Previous / Next; `/kit` opens and its README says 149 states (the 10 Nov kit).
+- **Cleaned up:** deploy folder and `shared/design-system-d111` closed.
+- **Next:** the app team's answers (layer list, DS2–DS16), then the kit release; at release, point `KIT_COMMIT` in `scripts/copy-kit.sh` at the release commit.
+
+## 2026-12-01 · App team's reply received; kit release checklist
+- **In:** the app team's reply (`~/Downloads/DS_KIT_DOUBTS_Document.md`): layer list (matches the 10 Nov kit name for name), questions DS1–DS34 (32 open), animation table, confirmations (previous 2026-11-10, breaking, renames plan, no stub files, parts map for merged blocks, machine-readable backend / app mark), and 2 wording questions.
+- **Made:** `docs/proposals/2026-12-01-kit-release-checklist.md`. It covers every rule from both of their files, with status, a DS1–DS34 tracker (likely source and owner, no answers yet), the animation table, a 10-step to-do and 8 doubts for Apurva.
+- **Found in checking:**
+  - no `kit.json` or `changes.json`;
+  - `CHANGES.md` lost its 10 Nov history;
+  - only `button` lists pressed / focus / disabled;
+  - 15 block pictures for 7 blocks;
+  - no `layer` field;
+  - messages: 24 added, 9 removed, 17 reworded;
+  - foundation files are plain data;
+  - the viewer shows no version.
+- **Next:** Apurva answers section F, then step 2 (check DS10 and DS23).
+
+
+## 2026-12-01 — Kit release checklist: Apurva's answers to the doubts
+
+- Recorded in `docs/proposals/2026-12-01-kit-release-checklist.md`, section F, "Answers so far".
+- Decided: F1 (Apurva and Claude approve design values), F2 (4 digits, no follow-up), F5 (keep `changes/`), F6 light theme only.
+- Recommended, waiting for Apurva's yes: F3 (old block names only in `changes.json`), F4 (keep the 9 removed copy keys one more kit, marked deprecated), F6 text size capped at 1.3, F8 one kit with pictures.
+- F7: waiting for the backend team (finished text or `{placeholders}`). Goes in `OPEN.md` until then.
+- Next: once F3, F4 and F8 are confirmed, start to-do step 2 (check DS10 at 360 and DS23).
+
+## 2026-12-01 — Doubts closed; DS10 / DS23 checked; DS1–DS34 answers drafted
+
+- Apurva agreed to F3, F4, F8 and the 1.3 text-size cap. All F doubts are decided except F7 (waiting for the backend team).
+- Step 2: DS10 is real at larger text sizes (measured: 128 available, 120 needed at normal size, about 150 at 1.3). DS23 is real (WCAG 2.5.3). Recorded in the checklist.
+- Step 3: draft answers are in `docs/proposals/2026-12-01-ds-answers-draft.md`: 22 have a source, 10 add a new value, 2 need Apurva (DS23 hint wording, DS31 swipe-down). Nothing is recorded in the kit yet.
+- Next: Apurva approves the 2 choices and the 10 new values. Then step 4: record them in `DECIDED.md` and `OPEN.md`, and make the web fixes listed at the end of the draft.
+
+## 2026-12-01 — Kit release: final decisions approved; overnight runs queued
+
+- Apurva approved everything, with one change: a toast stays **10 s**. Close-ups only where a state looks different (about 60–80), not about 300.
+- Single source: `docs/proposals/2026-12-01-kit-release-final.md`. The app team's two files are copied into `docs/inputs/app-team/`.
+- Queued in `docs/runs/QUEUE.md`: k1 (kit data, web fixes, tests) and k2 (close-ups, `kit.json` / `changes.json` / `CHANGES.md`, viewer version, zip, "Before you send" test, Codex review, group post draft). Ruling added to `RULINGS.md`.
+- Next: start `scripts/run-chain.sh`. In the morning, read k2's `REPORT.md` "Morning summary". Release (deploy and send) only on Apurva's word.
+
+## 2026-12-01 (night) — Run k1 "kit data" (unattended)
+
+- **Done:** layers on all 140 blocks (app team's list, rx → molecule, 11 new blocks proposed); every state written for the 63 design-system blocks (10 interactive with real pressed / focus / disabled / busy / error / selected); motion per block; DS1–DS34 + animation rows in `handoff/DECIDED.md` (`ds-01`…`ds-34`, `be-01`); `o28` (backend text format, backend team) and `o29` (swipe-down, Design) in `OPEN.md`; `foundation/message-source.json` / `.ts` (399 keys, 12 app-side); the 9 removed keys kept as deprecated; 4 renames + 14 merges with parts map in `scripts/kit-changes/blocks.json` (for k2's `changes.json`).
+- **Design system:** `duration.toast` = 10000 (web + native); RULES §9.1–9.8 carry the 10 new values; CSS pressed fills, on-dark disabled, disabled toggle, `.tm-btn-pair--stack`.
+- **Web fixes (decision 15):** toast 10 s; leftover 8 toast offset removed; Prescribe toggle `role="switch"`; Profile header on the B-07 edge; zoom buttons disabled at 50 % / 400 % and a polite announcement after a button tap; focus back to the opener when a sheet closes (`app/shell/sheet-focus.js`); medicine row name = visible text + hint "Opens Prescribe." (`case.editMedicineHint`); two-button bar stacks when a label doesn't fit (`app/shell/btn-pair-fit.js`).
+- **Evidence and NEEDS-APURVA:** `docs/renders/2026-12-01-k1-kit-data/REPORT.md`.
+- **Next:** run k2 (close-ups, kit.json / changes.json / CHANGES.md, viewer version, zip, Codex review). Nothing deployed, merged or sent.
+
+## 2026-12-02 (night) — Run k2 "kit release" (unattended)
+
+- **Done:** 59 close-ups of the tappable blocks, taken from the prototype (`scripts/build-closeups.mjs`: real states at 2×, 8 px around the block, pressed / focus forced with the app's own CSS) in `handoff/components/pictures/` and linked from each block spec. `pictures.md` lists every block and state. `kit.json` is 2026-12-02 / previous 2026-11-10 / breaking. `changes.json` is generated against a snapshot of the 10 Nov kit as shipped. `CHANGES.md` has one section per version, newest first, with the 10 Nov history restored. The viewer shows the version in its top bar, and the zip is rebuilt. `GROUP-POST.md` is drafted, not sent.
+- **Checks:** the "Before you send a kit" test passes 17 / 17 and the kit-release tests 31 / 31. The Codex review found 4 blockers and 7 should-fix: 9 fixed, 1 disagreed (merge targets), 1 pre-existing (unzipped viewer downloads, D-103). The old failures are unchanged: H02 (failing on purpose), run-A `case.rx-several`, `layout --app`.
+- **Evidence and NEEDS-APURVA:** `docs/renders/2026-12-01-k2-kit-release/REPORT.md` (morning summary at the top); morning picture `kit-overview.png`.
+- **Next:** Apurva checks `kit-overview.png` and the group post and confirms the version date. Then on "release": switch `copy-kit.sh` to this kit, deploy (`[deploy]` PR), and post. Nothing is deployed, merged or sent.
+
+## 2026-12-02 — Kit clean-up before release
+
+- **Done (Apurva: "Yes, clean up"):** kit test H02 now allows exactly the 9 deprecated keys; **D-122** (kit release decisions) in the decision log, cited by DECIDED ds-01…ds-34 and be-01; `layout_check.py --app` fixed (the Python test server stalled at random; it now serves `app/` itself with `scripts/serve-app-static.mjs`); `case.rx-several` opens its viewer state (run-A 315 / 315); the viewer opened from the kit folder says the download links only work on the hosted viewer and the files are in `foundation/`; group post asks the app team to confirm the 11 new blocks' layers.
+- **Checks:** every check passes, nothing left failing: kit tests 38 / 38, kit-release 31 / 31, layout --app ALL PASS, run-A 315 / 315, run-B 99 / 99, compare 86 / 86 exact and 214 / 0 over 1 %, kit `--check` up to date. Report: `docs/renders/2026-12-02-kit-cleanup/REPORT.md`.
+- **Next:** Apurva looks at `kit-overview.png` and `GROUP-POST.md`, confirms the send date and the 6 Profile pictures, then says "release" (switch `copy-kit.sh` to this kit, `[deploy]` PR, she posts). Nothing deployed, merged or sent.
+
+## 2026-12-02 — Release prep: QA checklist, PRD v0.8, Confluence, /kit switch
+
+- **Apurva:** "Okay to all your suggestions, publish the kit, update the PRD, sync to Confluence." GitLab later, once the eng team creates the project.
+- **QA checklist (kit):** `handoff/QA-CHECKLIST.md`, generated from `scripts/kit-changes/qa.json` (51 checks: 36 Must, 15 Looks; No work K2, K6, K7 listed). Each row: how to reach it in the app, what to see, a kit-viewer link and the `?s=<state>` for the prototype (the kit may not name the host). The build fails if a Must / Looks row has no check. Test `tests/codex/kit-release/qa-checklist.test.mjs`. Announced in CHANGES.md, the viewer and the group post.
+- **PRD v0.8** (`docs/prd/PRD.md` + `PRD.confluence.md`): D-112–D-120 and the product-level D-122 rules, each line tagged **[New in v0.8]** / **[Changed in v0.8]**; Annex C change log filled (v0.8, v0.7); open: backend wording format. check-prd 17/17.
+- **Confluence synced** (Apurva said sync): Portal space page 2156789762 "Truemeds For Doctors – App PRD", now v0.8. The PROD-space page 1891303437 is an old July PRD; project CLAUDE.md now points at the right page.
+- **/kit:** `scripts/copy-kit.sh` now copies `handoff/` as it is (the kit on main is the released kit); `app/netlify.toml` comment updated.
+- **Checks:** kit --check up to date, kit tests 38/38, kit-release 32/32 (after the clean-up's full run: run-A 315/315, layout --app ALL PASS, compare exact).
+- **Next:** design-system shared PR, then the `[deploy]` deliverables PR, merge (Apurva: "publish the kit"), check the live /kit; Apurva posts `GROUP-POST.md`. GitLab: when the project exists, push `handoff/` there with a version tag per release.

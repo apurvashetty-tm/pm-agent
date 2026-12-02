@@ -2,6 +2,11 @@
 
 Every run reads this first. Rulings override briefs where they conflict. Newest at the top.
 
+## 2026-12-01 — Kit release runs k1 and k2 (main thread, agreed with Apurva)
+- The source for both runs is `docs/proposals/2026-12-01-kit-release-final.md`. Apurva approved it on 2026-12-01. It overrides the checklist and the draft answers where they differ (toast = 10 s).
+- Close-ups only for states that look different, on tappable blocks (about 60–80). Every state of every block is still written down.
+- Nothing is deployed, merged or sent. `copy-kit.sh` stays on the 10 Nov kit until Apurva says "release".
+
 ## 2026-11-11 18:10 — r2-build and r3-rest-audit reviewed (scheduled check-in)
 - **r2-build passed.** Evidence read: `logs/final-checks.txt` (29 checks, all exit 0), `r2-tests.log` 27 / 27 incl. R2-K3–K5, `visible-gaps/summary.md` 126 / 126, Codex 0 blockers / 3 should-fix all fixed (correct against D-108 corrected and RULINGS 11:32).
 - **r2 readings accepted:** 1 (Apurva 13:31), 3 (10 h = remaining + added, D-106), 4 ("Add 1 h"), 5 (auto-prompt once per live arrival; a failed auto-prompt counts as a try), 6–12, 14. **Reading 2 (Add time greyed when < 15 min fits; none on "Availability ended") waits for Apurva** — keep it as built until he answers.

@@ -20,6 +20,7 @@
   const tabs = { start: "Start here", foundation: "Foundation", blocks: "Building blocks", screens: "Screens" };
   // a click draws the new page at once (the address updates too, so Back and links keep working)
   const open = (h) => { if (location.hash.slice(1) !== h) history.pushState(null, "", "#" + h); go(h); };  for (const [k, l] of Object.entries(tabs)) { const b = $('<button type="button">' + l + "</button>"); b.onclick = () => { open(k); }; b.dataset.k = k; nav.append(b); }
+  nav.append($('<span class="v-ver" id="kit-version">Kit <b>' + esc(window.KIT_VERSION || "") + "</b> · previous " + esc(window.KIT_PREVIOUS || "") + " · breaking: " + (window.KIT_BREAKING ? "yes" : "no") + "</span>"));
   window.addEventListener("hashchange", () => go(location.hash.slice(1)));
   const blockOf = (id) => K.blocks.find((x) => x.block === id);
   const where = (stateId) => { for (const s of SCR) { const st = s.states.find((x) => x.id === stateId); if (st) return { s, st }; } return null; };
@@ -30,16 +31,19 @@
   }
   function start() {
     const D = window.KIT_DOWNLOADS || [];
+    // Opened from the unzipped kit (file:), there is no downloads/ folder (the zip leaves it out, D-103): the links stay (the
+    // hosted viewer uses them) and the small line under them points at the same files already in the folder (2026-12-02).
+    const local = location.protocol === "file:";
     const dl = D.map((d) => '<a class="dl' + (d.main ? " dl-main" : "") + '" href="' + esc(d.href) + '" download><b>' + esc(d.label) + "</b><span>" + esc(d.what) + (d.size ? " · " + esc(d.size) : "") + "</span></a>").join("");
     const n = SCR.reduce((a, s) => a + s.states.length, 0);
     main.append($('<section><h1>Truemeds doctor app — hand-off kit</h1><p class="lede">How to use it: <b>Start with Screens. Tap anything. Check DECIDED before asking.</b></p>' +
       '<div class="card"><h3 style="margin-top:0">What is here</h3><ul class="plain">' +
-      '<li><b>Started from the 10 November kit?</b> Read <a href="../CHANGES.md">What changed since then</a> first.</li>' +
+      '<li><b>Started from the 10 November kit?</b> Read <a href="../CHANGES.md">What changed since then</a> first, then test it with the <a href="../QA-CHECKLIST.md">QA checklist</a>.</li>' +
       "<li><b>Screens</b>: every state of every screen (" + SCR.length + " tabs, " + n + " states). Tap a part of the phone to see what it is, its colours, sizes, spacing and text.</li>" +
       "<li><b>Building blocks</b>: the reusable parts (button, field, notice…) with every version of each, and where each is used. Build these once, use them everywhere.</li>" +
       "<li><b>Foundation</b>: every design value (colour, size, gap, corner) by the name you use in code.</li>" +
       '<li><b>Answers</b>: <a href="../DECIDED.md">DECIDED</a> (' + K.decided.length + ' questions already answered) · <a href="../OPEN.md">OPEN</a> (' + K.open.length + " still open, and who answers).</li></ul></div>" +
-      '<div class="card"><h3 style="margin-top:0">Download</h3><div class="dls">' + dl + '</div><p class="muted small" style="margin:0">Using an AI coding tool? Download the whole kit and open it as a folder: the tool reads <code>AGENTS.md</code> on its own. Kit version ' + esc(window.KIT_VERSION || "") + ".</p></div></section>"));
+      '<div class="card"><h3 style="margin-top:0">Download</h3><div class="dls">' + dl + '</div><p class="muted small" style="margin:0">' + (local ? "Opened from the kit folder? These links work only on the hosted viewer; the same files are in <code>foundation/</code>. " : "") + 'Using an AI coding tool? Download the whole kit and open it as a folder: the tool reads <code>AGENTS.md</code> on its own. Kit version ' + esc(window.KIT_VERSION || "") + " (the same as <code>kit.json</code> and the zip).</p></div></section>"));
   }
   function foundation() {
     main.append($('<section><h1>Foundation</h1><p>Every design value by the name you use in code (left). Download the files from <a href="#start">Start here</a>.</p></section>'));
@@ -72,7 +76,7 @@
     for (const x of K.blocks) { const c = $('<button type="button">' + esc(x.name) + "</button>"); c.setAttribute("aria-pressed", String(x === b)); c.onclick = () => { open("blocks/" + x.block); }; chips.append(c); }
     const sec = $('<section class="card"></section>');
     sec.innerHTML = "<h2 style=margin-top:0>" + esc(b.name) + "</h2><p><code>" + esc(b.rn) + "</code><br><span class=muted>web: " + esc(b.web) + "</span></p>" + usedOn(b) +
-      (b.pictures.length ? '<div class="blockpics">' + b.pictures.map((p) => '<figure><img src="../' + esc(p.file) + '" alt="' + esc(b.name + " " + p.state) + '"><figcaption>' + esc(p.state) + "</figcaption></figure>").join("") + "</div>" : "") +
+      (b.pictures.length ? '<div class="blockpics">' + b.pictures.map((p) => '<figure><img src="../' + esc(p.file) + '"' + (p.size ? ' style="width:' + p.size.w + 'px"' : "") + ' alt="' + esc(b.name + " " + p.state) + '"><figcaption>' + esc(p.state) + (p.closeUp ? " <span class=muted>close-up</span>" : "") + "</figcaption></figure>").join("") + "</div>" : "") +
       Object.entries(b.parts).map(([part, p]) => "<h3>" + esc(part) + "</h3>" + Object.entries(p.states).map(([st, s]) => "<p><b>" + esc(st) + "</b>" + (s.size ? ' <span class=muted>' + esc(s.size) + "</span>" : "") + (s.changesOnly ? " <span class=muted>changes from default only</span>" : "") + '</p><div class="tblwrap"><table><tbody>' + styleRows(K.sets[s.st]) + "</tbody></table></div>").join("")).join("") +
       "<h3>Rules</h3><ul>" + b.rules.map((r) => "<li>" + esc(r.text) + "</li>").join("") + "</ul>";
     main.append(sec);

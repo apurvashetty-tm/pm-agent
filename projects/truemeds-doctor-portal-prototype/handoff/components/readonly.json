@@ -160,5 +160,6 @@
    "container",
    "medicines-count"
   ]
- }
+ },
+ "layer": "app"
 }

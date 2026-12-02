@@ -201,5 +201,6 @@
   "default": [
    "container"
   ]
- }
+ },
+ "layer": "app"
 }

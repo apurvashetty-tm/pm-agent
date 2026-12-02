@@ -3036,17 +3036,56 @@
   {
    "state": "default",
    "file": "components/pictures/field_default.png",
-   "croppedFrom": "sign-in_default_w390.png"
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "size": {
+    "w": 374,
+    "h": 109
+   }
   },
   {
    "state": "focus",
    "file": "components/pictures/field_focus.png",
-   "croppedFrom": "sign-in_keyboard-open_w390.png"
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "forced": [
+    ":focus-within"
+   ],
+   "size": {
+    "w": 374,
+    "h": 109
+   }
   },
   {
    "state": "error",
    "file": "components/pictures/field_error.png",
-   "croppedFrom": "sign-in_too-short_w390.png"
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_too-short",
+   "size": {
+    "w": 374,
+    "h": 109
+   }
+  },
+  {
+   "state": "disabled",
+   "file": "components/pictures/field_disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "set": "class tm-field--disabled + input disabled",
+   "size": {
+    "w": 374,
+    "h": 109
+   }
+  },
+  {
+   "state": "read-only",
+   "file": "components/pictures/field_read-only.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-confirm-busy",
+   "size": {
+    "w": 342,
+    "h": 127.5
+   }
   },
   {
    "state": "read-only-busy",
@@ -3217,5 +3256,77 @@
    "symptoms-input",
    "doctor-notes-input"
   ]
+ },
+ "layer": "molecule",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "White fill, 1 px grey border, primary text; label above, helper below. Sign-in's +91 prefix: 14/20 semibold before a 1 px divider, 8 gap.",
+   "tokens": [
+    "tokens.color.surface.primary",
+    "tokens.color.border.default",
+    "tokens.color.content.primary",
+    "tokens.borderWidth.default",
+    "tokens.space.sm"
+   ],
+   "source": "DS17, components.css .tm-field"
+  },
+  "pressed": "no change",
+  "focus": {
+   "look": "The field's own border turns the focus colour; no outline on top.",
+   "tokens": [
+    "tokens.color.border.focus"
+   ],
+   "source": "DS2, RULES 9.8"
+  },
+  "disabled": {
+   "look": "Grey fill, disabled border, disabled text.",
+   "tokens": [
+    "tokens.color.surface.secondary",
+    "tokens.color.border.disabled",
+    "tokens.color.content.disabled"
+   ],
+   "source": "DS17"
+  },
+  "error": {
+   "look": "Strong error border; the error message sits under the field.",
+   "tokens": [
+    "tokens.color.border.error.strong",
+    "tokens.color.feedback.error.content"
+   ],
+   "source": "components.css .tm-field (L4, L7)"
+  },
+  "readOnly": {
+   "look": "Grey fill, subtle border, secondary text, not editable.",
+   "tokens": [
+    "tokens.color.surface.secondary",
+    "tokens.color.border.subtle",
+    "tokens.color.content.secondary"
+   ],
+   "source": "DS17"
+  },
+  "busy": {
+   "look": "As the screens draw it: see the parts' \"read-only (busy)\" state below.",
+   "tokens": [
+    "tokens.borderWidth.default",
+    "tokens.color.border.default",
+    "tokens.color.border.focus",
+    "tokens.color.content.placeholder",
+    "tokens.color.content.primary",
+    "tokens.color.content.secondary",
+    "tokens.color.surface.primary",
+    "tokens.font.family",
+    "tokens.font.lineHeight.md",
+    "tokens.font.lineHeight.sm",
+    "tokens.font.size.body.lg",
+    "tokens.font.size.body.md",
+    "tokens.font.weight.semibold",
+    "tokens.radius.md",
+    "tokens.space.md",
+    "tokens.space.sm",
+    "tokens.target.min"
+   ],
+   "source": "measured from the built screens"
+  }
  }
 }

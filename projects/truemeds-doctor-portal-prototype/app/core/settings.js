@@ -50,10 +50,10 @@ export const SETTINGS = {
   earningsPerConfirmedRx: { value: 20, source: "rule", ref: "D-81 F10, Apurva 2026-11-02" },
 };
 
-// Interaction timings (not product rules, so not in the review panel's Timings and limits): a toast shows about 4 s
-// (RULES §9.5); two taps within the window zoom the Rx viewer (app-logic §9).
+// Interaction timings (not product rules, so not in the review panel's Timings and limits): a toast shows 10 s
+// (RULES §9.5, tokens.duration.toast, kit DS21, 2026-12-01); two taps within the window zoom the Rx viewer (app-logic §9).
 // unassignDelay: review story "Super Doctor unassigns: Before Call patient" — time on Ready before the case is taken away (D-117).
-export const UI_TIMING = { toastDuration: 4000, doubleTapWindow: 300, unassignDelay: 5000 };
+export const UI_TIMING = { toastDuration: 10000, doubleTapWindow: 300, unassignDelay: 5000 };
 
 // Value for the current mode. Demo scales every time value by one factor; review, capture and play use real values.
 export function value(key, mode = "review") {

@@ -110,7 +110,53 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on OTP. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "default",
+   "file": "components/pictures/link_default.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_default",
+   "size": {
+    "w": 69,
+    "h": 34
+   }
+  },
+  {
+   "state": "focus",
+   "file": "components/pictures/link_focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_default",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 69,
+    "h": 34
+   }
+  },
+  {
+   "state": "disabled",
+   "file": "components/pictures/link_disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_code-expired",
+   "set": "aria-disabled=\"true\"",
+   "size": {
+    "w": 104.5,
+    "h": 36
+   }
+  },
+  {
+   "state": "inline-default",
+   "file": "components/pictures/link_inline-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_couldnt-send",
+   "size": {
+    "w": 66,
+    "h": 34
+   }
+  }
+ ],
  "usedIn": [
   "otp_code-expired",
   "otp_cooldown-reconciling",
@@ -134,5 +180,33 @@
   "default": [
    "container"
   ]
+ },
+ "layer": "atom",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "Brand colour, semibold, a 48-tall hit area centred on the text that adds no line height. Inside a sentence: regular weight, no enlarged hit area.",
+   "tokens": [
+    "tokens.color.content.brand"
+   ],
+   "source": "RULES 9.1 (.tm-link), DS33"
+  },
+  "pressed": "no change",
+  "focus": {
+   "look": "A 2 px outline in the focus colour with a 2 px gap.",
+   "tokens": [
+    "tokens.focusRing.width",
+    "tokens.focusRing.offset",
+    "tokens.color.border.focus"
+   ],
+   "source": "DS2, RULES 9.1"
+  },
+  "disabled": {
+   "look": "Disabled text colour.",
+   "tokens": [
+    "tokens.color.content.disabled"
+   ],
+   "source": "DS5, components.css .tm-link:disabled"
+  }
  }
 }

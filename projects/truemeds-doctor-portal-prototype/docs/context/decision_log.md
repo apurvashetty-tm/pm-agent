@@ -1139,6 +1139,13 @@ From an external (ChatGPT) review, each point verified before acting.
 ### D-121 · 11 Nov entry and Home pictures approved — 2026-11-29 · **Apurva**
 - **Decision (Apurva):** "we can lock the Nov 11 screens, things look fine." The r2-build pictures of sign-in, OTP, faster sign-in offer, returning unlock and Home (D-106 – D-109: one band, visible gaps, real-size 360 × 640 frames) are approved and locked, together with the Home states added since (D-113 – D-118). CHECKIN 1 closed.
 
+### D-122 · Kit release 2026-12-02: the app team's questions answered — 2026-12-01 · **Apurva**
+- **Decision (Apurva):** one kit with everything (version 2026-12-02, previous 2026-11-10, breaking). All 34 answers to the app team's design-system questions (DS1–DS34) approved as drafted; DS23 option A (the medicine row is named by its text, with the hint "Opens Prescribe."); DS31 option A (no swipe-down on sheets in this release, open with Design). The 10 new design values approved.
+- **Toast (Apurva):** a toast stays **10 seconds**, not about 4 (new token `duration.toast` = 10000; app, design-system rule §9.5 and DS21 changed).
+- **Other choices:** OTP is 4 digits; light theme only, text follows the phone's setting up to 1.3 times; the two-button bar stacks when a label doesn't fit (DS10). Every state written for every block; close-up pictures only where a state looks different on blocks the doctor taps (59). Renamed blocks and removed copy keys stay one kit, marked deprecated. Each copy key marked backend or app (D-120). `changes/` folder kept.
+- **Open:** backend text format (finished text or `{placeholders}`), owner backend team (o28); sheet swipe-down, owner Design (o29).
+- Source: `docs/proposals/2026-12-01-kit-release-final.md`. Built by runs k1 and k2 (`docs/renders/2026-12-01-k1-kit-data/`, `docs/renders/2026-12-01-k2-kit-release/`). Kit DECIDED ds-01…ds-34 and be-01 cite this number.
+
 ## Design system changes made for this work
 
 ### D-60 · Secondary button without drop shadow (design system) — 2026-10-24 · **REVERTED same day**

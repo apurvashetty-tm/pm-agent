@@ -71,7 +71,13 @@ test('H01: required portable kit layout', () => {
 test('H02: native references resolve, copied tokens and messages match source', () => {
   assert.deepEqual(exportedObject(path.join(kit,'foundation/tokens.ts'),'tokens'),tokens);
   assert.deepEqual(JSON.parse(read(path.join(kit,'foundation/tokens.json'))),tokens);
-  assert.deepEqual(exportedObject(path.join(kit,'foundation/messages.ts'),'messages'),messages);
+  // Kit 2026-12-02 (decision 10): the kit's messages = the source + exactly the deprecated keys, with their 10 Nov wording.
+  // When messages-deprecated.json lists no keys (the next kit), this is plain equality again.
+  const dep=JSON.parse(read(path.join(project,'scripts/kit-changes/messages-deprecated.json'))).keys||{};
+  const v1=JSON.parse(read(path.join(project,'scripts/kit-changes/v1.json'))).messages;
+  const expected={...messages};
+  for (const k of Object.keys(dep)) { assert.ok(!Object.hasOwn(messages,k),`deprecated key ${k} is back in the source`); expected[k]=v1[k]; }
+  assert.deepEqual(exportedObject(path.join(kit,'foundation/messages.ts'),'messages'),expected);
   let count=0;
   for (const f of files(kit).filter(textual)) {
     const text=read(f);

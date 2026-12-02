@@ -2003,6 +2003,15 @@
       "name"
     ]
   },
+  "case.editMedicineHint": {
+    "pattern": "none",
+    "trigger": "Case page: a tappable medicine row (screen-reader hint)",
+    "slot": "medicine row accessibility hint",
+    "next": "—",
+    "clear": "—",
+    "retain": "—",
+    "copy": "approved 2026-12-01, kit DS23 option A (the row's name is its visible text, WCAG 2.5.3)"
+  },
   "case.notesTitle": {
     "pattern": "none",
     "trigger": "Case page screen label",

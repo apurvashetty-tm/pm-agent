@@ -165,7 +165,7 @@ Use these labels consistently:
 
 ## Confluence
 
-Markdown in `docs/` is the source of truth; the Confluence page ([PROD space, "Truemeds Doctor Portal — PRD"](https://truemeds.atlassian.net/wiki/spaces/PROD/pages/1891303437/Truemeds+Doctor+Portal+PRD), top-level, no parent) is generated from it for stakeholder review/commenting. Never sync to Confluence unless explicitly told "sync" — edits made directly on Confluence during a review round are not automatically pulled back into this repo.
+Markdown in `docs/` is the source of truth; the Confluence page ([Portal space, "Truemeds For Doctors – App PRD"](https://truemeds.atlassian.net/wiki/spaces/Portal/pages/2156789762/Truemeds+For+Doctors+App+PRD), page id 2156789762) is generated from `docs/prd/PRD.confluence.md`; the older PROD-space page 1891303437 ("Truemeds Doctor Portal — PRD", July 2026) is not updated any more. The page is for stakeholder review/commenting. Never sync to Confluence unless explicitly told "sync" — edits made directly on Confluence during a review round are not automatically pulled back into this repo.
 
 ---
 

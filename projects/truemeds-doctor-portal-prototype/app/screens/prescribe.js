@@ -173,7 +173,7 @@ export function prescribeScreen(med, opts) {
     }
     cards.push(h("div", { class: "tm-card ps-card", id: "ps-card-schedule" }, sched));
     if (x.interval !== "sos") {
-      const tg = h("input", { type: "checkbox", class: "tm-toggle", id: "ps-sos", "aria-describedby": "ps-sos-help" });
+      const tg = h("input", { type: "checkbox", class: "tm-toggle", id: "ps-sos", role: "switch", "aria-describedby": "ps-sos-help" });   // switch role, as Home's toggle (DS14)
       tg.checked = x.sos;
       tg.addEventListener("change", () => { x.sos = tg.checked; draw(); const t2 = screen.querySelector("#ps-sos"); if (t2) t2.focus({ preventScroll: true }); });
       const sosCard = h("div", { class: "ps-section tm-card ps-card" }, h("div", {}, h("label", { class: "tm-check" }, tg, " ", MSG("prescribe.alsoSos")), h("div", { class: "ps-helper", id: "ps-sos-help", text: MSG("prescribe.sosHelp") })));

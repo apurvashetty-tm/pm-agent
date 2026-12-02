@@ -15,20 +15,28 @@ export function rxViewer(c, { mode, failed = false, onClose, onRetry, later, sta
   const docs = c.rxDocs && c.rxDocs.length ? c.rxDocs : [c.rx];
   let at = Math.min(Math.max(0, start), docs.length - 1);
   const titleText = () => docs.length > 1 ? MSG("rx.titleOf", { n: at + 1, total: docs.length }) : MSG("rx.title");
-  const label = h("span", { id: "rx-zoom-label", text: MSG("rx.zoom", { n: 100 }) });
+  // DS30: after a zoom button tap the new "{n}%" is announced politely; pinch, double-tap and reset are not announced
+  // (the label's live setting is switched off before those updates).
+  const label = h("span", { id: "rx-zoom-label", "aria-live": "polite", text: MSG("rx.zoom", { n: 100 }) });
+  const MIN_ZOOM = 0.5, MAX_ZOOM = 4;
   const wrap = h("div", { id: "rx-doc-wrapper" }, paper(c, docs[at]));
-  const apply = () => {
+  const apply = (announce = false) => {
+    label.setAttribute("aria-live", announce ? "polite" : "off");
     wrap.getAnimations().forEach((a) => a.cancel());
     wrap.animate([{ transform: `translate(${st.x}px, ${st.y}px) rotate(${st.rot}deg) scale(${st.zoom})` }], { duration: 0, fill: "forwards" });
     label.textContent = MSG("rx.zoom", { n: Math.round(st.zoom * 100) });
+    // DS30: at a limit that zoom button is disabled (on-dark disabled look, DS8)
+    if (zoomOut) { zoomOut.disabled = st.zoom <= MIN_ZOOM; zoomIn.disabled = st.zoom >= MAX_ZOOM; }
   };
-  const zoom = (d) => { st.zoom = Math.min(4, Math.max(0.5, st.zoom + d)); apply(); };
+  const zoom = (d, announce = false) => { st.zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, st.zoom + d)); apply(announce); };
+  const zoomBy = (d) => zoom(d, true);
   const tool = (ic, key, fn) => h("button", { class: "tm-btn tm-btn--on-dark tm-btn--icon rx-ctrl-btn", type: "button", "aria-label": MSG(key), title: MSG(key), onclick: fn }, icon(ic, "tm-icon--16"));
+  const zoomOut = failed ? null : tool("minus", "rx.zoomOut", () => zoomBy(-0.25)), zoomIn = failed ? null : tool("plus", "rx.zoomIn", () => zoomBy(0.25));
   const header = h("div", { id: "rx-overlay-header", class: "tm-header-viewer" },
     h("button", { id: "rx-overlay-close", class: "tm-btn tm-btn--on-dark tm-btn--icon", type: "button", "aria-label": MSG("common.close"), onclick: onClose }, icon("x")),
     h("div", { id: "rx-overlay-title", class: "tm-header-viewer__title", text: titleText() }),
     failed ? null : h("div", { id: "rx-controls", class: "tm-header-viewer__tools" },
-      tool("minus", "rx.zoomOut", () => zoom(-0.25)), label, tool("plus", "rx.zoomIn", () => zoom(0.25)),
+      zoomOut, label, zoomIn,
       tool("rotate-clockwise", "rx.rotate", () => { st.rot = (st.rot + 90) % 360; apply(); }),
       tool("arrows-minimize", "rx.reset", () => { Object.assign(st, { zoom: 1, rot: 0, x: 0, y: 0 }); apply(); })));
   if (failed) {
@@ -62,7 +70,7 @@ export function rxViewer(c, { mode, failed = false, onClose, onRetry, later, sta
     if (pts.size === 2) {
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const [a, b] = [...pts.values()]; const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinch) { st.zoom = Math.min(4, Math.max(0.5, st.zoom * dist / pinch)); apply(); }
+      if (pinch) { st.zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, st.zoom * dist / pinch)); apply(); }
       pinch = dist; return;
     }
     st.x += e.clientX - p.x; st.y += e.clientY - p.y; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); apply();

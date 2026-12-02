@@ -180,7 +180,7 @@ Decisions: D-33
 ### d07 · What happens to the button and the field while the code is being sent?
 
 - L2 — Loading primary buttons: brand-blue fill, white label, white spinner, on every screen (sign-in "Sending OTP", OTP "Verifying", any future loading primary). — *Source: Design rules L2*
-- **States:** pressed; disabled (design-system disabled style, exempt from contrast); busy (L2). Busy spinner → label gap is 8 on every busy button. A quiet action in progress shows text only ("Ending…"), no spinner. **Busy labels always end with "…"** ("Verifying…", "Sending OTP…") (D-54). — *Source: Design rules 9.1*
+- **States:** pressed; disabled (design-system disabled style, exempt from contrast); busy (L2). **Pressed fills (2026-12-01, DS2):** primary `--tm-surface-interactive-pressed`; secondary: border `--tm-border-selected`; quiet: fill `--tm-surface-secondary`, text `--tm-content-primary`; destructive: fill `--tm-feedback-error-surface`; on-dark: fill `--tm-surface-brand-strong`; call end: darker by `--tm-pressed-dim`. **Disabled (DS8):** destructive takes the general disabled style (no red border); an on-dark button (viewer bar) has no fill and its icon in `--tm-content-inverse` at `--tm-opacity-disabled`. Only primary buttons go busy (DS7). Busy spinner → label gap is 8 on every busy button. A quiet action in progress shows text only ("Ending…"), no spinner. **Busy labels always end with "…"** ("Verifying…", "Sending OTP…") (D-54). — *Source: Design rules 9.1*
 - signin.sending: L1 — Send pending; disable duplicate send — *Source: Feedback state map: signin.sending*
 
 Decisions: D-46, D-54
@@ -2325,7 +2325,7 @@ Decisions: D-78 (the approved screens and app logic)
 <a id="case-90"></a>
 ### case-90 · What is the rule for "View Rx"?
 
-- **View Rx** opens the customer's prescription full screen: zoom (50–400%), rotate, reset, pinch and drag. Load failure: notice + Try again; ✕ always closes. Disabled while confirming. — *Source: App logic §9.*
+- **View Rx** opens the customer's prescription full screen: zoom (50–400%), rotate, reset, pinch and drag. At a limit that zoom button is disabled; after a zoom button tap the new % is announced politely (pinch isn't) (kit DS30, 2026-12-01). Load failure: notice + Try again; ✕ always closes. Disabled while confirming. — *Source: App logic §9.*
 
 Decisions: D-78 (the approved screens and app logic)
 
@@ -2921,4 +2921,419 @@ Decisions: D-69
 - Always above the keyboard: use a keyboard-avoiding layout on every screen with a text field. When a field gets focus, scroll so the field (with its label and helper) and the screen's main button sit above the keyboard, the button at least 16 px clear of it. On the case page and Prescribe the pinned action bar hides while the keyboard is open and comes back when it closes (D-81), so there the field alone is kept in view. — *Source: Agreed fix (phone feedback, D-44, D-81)*
 
 Decisions: D-44, D-81
+
+## Design system (DS1–DS34)
+
+| # | Topic | Question |
+|---|---|---|
+| [ds-01](#ds-01) | DS1 | DS1 · Do any of the kit's OPEN questions touch a design-system block? |
+| [ds-02](#ds-02) | DS2 | DS2 · Exact pressed and focus tokens for Button, Chip, ListRow and OptionRow. |
+| [ds-03](#ds-03) | DS3 | DS3 · Motion tokens for Sheet, Toast, Toggle, Wheel and Skeleton. |
+| [ds-04](#ds-04) | DS4 | DS4 · How are kit updates announced? |
+| [ds-05](#ds-05) | DS5 | DS5 · Link, Toggle, Check, Toast and Card have no disabled state. Use the general disabled style? |
+| [ds-06](#ds-06) | DS6 | DS6 · Light theme only? What is the largest system font scale? |
+| [ds-07](#ds-07) | DS7 | DS7 · Busy look for secondary and destructive buttons: spinner, or text only? |
+| [ds-08](#ds-08) | DS8 | DS8 · Disabled look for destructive and on-dark buttons. |
+| [ds-09](#ds-09) | DS9 | DS9 · Is the quiet 48 button's label 14 or 16? |
+| [ds-10](#ds-10) | DS10 | DS10 · "Unavailable" gets cut off at 360 in the two-button bar. Wrap, shrink or stack? |
+| [ds-11](#ds-11) | DS11 | DS11 · The 18 spinner belongs in the spinner spec? |
+| [ds-12](#ds-12) | DS12 | DS12 · Is a chip `md` size needed? |
+| [ds-13](#ds-13) | DS13 | DS13 · Toggle knob colour and shadow. |
+| [ds-14](#ds-14) | DS14 | DS14 · Checkbox outline, radius and tick. Which Prescribe control uses it? |
+| [ds-15](#ds-15) | DS15 | DS15 · Thumb icon size (built at 24) and the medicine form → icon map. |
+| [ds-16](#ds-16) | DS16 | DS16 · OTP box: disabled and focus styles, and the digit's weight. |
+| [ds-17](#ds-17) | DS17 | DS17 · Field read-only and disabled token names. Prefix style in the smaller field. |
+| [ds-18](#ds-18) | DS18 | DS18 · Should the OTP boxes shrink for a 6-digit code? |
+| [ds-19](#ds-19) | DS19 | DS19 · After a wrong code, does Backspace clear the whole code or one digit? |
+| [ds-20](#ds-20) | DS20 | DS20 · Do notices need a title? Should the plain (brand) notice have an icon? |
+| [ds-21](#ds-21) | DS21 | DS21 · A token for how long a toast stays, and the offset above the bar: 16 or 8? |
+| [ds-22](#ds-22) | DS22 | DS22 · StatusCard icon colours for neutral and warning. Message colour: primary or secondary? |
+| [ds-23](#ds-23) | DS23 | DS23 · Card layout, row chevron, divider, read-only look. "Edit {name}" fails WCAG 2.5.3. |
+| [ds-24](#ds-24) | DS24 | DS24 · Can `rx` move to the design system? Timer row gap and value style. |
+| [ds-25](#ds-25) | DS25 | DS25 · Chips: radios / checkboxes (built) or toggle buttons (web)? |
+| [ds-26](#ds-26) | DS26 | DS26 · OptionRow disabled, pressed and focus look. Is an option ever disabled? |
+| [ds-27](#ds-27) | DS27 | DS27 · ActionBar: top line plus shadow? Should a status line in a button's place keep 56 height? |
+| [ds-28](#ds-28) | DS28 | DS28 · ScreenShell: status bar area colour, keyboard on Android edge-to-edge, gap above the bar. |
+| [ds-29](#ds-29) | DS29 | DS29 · Should the "truemeds for doctors" logo move to the app (rule 2.8)? |
+| [ds-30](#ds-30) | DS30 | DS30 · Task / Edit / Viewer headers: Profile header alignment. Announce zoom changes? Zoom-limit look. |
+| [ds-31](#ds-31) | DS31 | DS31 · Sheet: how it closes (no drag for now)? Focus on close, a SheetLabel, spacing above an error. |
+| [ds-32](#ds-32) | DS32 | DS32 · DurationWheel: accessibility model, divider line, snap feel, maximum hours. |
+| [ds-33](#ds-33) | DS33 | DS33 · EntryLayout / HeroLayout: scroll and keyboard. Subtitle width. OTP "Change" link height. |
+| [ds-34](#ds-34) | DS34 | DS34 · OtpInput (their Android bug). |
+
+<a id="ds-01"></a>
+### ds-01 · DS1 · Do any of the kit's OPEN questions touch a design-system block?
+
+- **No.** Before this release the only open item was **o27**: after "No cases right now", does the app check again by itself? That is app behaviour on Home. The blocks it uses (bar notice, button) look the same either way. This release adds **o28** (backend text format, owner backend team; no block changes) and **o29** (sheet swipe-down, owner Design; Sheet closes with ✕, a tap outside or Back until then).
+  - **Source:** `handoff/OPEN.md:26`
+- Why: Nothing open changes a component.
+  - **Source:** DS1
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-02"></a>
+### ds-02 · DS2 · Exact pressed and focus tokens for Button, Chip, ListRow and OptionRow.
+
+- **Pressed:** primary `color.surface.interactive.pressed` (#154DB5). Secondary: the border becomes `color.border.selected`. Quiet: fill `color.surface.secondary` and text `color.content.primary`. Destructive: fill `color.feedback.error.surface`. On-dark: fill `color.surface.brand.strong`. Call-end: darker by `pressed.dim` (0.92). Chip (not selected): fill `color.surface.secondary`. A selected chip keeps its look. ListRow: fill `color.surface.secondary`. OptionRow: fill `color.surface.secondary`. **Focus** (hardware keyboard): a 2 px outline in `color.border.focus` with a 2 px gap (`focusRing.width` / `focusRing.offset`) on buttons, chips, rows, option rows and links. Fields and OTP boxes show focus with their own border in `color.border.focus` and no outline.
+  - **Source:** Primary, secondary and call-end pressed: `components.css:73, 78, 98`. ListRow pressed: `app/screens/case.css:36`. Focus: `components.css:108, 483`, RULES §9.8. Other pressed fills: **New value (approved 2026-12-01)**. They reuse each block's existing hover fill (`components.css:86, 91, 94, 399`), because a phone has no hover.
+- Why: Each pressed fill is a token the block already uses on the web, so no new colours are added.
+  - **Source:** DS2
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-03"></a>
+### ds-03 · DS3 · Motion tokens for Sheet, Toast, Toggle, Wheel and Skeleton.
+
+- The animation table, one line each:
+  - **Source:** The animation table (approved 2026-12-01)
+- Why: One table answers both.
+  - **Source:** DS3
+- Sheet open and close, with the overlay fade: `duration.medium` (250) · `easing.sheet`
+  - **Source:** **Confirmed.** `beyond-salt.md:43` ("sheets and toasts"), `tokens.easing.sheet`. No new sheet token.
+- Toast enter and leave: `duration.medium` (250) · `easing.standard`
+  - **Source:** Duration: `beyond-salt.md:43`. Fade in and out, no slide: **New value (approved 2026-12-01)**.
+- How long a toast stays: **`duration.toast` = 10000** (new token, 10 seconds) · —
+  - **Source:** **New value (approved 2026-12-01)**. Decision 3 of the kit release: 10 s, not 4.
+- Toggle knob: `duration.fast` (150) · `easing.standard`
+  - **Source:** `components.css:341–342`: the web already slides the knob and fades the track colour. Please animate it rather than jump.
+- DurationWheel snap: No token: the platform's own momentum and snap · Platform
+  - **Source:** `ui-screens/app-logic.md:75` (F-04: "like a phone's own time wheel"), `app/screens/wheel.js:3`. **Confirmed.**
+- Skeleton: Static, **no pulse** · —
+  - **Source:** `app/screens/case.css:59–64` (D-81 F28). `duration.pulse` belongs to the busy-button pulse ring (`components.css:132–137`), which no doctor-app screen uses. Keep the token; don't use it for the skeleton.
+- Button colour change (pressed, disabled): `duration.fast` (150) · `easing.standard`
+  - **Source:** `components.css:62`.
+- Busy spinner and the "Requesting…" loader: `duration.spinner` (800) per turn · linear
+  - **Source:** `components.css:126, 304`, o24. Already set.
+- Prescribe: the summary band flashes when the prescription changes (not in their table): `duration.spinner` (800), once · `easing.standard`
+  - **Source:** `app/screens/prescribe.css:55–57`. It fades from `color.surface.brand.muted` to `color.surface.brand.subtle`. Please add it to the Prescribe spec.
+- All motion stops when the phone's reduce-motion setting is on, including every row above.
+  - **Source:** o24
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-04"></a>
+### ds-04 · DS4 · How are kit updates announced?
+
+- As in **your Rule 8**. Each kit has a version in `kit.json`. `CHANGES.md` (newest first) and `changes.json` list every change. The viewer is deployed with the same version as the zip. Then we post in the group in your format. GitLab tags come later (your answer 7).
+  - **Source:** Checklist A, rule 8. Their reply, section 7.
+- Why: Already agreed with them.
+  - **Source:** DS4
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-05"></a>
+### ds-05 · DS5 · Link, Toggle, Check, Toast and Card have no disabled state. Use the general disabled style?
+
+- **Link:** yes, text `color.content.disabled` (the web already has it). **Toggle:** it does get disabled: the Profile "Faster sign-in" toggle while it saves. Draw the whole toggle at `opacity.disabled` (50%). **Check:** never disabled (see DS14). **Toast and Card:** not tappable, so they have no disabled state. A closed case's card uses the read-only look (`color.content.secondary`).
+  - **Source:** Link: `components.css:117`. Toggle disabled while busy: `app/screens/home.js:292`. Read-only: `components.css:275–277`. Toggle look: **New value (approved 2026-12-01)**.
+- Why: The web toggle has no disabled look today, so one is needed. 50% is the existing disabled opacity token.
+  - **Source:** DS5
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-06"></a>
+### ds-06 · DS6 · Light theme only? What is the largest system font scale?
+
+- **Light theme only.** Text follows the phone's text-size setting **up to 1.3 times**, and stays at 1.3 above that. Every screen is checked at 360 wide at 1.3. Revisit after the pilot.
+  - **Source:** Product decision, 2026-12-01
+- Why: The design system has no dark colours. 1.3 keeps the 360-wide layouts working.
+  - **Source:** DS6
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-07"></a>
+### ds-07 · DS7 · Busy look for secondary and destructive buttons: spinner, or text only?
+
+- **Not needed.** In the app, only primary buttons ever go busy. A quiet action in progress shows text only ("Ending…"). If a secondary or destructive button ever needs a busy state, ask us first.
+  - **Source:** Every busy button in the build is primary: `app/screens/home.js:210, 254`, `case.js:296, 319, 323, 334`, `callback-sheet.js:25`. Quiet: RULES §9.1.
+- Why: Don't build states that no screen uses.
+  - **Source:** DS7
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-08"></a>
+### ds-08 · DS8 · Disabled look for destructive and on-dark buttons.
+
+- **Destructive:** the general disabled style: fill `color.surface.interactive.disabled`, label and icon `color.content.disabled`, no red border, no shadow. It appears on the case page: "Unavailable" while a confirmation runs. **On-dark:** no fill, icon `color.content.inverse` at `opacity.disabled` (50%). It is used only for the viewer's zoom limits (DS30).
+  - **Source:** Destructive: `components.css:103–105`, `app/screens/case.js:313`. On-dark: **New value (approved 2026-12-01)**.
+- Why: The general grey fill would look like a light box on the dark viewer bar. A dimmed white icon reads as off.
+  - **Source:** DS8
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-09"></a>
+### ds-09 · DS9 · Is the quiet 48 button's label 14 or 16?
+
+- **16** (`font.size.body.lg`), semibold, as every 48-tall compact button is. The 14 size (`.tm-btn--sm`) is for dense desktop tools, not the app.
+  - **Source:** RULES §9.1 ("48px, 16 semibold"), `components.css:57, 65`
+- Why: One label size per button height.
+  - **Source:** DS9
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-10"></a>
+### ds-10 · DS10 · "Unavailable" gets cut off at 360 in the two-button bar. Wrap, shrink or stack?
+
+- **Stack.** Button labels never wrap or shrink. If either label doesn't fit on one line, both buttons stack, each full width, in the same sequence (the left one on top), 8 apart (`space.sm`). Measured: at 360 each button is 160 wide with 128 inside its padding. "Unavailable" (16 icon + 8 gap + text, 18 px) needs 120 at normal size (8 px spare) and about 150 at 1.3. So it stacks at larger text sizes or with a wider font.
+  - **Source:** Stacking is already the rule: RULES §9.1 and D-54 ("otherwise shorten the label or stack"). The runtime trigger (check if the labels fit on the phone, then stack) is **New value (approved 2026-12-01)**.
+- Why: The layout changes; the words and their sequence don't. That works at any text size.
+  - **Source:** DS10
+
+Decisions: D-54
+
+<a id="ds-11"></a>
+### ds-11 · DS11 · The 18 spinner belongs in the spinner spec?
+
+- **Yes.** There are two sizes: `spinner.size` 16 (inside a busy button) and `spinner.sizeLg` 18 (the status line, e.g. "Requesting…"). Ring `spinner.ring` 2.
+  - **Source:** `components.css:126, 304`, `tokens.spinner`
+- Why: Already a token.
+  - **Source:** DS11
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-12"></a>
+### ds-12 · DS12 · Is a chip `md` size needed?
+
+- **No.** Every chip in the app is `lg` (48 tall, 14 semibold label).
+  - **Source:** `components.css:216` ("on mobile every chip is --lg"), RULES §9.2
+- Why: No screen uses another size.
+  - **Source:** DS12
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-13"></a>
+### ds-13 · DS13 · Toggle knob colour and shadow.
+
+- Knob `color.surface.primary` (white), shadow `shadow.tertiary`, size `toggle.knob` 16, inset `space.2xs` (2) from the track edge. Track `toggle.width` × `toggle.height` (36 × 20), fully rounded. Track colour: off `color.border.default`, on `color.surface.brand.default`.
+  - **Source:** `components.css:341–344`, `tokens.toggle`, `beyond-salt.md:40`
+- Why: Already in the design system.
+  - **Source:** DS13
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-14"></a>
+### ds-14 · DS14 · Checkbox outline, radius and tick. Which Prescribe control uses it?
+
+- **None uses a checkbox.** "Also give as SOS" on Prescribe is a **Toggle** inside the 48-tall label row (`.tm-check`: control, 8 gap, 14 text). No screen draws a checkbox box, so leave the box out of the kit for now. On the native side, give the Prescribe toggle the **switch** role, as Home's has. (The web Prescribe toggle is missing that role; fixed on the web, 2026-12-01.)
+  - **Source:** `app/screens/prescribe.js:176–179`. Home switch role: `app/screens/home.js:292`. Row: `components.css:339`.
+- Why: Don't specify a control nobody uses.
+  - **Source:** DS14
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-15"></a>
+### ds-15 · DS15 · Thumb icon size (built at 24) and the medicine form → icon map.
+
+- **24** (`iconSize.lg`) in a 48 thumb (`thumb.size`), colour `color.content.secondary`. Map: tablet → `tablet`, capsule → `pill`, injection → `vaccine`, syrup → `syrup`, drops → `eye-drops`, cream → `ointment-tube`, inhaler → `inhaler`. Any other or missing form shows `tablet`. The form itself comes with the case data. The map lives in the app.
+  - **Source:** `app/screens/parts.js:76, 81`, `app/screens/case.css:39`
+- Why: Matches the approved pictures.
+  - **Source:** DS15
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-16"></a>
+### ds-16 · DS16 · OTP box: disabled and focus styles, and the digit's weight.
+
+- **Focus:** the current box's border is `color.border.focus` (1 px, `borderWidth.default`). **Error:** border `color.border.error.strong`. **Disabled:** fill `color.surface.secondary`, border `color.border.disabled`, digit `color.content.disabled`. **Digit:** 24 (`font.size.title.md`), **regular** (`font.weight.regular`, 400), centred. Note: in the kit, the block `code-slot` is the **message line under the boxes**, not a box. The box is the `slot` part of `otp-slots`.
+  - **Source:** `components.css:171–174` (L1, D-46). The weight is what the build draws: no weight set, so regular.
+- Why: Locked spec L1. Only the weight was unstated.
+  - **Source:** DS16
+
+Decisions: D-46
+
+<a id="ds-17"></a>
+### ds-17 · DS17 · Field read-only and disabled token names. Prefix style in the smaller field.
+
+- **Read-only:** fill `color.surface.secondary`, border `color.border.subtle`, text `color.content.secondary`, not editable. **Disabled:** fill `color.surface.secondary`, border `color.border.disabled`, text `color.content.disabled`. **Prefix:** only one field has a prefix (+91 on Sign-in): 14/20 semibold `color.content.primary`, 8 (`space.sm`) before a 1 px `color.border.default` divider. The field has one size (48 minimum), so the prefix is the same everywhere.
+  - **Source:** `components.css:152–153, 166, 177–181`
+- Why: Already in the design system.
+  - **Source:** DS17
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-18"></a>
+### ds-18 · DS18 · Should the OTP boxes shrink for a 6-digit code?
+
+- **The code is 4 digits. The boxes don't shrink.** 4 × 56 + 3 × 8 = 248, which fits at 360.
+  - **Source:** otp-01, D-32 (replaced: 6 → 4), L1
+- Why: Decided.
+  - **Source:** DS18
+
+Decisions: D-32
+
+<a id="ds-19"></a>
+### ds-19 · DS19 · After a wrong code, does Backspace clear the whole code or one digit?
+
+- **The whole code.** After a wrong or expired code, any edit starts again: the first digit typed replaces the whole code, and Backspace clears it. Otherwise Backspace deletes one digit.
+  - **Source:** `app/screens/otp.js:179–181, 188`; otp-05 (D-81 F1)
+- Why: Same behaviour as the first-keystroke rule. We add the Backspace line to otp-05.
+  - **Source:** DS19
+
+Decisions: D-81
+
+<a id="ds-20"></a>
+### ds-20 · DS20 · Do notices need a title? Should the plain (brand) notice have an icon?
+
+- **No title.** A notice is one or two sentences at 14/20 (L5). **No screen uses the plain brand notice**, so leave it out. The three tones and their icons: error `alert-circle` (`color.feedback.error.content`), warning `alert-triangle` (`color.feedback.warning.content`), neutral `info-circle` (`color.content.secondary`). Icon 20 (`iconSize.md`), 8 before the text.
+  - **Source:** `app/screens/parts.js:19–22`, RULES §9.5, `components.css:287–311`
+- Why: Only three tones exist in the rules.
+  - **Source:** DS20
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-21"></a>
+### ds-21 · DS21 · A token for how long a toast stays, and the offset above the bar: 16 or 8?
+
+- **New token `duration.toast` = 10000 ms (10 seconds).** **Offset 16** (`space.lg`) above the bar's top edge. With no bar: 24 (`space.xl`) from the bottom. (The web's leftover 8 offset was removed, done on the web, 2026-12-01.)
+  - **Source:** Duration: `app/core/settings.js:56` (`toastDuration: 10000`), RULES §9.5. Offset: RULES §9.5, `app/screens/home.css:58`, `task-gaps.css:29`. Token: **New value (approved 2026-12-01)**.
+- Why: The value already exists in the build. Only the token is new.
+  - **Source:** DS21
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-22"></a>
+### ds-22 · DS22 · StatusCard icon colours for neutral and warning. Message colour: primary or secondary?
+
+- Icon: neutral `color.content.secondary`, warning `color.feedback.warning.content`, success `color.content.success`. Message line: **`color.content.primary`** on all three tinted tones. The title is `color.content.primary` too.
+  - **Source:** `components.css:439–450`, D-62
+- Why: Already in the design system.
+  - **Source:** DS22
+
+Decisions: D-62
+
+<a id="ds-23"></a>
+### ds-23 · DS23 · Card layout, row chevron, divider, read-only look. "Edit {name}" fails WCAG 2.5.3.
+
+- **Card:** fill `color.surface.primary`, radius `radius.lg` (16), shadow `shadow.card`, padding 16. Cards are 16 apart, never one inside another. **Row:** thumb 48, 12 gap, title 14/20 semibold, second line with a fact on the left (14/20 semibold, secondary) and a status tag on the right (reserved width). **Chevron** `chevron-right` 16 in `color.content.tertiary`, only when the row opens something. **Divider:** 1 px `color.border.subtle` between rows. **Read-only:** no chevron, not tappable, text `color.content.secondary`. A **disabled medicine:** icon at `opacity.disabled`, name struck through in `color.content.secondary`. **Accessible name (fix):** the name is the visible text, "Metformin 500mg, Qty 60, Prescribed". What the row does goes in an accessibility hint. **Hint:** "Opens Prescribe." (new key `case.editMedicineHint`, sent by the backend like every other message, D-120).
+  - **Source:** Card and row: `components.css:246–277`, RULES §9.3. Disabled: `app/screens/case.css:37–39`. Bug: `app/screens/parts.js:80` (`case.editMedicine`), fixed on the web, 2026-12-01.
+- Why: WCAG 2.5.3: a voice-control user says what they see.
+  - **Source:** DS23
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-24"></a>
+### ds-24 · DS24 · Can `rx` move to the design system? Timer row gap and value style.
+
+- **Yes, as `srow`, a molecule.** In this kit, `rx` and the timer row were merged into `srow`. Icon 24 in `color.content.secondary`, then 12 (`space.md`) to the text. Label 16/24 regular primary. Label line → value line 4 (`space.xs`). Row padding 16 top and bottom, 1 px `color.border.subtle` between rows. Value: the time remaining uses the value display (32/40 semibold, fixed-width digits, L9). The count is 16 semibold. Inline variant: label and value on one line, padding 12.
+  - **Source:** `docs/proposals/2026-11-26-kit-v1-block-map.md:37–41`, `app/screens/home.css:37–48`, `task-gaps.css:59–60`, L9
+- Why: Matches their proposal. The counts become 67 / 71.
+  - **Source:** DS24
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-25"></a>
+### ds-25 · DS25 · Chips: radios / checkboxes (built) or toggle buttons (web)?
+
+- **Toggle buttons, as on the web.** Each chip is a button with a selected ("pressed") state, inside a group that has the label's name.
+  - **Source:** RULES §9.2 ("aria-pressed"), `app/screens/prescribe.js:132`, `home.js:155`
+- Why: The web and the app should announce the same.
+  - **Source:** DS25
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-26"></a>
+### ds-26 · DS26 · OptionRow disabled, pressed and focus look. Is an option ever disabled?
+
+- **Never disabled:** tapping applies the reason at once, and the sheet closes. Disabled = "no change". **Pressed:** fill `color.surface.secondary`. **Focus:** the 2 px focus outline (DS2).
+  - **Source:** Never disabled: `app/screens/parts.js:54–57`, D-59. Focus: `components.css:483`. Pressed: **New value (approved 2026-12-01)** (the hover fill, `components.css:399`).
+- Why: Same pressed fill as rows (DS2).
+  - **Source:** DS26
+
+Decisions: D-59
+
+<a id="ds-27"></a>
+### ds-27 · DS27 · ActionBar: top line plus shadow? Should a status line in a button's place keep 56 height?
+
+- **Top line plus shadow, yes:** 1 px `color.border.default` on the top edge and `shadow.bar` (upward). Top corners `radius.lg`, padding 16 plus the safe area. **Status line: 48** (`space.3xl` minimum), centred, not 56. This is what the build draws.
+  - **Source:** `components.css:405–415` (D-62). Status line: `components.css:303`, `app/screens/parts.js:26`.
+- Why: The approved pictures were made with 48.
+  - **Source:** DS27
+
+Decisions: D-62
+
+<a id="ds-28"></a>
+### ds-28 · DS28 · ScreenShell: status bar area colour, keyboard on Android edge-to-edge, gap above the bar.
+
+- **Status bar:** draw edge to edge. The status bar area takes the colour of the surface under it: `color.surface.brand.subtle` on the band screens, the case header and Profile; `color.surface.primary` on Prescribe; `color.surface.brand.dark` in the Rx viewer. Status icons are dark, except light in the viewer. **Keyboard:** keyboard-avoiding layout on every screen with a text field. The focused field (with label and helper) and the main button sit at least 16 above the keyboard. The pinned bar hides while the keyboard is open. **Gap above the bar:** at the end of the scroll, the content stops at least 16 above the bar (the case page uses 32).
+  - **Source:** Keyboard: d30, RULES §9.5 "Keyboard", §8.9. Gap: RULES §8 (pinned bar row), `app/screens/home.css:6`, `case.css:6`. Status bar: **New value (approved 2026-12-01)**.
+- Why: The web has no status bar, so nothing says this yet. Platform details (insets API) are the app team's choice.
+  - **Source:** DS28
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-29"></a>
+### ds-29 · DS29 · Should the "truemeds for doctors" logo move to the app (rule 2.8)?
+
+- **Yes.** The lockup file and `logo-header` are app-layer. The design-system Header / HeroBand takes the logo as a slot. Size and place stay: 166 wide, 16 from the top of the safe area, 16 to the title.
+  - **Source:** RULES §2.8 (product lockups are not design-system files), §8.13
+- Why: The rule already says so.
+  - **Source:** DS29
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-30"></a>
+### ds-30 · DS30 · Task / Edit / Viewer headers: Profile header alignment. Announce zoom changes? Zoom-limit look.
+
+- **Profile header:** same edge as every header: Back glyph on the 16 margin, title starting 54 from the edge. (The web Profile header is about 2 px off, from its padding of 4. Fixed on the web, 2026-12-01.) **Zoom:** 50% to 400%. At a limit, that zoom button is disabled with the on-dark disabled look (DS8). After a zoom **button** tap, the new "{n}%" is announced politely. Pinch is not announced.
+  - **Source:** Edge: B-07, RULES §8.5, `components.css:453–480`. Profile: `app/screens/home.css:67`. Range: `ui-screens/app-logic.md:280`, `app/screens/rx-viewer.js:25`. Limit look and announcement: **New value (approved 2026-12-01)**.
+- Why: The web clamped silently before 2026-12-01. A disabled button tells the doctor the limit is reached.
+  - **Source:** DS30
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-31"></a>
+### ds-31 · DS31 · Sheet: how it closes (no drag for now)? Focus on close, a SheetLabel, spacing above an error.
+
+- **Closes with** ✕, a tap outside, or the phone's Back. None of these work while an action is in progress (✕ greyed, D-81 F9). Unsaved input asks first. **No swipe-down in this release** (it is added later; open item o29, owner Design). **Focus on close:** back to the control that opened the sheet; if that control is gone, to the screen title. **SheetLabel:** 14/20 semibold `color.content.primary`, 8 above its field (B-14). **Error:** sits inside the pinned actions, 16 above its button.
+  - **Source:** `app/screens/parts.js:33–50`, RULES §9.4, D-81 F9. Label: `components.css:385`. Error: RULES §8 (Sheet row), `ui-screens/app-logic.md:82`. Focus return: **New value (approved 2026-12-01)** (WCAG 2.4.3).
+- Why: Focus return is done on the web too (2026-12-01).
+  - **Source:** DS31
+
+Decisions: D-81
+
+<a id="ds-32"></a>
+### ds-32 · DS32 · DurationWheel: accessibility model, divider line, snap feel, maximum hours.
+
+- **Accessibility:** each column (hours, minutes) is one adjustable control, named by its column heading. Swipe up / down steps one row and the new value is announced. (The web uses a listbox per column.) **Divider:** 1 px `color.border.default`, vertical, in the centre of the selection band, 4 (`space.xs`) in from its top and bottom. **Snap:** like the phone's own time wheel. It carries on with momentum and snaps to one row. A tap on the row above or below moves one step. The value is set when the wheel stops. **Maximum:** 10 hours in total (minutes 0 at 10 h), or less if shift hours are sent.
+  - **Source:** Web model: `app/screens/wheel.js:8`. Divider: `app/screens/home.css:22`. Snap: `ui-screens/app-logic.md:75` (F-04). Maximum: D-106, D-115, `app-logic.md:76, 80`. Adjustable model: **New value (approved 2026-12-01)**.
+- Why: Adjustable is the platform's own model for wheels on iOS and Android.
+  - **Source:** DS32
+
+Decisions: D-106, D-115
+
+<a id="ds-33"></a>
+### ds-33 · DS33 · EntryLayout / HeroLayout: scroll and keyboard. Subtitle width. OTP "Change" link height.
+
+- **Scroll:** the band stays put, and the white panel is the one scroll area. With the keyboard open on a phone, the whole screen scrolls, so the field and the main button stay 16 above the keyboard. **Subtitle:** full width inside the 16 margins (358 at 390, 328 at 360). One line at normal size. It wraps, and is never clipped, at larger text sizes. **"Change":** the line stays 20 tall. The tap area is 48 tall, centred on the link (hit slop), and adds no height.
+  - **Source:** `app/screens/otp.css:8, 11`, `faster-signin-offer.css:6`. d13, d30. RULES §8 band table, variant 3. `components.css:111–116`.
+- Why: Band spec D-107 / D-108, locked in D-121.
+  - **Source:** DS33
+
+Decisions: D-122 (the kit release decisions)
+
+<a id="ds-34"></a>
+### ds-34 · DS34 · OtpInput (their Android bug).
+
+- **Closed.** No change in the kit.
+  - **Source:** Their reply (DS34 closed)
+- Why: Their fix.
+  - **Source:** DS34
+
+Decisions: D-122 (the kit release decisions)
+
+## Backend wording
+
+| # | Topic | Question |
+|---|---|---|
+| [be-01](#be-01) | Missing text | If the backend sends no text, does the app show the generic fallback or the reference wording? |
+
+<a id="be-01"></a>
+### be-01 · If the backend sends no text, does the app show the generic fallback or the reference wording?
+
+- The generic fallback, "Something went wrong. Try again." (`common.fallback`), when a message is missing or a call fails. The kit's wording ships inside the app only for a first open with no connection; after that the app uses the last wording it downloaded. Offline messages and the phone-number and OTP format errors are always app-side.
+  - **Source:** D-120
+- Each key is marked "backend" or "app" as plain data (`messageSource`).
+  - **Source:** foundation/message-source.ts
+
+Decisions: D-120
 

@@ -298,7 +298,45 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on Case page, Prescribe. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "default",
+   "file": "components/pictures/option_default.png",
+   "closeUp": true,
+   "from": "prototype ?s=s7d-unavailable-sheet",
+   "size": {
+    "w": 374,
+    "h": 88
+   }
+  },
+  {
+   "state": "pressed",
+   "file": "components/pictures/option_pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=s7d-unavailable-sheet",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 374,
+    "h": 88
+   }
+  },
+  {
+   "state": "focus",
+   "file": "components/pictures/option_focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=s7d-unavailable-sheet",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 374,
+    "h": 88
+   }
+  }
+ ],
  "usedIn": [
   "c-skip-ha",
   "s7d-unavailable-sheet",
@@ -310,5 +348,36 @@
    "title",
    "desc"
   ]
+ },
+ "layer": "molecule",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "Title 16/24 semibold and a one-line description 14/20 secondary, full width, 48 minimum, 8 apart. Tapping applies the reason at once and the sheet closes.",
+   "tokens": [
+    "tokens.color.content.primary",
+    "tokens.color.content.secondary",
+    "tokens.space.sm"
+   ],
+   "source": "components.css .tm-option, D-59"
+  },
+  "pressed": {
+   "look": "Grey fill. New value approved 2026-12-01.",
+   "tokens": [
+    "tokens.color.surface.secondary"
+   ],
+   "source": "DS26"
+  },
+  "focus": {
+   "look": "A 2 px outline in the focus colour with a 2 px gap.",
+   "tokens": [
+    "tokens.focusRing.width",
+    "tokens.focusRing.offset",
+    "tokens.color.border.focus"
+   ],
+   "source": "DS26, DS2"
+  },
+  "disabled": "no change",
+  "selected": "no change"
  }
 }

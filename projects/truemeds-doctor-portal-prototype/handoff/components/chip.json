@@ -685,7 +685,65 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on Home, Case page, Prescribe. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "default",
+   "file": "components/pictures/chip_default.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_setup-wheel",
+   "size": {
+    "w": 130,
+    "h": 64
+   }
+  },
+  {
+   "state": "pressed",
+   "file": "components/pictures/chip_pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_setup-wheel",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 130,
+    "h": 64
+   }
+  },
+  {
+   "state": "focus",
+   "file": "components/pictures/chip_focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_setup-wheel",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 130,
+    "h": 64
+   }
+  },
+  {
+   "state": "selected",
+   "file": "components/pictures/chip_selected.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_setup-wheel",
+   "size": {
+    "w": 130,
+    "h": 64
+   }
+  },
+  {
+   "state": "disabled",
+   "file": "components/pictures/chip_disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_adding",
+   "size": {
+    "w": 130,
+    "h": 64
+   }
+  }
+ ],
  "usedIn": [
   "home_add-failed",
   "home_add-wheel",
@@ -736,5 +794,51 @@
   "lg · default": [
    "container"
   ]
+ },
+ "layer": "atom",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "White, 1 px grey border, 14 semibold label, 48 tall (every chip is lg, DS12).",
+   "tokens": [
+    "tokens.color.surface.primary",
+    "tokens.color.border.default",
+    "tokens.color.content.primary"
+   ],
+   "source": "components.css .tm-chip, DS12"
+  },
+  "pressed": {
+   "look": "Not selected: grey fill. A selected chip keeps its look. New value approved 2026-12-01.",
+   "tokens": [
+    "tokens.color.surface.secondary"
+   ],
+   "source": "DS2"
+  },
+  "focus": {
+   "look": "A 2 px outline in the focus colour with a 2 px gap.",
+   "tokens": [
+    "tokens.focusRing.width",
+    "tokens.focusRing.offset",
+    "tokens.color.border.focus"
+   ],
+   "source": "DS2"
+  },
+  "disabled": {
+   "look": "Grey label and grey border (while the time is being set or added, e.g. Home \"Adding…\").",
+   "tokens": [
+    "tokens.color.content.disabled",
+    "tokens.color.border.disabled"
+   ],
+   "source": "components.css .tm-chip:disabled"
+  },
+  "selected": {
+   "look": "Brand tint fill, selected border, brand label. Announced as a toggle button that is pressed (DS25).",
+   "tokens": [
+    "tokens.color.surface.brand.subtle",
+    "tokens.color.border.selected",
+    "tokens.color.content.brand"
+   ],
+   "source": "RULES 9.2, DS25"
+  }
  }
 }

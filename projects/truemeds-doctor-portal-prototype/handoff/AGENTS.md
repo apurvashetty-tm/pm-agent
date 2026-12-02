@@ -20,12 +20,16 @@ You build the React Native components and screens. This kit is the contract: tok
 | [`foundation/icons.ts`](foundation/icons.ts) | Every icon as an SVG string; render with `react-native-svg` `SvgXml`, stroke colour from the `color` prop. |
 | [`foundation/fonts/`](foundation/fonts/FONTS.md) | Plus Jakarta Sans, 4 static TTF weights, licence and iOS / Android setup. |
 | [`foundation/brand/`](foundation/brand/logo.json) | The "truemeds for doctors" lockup as PNG @1x / @2x / @3x for the phone (`logo.json`: source and sha256). `foundation/logo/` holds the source SVG. Never redraw or recolour. |
-| [`components/`](components/button.json) | One JSON spec per building block: parts × states → tokens, sizes, rules, and `usedIn` (every state that uses it). |
+| [`components/`](components/button.json) | One JSON spec per building block: `layer`, parts × states → tokens, sizes, rules, every state written out (`stateSpec`), `motion`, and `usedIn` (every state that uses it). |
+| [`components/pictures/`](components/pictures/pictures.md) | Close-ups of the tappable blocks, one per state that looks different; `pictures.md` lists every block and state. |
 | [`screens/`](screens/sign-in.json) | One file per screen: `sign-in.json`, `otp.json`, `faster-signin-offer.json`, `returning-unlock.json`, `home.json`, `case.json` (case page and calling), `prescribe.json`. Every element of every state. Facts, not prose: copy these. |
 | [`screens/pictures/`](screens/pictures/sign-in_default_w390.png) | The approved pictures of each state at 360 and 390 wide. 360 is the smallest supported phone. |
 | [`DECIDED.md`](DECIDED.md) | Questions already answered, by screen, each with its source and decision number (D-xx). |
 | [`OPEN.md`](OPEN.md) | The few Product questions still open, the current assumption, and who answers. |
-| [`CHANGES.md`](CHANGES.md) | What changed since the 10 November kit (v1). If the app was started from v1, apply every Must and Looks row to the screens already built. |
+| [`kit.json`](kit.json) | This kit's version, the previous version and whether it breaks anything (`breaking`). |
+| [`CHANGES.md`](CHANGES.md) | One section per kit version, newest first. If the app was started from the 10 November kit, apply every Must and Looks row to the screens already built. `changes/` holds before / after pictures. |
+| [`changes.json`](changes.json) | The same changes as data, generated with the kit: tokens, messages, icons, blocks (renamed / merged / deprecated, with part maps), screens, decided. |
+| [`foundation/message-source.ts`](foundation/message-source.ts) | Who sends each text: `"backend"` or `"app"` (D-120), and the copy keys kept for this kit only. `.json` is the same data. |
 | [`viewer/index.html`](viewer/index.html) | The same facts for people: open it in a browser (no server). |
 | [`.claude/skills/truemeds-native-ui/SKILL.md`](.claude/skills/truemeds-native-ui/SKILL.md) | Step by step: how to build a Truemeds screen with this kit. |
 
@@ -92,7 +96,7 @@ Notes:
 - `copy[].data` is sample data (names, medicines, times — from the backend in the real app), not copy.
 - The `keyboard` / `system-keyboard` element is the phone's own keyboard. Don't draw one.
 - `sign-in.json` also keeps `copyKeys` (every Sign-in text key) and `rawValues.approvedReference` (an audit of the approved reference file; not for building).
-- Block specs (`components/<block>.json`) hold the same tokens per part × state (`states` lists them), `pressed` / `focus` for the Sign-in button and link, the rules, `usedIn`, and cropped pictures where there are some.
+- Block specs (`components/<block>.json`) hold the same tokens per part × state (`states` lists them), `pressed` / `focus` for the Sign-in button and link, the rules, `usedIn`, and pictures where there are some (close-ups of every state that looks different on the tappable blocks: `components/pictures/pictures.md`).
 
 ## How to use the kit
 

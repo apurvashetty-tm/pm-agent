@@ -617,5 +617,34 @@
    "title",
    "text"
   ]
+ },
+ "layer": "molecule",
+ "interactive": false,
+ "stateSpec": {
+  "default": {
+   "look": "As the screens draw it: see the parts below.",
+   "tokens": [
+    "tokens.borderWidth.default",
+    "tokens.color.content.primary",
+    "tokens.color.content.success",
+    "tokens.color.surface.success.medium",
+    "tokens.color.surface.success.subtle",
+    "tokens.font.family",
+    "tokens.font.lineHeight.md",
+    "tokens.font.lineHeight.sm",
+    "tokens.font.size.body.lg",
+    "tokens.font.size.body.md",
+    "tokens.font.weight.semibold",
+    "tokens.radius.lg",
+    "tokens.space.lg",
+    "tokens.space.md",
+    "tokens.space.xs"
+   ],
+   "source": "measured from the built screens"
+  },
+  "pressed": "no change",
+  "focus": "no change",
+  "disabled": "no change",
+  "note": "Not tappable itself. Any button, chip or option inside it is its own block, with its own states."
  }
 }
