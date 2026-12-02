@@ -1198,3 +1198,10 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - **Kit (same version 2026-12-02; the group post wasn't sent yet):** DECIDED `be-02` (templates with `{placeholders}`, counts keep their `…One` keys, D-123); OPEN has no backend or design-system item (o28 / o29 removed); DS1 / DS31 / Sheet wording no longer mention swipe-down as coming; K4 row, QA K4 and the group post updated. Tests updated (data C, before-you-send BYS-7 / BYS-14 / post facts): kit-release 32/32, kit tests 38/38, --check up to date.
 - **PRD v0.8:** decided line for D-123 in §10; the open "Wording from the backend" item removed; change log says decided. check-prd 17/17.
 - **Apurva:** tell the backend team: wording comes as templates with {placeholders}; the app fills them in.
+
+## 2026-12-02 — Kit published to GitLab
+
+- **Apurva:** posted the group message, told the backend team (templates), shared the GitLab project; signed in with `glab` on her Mac.
+- **GitLab** `truemeds-dev-team/truemeds-dev-react/tm-app-design-system-kit` (private; Apurva is Maintainer): two commits on `main`, tags `kit-2026-11-10` (the 10 Nov kit, commit 65cabc7) and `kit-2026-12-02` (the released kit on main). The template README was replaced by the kit's. `viewer/downloads/` left out (the repository is the kit). Compare `kit-2026-11-10...kit-2026-12-02`: 708 files.
+- **New:** `scripts/push-kit-gitlab.sh` (one command per release; stops if the tag exists); project CLAUDE.md "Kit releases" section.
+- **Next:** none for this release. Next kit: build → `[deploy]` PR → `push-kit-gitlab.sh` → group post.
