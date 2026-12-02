@@ -16,7 +16,7 @@ import { EV } from "../core/call-events.js";
 import { work, saveWork, currentCase, openCase, updateMedicine, releaseCase, unassignCase, releaseInactive, countConfirmed, availability, keepRecord, addHold } from "../core/session.js";
 import { route, scriptKey, startAttempt, stillTalking, callEnded, submitConfirm, submitForward, confirmLive, skipHa, closeUnavailable, stepCall } from "../core/call-engine.js";
 import { defaultAttempt } from "../data/story-schema.js";
-import { icon, paint, btn, busyBtn, notice, statusLine, actionBar, sheet, toast, caseHeader, medicineRow, focusSheet, revealAboveKeyboard, watchKeyboard } from "./parts.js";
+import { icon, paint, btn, busyBtn, notice, statusLine, actionBar, sheet, toast, caseHeader, medicineRow, medicineHint, focusSheet, revealAboveKeyboard, watchKeyboard } from "./parts.js";
 import { newLife } from "./entry-ctx.js";
 import { prescribeScreen } from "./prescribe.js";
 import { rxViewer } from "./rx-viewer.js";
@@ -234,7 +234,7 @@ export function render(host, id, { mode, params = {} }) {
       h("div", { id: "medicines-header", class: readonly ? "tm-readonly" : null },
         h("h2", { class: "tm-section-title section-title--inline", text: MSG(closed() || c.stage === "forwarded-live" ? "case.medicinesTitleClosed" : "case.medicinesTitle") }),
         empty() ? null : h("span", { id: "medicines-count", text: n === 1 ? MSG("case.medicinesCountOne") : MSG("case.medicinesCount", { n }) })),
-      h("div", { id: "medicines-list", class: readonly ? "tm-readonly" : null }, c.medicines.map((m) => medicineRow(m, { readonly, onOpen: (mid) => { if (!busyHa()) openOverlay("prescribe", mid); } }))));   // B2 looks as approved, takes no tap
+      h("div", { id: "medicines-list", class: readonly ? "tm-readonly" : null }, c.medicines.map((m) => medicineRow(m, { readonly, onOpen: (mid) => { if (!busyHa()) openOverlay("prescribe", mid); } })), readonly ? null : medicineHint()));   // B2 looks as approved, takes no tap
   }
   function notes() {
     const ro = contentLocked() || busyHa();

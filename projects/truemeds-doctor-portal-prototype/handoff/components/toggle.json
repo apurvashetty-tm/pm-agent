@@ -277,7 +277,50 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on Home, Prescribe. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "off",
+   "file": "components/pictures/toggle_off.png",
+   "closeUp": true,
+   "from": "prototype ?s=d-alt-days",
+   "size": {
+    "w": 52,
+    "h": 36
+   }
+  },
+  {
+   "state": "on",
+   "file": "components/pictures/toggle_on.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_profile",
+   "size": {
+    "w": 52,
+    "h": 36
+   }
+  },
+  {
+   "state": "on-disabled",
+   "file": "components/pictures/toggle_on-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_profile",
+   "set": "disabled",
+   "size": {
+    "w": 52,
+    "h": 36
+   }
+  },
+  {
+   "state": "off-disabled",
+   "file": "components/pictures/toggle_off-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=d-alt-days",
+   "set": "disabled",
+   "size": {
+    "w": 52,
+    "h": 36
+   }
+  }
+ ],
  "usedIn": [
   "home_logout-confirm",
   "home_profile",
@@ -310,5 +353,57 @@
   "default": [
    "container"
   ]
- }
+ },
+ "layer": "atom",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "Track 36 × 20, fully rounded: off grey, on brand. White knob 16 with the tertiary shadow, 2 in from the edge. Announced as a switch (DS14).",
+   "tokens": [
+    "tokens.toggle.width",
+    "tokens.toggle.height",
+    "tokens.color.border.default",
+    "tokens.color.surface.brand.default",
+    "tokens.color.surface.primary",
+    "tokens.shadow.tertiary",
+    "tokens.toggle.knob",
+    "tokens.space.2xs"
+   ],
+   "source": "DS13, DS14"
+  },
+  "pressed": "no change",
+  "focus": {
+   "look": "The platform's own focus indicator for a switch: the design system sets no extra look.",
+   "tokens": [],
+   "source": "RULES 9.8 (focus ring rule covers buttons, links and rows)"
+  },
+  "disabled": {
+   "look": "The whole toggle at 50 % (e.g. Profile \"Faster sign-in\" while it saves). New value approved 2026-12-01.",
+   "tokens": [
+    "tokens.opacity.disabled"
+   ],
+   "source": "DS5"
+  },
+  "selected": {
+   "look": "On: brand track, the knob on the right. Announced as a switch that is on (DS14).",
+   "tokens": [
+    "tokens.color.surface.brand.default",
+    "tokens.color.surface.primary"
+   ],
+   "source": "DS13, DS14"
+  }
+ },
+ "motion": {
+  "knob": {
+   "duration": "tokens.duration.fast",
+   "easing": "tokens.easing.standard",
+   "how": "slides"
+  },
+  "track": {
+   "duration": "tokens.duration.fast",
+   "easing": "tokens.easing.standard",
+   "how": "colour fades"
+  }
+ },
+ "motionNote": "All motion stops when the phone's reduce-motion setting is on (DECIDED o24)."
 }

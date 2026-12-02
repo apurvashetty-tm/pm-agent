@@ -169,5 +169,6 @@
    "container",
    "ct-actions"
   ]
- }
+ },
+ "layer": "app"
 }

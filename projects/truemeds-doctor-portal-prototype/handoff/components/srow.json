@@ -574,7 +574,32 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on Home. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "default",
+   "file": "components/pictures/srow_default.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_active",
+   "size": {
+    "w": 342,
+    "h": 117
+   }
+  },
+  {
+   "state": "focus",
+   "file": "components/pictures/srow_focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_active",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 342,
+    "h": 117
+   }
+  }
+ ],
  "usedIn": [
   "home_active",
   "home_add-failed",
@@ -612,5 +637,29 @@
   "link · inline": [
    "container"
   ]
+ },
+ "layer": "molecule",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "Summary row: label above, value below (DS24). As a link (Home \"Prescriptions written today\"): a chevron on the right and the whole row opens Profile. As plain data: no chevron, not tappable.",
+   "tokens": [
+    "tokens.color.content.primary",
+    "tokens.color.content.tertiary",
+    "tokens.space.lg"
+   ],
+   "source": "DS24, home.css .srow--link"
+  },
+  "pressed": "no change",
+  "focus": {
+   "look": "The link row shows the 2 px focus outline with a 2 px gap.",
+   "tokens": [
+    "tokens.focusRing.width",
+    "tokens.focusRing.offset",
+    "tokens.color.border.focus"
+   ],
+   "source": "DS2, home.css .srow--link:focus-visible"
+  },
+  "disabled": "no change"
  }
 }

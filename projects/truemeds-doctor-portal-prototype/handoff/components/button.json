@@ -3988,7 +3988,7 @@
   },
   {
    "section": "Design rules 9.1",
-   "text": "**States:** pressed; disabled (design-system disabled style, exempt from contrast); busy (L2). Busy spinner → label gap is 8 on every busy button. A quiet action in progress shows text only (\"Ending…\"), no spinner. **Busy labels always end with \"…\"** (\"Verifying…\", \"Sending OTP…\") (D-54)."
+   "text": "**States:** pressed; disabled (design-system disabled style, exempt from contrast); busy (L2). **Pressed fills (2026-12-01, DS2):** primary `--tm-surface-interactive-pressed`; secondary: border `--tm-border-selected`; quiet: fill `--tm-surface-secondary`, text `--tm-content-primary`; destructive: fill `--tm-feedback-error-surface`; on-dark: fill `--tm-surface-brand-strong`; call end: darker by `--tm-pressed-dim`. **Disabled (DS8):** destructive takes the general disabled style (no red border); an on-dark button (viewer bar) has no fill and its icon in `--tm-content-inverse` at `--tm-opacity-disabled`. Only primary buttons go busy (DS7). Busy spinner → label gap is 8 on every busy button. A quiet action in progress shows text only (\"Ending…\"), no spinner. **Busy labels always end with \"…\"** (\"Verifying…\", \"Sending OTP…\") (D-54)."
   },
   {
    "section": "Design rules L2",
@@ -4004,6 +4004,285 @@
   }
  ],
  "pictures": [
+  {
+   "state": "primary-default",
+   "variant": "primary",
+   "file": "components/pictures/button_primary-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "primary-pressed",
+   "variant": "primary",
+   "file": "components/pictures/button_primary-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "primary-focus",
+   "variant": "primary",
+   "file": "components/pictures/button_primary-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_default",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "primary-disabled",
+   "variant": "primary",
+   "file": "components/pictures/button_primary-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_code-expired",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "primary-busy",
+   "variant": "primary",
+   "file": "components/pictures/button_primary-busy.png",
+   "closeUp": true,
+   "from": "prototype ?s=sign-in_sending",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "secondary-default",
+   "variant": "secondary",
+   "file": "components/pictures/button_secondary-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_active",
+   "size": {
+    "w": 142,
+    "h": 64
+   }
+  },
+  {
+   "state": "secondary-pressed",
+   "variant": "secondary",
+   "file": "components/pictures/button_secondary-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_active",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 142,
+    "h": 64
+   }
+  },
+  {
+   "state": "secondary-focus",
+   "variant": "secondary",
+   "file": "components/pictures/button_secondary-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_active",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 142,
+    "h": 64
+   }
+  },
+  {
+   "state": "secondary-disabled",
+   "variant": "secondary",
+   "file": "components/pictures/button_secondary-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_offline",
+   "size": {
+    "w": 142,
+    "h": 64
+   }
+  },
+  {
+   "state": "quiet-default",
+   "variant": "quiet",
+   "file": "components/pictures/button_quiet-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=offer_face-id",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "quiet-pressed",
+   "variant": "quiet",
+   "file": "components/pictures/button_quiet-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=offer_face-id",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "quiet-focus",
+   "variant": "quiet",
+   "file": "components/pictures/button_quiet-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=offer_face-id",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "quiet-disabled",
+   "variant": "quiet",
+   "file": "components/pictures/button_quiet-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=offer_enabling",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "quiet-busy",
+   "variant": "quiet",
+   "file": "components/pictures/button_quiet-busy.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_stop-pending",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "destructive-default",
+   "variant": "destructive",
+   "file": "components/pictures/button_destructive-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "destructive-pressed",
+   "variant": "destructive",
+   "file": "components/pictures/button_destructive-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "destructive-focus",
+   "variant": "destructive",
+   "file": "components/pictures/button_destructive-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "destructive-disabled",
+   "variant": "destructive",
+   "file": "components/pictures/button_destructive-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=home_end-confirmation",
+   "set": "disabled",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "on-dark-default",
+   "variant": "on-dark",
+   "file": "components/pictures/button_on-dark-default.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-rx-viewer",
+   "size": {
+    "w": 64,
+    "h": 64
+   }
+  },
+  {
+   "state": "on-dark-pressed",
+   "variant": "on-dark",
+   "file": "components/pictures/button_on-dark-pressed.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-rx-viewer",
+   "forced": [
+    ":active"
+   ],
+   "size": {
+    "w": 64,
+    "h": 64
+   }
+  },
+  {
+   "state": "on-dark-focus",
+   "variant": "on-dark",
+   "file": "components/pictures/button_on-dark-focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-rx-viewer",
+   "forced": [
+    ":focus",
+    ":focus-visible"
+   ],
+   "size": {
+    "w": 64,
+    "h": 64
+   }
+  },
+  {
+   "state": "on-dark-disabled",
+   "variant": "on-dark",
+   "file": "components/pictures/button_on-dark-disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=a-rx-viewer",
+   "set": "tapped 2× until the app disabled it",
+   "size": {
+    "w": 64,
+    "h": 64
+   }
+  },
   {
    "state": "default",
    "file": "components/pictures/button_default.png",
@@ -4252,5 +4531,82 @@
   "destructive": [
    "container"
   ]
- }
+ },
+ "layer": "atom",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "Primary: brand fill, white label. Secondary: white, 1 px grey border inside, brand label, subtle shadow. Quiet: grey text, no fill. Destructive: white, red border and label. Call end: red fill, white label. On-dark: no fill, light icon.",
+   "tokens": [
+    "tokens.color.surface.brand.default",
+    "tokens.color.content.inverse",
+    "tokens.color.surface.primary",
+    "tokens.color.border.default",
+    "tokens.color.content.brand",
+    "tokens.shadow.buttonSecondary",
+    "tokens.color.content.secondary",
+    "tokens.color.feedback.error.content",
+    "tokens.color.border.error.strong",
+    "tokens.color.surface.error.strong"
+   ],
+   "source": "components.css .tm-btn--* (RULES 9.1)"
+  },
+  "pressed": {
+   "look": "Primary: fill darkens to the pressed blue. Secondary: border becomes the selected border. Quiet: grey fill, text primary. Destructive: light red fill. On-dark: strong brand fill. Call end: darker by the pressed dim. New values (quiet, destructive, on-dark) approved 2026-12-01.",
+   "tokens": [
+    "tokens.color.surface.interactive.pressed",
+    "tokens.color.border.selected",
+    "tokens.color.surface.secondary",
+    "tokens.color.content.primary",
+    "tokens.color.feedback.error.surface",
+    "tokens.color.surface.brand.strong",
+    "tokens.pressed.dim"
+   ],
+   "source": "DS2"
+  },
+  "focus": {
+   "look": "Hardware keyboard: a 2 px outline in the focus colour with a 2 px gap.",
+   "tokens": [
+    "tokens.focusRing.width",
+    "tokens.focusRing.offset",
+    "tokens.color.border.focus"
+   ],
+   "source": "DS2, RULES 9.8"
+  },
+  "disabled": {
+   "look": "Grey fill, grey label and icon, no border, no shadow (destructive too, DS8). Quiet: no fill. On-dark: no fill, light icon at 50 % (DS8, new value).",
+   "tokens": [
+    "tokens.color.surface.interactive.disabled",
+    "tokens.color.content.disabled",
+    "tokens.color.content.inverse",
+    "tokens.opacity.disabled"
+   ],
+   "source": "DS8, components.css .tm-btn:disabled"
+  },
+  "busy": {
+   "look": "Primary only (DS7): brand fill stays, a 16 spinner 8 before the label, the label ends with \"…\". A quiet action in progress shows text only (\"Ending…\").",
+   "tokens": [
+    "tokens.color.surface.brand.default",
+    "tokens.color.content.inverse",
+    "tokens.spinner.size",
+    "tokens.spinner.ring",
+    "tokens.space.sm",
+    "tokens.duration.spinner"
+   ],
+   "source": "DS7, DS11, RULES 9.1 (L2)"
+  }
+ },
+ "motion": {
+  "colour": {
+   "duration": "tokens.duration.fast",
+   "easing": "tokens.easing.standard",
+   "how": "pressed / disabled colour change"
+  },
+  "spinner": {
+   "duration": "tokens.duration.spinner",
+   "easing": "linear",
+   "how": "one turn"
+  }
+ },
+ "motionNote": "All motion stops when the phone's reduce-motion setting is on (DECIDED o24)."
 }

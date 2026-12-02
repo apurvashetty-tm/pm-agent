@@ -386,7 +386,7 @@ export function render(host, id, { mode, params = {} }) {
       // Availability ran out while the sheet was open: nothing to extend, so no "Time added"; the ended Home shows (Codex review).
       if (availability().state === "none") { ui.sheet = null; draw(); return; }
       addTime(ui.addDuration * MIN); ui.sheet = null;
-      ui.toastKey = "home.added"; ui.toastUntil = Date.now() + v("toastDuration");   // about 4 s (RULES §9.5 toast)
+      ui.toastKey = "home.added"; ui.toastUntil = Date.now() + v("toastDuration");   // 10 s (RULES §9.5 toast, tokens.duration.toast, DS21)
       draw();
     });
   }

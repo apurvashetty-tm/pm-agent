@@ -18,6 +18,8 @@ import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 import * as J from "./build-handoff.journeys.mjs";
 import { WHEN, TABS } from "./build-handoff.when.mjs";
+import * as KD from "./build-handoff.kit-data.mjs";   // k1 (2026-12-01): layers, every state, motion, DS answers, message source, deprecated names
+import * as KR from "./build-handoff.release.mjs";    // k2 (2026-12-01): close-ups, pictures.md, kit.json, changes.json, CHANGES.md by version
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DS = path.resolve(ROOT, "../../design-system");
@@ -51,7 +53,7 @@ const FILES = {
   tokenBuild: path.join(DS, "scripts/build.py"),
   tokenBuildNative: path.join(DS, "scripts/build_native.py"),
   dsTokens: [path.join(DS, "tokens/Core.tokens.json"), path.join(DS, "tokens/Default.tokens.json"), path.join(DS, "tokens/extras.json"), path.join(DS, "tokens/truemeds.json"), path.join(DS, "src/components.css")],
-  builder: [path.join(ROOT, "scripts/build-handoff.mjs"), path.join(ROOT, "scripts/build-handoff.py"), path.join(ROOT, "scripts/build-handoff.journeys.mjs"), path.join(ROOT, "scripts/build-handoff.when.mjs"), path.join(ROOT, "scripts/kit-changes/since-v1.md"), path.join(ROOT, "scripts/kit-changes/v1.json"), ...fs.readdirSync(path.join(ROOT, "scripts/kit-changes/pictures")).map((f) => path.join(ROOT, "scripts/kit-changes/pictures", f))],
+  builder: [path.join(ROOT, "scripts/build-handoff.mjs"), path.join(ROOT, "scripts/build-handoff.py"), path.join(ROOT, "scripts/build-handoff.journeys.mjs"), path.join(ROOT, "scripts/build-handoff.when.mjs"), path.join(ROOT, "scripts/kit-changes/since-v1.md"), path.join(ROOT, "scripts/kit-changes/v1.json"), ...KD.KIT_DATA_FILES(ROOT), ...KR.RELEASE_FILES(ROOT), ...fs.readdirSync(path.join(ROOT, "scripts/kit-changes/pictures")).map((f) => path.join(ROOT, "scripts/kit-changes/pictures", f))],
   // everything the capture loads that can move or restyle Sign-in (shell frame, routing, keyboard drawing, fonts, copy)
   capture: ["app/index.html", "app/shell/shell.css", "app/shell/screen-host.js", "app/shell/mock-keyboard.js", "app/shell/mock-keyboard.css",
     "app/core/boot.js", "app/core/modes.js", "app/core/dom.js", "app/core/msg.js", "app/core/nav.js", "app/core/store.js", "app/core/clock.js",
@@ -758,18 +760,21 @@ function md(items, kind) {
   const tbl = (s) => String(s).replace(/\|/g, "\\|");
   if (kind === "decided") {
     L.push("# DECIDED", "", "Questions already answered, by screen. **Check here before asking.** Each answer quotes its source; `D-xx` is a product decision number. `[MOCK]` = the prototype's own value or behaviour (it runs on a fake backend): build it, keep it configurable, and don't treat it as a production promise.", "Generated from the product rules — do not edit by hand.", "");
-    for (const jt of JOURNEY_TITLES) {
+    for (const jt of [...JOURNEY_TITLES, ...KD.EXTRA_JOURNEYS]) {
       const its = items.filter((i) => (i.journey || "Sign-in") === jt);
       L.push(`## ${jt}`, "", "| # | Topic | Question |", "|---|---|---|", ...its.map((i) => `| [${i.id}](#${i.id}) | ${tbl(i.topic)} | ${tbl(i.q)} |`), "");
       for (const i of its) {
         L.push(`<a id="${i.id}"></a>`, `### ${i.id} · ${i.q}`, "");
-        for (const a of i.a) L.push(`- ${a.text} — *Source: ${a.src}*`);
-        L.push("", `Decisions: ${i.refs.length ? i.refs.join(", ") : NO_REF}`, "");
+        // DS answers (k1): the answer, then its source on its own line, as the app team asked (Rule 7: id + source)
+        if (/^(?:ds|be)-/.test(i.id)) for (const a of i.a) L.push(`- ${a.text}`, `  - **Source:** ${a.src}`);
+        else for (const a of i.a) L.push(`- ${a.text} — *Source: ${a.src}*`);
+        // DS / backend answers with no decision of their own cite D-122 (the kit release decisions, 2026-12-01).
+        L.push("", `Decisions: ${i.refs.length ? i.refs.join(", ") : /^(?:ds|be)-/.test(i.id) ? "D-122 (the kit release decisions)" : NO_REF}`, "");
       }
     }
   } else {
     L.push("# OPEN", "", "Still open, by screen: only Product questions nobody has decided yet. Build with the **current assumption**, keep it easy to change, and ask the named owner. If your question is in neither DECIDED.md nor here, it is genuinely new: ask it.", "Generated from the product rules — do not edit by hand.", "");
-    for (const jt of JOURNEY_TITLES) {
+    for (const jt of [...JOURNEY_TITLES, ...KD.EXTRA_JOURNEYS]) {
       const its = items.filter((i) => (i.journey || "Sign-in") === jt);
       L.push(`## ${jt}`, "");
       if (!its.length) { L.push("Nothing open for this screen.", ""); continue; }
@@ -921,7 +926,8 @@ function docTexts(T) {   // everything quoted from the big documents (DECIDED, O
   for (const re of APPLOGIC_MUST) { const line = clean(lineOf("appLogic", re)); if (!covered.includes(line)) die(`DECIDED/OPEN miss an app-logic rule: ${line}`); }
   // every other journey: generated from app-logic, the feedback map, settings and the code's [MOCK ASSUMPTION]s
   const JD = J.journeyDocs({ ROOT, read, doc, section, quote, cleanSafe: (s) => clean(s, true), die });
-  const all = [...D, ...JD.items], O = JD.open;
+  const DSD = KD.dsDocs({ ROOT, quote, die });   // DS1–DS34, the animation rows, backend question 1; o28 / o29 (k1)
+  const all = [...D, ...JD.items, ...DSD.items], O = [...JD.open, ...DSD.open];
   const stateRule = J.stateRuleFn({ docs: JD, doc, cleanSafe: (s) => clean(s, true), quote });
   const elementDecided = J.elementDecidedFn({ docs: JD });
   const rules = Object.fromEntries(Object.entries(BLOCKS).map(([k, b]) => [k, b.rules.map(([s, re]) => clean(lineOf("rules", re)))]));
@@ -1003,7 +1009,10 @@ async function build() {
   const A = assemble(cap, T);
   const W = (f, data) => { const p = path.join(TMP, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); };
   // foundation: copied from their generated sources, unchanged
-  W("foundation/tokens.ts", read(FILES.tokensTs)); W("foundation/tokens.json", read(FILES.tokensJson)); W("foundation/icons.ts", read(FILES.iconsTs)); W("foundation/messages.ts", read(FILES.messagesTs));
+  // messages.ts: the copy, plus the 9 keys kept for this kit only (decision 10); message-source: backend / app per key (decision 11)
+  const KM = KD.kitMessages(ROOT, read(FILES.messagesTs), JSON.parse(read(FILES.messagesJson)), die);
+  W("foundation/tokens.ts", read(FILES.tokensTs)); W("foundation/tokens.json", read(FILES.tokensJson)); W("foundation/icons.ts", read(FILES.iconsTs)); W("foundation/messages.ts", KM.ts);
+  W("foundation/message-source.json", KM.json); W("foundation/message-source.ts", KM.sts);
   W("foundation/logo/truemeds-for-doctors.svg", read(FILES.logo));
   const tokenIndex = Object.entries(T.m.vars).map(([web, v]) => ({ web, native: T.nativeName(v.native), ts: T.tsName(v.native), value: v.value, source: v.source }))
     .concat(Object.entries(T.m.aliases).map(([web, a]) => { const r = T.resolve(web); return { web, native: r.native, ts: r.ts, value: r.value, source: `alias of ${a.to}` }; }));
@@ -1044,7 +1053,12 @@ async function build() {
     W(`screens/${s.key}.json`, JSON.stringify(file) + "\n");
     screens.push(file);
   }
-  const blocks = mergeBlocks(A.blocks, AJ.blockSpec, screens);
+  const blocks = KD.annotateBlocks(mergeBlocks(A.blocks, AJ.blockSpec, screens), { ROOT, die, tokenNames: new Set(tokenIndex.map((t) => t.native)) });
+  // close-ups of the tappable blocks (decision 7), linked from each block spec; the list of every block and state
+  const CU = KR.closeUps(ROOT, blocks, W, die);
+  const PM = KR.picturesMd(blocks, CU, REL);
+  if (PM.missing) die(`pictures.md: ${PM.missing} state(s) neither pictured nor explained: ${PM.missingRows.join(" ; ")}`);
+  W("components/pictures/pictures.md", PM.text);
   for (const b of blocks) W(`components/${b.block}.json`, JSON.stringify(b, null, 1) + "\n");
   W("DECIDED.md", dt.decidedMd + "\n"); W("OPEN.md", dt.openMd + "\n");
   // viewer
@@ -1061,9 +1075,25 @@ async function build() {
     screens: Object.fromEntries(allStates.map((s) => [s.id, sha(JSON.stringify((s.elements || []).map((e) => ({ ...e, box: undefined }))))])), copy: Object.fromEntries(keysUsed.map((k) => [k, messages[k]])) };
   const changes = changesMd(snap);
   for (const f of fs.readdirSync(path.join(ROOT, "scripts/kit-changes/pictures"))) W(`changes/${f}`, fs.readFileSync(path.join(ROOT, "scripts/kit-changes/pictures", f)));
-  W("CHANGES.md", changes.text);
+  // release files (decisions 1, 9, 10, 12, 13): kit.json, changes.json (this kit against the 10 Nov kit), CHANGES.md by version
+  W("kit.json", JSON.stringify({ version: REL.version, previous: REL.previous, breaking: REL.breaking }, null, 1) + "\n");
+  W("QA-CHECKLIST.md", "");   // listed now (changes.json paths), written below from CHANGES.md and qa.json
+  const PREV = JSON.parse(read(path.join(ROOT, "scripts/kit-changes/kit-2026-11-10.json")));
+  const NOW = KR.snapshotKit((f) => fs.existsSync(path.join(TMP, f)) ? fs.readFileSync(path.join(TMP, f)) : null, [...new Set([...listFiles(TMP), "CHANGES.md", "changes.json", "viewer/data.js"])]);
+  const CH = KR.changesJson(ROOT, PREV, NOW, REL);
+  if (CH.problems.length) die(`changes.json: ${CH.problems.join("; ")}`);
+  W("changes.json", JSON.stringify(CH.json, null, 1) + "\n");
+  const changesText = KR.changesMdRelease(ROOT, REL, changes.text, CH.json, CU.shots.length);
+  W("CHANGES.md", changesText);
+  // QA-CHECKLIST.md: every Must / Looks row as a manual test; a state must be a prototype picture state with a viewer tab
+  const protoStates = new Set((() => { const w = {}; new Function("window", read(path.join(ROOT, "app/state-map.js")))(w); return w.TM_STATE_MAP.pictures.map((x) => x.id); })());
+  const tabOf = (id) => { if (!protoStates.has(id)) return null; const s = screens.find((x) => x.states.some((st) => st.id === id)); if (!s) return null;
+    const t = TABS.find((x) => x.screen === s.screen && (!x.filter || x.filter(id))); return t ? t.tab : null; };
+  const QA = KR.qaChecklist(ROOT, REL, changesText, tabOf, die);
+  W("QA-CHECKLIST.md", QA.text);
+  console.log(`QA-CHECKLIST.md: ${QA.must} Must, ${QA.looks} Looks rows; skipped (No work): ${QA.skipped.join(", ")}`);
   // downloads (D-103): single files + the whole kit as one zip (everything in handoff/ except the downloads folder)
-  W("viewer/downloads/tokens.ts", read(FILES.tokensTs)); W("viewer/downloads/messages.ts", read(FILES.messagesTs)); W("viewer/downloads/icons.ts", read(FILES.iconsTs));
+  W("viewer/downloads/tokens.ts", read(FILES.tokensTs)); W("viewer/downloads/messages.ts", KM.ts); W("viewer/downloads/icons.ts", read(FILES.iconsTs));
   W("viewer/downloads/fonts.zip", zipOf(TMP, listFiles(TMP).filter((f) => f.startsWith("foundation/fonts/")), (f) => f.replace(/^foundation\//, "")));
   W("viewer/downloads/logo.zip", zipOf(TMP, listFiles(TMP).filter((f) => f.startsWith("foundation/brand/") || f.startsWith("foundation/logo/")), (f) => f.replace(/^foundation\//, "")));
   // data.js shows each download's size; the kit zip contains data.js, so settle its size in a few passes
@@ -1141,6 +1171,7 @@ function mergeBlocks(signInBlocks, spec, screens) {
   return [...byName.values()].filter((b) => b.usedIn.length).sort((a, b) => a.block.localeCompare(b.block));
 }
 const KIT_ZIP = "truemeds-doctor-app-kit.zip";
+const REL = KR.release(ROOT);   // kit.json facts (scripts/kit-changes/release.json)
 const kitFiles = (dir) => listFiles(dir).filter((f) => !f.startsWith("viewer/downloads/")).sort();
 // Deterministic zip (stored + deflate, fixed date): the same kit always gives the same bytes, so --check can compare.
 function zipOf(dir, files, name = (f) => f) {
@@ -1198,7 +1229,7 @@ function viewerData(screens, blocks, tokenIndex, dt, sizes = {}) {
   return "// Generated — the same facts as screens/*.json and components/*.json, for the viewer (opens from disk, no server).\nwindow.KIT = " +
     JSON.stringify({ screens: tabs, blocks: vb, sets, tokenIndex: tokenIndex.map((t) => ({ native: t.native, ts: t.ts, web: t.web, value: t.value, ...(/^alias of/.test(t.source || "") ? { via: t.source.replace(/^alias of /, "") } : {}) })),
       decided: dt.D.map((d) => ({ id: d.id, q: d.q })), open: dt.O.map((o) => ({ id: o.id, q: o.q })) }) + ";\n" +
-    `window.KIT_VERSION = ${JSON.stringify(`All screens · ${new Date().toISOString().slice(0, 10)}`)};\n` +
+    `window.KIT_VERSION = ${JSON.stringify(REL.version)};\nwindow.KIT_PREVIOUS = ${JSON.stringify(REL.previous)};\nwindow.KIT_BREAKING = ${JSON.stringify(REL.breaking)};\n` +
     "window.KIT_DOWNLOADS = " + JSON.stringify([{ main: true, href: `downloads/${KIT_ZIP}`, label: "Download the whole kit (.zip)", what: "Everything: this viewer, design values, text, icons, fonts, logo, answers, AI instructions", size: sizes[KIT_ZIP] || "" },
       ...files.map(([f, what]) => ({ href: `downloads/${f}`, label: f, what, size: sizes[f] }))]) + ";\n";
 }
@@ -1215,11 +1246,12 @@ function dedupeRaw(list) {
 }
 // The kit the app team started from is v1 (10 Nov 2026). CHANGES.md = the written list (scripts/kit-changes/since-v1.md) + the exact
 // wording, value and part differences against v1, so a rebuild never hides or repeats a change.
+const DEPRECATED_KEYS = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/kit-changes/messages-deprecated.json"), "utf8")).keys));
 function changesMd(snap) {
   const v1 = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/kit-changes/v1.json"), "utf8"));
   const now = JSON.parse(fs.readFileSync(path.join(ROOT, "ui-screens/feedback/messages.json"), "utf8"));
   const cell = (t) => String(t).replace(/\|/g, "\\|").replace(/\n/g, "<br>"), a = v1.messages, b = now;   // a line break would split the table row
-  const words = [...Object.keys(b).filter((k) => a[k] !== b[k]).map((k) => `| \`${k}\` | ${k in a ? cell(a[k]) : "— (new)"} | ${cell(b[k])} |`), ...Object.keys(a).filter((k) => !(k in b)).map((k) => `| \`${k}\` | ${cell(a[k])} | — (removed) |`)];
+  const words = [...Object.keys(b).filter((k) => a[k] !== b[k]).map((k) => `| \`${k}\` | ${k in a ? cell(a[k]) : "— (new)"} | ${cell(b[k])} |`), ...Object.keys(a).filter((k) => !(k in b)).map((k) => `| \`${k}\` | ${cell(a[k])} | — (${DEPRECATED_KEYS.has(k) ? "deprecated: still in messages.ts with its 10 Nov wording, no longer shown; removed in the next kit" : "removed"}) |`)];
   const names = (o, p, keep = () => true) => Object.keys(o).filter((k) => !(k in p) && keep(k)).map((k) => `\`${k}\``).join(", ") || "none";
   // The drawn sample prescription (rx-paper*) stands in for the customer's uploaded file: listed apart and never built (review 2026-11-29).
   const sample = (k) => /^rx-paper/.test(k), real = (k) => !sample(k);
@@ -1249,6 +1281,8 @@ const VIEWER_HTML = `<!doctype html>
 body { margin: 0; background: var(--tm-surface-secondary); }
 .v-top { position: sticky; top: 0; z-index: 5; background: var(--tm-surface-primary); border-bottom: 1px solid var(--tm-border-subtle); padding: var(--tm-space-sm) var(--tm-space-page); display: flex; gap: var(--tm-space-xs); flex-wrap: wrap; }
 .v-top button { border: 0; background: none; font: inherit; padding: var(--tm-space-sm) var(--tm-space-md); border-radius: var(--tm-radius-md); color: var(--tm-content-secondary); min-height: 40px; cursor: pointer; }
+.v-ver { margin-left: auto; align-self: center; font-size: 13px; color: var(--tm-content-secondary); }
+.v-ver b { color: var(--tm-content-primary); }
 .v-top button[aria-current="true"] { background: var(--tm-surface-brand-subtle); color: var(--tm-content-brand); font-weight: var(--tm-font-weight-semibold); }
 main.v { max-width: 1180px; margin: 0 auto; padding: var(--tm-space-lg) var(--tm-space-page) 48px; }
 .v h1 { font-size: var(--tm-font-size-title-lg); line-height: var(--tm-font-lineheight-2xl); margin: 0 0 var(--tm-space-sm); }
@@ -1341,6 +1375,7 @@ const VIEWER_JS = String.raw`// Hand-off kit viewer. Static: reads window.KIT fr
   const tabs = { start: "Start here", foundation: "Foundation", blocks: "Building blocks", screens: "Screens" };
   // a click draws the new page at once (the address updates too, so Back and links keep working)
   const open = (h) => { if (location.hash.slice(1) !== h) history.pushState(null, "", "#" + h); go(h); };  for (const [k, l] of Object.entries(tabs)) { const b = $('<button type="button">' + l + "</button>"); b.onclick = () => { open(k); }; b.dataset.k = k; nav.append(b); }
+  nav.append($('<span class="v-ver" id="kit-version">Kit <b>' + esc(window.KIT_VERSION || "") + "</b> · previous " + esc(window.KIT_PREVIOUS || "") + " · breaking: " + (window.KIT_BREAKING ? "yes" : "no") + "</span>"));
   window.addEventListener("hashchange", () => go(location.hash.slice(1)));
   const blockOf = (id) => K.blocks.find((x) => x.block === id);
   const where = (stateId) => { for (const s of SCR) { const st = s.states.find((x) => x.id === stateId); if (st) return { s, st }; } return null; };
@@ -1351,16 +1386,19 @@ const VIEWER_JS = String.raw`// Hand-off kit viewer. Static: reads window.KIT fr
   }
   function start() {
     const D = window.KIT_DOWNLOADS || [];
+    // Opened from the unzipped kit (file:), there is no downloads/ folder (the zip leaves it out, D-103): the links stay (the
+    // hosted viewer uses them) and the small line under them points at the same files already in the folder (2026-12-02).
+    const local = location.protocol === "file:";
     const dl = D.map((d) => '<a class="dl' + (d.main ? " dl-main" : "") + '" href="' + esc(d.href) + '" download><b>' + esc(d.label) + "</b><span>" + esc(d.what) + (d.size ? " · " + esc(d.size) : "") + "</span></a>").join("");
     const n = SCR.reduce((a, s) => a + s.states.length, 0);
     main.append($('<section><h1>Truemeds doctor app — hand-off kit</h1><p class="lede">How to use it: <b>Start with Screens. Tap anything. Check DECIDED before asking.</b></p>' +
       '<div class="card"><h3 style="margin-top:0">What is here</h3><ul class="plain">' +
-      '<li><b>Started from the 10 November kit?</b> Read <a href="../CHANGES.md">What changed since then</a> first.</li>' +
+      '<li><b>Started from the 10 November kit?</b> Read <a href="../CHANGES.md">What changed since then</a> first, then test it with the <a href="../QA-CHECKLIST.md">QA checklist</a>.</li>' +
       "<li><b>Screens</b>: every state of every screen (" + SCR.length + " tabs, " + n + " states). Tap a part of the phone to see what it is, its colours, sizes, spacing and text.</li>" +
       "<li><b>Building blocks</b>: the reusable parts (button, field, notice…) with every version of each, and where each is used. Build these once, use them everywhere.</li>" +
       "<li><b>Foundation</b>: every design value (colour, size, gap, corner) by the name you use in code.</li>" +
       '<li><b>Answers</b>: <a href="../DECIDED.md">DECIDED</a> (' + K.decided.length + ' questions already answered) · <a href="../OPEN.md">OPEN</a> (' + K.open.length + " still open, and who answers).</li></ul></div>" +
-      '<div class="card"><h3 style="margin-top:0">Download</h3><div class="dls">' + dl + '</div><p class="muted small" style="margin:0">Using an AI coding tool? Download the whole kit and open it as a folder: the tool reads <code>AGENTS.md</code> on its own. Kit version ' + esc(window.KIT_VERSION || "") + ".</p></div></section>"));
+      '<div class="card"><h3 style="margin-top:0">Download</h3><div class="dls">' + dl + '</div><p class="muted small" style="margin:0">' + (local ? "Opened from the kit folder? These links work only on the hosted viewer; the same files are in <code>foundation/</code>. " : "") + 'Using an AI coding tool? Download the whole kit and open it as a folder: the tool reads <code>AGENTS.md</code> on its own. Kit version ' + esc(window.KIT_VERSION || "") + " (the same as <code>kit.json</code> and the zip).</p></div></section>"));
   }
   function foundation() {
     main.append($('<section><h1>Foundation</h1><p>Every design value by the name you use in code (left). Download the files from <a href="#start">Start here</a>.</p></section>'));
@@ -1393,7 +1431,7 @@ const VIEWER_JS = String.raw`// Hand-off kit viewer. Static: reads window.KIT fr
     for (const x of K.blocks) { const c = $('<button type="button">' + esc(x.name) + "</button>"); c.setAttribute("aria-pressed", String(x === b)); c.onclick = () => { open("blocks/" + x.block); }; chips.append(c); }
     const sec = $('<section class="card"></section>');
     sec.innerHTML = "<h2 style=margin-top:0>" + esc(b.name) + "</h2><p><code>" + esc(b.rn) + "</code><br><span class=muted>web: " + esc(b.web) + "</span></p>" + usedOn(b) +
-      (b.pictures.length ? '<div class="blockpics">' + b.pictures.map((p) => '<figure><img src="../' + esc(p.file) + '" alt="' + esc(b.name + " " + p.state) + '"><figcaption>' + esc(p.state) + "</figcaption></figure>").join("") + "</div>" : "") +
+      (b.pictures.length ? '<div class="blockpics">' + b.pictures.map((p) => '<figure><img src="../' + esc(p.file) + '"' + (p.size ? ' style="width:' + p.size.w + 'px"' : "") + ' alt="' + esc(b.name + " " + p.state) + '"><figcaption>' + esc(p.state) + (p.closeUp ? " <span class=muted>close-up</span>" : "") + "</figcaption></figure>").join("") + "</div>" : "") +
       Object.entries(b.parts).map(([part, p]) => "<h3>" + esc(part) + "</h3>" + Object.entries(p.states).map(([st, s]) => "<p><b>" + esc(st) + "</b>" + (s.size ? ' <span class=muted>' + esc(s.size) + "</span>" : "") + (s.changesOnly ? " <span class=muted>changes from default only</span>" : "") + '</p><div class="tblwrap"><table><tbody>' + styleRows(K.sets[s.st]) + "</tbody></table></div>").join("")).join("") +
       "<h3>Rules</h3><ul>" + b.rules.map((r) => "<li>" + esc(r.text) + "</li>").join("") + "</ul>";
     main.append(sec);

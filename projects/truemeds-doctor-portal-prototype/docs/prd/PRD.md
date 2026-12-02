@@ -2,7 +2,8 @@
 
 | | |
 |---|---|
-| Status | Draft for review · v0.7 · 25 Nov 2026 |
+| Status | Draft for review · v0.8 · 2 Dec 2026 |
+| What's new in v0.8 | Look for **[New in v0.8]** and **[Changed in v0.8]** at the start of a line; the full list is in Annex C |
 | Owner | Apurva Shetty (Product) |
 | Release | Launch release (first version of the doctor app) |
 | Calling flow, every state | [Calling-flow page](https://doctor-portal-prototype.netlify.app/calling-flow/) |
@@ -211,15 +212,15 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 
 **Rules:**
 - Availability has a minimum and a **maximum in total**, set plus added time (§7), any start time. Add time tops out at what is left of the maximum, and the sheet says so; the button names the time it adds in hours and minutes.
-- Home shows one card: time remaining, with Add time always on its line and always tappable (greyed only offline; if nothing more fits, the tap says why — D-115), and prescriptions written today (a count only, no earnings), which opens Profile. A case counts once its prescription is confirmed. After availability ends, the count shows as one row above the picker when it is above 0.
+- **[Changed in v0.8]** Home shows one card: time remaining, with Add time always on its line and always tappable (greyed only offline; if nothing more fits, the tap says why — D-115), and prescriptions written today (a count only, no earnings), which opens Profile. A case counts once its prescription is confirmed. After availability ends, the count shows as one row above the picker when it is above 0.
 - A request made before availability ends is honoured even if the case arrives after.
 - Ending availability with a request pending stops new requests; the pending one is honoured and any case it brings is finished first.
-- A Super Doctor can unassign a doctor's case only before Call patient, or while the call is stuck ("Still on the call?", or the result never arrived); at any other stage the request is refused. The case goes back to the pool for another doctor. The doctor goes back to Home, availability still running, with the notice "You’ve been unassigned from your last case." until they tap Request a case or End availability (Set availability, if it ended meanwhile).
-- A case left without activity for 10 minutes on the doctor's turn, before Confirm, is released to the pool for another doctor, also after a valid call: only the doctor who confirms can issue the prescription. Any touch in the case counts; the clock is held while a call is live or the app waits for the system. The doctor goes back to Home, availability still running, with the notice "Your last case was released because there was no activity." The rule runs on the server, so a closed app or a dead phone is covered.
+- **[New in v0.8]** A Super Doctor can unassign a doctor's case only before Call patient, or while the call is stuck ("Still on the call?", or the result never arrived); at any other stage the request is refused. The case goes back to the pool for another doctor. The doctor goes back to Home, availability still running, with the notice "You’ve been unassigned from your last case." until they tap Request a case or End availability (Set availability, if it ended meanwhile).
+- **[New in v0.8]** A case left without activity for 10 minutes on the doctor's turn, before Confirm, is released to the pool for another doctor, also after a valid call: only the doctor who confirms can issue the prescription. Any touch in the case counts; the clock is held while a call is live or the app waits for the system. The doctor goes back to Home, availability still running, with the notice "Your last case was released because there was no activity." The rule runs on the server, so a closed app or a dead phone is covered.
 - Availability that ends during a case never interrupts it; the case's ending says "Your availability has ended." and offers only Back to Home.
 - Help and the bell are on Home; the bell is never inside a case. In this release both open a blank placeholder (§9).
 - Profile is a page: name and role, prescriptions written today, today's earnings, User manual, Faster sign-in on/off, Log out. Log out asks first, and isn't available while a case is open.
-- A new OTP sign-in opens a fresh Home ("Start taking cases"): availability and any notice or request left from an earlier session that was never logged out are cleared, and the backend ends that availability. Prescriptions written today stays; an open case still reopens first (D-112).
+- **[New in v0.8]** A new OTP sign-in opens a fresh Home ("Start taking cases"): availability and any notice or request left from an earlier session that was never logged out are cleared, and the backend ends that availability. Prescriptions written today stays; an open case still reopens first (D-112).
 - One phone signed in at a time. The session stays valid through an open case; the doctor is never asked for an OTP over a live case.
 
 **Other states:**
@@ -233,9 +234,9 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 - Ending soon → "Availability ends soon. You can still request a case." (Add time is always there).
 - Adding time → "Adding…"; done → "Time added"; failed → "Couldn’t add time."
 - End availability → confirmation sheet ("You won’t get new cases after this…"); with a request pending → "Finishing your last request. Availability ends after that."
-- Limits (D-115): the doctor can pick at most the smaller of 10 hours in total and, only when the backend sends shift hours, what is left of the shift. No shift hours sent → no shift limit (24×7). Nothing more fits → Add time says "You can be available for up to 10 hours at a time." or "Cases are assigned until {time}."; outside the shift, Set availability says "Cases are assigned from {time}." and starts nothing. Shifts may cross midnight.
-- Time runs out during Requesting… → no screen of its own: the Requesting… loader stays until the answer; a case opens as normal; no case, or the request failed → toast "No cases right now." then the ended Home (D-114).
-- Ended while idle → "Your availability ended." / "Set it again to get new cases."; ended by the doctor → "You ended your availability." / "Set it again to get new cases." (one sentence per line, D-113).
+- **[New in v0.8]** Limits (D-115): the doctor can pick at most the smaller of 10 hours in total and, only when the backend sends shift hours, what is left of the shift. No shift hours sent → no shift limit (24×7). Nothing more fits → Add time says "You can be available for up to 10 hours at a time." or "Cases are assigned until {time}."; outside the shift, Set availability says "Cases are assigned from {time}." and starts nothing. Shifts may cross midnight.
+- **[Changed in v0.8]** Time runs out during Requesting… → no screen of its own: the Requesting… loader stays until the answer; a case opens as normal; no case, or the request failed → toast "No cases right now." then the ended Home (D-114).
+- **[Changed in v0.8]** Ended while idle → "Your availability ended." / "Set it again to get new cases."; ended by the doctor → "You ended your availability." / "Set it again to get new cases." (one sentence per line, D-113).
 - Profile during an open case → "You can log out after this case is closed."
 - Log out confirm → "You’ll stop getting cases until you sign in again." with Log out and Stay signed in.
 
@@ -265,7 +266,7 @@ Each screen opens with the job the doctor is trying to get done, then why it's b
 - Reopening the app with a case open goes straight back into the case.
 
 **Other states:**
-- Loading → a skeleton shaped like the loaded page, no actions.
+- **[Changed in v0.8]** Loading → a skeleton shaped like the loaded page, no actions and no Back button. The phone's back button opens "Leave this case?" (Release case · Stay), so the doctor is never stuck on a case that doesn't load (D-116).
 - Load failed → "Couldn’t load this case." with Try again.
 - No medicines on the order → "No medicines on this order. Our Ops team will check it." No Call patient; Release case releases directly and returns to Home.
 - Offline → "You’re offline. Reconnect to call or confirm."; an action tried offline → "No connection. Nothing was lost."
@@ -431,7 +432,7 @@ The printed line is the schedule, then the duration, then food timing and instru
 
 [See this state](https://truemeds-doctor-app-preview.netlify.app/kit/viewer/#screens/case/a-rx-viewer) · [Try it](https://truemeds-doctor-app-preview.netlify.app/?s=a-rx-viewer)
 
-**What the doctor can do:** View Rx (zoom, rotate, reset, pinch and drag; with several prescriptions, PDFs and photos alike, Previous / Next under the document and "Prescription 1 of 2" in the title); type chief complaints / symptoms and doctor notes.
+**[Changed in v0.8]** **What the doctor can do:** View Rx (zoom, rotate, reset, pinch and drag; with several prescriptions, PDFs and photos alike, Previous / Next under the document and "Prescription 1 of 2" in the title); type chief complaints / symptoms and doctor notes.
 
 **Rules:**
 - View Rx looks and works the same on open and closed cases. It is disabled while confirming.
@@ -450,7 +451,10 @@ The printed line is the schedule, then the duration, then food timing and instru
 - Offline, the doctor can keep reading; actions that need the server say so.
 - The focused field scrolls above the keyboard with its label; the pinned action bar hides while the keyboard is open.
 - Everything the doctor needs works on a 360-wide phone; the pinned bar never covers the last content.
-- Words: case for the doctor's unit of work (the customer's order ID stays as is); patient, never customer; Health Advisor in full, except on the Skip HA button. Every word on screen, button labels and titles included, is sent by the backend under fixed keys; the copy file is the reference wording and follows the copy standard (Annex B). App-side only: offline messages, phone-number and OTP format errors, and one generic fallback, "Something went wrong. Try again." (D-120).
+- **[Changed in v0.8]** Words: case for the doctor's unit of work (the customer's order ID stays as is); patient, never customer; Health Advisor in full, except on the Skip HA button. Every word on screen, button labels and titles included, is sent by the backend under fixed keys; the copy file is the reference wording and follows the copy standard (Annex B). App-side only: offline messages, phone-number and OTP format errors, and one generic fallback, "Something went wrong. Try again." (D-120).
+- **[New in v0.8]** A toast (the short message at the bottom of the screen) stays 10 seconds, long enough to read (D-122).
+- **[New in v0.8]** Text follows the phone's text-size setting, up to 1.3 times normal. When a label then doesn't fit, two buttons side by side stack one above the other; no label is cut. Light theme only in this release (D-122).
+- **[New in v0.8]** Screen readers read each medicine row by the name the doctor sees, with the hint "Opens Prescribe." (D-122).
 - Help is on Home and the case page. In this release it opens a blank placeholder (§9); it is meant to become how a doctor reaches Doctor Ops.
 - The app uses the central Truemeds design system; the screens in `ui-screens/` are the reference.
 
@@ -466,7 +470,7 @@ Every value below is a starting value, set by its owner and changeable without a
 | No call result: when the app asks "Are you still on the call?" or checks for the record | 3 minutes after the tap, then every 3 minutes | Engineering `[working default, OQ-030]` |
 | Call-record wait time after a confirm without a result | `[NEED]` | Product + Engineering |
 | Patient unavailable: retry gaps and attempts, by failure reason | `[NEED]` | Doctor Ops + Engineering |
-| Case released after no activity (doctor's turn, before Confirm) | 10 minutes | Product + Engineering (backend) |
+| **[New in v0.8]** Case released after no activity (doctor's turn, before Confirm) | 10 minutes | Product + Engineering (backend) |
 | Minimum availability | 15 minutes | Product |
 | Maximum availability, in total (set + added time) | 10 hours | Product |
 | "Availability ends soon" shown when time left is under | `[NEED]` | Product |
@@ -520,9 +524,14 @@ Every value below is a starting value, set by its owner and changeable without a
 - Four endings tracked as separate outcomes (§11).
 - Faster sign-in offer: again at each OTP sign-in until turned on, at most 3 times (§5.3, D-104).
 
+- **[New in v0.8]** Every word on screen comes from the backend (§6, D-120).
+
 **Working default:** the app learns the call's status by asking the backend at short intervals (polling) until Engineering confirms the method and interval (OQ-030).
 
 **Open, confirm first:**
+
+*Wording from the backend*
+- **[New in v0.8]** Does the backend send finished text, or text with `{placeholders}` (a name, a time) that the app fills in? [Backend team]
 
 *Telecom partners and calling*
 - Live events during the call from each partner: doctor's leg answered, patient's leg answered; polling interval; maximum call length; result wait time; how a failed Health Advisor transfer leg is reported. (OQ-030) [Engineering]
@@ -590,10 +599,11 @@ These screens are designed and approved (`t11-calling-transfer`, `t12-transfer-r
 
 ## Annex B. Copy
 
-All on-screen text is keyed in one copy file (`ui-screens/feedback/messages.json`), the reference wording the backend sends (D-120), and follows the copy standard (`docs/reviews/2026-11-03-copy-audit/COPY-RULES.md`). The copy fixes decided in review are already applied in the copy file and the pictures; the record of each change is [`COPY-ANNEX.md`](../reviews/2026-11-03-copy-audit/COPY-ANNEX.md). Where this PRD quotes a message, the copy file wins.
+**[Changed in v0.8]** All on-screen text is keyed in one copy file (`ui-screens/feedback/messages.json`), the reference wording the backend sends (D-120), and follows the copy standard (`docs/reviews/2026-11-03-copy-audit/COPY-RULES.md`). The copy fixes decided in review are already applied in the copy file and the pictures; the record of each change is [`COPY-ANNEX.md`](../reviews/2026-11-03-copy-audit/COPY-ANNEX.md). Where this PRD quotes a message, the copy file wins.
 
 ## Annex C. Change log
 
 | Version | Date | Change | Why | Approved by |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| v0.8 | 2 Dec 2026 | **Home (§5.5):** a Super Doctor can unassign a case only before Call patient or when the call is stuck, and the doctor lands on Home with a notice (D-117); a case with no activity for 10 minutes is released (D-118); a new OTP sign-in opens a fresh Home (D-112); ended Home has no 0:00 and says to set it again (D-113); no "Availability ended" screen (D-114); Add time always tappable, shift hours only when sent (D-115). **Case page (§5.6):** loading has no Back; phone back offers Release (D-116). **Rx viewer (§5.11):** several prescriptions in one viewer (D-119). **Every screen (§6):** all wording comes from the backend (D-120); toast 10 seconds, text size up to 1.3 with buttons stacking, light theme only, medicine row read by its name (D-122). **Settings (§7):** inactivity release 10 minutes. **Open (§10):** backend wording format. | Super Doctor and inactivity rules agreed with Ops; app team's questions on the hand-off kit (kit 2026-12-02) | Apurva Shetty |
+| v0.7 | 25 Nov 2026 | Duration 1–12 for every unit (D-110), spacing on the work screens (D-111) | Review of the work screens | Apurva Shetty |

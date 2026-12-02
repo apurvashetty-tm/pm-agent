@@ -81,5 +81,6 @@
   "default": [
    "container"
   ]
- }
+ },
+ "layer": "app"
 }

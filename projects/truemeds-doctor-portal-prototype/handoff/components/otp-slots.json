@@ -494,7 +494,62 @@
    "text": "Build it once from the parts × states below (tokens only, copy from messages); it appears on OTP. What it does in each state is in DECIDED.md under those screens."
   }
  ],
- "pictures": [],
+ "pictures": [
+  {
+   "state": "default",
+   "file": "components/pictures/otp-slots_default.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_default",
+   "set": "focus removed (blur)",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "focus",
+   "file": "components/pictures/otp-slots_focus.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_default",
+   "forced": [
+    ":focus-within"
+   ],
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "filled",
+   "file": "components/pictures/otp-slots_filled.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_couldnt-verify",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "error",
+   "file": "components/pictures/otp-slots_error.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_wrong-code",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  },
+  {
+   "state": "disabled",
+   "file": "components/pictures/otp-slots_disabled.png",
+   "closeUp": true,
+   "from": "prototype ?s=otp_locked",
+   "size": {
+    "w": 374,
+    "h": 72
+   }
+  }
+ ],
  "usedIn": [
   "otp_code-expired",
   "otp_cooldown-reconciling",
@@ -528,5 +583,45 @@
   "disabled": [
    "input"
   ]
+ },
+ "layer": "molecule",
+ "interactive": true,
+ "stateSpec": {
+  "default": {
+   "look": "4 boxes of 56, 8 apart (248 wide, fits at 360). Digit 24 regular, centred. The code is 4 digits; boxes never shrink.",
+   "tokens": [
+    "tokens.font.size.title.md",
+    "tokens.font.weight.regular",
+    "tokens.color.border.default",
+    "tokens.borderWidth.default",
+    "tokens.space.sm"
+   ],
+   "source": "DS16, DS18 (otp-01, D-32)"
+  },
+  "pressed": "no change",
+  "focus": {
+   "look": "The current box's 1 px border turns the focus colour.",
+   "tokens": [
+    "tokens.color.border.focus",
+    "tokens.borderWidth.default"
+   ],
+   "source": "DS16"
+  },
+  "disabled": {
+   "look": "Grey fill, disabled border, disabled digit.",
+   "tokens": [
+    "tokens.color.surface.secondary",
+    "tokens.color.border.disabled",
+    "tokens.color.content.disabled"
+   ],
+   "source": "DS16"
+  },
+  "error": {
+   "look": "Strong error border on the boxes. After a wrong or expired code, the first digit typed replaces the whole code and Backspace clears it.",
+   "tokens": [
+    "tokens.color.border.error.strong"
+   ],
+   "source": "DS16, DS19 (otp-05)"
+  }
  }
 }

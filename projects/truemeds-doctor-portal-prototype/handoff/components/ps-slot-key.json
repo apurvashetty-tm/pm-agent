@@ -109,5 +109,6 @@
   "default": [
    "container"
   ]
- }
+ },
+ "layer": "app"
 }

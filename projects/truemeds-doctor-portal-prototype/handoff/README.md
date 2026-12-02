@@ -17,11 +17,12 @@ This folder is everything the app team needs to build the doctor app's screens i
 
 | Path | For |
 |---|---|
-| `foundation/` | `tokens.ts`, `tokens.json`, `token-map.json`, `icons.ts`, `messages.ts`, `fonts/`, `logo/`, `brand/` |
-| `components/` | One spec per building block (`*.json`) and cropped pictures |
+| `foundation/` | `tokens.ts`, `tokens.json`, `token-map.json`, `icons.ts`, `messages.ts`, `message-source.ts`, `fonts/`, `logo/`, `brand/` |
+| `components/` | One spec per building block (`*.json`) and close-up pictures (`pictures/pictures.md` lists them) |
 | `screens/` | One file per screen (every element of every state) and the approved pictures |
 | `DECIDED.md`, `OPEN.md` | Product answers, and what is still open |
-| `CHANGES.md`, `changes/` | What changed since the 10 November kit (v1): what to build, exact wording, before / after pictures |
+| `kit.json` | The kit's version, previous version and `breaking` |
+| `CHANGES.md`, `changes/`, `changes.json` | What changed, one section per version (newest first): what to build, exact wording, before / after pictures; `changes.json` is the same as data |
 | `viewer/` | The browser viewer and the downloads |
 | `AGENTS.md`, `CLAUDE.md`, `.claude/` | Instructions for AI tools |
 

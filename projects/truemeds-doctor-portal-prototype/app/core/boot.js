@@ -19,6 +19,8 @@ import { recordOutcome } from "./call-engine.js";
 import { EV } from "./call-events.js";
 import { CALL_KEYS } from "../data/story-schema.js";
 import { mountDrawer } from "../review/drawer.js";
+import "../shell/sheet-focus.js";   // DS31: focus back to the opener when a sheet closes
+import "../shell/btn-pair-fit.js";   // DS10: a two-button bar stacks when a label doesn't fit
 import { REVIEW_TEXT as T } from "../review/labels.js";
 import { mountKeyboardAvoid } from "../shell/keyboard.js";
 
@@ -147,6 +149,7 @@ const BEHAVIOUR_SCREEN = {
   "case.closed": "t10a-confirmed",           // step 3: closed case (outcome card, Request next case · Back to Home)
   "case.closed-availability-ended": "e-availability-ended",   // step 3: closed after availability ended → Back to Home only
   "rx.load-failed": "d-rx-failed",           // step 3: Rx viewer couldn't load
+  "case.rx-several": "a-rx-viewer-several",  // step 3: several prescriptions in one viewer (D-119): opens on its picture state
   "prescribe.dose-error": "d-error-dose",    // step 4: no dose on a daily schedule
   "call.hold": "t09-patient-unavailable",    // step 5: patient side failed → the case closes as unavailable and goes on hold (CW-B2)
   "flow.HOLD": "s7f-submitted",              // step 5: an unproven confirm is not confirmed → hold and retry (CW-D3); the doctor sees 7f

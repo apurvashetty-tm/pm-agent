@@ -505,5 +505,6 @@
    "medicines-list",
    "notes-section"
   ]
- }
+ },
+ "layer": "app"
 }
