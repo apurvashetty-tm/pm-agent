@@ -2969,7 +2969,7 @@ Decisions: D-44, D-81
 - Why: Nothing open changes a component.
   - **Source:** DS1
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-02"></a>
 ### ds-02 · DS2 · Exact pressed and focus tokens for Button, Chip, ListRow and OptionRow.
@@ -2979,7 +2979,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: Each pressed fill is a token the block already uses on the web, so no new colours are added.
   - **Source:** DS2
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-03"></a>
 ### ds-03 · DS3 · Motion tokens for Sheet, Toast, Toggle, Wheel and Skeleton.
@@ -3009,7 +3009,7 @@ Decisions: D-78 (the approved screens and app logic)
 - All motion stops when the phone's reduce-motion setting is on, including every row above.
   - **Source:** o24
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-04"></a>
 ### ds-04 · DS4 · How are kit updates announced?
@@ -3019,7 +3019,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: Already agreed with them.
   - **Source:** DS4
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-05"></a>
 ### ds-05 · DS5 · Link, Toggle, Check, Toast and Card have no disabled state. Use the general disabled style?
@@ -3029,7 +3029,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: The web toggle has no disabled look today, so one is needed. 50% is the existing disabled opacity token.
   - **Source:** DS5
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-06"></a>
 ### ds-06 · DS6 · Light theme only? What is the largest system font scale?
@@ -3039,7 +3039,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: The design system has no dark colours. 1.3 keeps the 360-wide layouts working.
   - **Source:** DS6
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-07"></a>
 ### ds-07 · DS7 · Busy look for secondary and destructive buttons: spinner, or text only?
@@ -3049,7 +3049,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: Don't build states that no screen uses.
   - **Source:** DS7
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-08"></a>
 ### ds-08 · DS8 · Disabled look for destructive and on-dark buttons.
@@ -3059,7 +3059,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: The general grey fill would look like a light box on the dark viewer bar. A dimmed white icon reads as off.
   - **Source:** DS8
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-09"></a>
 ### ds-09 · DS9 · Is the quiet 48 button's label 14 or 16?
@@ -3069,7 +3069,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: One label size per button height.
   - **Source:** DS9
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-10"></a>
 ### ds-10 · DS10 · "Unavailable" gets cut off at 360 in the two-button bar. Wrap, shrink or stack?
@@ -3089,7 +3089,7 @@ Decisions: D-54
 - Why: Already a token.
   - **Source:** DS11
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-12"></a>
 ### ds-12 · DS12 · Is a chip `md` size needed?
@@ -3099,7 +3099,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: No screen uses another size.
   - **Source:** DS12
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-13"></a>
 ### ds-13 · DS13 · Toggle knob colour and shadow.
@@ -3109,7 +3109,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: Already in the design system.
   - **Source:** DS13
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-14"></a>
 ### ds-14 · DS14 · Checkbox outline, radius and tick. Which Prescribe control uses it?
@@ -3119,7 +3119,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: Don't specify a control nobody uses.
   - **Source:** DS14
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-15"></a>
 ### ds-15 · DS15 · Thumb icon size (built at 24) and the medicine form → icon map.
@@ -3129,7 +3129,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: Matches the approved pictures.
   - **Source:** DS15
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-16"></a>
 ### ds-16 · DS16 · OTP box: disabled and focus styles, and the digit's weight.
@@ -3149,7 +3149,7 @@ Decisions: D-46
 - Why: Already in the design system.
   - **Source:** DS17
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-18"></a>
 ### ds-18 · DS18 · Should the OTP boxes shrink for a 6-digit code?
@@ -3179,7 +3179,7 @@ Decisions: D-81
 - Why: Only three tones exist in the rules.
   - **Source:** DS20
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-21"></a>
 ### ds-21 · DS21 · A token for how long a toast stays, and the offset above the bar: 16 or 8?
@@ -3189,7 +3189,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: The value already exists in the build. Only the token is new.
   - **Source:** DS21
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-22"></a>
 ### ds-22 · DS22 · StatusCard icon colours for neutral and warning. Message colour: primary or secondary?
@@ -3209,7 +3209,7 @@ Decisions: D-62
 - Why: WCAG 2.5.3: a voice-control user says what they see.
   - **Source:** DS23
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-24"></a>
 ### ds-24 · DS24 · Can `rx` move to the design system? Timer row gap and value style.
@@ -3219,7 +3219,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: Matches their proposal. The counts become 67 / 71.
   - **Source:** DS24
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-25"></a>
 ### ds-25 · DS25 · Chips: radios / checkboxes (built) or toggle buttons (web)?
@@ -3229,7 +3229,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: The web and the app should announce the same.
   - **Source:** DS25
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-26"></a>
 ### ds-26 · DS26 · OptionRow disabled, pressed and focus look. Is an option ever disabled?
@@ -3259,7 +3259,7 @@ Decisions: D-62
 - Why: The web has no status bar, so nothing says this yet. Platform details (insets API) are the app team's choice.
   - **Source:** DS28
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-29"></a>
 ### ds-29 · DS29 · Should the "truemeds for doctors" logo move to the app (rule 2.8)?
@@ -3269,7 +3269,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: The rule already says so.
   - **Source:** DS29
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-30"></a>
 ### ds-30 · DS30 · Task / Edit / Viewer headers: Profile header alignment. Announce zoom changes? Zoom-limit look.
@@ -3279,7 +3279,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: The web clamped silently before 2026-12-01. A disabled button tells the doctor the limit is reached.
   - **Source:** DS30
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-31"></a>
 ### ds-31 · DS31 · Sheet: how it closes (no drag for now)? Focus on close, a SheetLabel, spacing above an error.
@@ -3309,7 +3309,7 @@ Decisions: D-106, D-115
 - Why: Band spec D-107 / D-108, locked in D-121.
   - **Source:** DS33
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 <a id="ds-34"></a>
 ### ds-34 · DS34 · OtpInput (their Android bug).
@@ -3319,7 +3319,7 @@ Decisions: D-78 (the approved screens and app logic)
 - Why: Their fix.
   - **Source:** DS34
 
-Decisions: D-78 (the approved screens and app logic)
+Decisions: D-122 (the kit release decisions)
 
 ## Backend wording
 

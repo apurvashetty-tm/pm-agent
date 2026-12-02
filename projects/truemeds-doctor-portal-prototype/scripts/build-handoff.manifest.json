@@ -21,7 +21,7 @@
   "../../design-system/tokens/extras.json": "717a3cbb1588f294af87f018f784f58b6cbee42484741f111b840b708da81ea6",
   "../../design-system/tokens/truemeds.json": "cfcc6938e295ad6f618f8b4a862226f4a55e3101cbccce01014214259550099a",
   "../../design-system/src/components.css": "462af02519a0a7ae31d839e19a5a264df0c94633117183114a7765231ec57784",
-  "scripts/build-handoff.mjs": "003cedd0907b90318c1007e40363df40ac33a12604a8d0a5a1e8f4c73d40e7f0",
+  "scripts/build-handoff.mjs": "7aec6bb234c320aa928512fed6d0efd08cd4a38cf527f1e444aa470e501ea7d6",
   "scripts/build-handoff.py": "08bbc66c33c6b7228382a8b5a27b93c3d87785f7e6e3ebc9c797370e9593f6a8",
   "scripts/build-handoff.journeys.mjs": "267090dfda287be4150b687a704a3448d897b036b9c7a2f72db4ba584950dab0",
   "scripts/build-handoff.when.mjs": "60c5e648a608e98a1a149591a02594756db43598476a54fd4e6ebc7c6a2e6ede",
@@ -108,7 +108,7 @@
   "app/shell/screen-host.js": "1b58ebc6d029d4d306bdd7c501c2ec031fb69a22511d5424942a99cc7f862651",
   "app/shell/mock-keyboard.js": "a350beb062907b2bd9cee3c2ba08ecd6dc28953344b46c5e74467dd97299e0c8",
   "app/shell/mock-keyboard.css": "f68f6680c953e6f7f386fb69416f9aa5cc940f4cadfde888700a5a99b9285697",
-  "app/core/boot.js": "ca0ed5ca6bc0a678ebaf941ed35167b5c6796f5b170358c2e2d8c1bf42f6e1a2",
+  "app/core/boot.js": "0c2d0da2bba6fd0dce56c105d761852e80cd99bf5f3e7d334e837eb6e1681e3a",
   "app/core/modes.js": "2b427a429e7fec96b7c9a2dfa9c6f373bb54f00d43564104158145335a291a3d",
   "app/core/dom.js": "d277c5aa2015f4c3c79461f351dfcf72270b5ea142c1f79e6ba9869131eca8a1",
   "app/core/msg.js": "f24ec685c89ffb0462beb00426ce961b97777fb1b2ad780cc6e6fc8f03d5e551",
@@ -488,7 +488,7 @@
  },
  "outputs": {
   "CHANGES.md": "55a30496efcce42deb8d766ba3a1fc003cbb52b2f006b40a5897fb3a3e9d727c",
-  "DECIDED.md": "e3255803bc88b69afaf5d5c31aaab3cdd6491417ab7b3dfe98232f07bc0f5512",
+  "DECIDED.md": "07898c651b4e854d1fad22f33ea284675e9ff9d1d2246ea75818c82e6fc092fe",
   "OPEN.md": "5f18b442b775e825d5c8d4e3e67f2b48ee330c04142d73d4dbb11a9b1983120d",
   "changes/case.jpg": "8efa3dcacb931ed7ff326e7768f67cd3688ca1fa2b8d213f8fd5cd82fdbbd1e6",
   "changes/faster-signin-offer.jpg": "13484d4028778e1ffa9eaac9e203de2c6e7dfa93ae9c1b1957e406ef8f89e737",
@@ -1033,7 +1033,7 @@
   "screens/pictures/unlock_screen-lock_w390.png": "c2ca26379b7818a9181335576e7f4432c3360b7e46c317a0717c523f75a06100",
   "screens/pictures/unlock_unavailable_w360.png": "a91cd45213c9a28b0f4a25dcb6d95310988aa00538732015ce714ce658490f3d",
   "screens/pictures/unlock_unavailable_w390.png": "51f6df2cc13b70bba70eecd023b4c00d85b872559ae0660e52ae2047f7e75e43",
-  "screens/prescribe.json": "4ba66d3de971c07d62a142efc31ea4dcc98f0c543b2ed2ef2e9596fdaa1e037f",
+  "screens/prescribe.json": "cc05315fbf6f6f116be6f715390492beef8e62d95fc5e9b1571faee3edadb4dc",
   "screens/returning-unlock.json": "2b40e375c192662289e89e8414e36522c063a8aa251f00e6360138feeab0ce7c",
   "screens/sign-in.json": "4499ca58794087b1cb946bb44c712c5abfd9b78097bd733825d02b7a42e3a24a",
   "viewer/data.js": "b96e026b21aba25f00be6c3cb70179200c7ae26d210aa25f3635581904512c6e",
@@ -1042,7 +1042,7 @@
   "viewer/downloads/logo.zip": "9df817dc4ec63968337250be0373cac9b7e49836c482dc4a94b31b6c0d70d5f1",
   "viewer/downloads/messages.ts": "97649741cfe3688f7ce82239dbfe005ee258abd46b467ac0a495043b45a9242c",
   "viewer/downloads/tokens.ts": "87b2cda547e2a99cda9e0ac5f370c5771ce9e9fb4fe52e68b759710655e4e4d0",
-  "viewer/downloads/truemeds-doctor-app-kit.zip": "53030a52efa488ddce39680280eadd641027f26ae76bf53215dfe9d2839c9e3b",
+  "viewer/downloads/truemeds-doctor-app-kit.zip": "8bb1b0af3bb113d607be65a3571ac53925051aefdfabf2326f634d6be4a536d9",
   "viewer/fonts/plus-jakarta-sans-latin-wght-italic.woff2": "bb113d8f5be89636a9a31ffa0966762126546b98be171d6fa81115abb2cd5352",
   "viewer/fonts/plus-jakarta-sans-latin-wght-normal.woff2": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79",
   "viewer/index.html": "a8d29e54eadecd9c39680bd8a120bfc81bf08720ec843c42f88c0259499cbfc7",
@@ -1197,7 +1197,7 @@
   "viewer/shots/built-390_unlock_screen-lock.png": "c2ca26379b7818a9181335576e7f4432c3360b7e46c317a0717c523f75a06100",
   "viewer/shots/built-390_unlock_unavailable.png": "51f6df2cc13b70bba70eecd023b4c00d85b872559ae0660e52ae2047f7e75e43",
   "viewer/truemeds.css": "15c247ccbd900583c07926c08992e9ad6b4396bde17856f128863e93ea7833b0",
-  "viewer/viewer.js": "4f164b43d72fa25686f2458571fa9f1d5d77be0382e4cc33548efaab21514bba"
+  "viewer/viewer.js": "3a6ec1c46671f58ceeaa03fff01b18e1f2d68b66804cbf8d6ce7d321f6e67fe9"
  },
  "snapshot": {
   "tokens": {
@@ -1586,7 +1586,7 @@
    "d-inhaler": "d9401eed8763e1296f548317850762dcf167c2ea439fbc217a2ee110671d71e4",
    "d-injection-default": "018b1ced39d2c070133a85a1fa9479a39511e309e4d390fb581651abefee3739",
    "d-monthly": "4987e3d012e0584caded5aa4026d64e4a720db7908870916b1fa8eb078834b21",
-   "d-notes-keyboard": "158777dcf7a860874eaa1e114a7ab95df9e25402adb3b061fc4e0f5c4a188a81",
+   "d-notes-keyboard": "5dffc36c60d65070a883cf4986a9e50013f4644c3500141012080b56761947a8",
    "d-rx-failed": "972fc32d9254985dddcf448b05079df70de093d535450703c4aad58504cf763e",
    "d-scrolled": "ef5cfaf32e4d8adba686b5f1751643e010c94c8269909120bfb3ac29b76ed98e",
    "d-sos-on": "bb5cab71d02a789712a51fb4b88233e275b5535ccd94330bcb033b27d3bc8944",

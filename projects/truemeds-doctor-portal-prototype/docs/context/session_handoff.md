@@ -1167,3 +1167,9 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - **Checks:** the "Before you send a kit" test passes 17 / 17 and the kit-release tests 31 / 31. The Codex review found 4 blockers and 7 should-fix: 9 fixed, 1 disagreed (merge targets), 1 pre-existing (unzipped viewer downloads, D-103). The old failures are unchanged: H02 (failing on purpose), run-A `case.rx-several`, `layout --app`.
 - **Evidence and NEEDS-APURVA:** `docs/renders/2026-12-01-k2-kit-release/REPORT.md` (morning summary at the top); morning picture `kit-overview.png`.
 - **Next:** Apurva checks `kit-overview.png` and the group post and confirms the version date. Then on "release": switch `copy-kit.sh` to this kit, deploy (`[deploy]` PR), and post. Nothing is deployed, merged or sent.
+
+## 2026-12-02 — Kit clean-up before release
+
+- **Done (Apurva: "Yes, clean up"):** kit test H02 now allows exactly the 9 deprecated keys; **D-122** (kit release decisions) in the decision log, cited by DECIDED ds-01…ds-34 and be-01; `layout_check.py --app` fixed (the Python test server stalled at random; it now serves `app/` itself with `scripts/serve-app-static.mjs`); `case.rx-several` opens its viewer state (run-A 315 / 315); the viewer opened from the kit folder says the download links only work on the hosted viewer and the files are in `foundation/`; group post asks the app team to confirm the 11 new blocks' layers.
+- **Checks:** every check passes, nothing left failing: kit tests 38 / 38, kit-release 31 / 31, layout --app ALL PASS, run-A 315 / 315, run-B 99 / 99, compare 86 / 86 exact and 214 / 0 over 1 %, kit `--check` up to date. Report: `docs/renders/2026-12-02-kit-cleanup/REPORT.md`.
+- **Next:** Apurva looks at `kit-overview.png` and `GROUP-POST.md`, confirms the send date and the 6 Profile pictures, then says "release" (switch `copy-kit.sh` to this kit, `[deploy]` PR, she posts). Nothing deployed, merged or sent.

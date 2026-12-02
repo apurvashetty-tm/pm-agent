@@ -20,10 +20,24 @@ def frame(pg):
 
 
 def run_app():
-    """Layout check for the step 0 shell in app/ (plan v3 B15, checklist 2.3, 5.3, 5.11). Run the app on a local server first:
-    sh projects/truemeds-doctor-portal-prototype/scripts/copy-shared.sh && python3 -m http.server 8765 --directory app
-    Then: python3 docs/layout_check.py --app   (APP_URL overrides http://localhost:8765/)"""
-    base = os.environ.get("APP_URL", "http://localhost:8765/")
+    """Layout check for the step 0 shell in app/ (plan v3 B15, checklist 2.3, 5.3, 5.11). Run scripts/copy-shared.sh first, then:
+    python3 docs/layout_check.py --app
+    With no APP_URL it serves app/ itself (scripts/serve-app-static.mjs, Node). Don't use `python3 -m http.server` for this:
+    under ~180 page loads it stalled on a random page (30 s timeout; k1, k2, r4), the Node server never did (2026-12-02)."""
+    import socket, subprocess, time
+    srv = None; base = os.environ.get("APP_URL")
+    if not base:
+        s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
+        srv = subprocess.Popen(["node", str(ROOT / "scripts/serve-app-static.mjs"), str(ROOT / "app"), str(port)])
+        base = f"http://127.0.0.1:{port}/"
+        for _ in range(50):
+            try: socket.create_connection(("127.0.0.1", port), 0.2).close(); break
+            except OSError: time.sleep(0.1)
+    try: return _run_app(base)
+    finally:
+        if srv: srv.terminate()
+
+def _run_app(base):
     fails_app = []
     def ok(name, cond, detail=""):
         print(("PASS " if cond else "FAIL ") + name + (f"  [{detail}]" if detail else ""))

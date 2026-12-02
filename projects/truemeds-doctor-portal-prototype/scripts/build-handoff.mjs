@@ -768,7 +768,8 @@ function md(items, kind) {
         // DS answers (k1): the answer, then its source on its own line, as the app team asked (Rule 7: id + source)
         if (/^(?:ds|be)-/.test(i.id)) for (const a of i.a) L.push(`- ${a.text}`, `  - **Source:** ${a.src}`);
         else for (const a of i.a) L.push(`- ${a.text} — *Source: ${a.src}*`);
-        L.push("", `Decisions: ${i.refs.length ? i.refs.join(", ") : NO_REF}`, "");
+        // DS / backend answers with no decision of their own cite D-122 (the kit release decisions, 2026-12-01).
+        L.push("", `Decisions: ${i.refs.length ? i.refs.join(", ") : /^(?:ds|be)-/.test(i.id) ? "D-122 (the kit release decisions)" : NO_REF}`, "");
       }
     }
   } else {
@@ -1376,6 +1377,9 @@ const VIEWER_JS = String.raw`// Hand-off kit viewer. Static: reads window.KIT fr
   }
   function start() {
     const D = window.KIT_DOWNLOADS || [];
+    // Opened from the unzipped kit (file:), there is no downloads/ folder (the zip leaves it out, D-103): the links stay (the
+    // hosted viewer uses them) and the small line under them points at the same files already in the folder (2026-12-02).
+    const local = location.protocol === "file:";
     const dl = D.map((d) => '<a class="dl' + (d.main ? " dl-main" : "") + '" href="' + esc(d.href) + '" download><b>' + esc(d.label) + "</b><span>" + esc(d.what) + (d.size ? " · " + esc(d.size) : "") + "</span></a>").join("");
     const n = SCR.reduce((a, s) => a + s.states.length, 0);
     main.append($('<section><h1>Truemeds doctor app — hand-off kit</h1><p class="lede">How to use it: <b>Start with Screens. Tap anything. Check DECIDED before asking.</b></p>' +
@@ -1385,7 +1389,7 @@ const VIEWER_JS = String.raw`// Hand-off kit viewer. Static: reads window.KIT fr
       "<li><b>Building blocks</b>: the reusable parts (button, field, notice…) with every version of each, and where each is used. Build these once, use them everywhere.</li>" +
       "<li><b>Foundation</b>: every design value (colour, size, gap, corner) by the name you use in code.</li>" +
       '<li><b>Answers</b>: <a href="../DECIDED.md">DECIDED</a> (' + K.decided.length + ' questions already answered) · <a href="../OPEN.md">OPEN</a> (' + K.open.length + " still open, and who answers).</li></ul></div>" +
-      '<div class="card"><h3 style="margin-top:0">Download</h3><div class="dls">' + dl + '</div><p class="muted small" style="margin:0">Using an AI coding tool? Download the whole kit and open it as a folder: the tool reads <code>AGENTS.md</code> on its own. Kit version ' + esc(window.KIT_VERSION || "") + " (the same as <code>kit.json</code> and the zip).</p></div></section>"));
+      '<div class="card"><h3 style="margin-top:0">Download</h3><div class="dls">' + dl + '</div><p class="muted small" style="margin:0">' + (local ? "Opened from the kit folder? These links work only on the hosted viewer; the same files are in <code>foundation/</code>. " : "") + 'Using an AI coding tool? Download the whole kit and open it as a folder: the tool reads <code>AGENTS.md</code> on its own. Kit version ' + esc(window.KIT_VERSION || "") + " (the same as <code>kit.json</code> and the zip).</p></div></section>"));
   }
   function foundation() {
     main.append($('<section><h1>Foundation</h1><p>Every design value by the name you use in code (left). Download the files from <a href="#start">Start here</a>.</p></section>'));

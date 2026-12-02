@@ -1,0 +1,40 @@
+✔ G: medicine row exposes its visible name and strength and the Prescribe hint (832.251916ms)
+✔ G: Callback and Unavailable stack in order at 1.3× text without clipping (380.302875ms)
+✔ G: Prescribe SOS control has switch role (134.102666ms)
+✔ G: Rx viewer disables zoom-out at 50% and announces the zoom level politely (226.88425ms)
+✔ BYS-1 Rule 1: folder and file names unchanged (every path the import reads, and every 2026-11-10 file except retired blocks) (2.024334ms)
+✔ BYS-2 Rule 2: kit.json has a new version, previous 2026-11-10, breaking set (11.698916ms)
+✔ BYS-3 Rule 3: CHANGES.md one section per version, newest first; changes.json has every group (0.419917ms)
+✔ BYS-3b changes.json matches the two kits (recomputed here from git and handoff/) (315.961709ms)
+✔ BYS-4 Rule 4: renames old → new, deprecated, breaking true; merges with part maps; nothing removed silently (7.803958ms)
+✔ BYS-4b No stub files: no block file under an old name, no empty block spec (7.294875ms)
+✔ BYS-4c Deprecations: 9 copy keys kept with what replaces them; 4 block names; all listed in changes.json (0.413542ms)
+✔ BYS-5 Rule 5: tokens.ts, messages.ts, icons.ts (and message-source.ts) are plain data (1.19825ms)
+✔ BYS-6 Rule 6 (as decided, decision 7): states and layers on every block; close-ups where a state looks different (11.527083ms)
+✔ BYS-7 Rule 7: answers in DECIDED.md with our question id; open items in OPEN.md with an owner (3.532958ms)
+✔ BYS-8 Rule 8: the viewer and the zip show the same version (12.5305ms)
+✔ BYS-9 CHANGES.md history: every section of the 10 Nov CHANGES.md is restored with its body (11.029708ms)
+✔ BYS-10 changes.json: token values, block part-states, screen pictures and decided ids recomputed from git (1412.288958ms)
+✔ BYS-11 renames, merges and deprecations: exact sets, every old part mapped, no duplicates (146.619917ms)
+✔ BYS-12 foundation files: nothing but exported data (and the message() helper); message-source .ts = .json (1.42075ms)
+✔ BYS-13 states, layers and pictures: layer map, every measured state written, pictures.md covers every state, close-ups from real states (15.392792ms)
+✔ BYS-14 DECIDED / OPEN facts; the viewer renders the version at the top; the group post states the release facts (871.693583ms)
+✔ A: layers match the app-team list and kit contract (10.855959ms)
+✔ B: design-system blocks describe all core and applicable interactive states (6.968083ms)
+✔ B: approved pressed, focus and disabled treatments are recorded (6.918958ms)
+✔ B: sheet, toast, toggle and static skeleton use approved motion values (6.565875ms)
+✔ C: all DS decisions cite sources and approved new values (1.474375ms)
+✔ C: backend text format and swipe-down have named owners in OPEN (0.169959ms)
+✔ D: exact renames and merges retire old names and point at real kit parts (7.354375ms)
+✔ D: removed keys preserve v1 wording and carry deprecation metadata (0.590292ms)
+✔ E: message ownership covers exactly the kit keys and TS exports the same plain data (1.038416ms)
+✔ F: toast stays 10000 ms across native, handoff, web and settings (1.121125ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2968.8325
+exit 0

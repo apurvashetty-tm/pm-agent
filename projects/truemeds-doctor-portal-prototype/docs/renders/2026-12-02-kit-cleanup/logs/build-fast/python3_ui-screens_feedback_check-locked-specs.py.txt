@@ -1,0 +1,2 @@
+small-phone pass: 152 states at 360×640
+STANDARDS GUARD: PASS — 0 failure(s) across 152 states × 3 viewport(s)

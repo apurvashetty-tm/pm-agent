@@ -8,7 +8,7 @@ In the app team's format (their kit change rules, rule 8). **Send only after Apu
 Kit 2026-12-02 (previous 2026-11-10) · breaking: yes
 - Answers DS1–DS34 are in DECIDED.md under ds-01 … ds-34, each with your question id and its source. Backend answer: be-01 (D-120). Open: o28 backend text format (owner: backend team), o29 sheet swipe-down (owner: Design).
 - Toast stays 10 seconds: new token duration.toast = 10000 (DS21, DS3). No other token added, changed, removed or renamed. No icon changed.
-- Every block has a layer (your list). rx moved into the design system as the srow molecule (DS24). Every design-system block lists every state in stateSpec, "no change" where it looks like default, plus motion with duration and easing tokens.
+- Every block has a layer (your list). The 11 new blocks' layers are our proposal: tell us if any is wrong. rx moved into the design system as the srow molecule (DS24). Every design-system block lists every state in stateSpec, "no change" where it looks like default, plus motion with duration and easing tokens.
 - Button: pressed looks for secondary (selected border), quiet, destructive and on-dark (fills) (DS2); disabled destructive and on-dark (DS8); only primary goes busy (DS7). Two-button bar stacks when a label doesn't fit (DS10).
 - Chip, option row, list row, sheet ✕: pressed and focus looks (DS2, DS26, DS31). Toggle: disabled at 50 % (DS5). Medicine row: name = visible text, hint "Opens Prescribe." (new key case.editMedicineHint, DS23).
 - Renamed (old names deprecated, removed in the next kit): panel → entry-panel, lk → link, adjust-row → lbl-row, helper → hint. 14 blocks merged into entry-band / entry-panel / srow / lbl, with part maps. No stub files.
