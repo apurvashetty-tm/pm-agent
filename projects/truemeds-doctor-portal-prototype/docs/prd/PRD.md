@@ -525,13 +525,11 @@ Every value below is a starting value, set by its owner and changeable without a
 - Faster sign-in offer: again at each OTP sign-in until turned on, at most 3 times (§5.3, D-104).
 
 - **[New in v0.8]** Every word on screen comes from the backend (§6, D-120).
+- **[New in v0.8]** The backend sends wording as templates with `{placeholders}` (a name, a time, a count) that the app fills in; where the wording for 1 differs, it has its own key (D-123).
 
 **Working default:** the app learns the call's status by asking the backend at short intervals (polling) until Engineering confirms the method and interval (OQ-030).
 
 **Open, confirm first:**
-
-*Wording from the backend*
-- **[New in v0.8]** Does the backend send finished text, or text with `{placeholders}` (a name, a time) that the app fills in? [Backend team]
 
 *Telecom partners and calling*
 - Live events during the call from each partner: doctor's leg answered, patient's leg answered; polling interval; maximum call length; result wait time; how a failed Health Advisor transfer leg is reported. (OQ-030) [Engineering]
@@ -605,5 +603,5 @@ These screens are designed and approved (`t11-calling-transfer`, `t12-transfer-r
 
 | Version | Date | Change | Why | Approved by |
 |---|---|---|---|---|
-| v0.8 | 2 Dec 2026 | **Home (§5.5):** a Super Doctor can unassign a case only before Call patient or when the call is stuck, and the doctor lands on Home with a notice (D-117); a case with no activity for 10 minutes is released (D-118); a new OTP sign-in opens a fresh Home (D-112); ended Home has no 0:00 and says to set it again (D-113); no "Availability ended" screen (D-114); Add time always tappable, shift hours only when sent (D-115). **Case page (§5.6):** loading has no Back; phone back offers Release (D-116). **Rx viewer (§5.11):** several prescriptions in one viewer (D-119). **Every screen (§6):** all wording comes from the backend (D-120); toast 10 seconds, text size up to 1.3 with buttons stacking, light theme only, medicine row read by its name (D-122). **Settings (§7):** inactivity release 10 minutes. **Open (§10):** backend wording format. | Super Doctor and inactivity rules agreed with Ops; app team's questions on the hand-off kit (kit 2026-12-02) | Apurva Shetty |
+| v0.8 | 2 Dec 2026 | **Home (§5.5):** a Super Doctor can unassign a case only before Call patient or when the call is stuck, and the doctor lands on Home with a notice (D-117); a case with no activity for 10 minutes is released (D-118); a new OTP sign-in opens a fresh Home (D-112); ended Home has no 0:00 and says to set it again (D-113); no "Availability ended" screen (D-114); Add time always tappable, shift hours only when sent (D-115). **Case page (§5.6):** loading has no Back; phone back offers Release (D-116). **Rx viewer (§5.11):** several prescriptions in one viewer (D-119). **Every screen (§6):** all wording comes from the backend (D-120); toast 10 seconds, text size up to 1.3 with buttons stacking, light theme only, medicine row read by its name (D-122). **Settings (§7):** inactivity release 10 minutes. **Decided (§10):** wording arrives as templates (D-123). | Super Doctor and inactivity rules agreed with Ops; app team's questions on the hand-off kit (kit 2026-12-02) | Apurva Shetty |
 | v0.7 | 25 Nov 2026 | Duration 1–12 for every unit (D-110), spacing on the work screens (D-111) | Review of the work screens | Apurva Shetty |

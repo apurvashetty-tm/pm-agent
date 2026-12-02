@@ -1146,6 +1146,11 @@ From an external (ChatGPT) review, each point verified before acting.
 - **Open:** backend text format (finished text or `{placeholders}`), owner backend team (o28); sheet swipe-down, owner Design (o29).
 - Source: `docs/proposals/2026-12-01-kit-release-final.md`. Built by runs k1 and k2 (`docs/renders/2026-12-01-k1-kit-data/`, `docs/renders/2026-12-01-k2-kit-release/`). Kit DECIDED ds-01…ds-34 and be-01 cite this number.
 
+### D-123 · Wording arrives as templates — 2026-12-02 · **Apurva**
+- **Decision (Apurva):** the backend sends each message as a template under its key, with `{placeholders}` the app fills in (for example "Prescription {n} of {total}"), not finished text. The industry standard; it also fits D-120 (the app downloads all wording when it opens and keeps the last copy, so one template serves every case).
+- **Counts:** where the wording for 1 differs, it keeps its own key ending in `One` (for example `otp.triesLeftOne`), as the kit has it; no key changes.
+- **Kit:** DECIDED `be-02`; the open item on text format is closed. Apurva tells the backend team.
+
 ## Design system changes made for this work
 
 ### D-60 · Secondary button without drop shadow (design system) — 2026-10-24 · **REVERTED same day**
