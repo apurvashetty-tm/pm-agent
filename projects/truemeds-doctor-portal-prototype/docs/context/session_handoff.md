@@ -1205,3 +1205,9 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - **GitLab** `truemeds-dev-team/truemeds-dev-react/tm-app-design-system-kit` (private; Apurva is Maintainer): two commits on `main`, tags `kit-2026-11-10` (the 10 Nov kit, commit 65cabc7) and `kit-2026-12-02` (the released kit on main). The template README was replaced by the kit's. `viewer/downloads/` left out (the repository is the kit). Compare `kit-2026-11-10...kit-2026-12-02`: 708 files.
 - **New:** `scripts/push-kit-gitlab.sh` (one command per release; stops if the tag exists); project CLAUDE.md "Kit releases" section.
 - **Next:** none for this release. Next kit: build → `[deploy]` PR → `push-kit-gitlab.sh` → group post.
+
+## 2026-12-02 — Releases now use scripts/deliver.sh
+
+- **Why:** after a release (a copy of the project minus run evidence, so not a git merge), the project branch must take main back before writing anything else, or the next publish conflicts on `session_handoff.md`. Done in time on 1 Dec (clean); late on 10 Nov and twice on 2 Dec (conflicts, fixed by hand, nothing lost). The step was never written down. No rule changed (main approved-only, one branch per project, evidence off main all stay).
+- **Done (Apurva: "merge it and run the test"):** #48 `scripts/deliver.sh` + AGENTS.md line. Test release #49 (`deliver.sh open`, then `deliver.sh merge`): 3 files (push-kit-gitlab.sh, CLAUDE.md, this file), evidence left out, merged, main synced back and pushed automatically. This note was then published with no conflict.
+- **From now on:** `scripts/deliver.sh open <project> [--deploy]` → Apurva says merge → `scripts/deliver.sh merge <project>`; write the handoff note after the merge.

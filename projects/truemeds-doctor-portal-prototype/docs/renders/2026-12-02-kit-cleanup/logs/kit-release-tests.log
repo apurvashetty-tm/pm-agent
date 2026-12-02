@@ -1,40 +1,124 @@
-✔ G: medicine row exposes its visible name and strength and the Prescribe hint (832.251916ms)
-✔ G: Callback and Unavailable stack in order at 1.3× text without clipping (380.302875ms)
-✔ G: Prescribe SOS control has switch role (134.102666ms)
-✔ G: Rx viewer disables zoom-out at 50% and announces the zoom level politely (226.88425ms)
-✔ BYS-1 Rule 1: folder and file names unchanged (every path the import reads, and every 2026-11-10 file except retired blocks) (2.024334ms)
-✔ BYS-2 Rule 2: kit.json has a new version, previous 2026-11-10, breaking set (11.698916ms)
-✔ BYS-3 Rule 3: CHANGES.md one section per version, newest first; changes.json has every group (0.419917ms)
-✔ BYS-3b changes.json matches the two kits (recomputed here from git and handoff/) (315.961709ms)
-✔ BYS-4 Rule 4: renames old → new, deprecated, breaking true; merges with part maps; nothing removed silently (7.803958ms)
-✔ BYS-4b No stub files: no block file under an old name, no empty block spec (7.294875ms)
-✔ BYS-4c Deprecations: 9 copy keys kept with what replaces them; 4 block names; all listed in changes.json (0.413542ms)
-✔ BYS-5 Rule 5: tokens.ts, messages.ts, icons.ts (and message-source.ts) are plain data (1.19825ms)
-✔ BYS-6 Rule 6 (as decided, decision 7): states and layers on every block; close-ups where a state looks different (11.527083ms)
-✔ BYS-7 Rule 7: answers in DECIDED.md with our question id; open items in OPEN.md with an owner (3.532958ms)
-✔ BYS-8 Rule 8: the viewer and the zip show the same version (12.5305ms)
-✔ BYS-9 CHANGES.md history: every section of the 10 Nov CHANGES.md is restored with its body (11.029708ms)
-✔ BYS-10 changes.json: token values, block part-states, screen pictures and decided ids recomputed from git (1412.288958ms)
-✔ BYS-11 renames, merges and deprecations: exact sets, every old part mapped, no duplicates (146.619917ms)
-✔ BYS-12 foundation files: nothing but exported data (and the message() helper); message-source .ts = .json (1.42075ms)
-✔ BYS-13 states, layers and pictures: layer map, every measured state written, pictures.md covers every state, close-ups from real states (15.392792ms)
-✔ BYS-14 DECIDED / OPEN facts; the viewer renders the version at the top; the group post states the release facts (871.693583ms)
-✔ A: layers match the app-team list and kit contract (10.855959ms)
-✔ B: design-system blocks describe all core and applicable interactive states (6.968083ms)
-✔ B: approved pressed, focus and disabled treatments are recorded (6.918958ms)
-✔ B: sheet, toast, toggle and static skeleton use approved motion values (6.565875ms)
-✔ C: all DS decisions cite sources and approved new values (1.474375ms)
-✔ C: backend text format and swipe-down have named owners in OPEN (0.169959ms)
-✔ D: exact renames and merges retire old names and point at real kit parts (7.354375ms)
-✔ D: removed keys preserve v1 wording and carry deprecation metadata (0.590292ms)
-✔ E: message ownership covers exactly the kit keys and TS exports the same plain data (1.038416ms)
-✔ F: toast stays 10000 ms across native, handoff, web and settings (1.121125ms)
-ℹ tests 31
+✔ G: medicine row exposes its visible name and strength and the Prescribe hint (820.058708ms)
+✔ G: Callback and Unavailable stack in order at 1.3× text without clipping (381.161583ms)
+✔ G: Prescribe SOS control has switch role (131.319792ms)
+✔ G: Rx viewer disables zoom-out at 50% and announces the zoom level politely (226.499541ms)
+✔ BYS-1 Rule 1: folder and file names unchanged (every path the import reads, and every 2026-11-10 file except retired blocks) (1.94475ms)
+✔ BYS-2 Rule 2: kit.json has a new version, previous 2026-11-10, breaking set (11.334333ms)
+✔ BYS-3 Rule 3: CHANGES.md one section per version, newest first; changes.json has every group (0.425375ms)
+✔ BYS-3b changes.json matches the two kits (recomputed here from git and handoff/) (322.363625ms)
+✔ BYS-4 Rule 4: renames old → new, deprecated, breaking true; merges with part maps; nothing removed silently (7.330709ms)
+✔ BYS-4b No stub files: no block file under an old name, no empty block spec (7.467583ms)
+✔ BYS-4c Deprecations: 9 copy keys kept with what replaces them; 4 block names; all listed in changes.json (0.365083ms)
+✔ BYS-5 Rule 5: tokens.ts, messages.ts, icons.ts (and message-source.ts) are plain data (1.140291ms)
+✔ BYS-6 Rule 6 (as decided, decision 7): states and layers on every block; close-ups where a state looks different (10.794875ms)
+✖ BYS-7 Rule 7: answers in DECIDED.md with our question id; open items in OPEN.md with an owner (2.110792ms)
+✔ BYS-8 Rule 8: the viewer and the zip show the same version (12.67875ms)
+✔ BYS-9 CHANGES.md history: every section of the 10 Nov CHANGES.md is restored with its body (11.74825ms)
+✔ BYS-10 changes.json: token values, block part-states, screen pictures and decided ids recomputed from git (1483.996667ms)
+✔ BYS-11 renames, merges and deprecations: exact sets, every old part mapped, no duplicates (162.354458ms)
+✔ BYS-12 foundation files: nothing but exported data (and the message() helper); message-source .ts = .json (1.349708ms)
+✔ BYS-13 states, layers and pictures: layer map, every measured state written, pictures.md covers every state, close-ups from real states (20.394166ms)
+✖ BYS-14 DECIDED / OPEN facts; the viewer renders the version at the top; the group post states the release facts (1.767667ms)
+✔ A: layers match the app-team list and kit contract (12.7365ms)
+✔ B: design-system blocks describe all core and applicable interactive states (7.458125ms)
+✔ B: approved pressed, focus and disabled treatments are recorded (6.489125ms)
+✔ B: sheet, toast, toggle and static skeleton use approved motion values (7.007334ms)
+✖ C: all DS decisions cite sources and approved new values (1.901958ms)
+✖ C: backend text format and swipe-down have named owners in OPEN (0.162708ms)
+✔ D: exact renames and merges retire old names and point at real kit parts (7.635083ms)
+✔ D: removed keys preserve v1 wording and carry deprecation metadata (0.569833ms)
+✔ E: message ownership covers exactly the kit keys and TS exports the same plain data (1.046583ms)
+✔ F: toast stays 10000 ms across native, handoff, web and settings (1.326458ms)
+✔ QA: every Must / Looks row of the newest CHANGES.md section has a check, with existing states; No work rows listed (2.832209ms)
+ℹ tests 32
 ℹ suites 0
-ℹ pass 31
-ℹ fail 0
+ℹ pass 28
+ℹ fail 4
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2968.8325
-exit 0
+ℹ duration_ms 2200.474292
+
+✖ failing tests:
+
+test at tests/codex/kit-release/before-you-send.test.mjs:195:1
+✖ BYS-7 Rule 7: answers in DECIDED.md with our question id; open items in OPEN.md with an owner (2.110792ms)
+  AssertionError [ERR_ASSERTION]: o28 in OPEN.md
+      at TestContext.<anonymous> (file:///Users/apurva.shetty/pm-agent/.work/truemeds-doctor-portal-prototype/projects/truemeds-doctor-portal-prototype/tests/codex/kit-release/before-you-send.test.mjs:203:112)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/codex/kit-release/before-you-send.test.mjs:308:1
+✖ BYS-14 DECIDED / OPEN facts; the viewer renders the version at the top; the group post states the release facts (1.767667ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'split')
+      at sec (file:///Users/apurva.shetty/pm-agent/.work/truemeds-doctor-portal-prototype/projects/truemeds-doctor-portal-prototype/tests/codex/kit-release/before-you-send.test.mjs:313:55)
+      at TestContext.<anonymous> (file:///Users/apurva.shetty/pm-agent/.work/truemeds-doctor-portal-prototype/projects/truemeds-doctor-portal-prototype/tests/codex/kit-release/before-you-send.test.mjs:314:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/codex/kit-release/data.test.mjs:149:1
+✖ C: all DS decisions cite sources and approved new values (1.901958ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no swipe[- ]down/i. Input:
+  
+  ' · DS31 · Sheet: how it closes (no drag for now)? Focus on close, a SheetLabel, spacing above an error.\n' +
+    '\n' +
+    "- **Closes with** ✕, a tap outside, or the phone's Back. None of these work while an action is in progress (✕ greyed, D-81 F9). Unsaved input asks first. A sheet closes with ✕, a tap outside or the phone's Back. **Focus on close:** back to the control that opened the sheet; if that control is gone, to the screen title. **SheetLabel:** 14/20 semibold `color.content.primary`, 8 above its field (B-14). **Error:** sits inside the pinned actions, 16 above its button.\n" +
+    '  - **Source:** `app/screens/parts.js:33–50`, RULES §9.4, D-81 F9. Label: `components.css:385`. Error: RULES §8 (Sheet row), `ui-screens/app-logic.md:82`. Focus return: **New value (approved 2026-12-01)** (WCAG 2.4.3).\n' +
+    '- Why: Focus return is done on the web too (2026-12-01).\n' +
+    '  - **Source:** DS31\n' +
+    '\n' +
+    'Decisions: D-81\n' +
+    '\n' +
+    '<a id="ds-32"></a>\n'
+  
+      at TestContext.<anonymous> (file:///Users/apurva.shetty/pm-agent/.work/truemeds-doctor-portal-prototype/projects/truemeds-doctor-portal-prototype/tests/codex/kit-release/data.test.mjs:178:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ' · DS31 · Sheet: how it closes (no drag for now)? Focus on close, a SheetLabel, spacing above an error.\n\n- **Closes with** ✕, a tap outside, or the phone\'s Back. None of these work while an action is in progress (✕ greyed, D-81 F9). Unsaved input asks first. A sheet closes with ✕, a tap outside or the phone\'s Back. **Focus on close:** back to the control that opened the sheet; if that control is gone, to the screen title. **SheetLabel:** 14/20 semibold `color.content.primary`, 8 above its field (B-14). **Error:** sits inside the pinned actions, 16 above its button.\n  - **Source:** `app/screens/parts.js:33–50`, RULES §9.4, D-81 F9. Label: `components.css:385`. Error: RULES §8 (Sheet row), `ui-screens/app-logic.md:82`. Focus return: **New value (approved 2026-12-01)** (WCAG 2.4.3).\n- Why: Focus return is done on the web too (2026-12-01).\n  - **Source:** DS31\n\nDecisions: D-81\n\n<a id="ds-32"></a>\n',
+    expected: /no swipe[- ]down/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/codex/kit-release/data.test.mjs:183:1
+✖ C: backend text format and swipe-down have named owners in OPEN (0.162708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /finished text/i. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///Users/apurva.shetty/pm-agent/.work/truemeds-doctor-portal-prototype/projects/truemeds-doctor-portal-prototype/tests/codex/kit-release/data.test.mjs:185:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /finished text/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+exit 1
