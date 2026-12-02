@@ -1191,3 +1191,10 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - **Cleaned up:** deliver worktree removed; `shared/design-system-kit-2026-12-02` closed.
 - **Apurva's next steps:** post `docs/renders/2026-12-01-k2-kit-release/GROUP-POST.md` in the app team's group. When the eng team creates the GitLab project, push `handoff/` there with a tag per kit version.
 - **Open:** o28 backend wording format (backend team), o29 sheet swipe-down (Design).
+
+## 2026-12-02 — Wording as templates (D-123); open items closed
+
+- **Apurva:** templates (industry standard). Swipe-down: keep ✕, tap outside and Back as built; no decision recorded ("no need to confuse by recording an extra point").
+- **Kit (same version 2026-12-02; the group post wasn't sent yet):** DECIDED `be-02` (templates with `{placeholders}`, counts keep their `…One` keys, D-123); OPEN has no backend or design-system item (o28 / o29 removed); DS1 / DS31 / Sheet wording no longer mention swipe-down as coming; K4 row, QA K4 and the group post updated. Tests updated (data C, before-you-send BYS-7 / BYS-14 / post facts): kit-release 32/32, kit tests 38/38, --check up to date.
+- **PRD v0.8:** decided line for D-123 in §10; the open "Wording from the backend" item removed; change log says decided. check-prd 17/17.
+- **Apurva:** tell the backend team: wording comes as templates with {placeholders}; the app fills them in.

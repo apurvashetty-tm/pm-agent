@@ -2964,7 +2964,7 @@ Decisions: D-44, D-81
 <a id="ds-01"></a>
 ### ds-01 · DS1 · Do any of the kit's OPEN questions touch a design-system block?
 
-- **No.** Before this release the only open item was **o27**: after "No cases right now", does the app check again by itself? That is app behaviour on Home. The blocks it uses (bar notice, button) look the same either way. This release adds **o28** (backend text format, owner backend team; no block changes) and **o29** (sheet swipe-down, owner Design; Sheet closes with ✕, a tap outside or Back until then).
+- **No.** Before this release the only open item was **o27**: after "No cases right now", does the app check again by itself? That is app behaviour on Home. The blocks it uses (bar notice, button) look the same either way. Nothing else is open for the design system.
   - **Source:** `handoff/OPEN.md:26`
 - Why: Nothing open changes a component.
   - **Source:** DS1
@@ -3284,7 +3284,7 @@ Decisions: D-122 (the kit release decisions)
 <a id="ds-31"></a>
 ### ds-31 · DS31 · Sheet: how it closes (no drag for now)? Focus on close, a SheetLabel, spacing above an error.
 
-- **Closes with** ✕, a tap outside, or the phone's Back. None of these work while an action is in progress (✕ greyed, D-81 F9). Unsaved input asks first. **No swipe-down in this release** (it is added later; open item o29, owner Design). **Focus on close:** back to the control that opened the sheet; if that control is gone, to the screen title. **SheetLabel:** 14/20 semibold `color.content.primary`, 8 above its field (B-14). **Error:** sits inside the pinned actions, 16 above its button.
+- **Closes with** ✕, a tap outside, or the phone's Back. None of these work while an action is in progress (✕ greyed, D-81 F9). Unsaved input asks first. A sheet closes with ✕, a tap outside or the phone's Back. **Focus on close:** back to the control that opened the sheet; if that control is gone, to the screen title. **SheetLabel:** 14/20 semibold `color.content.primary`, 8 above its field (B-14). **Error:** sits inside the pinned actions, 16 above its button.
   - **Source:** `app/screens/parts.js:33–50`, RULES §9.4, D-81 F9. Label: `components.css:385`. Error: RULES §8 (Sheet row), `ui-screens/app-logic.md:82`. Focus return: **New value (approved 2026-12-01)** (WCAG 2.4.3).
 - Why: Focus return is done on the web too (2026-12-01).
   - **Source:** DS31
@@ -3326,6 +3326,7 @@ Decisions: D-122 (the kit release decisions)
 | # | Topic | Question |
 |---|---|---|
 | [be-01](#be-01) | Missing text | If the backend sends no text, does the app show the generic fallback or the reference wording? |
+| [be-02](#be-02) | Text format | Does the backend send finished text, or templates with {placeholders} that the app fills in? |
 
 <a id="be-01"></a>
 ### be-01 · If the backend sends no text, does the app show the generic fallback or the reference wording?
@@ -3336,4 +3337,14 @@ Decisions: D-122 (the kit release decisions)
   - **Source:** foundation/message-source.ts
 
 Decisions: D-120
+
+<a id="be-02"></a>
+### be-02 · Does the backend send finished text, or templates with {placeholders} that the app fills in?
+
+- **Templates.** The backend sends each message as a template under its key in `messages.ts`, for example "Prescription {n} of {total}"; the app fills in the `{placeholders}`. The app downloads all wording when it opens and keeps the last copy, so the same template serves every case.
+  - **Source:** D-123
+- Counts: where the wording for 1 differs, it has its own key ending in `One` (for example `otp.triesLeftOne`, "Wrong code. 1 try left."); the app picks that key when the number is 1. Keys and placeholders are the ones in this kit.
+  - **Source:** D-123
+
+Decisions: D-120, D-123
 

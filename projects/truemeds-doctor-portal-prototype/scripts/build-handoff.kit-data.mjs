@@ -2,7 +2,7 @@
 //  - layer on every block (decision 8; scripts/kit-changes/layers.json, the app team's list + the 11 new blocks)
 //  - every state of every design-system block, written out ("no change" where it looks like default) (decision 6)
 //  - motion per block (DS3 / the animation table)
-//  - DS1–DS34 + the animation rows + backend question 1 for DECIDED.md; backend text format + swipe-down for OPEN.md (decisions 2, 5, 11)
+//  - DS1–DS34 + the animation rows + backend questions 1 and 2 (be-01, be-02 / D-123) for DECIDED.md; nothing open (decisions 2, 5, 11)
 //  - the message-source map (backend / app) and the 9 deprecated copy keys (decisions 10, 11)
 //  - the 4 renames and 14 merges, checked against the kit (decision 9; scripts/kit-changes/blocks.json, held for k2's changes.json)
 // Everything here is configuration or quoted from the approved answers file; the build fails if a source line stops matching.
@@ -94,7 +94,7 @@ export const INTERACTIVE = {
     disabled: S("Disabled text colour.", ["color.content.disabled"], "DS5, components.css .tm-link:disabled"),
   },
   sheet: {
-    default: S("Page dimmed behind; rounded top corners, no drag handle; title 20/28 semibold left, ✕ right (48 target, glyph on the 16 margin); pinned actions. Closes with ✕, a tap outside or the phone's Back; no swipe-down in this release.", ["color.surface.primary", "radius.lg", "space.lg"], "RULES 9.4, DS31"),
+    default: S("Page dimmed behind; rounded top corners, no drag handle; title 20/28 semibold left, ✕ right (48 target, glyph on the 16 margin); pinned actions. Closes with ✕, a tap outside or the phone's Back.", ["color.surface.primary", "radius.lg", "space.lg"], "RULES 9.4, DS31"),
     pressed: S("The ✕ is a quiet icon button: grey fill when pressed.", ["color.surface.secondary"], "DS2"),
     focus: S("The ✕ shows the 2 px focus outline. When the sheet closes, focus goes back to the control that opened it, or to the screen title if that control is gone (new value approved 2026-12-01).", RING, "DS31"),
     disabled: S("While an action is in progress the ✕ is greyed and nothing closes the sheet.", ["color.content.disabled"], "DS31 (D-81 F9)"),
@@ -214,13 +214,13 @@ const tidy = (s) => TIDY.reduce((t, [a, b]) => t.replace(a, b), s).replace(/\s+(
 const WEB_DONE = " (done on the web, 2026-12-01)";
 const OVERRIDE = {
   // k2 (Codex review 7): the answer was drafted before this release's two open items
-  DS1: (a) => a.replace("The only open item is **o27**:", "Before this release the only open item was **o27**:").replace("look the same either way.", "look the same either way. This release adds **o28** (backend text format, owner backend team; no block changes) and **o29** (sheet swipe-down, owner Design; Sheet closes with ✕, a tap outside or Back until then)."),
+  DS1: (a) => a.replace("The only open item is **o27**:", "Before this release the only open item was **o27**:").replace("look the same either way.", "look the same either way. Nothing else is open for the design system."),
   DS3: (a) => a.replace(/^See \*\*Animations\*\* below\.$/, "The animation table, one line each:").replace(/^Animations section$/, "The animation table (approved 2026-12-01)"),
   DS14: (a) => a.replace("we fix it on our side.)", "fixed on the web, 2026-12-01.)"),
   DS30: (a) => a.replace("We fix it on our side.)", "Fixed on the web, 2026-12-01.)").replace("The web clamps silently today.", "The web clamped silently before 2026-12-01."),
   DS21: (a) => a.replace(/`duration\.toast` = 4000 ms/g, "`duration.toast` = 10000 ms (10 seconds)").replace(/A token for the 4 s/g, "A token for how long a toast stays").replace(/`toastDuration: 4000`/g, "`toastDuration: 10000`").replace(/^4 s: /, "Duration: ").replace("(One old 8 is left in `app/screens/case.css:56`, overridden by `task-gaps.css:29`. We remove it on our side.)", "(The web's leftover 8 offset was removed" + WEB_DONE.replace(" (", ", ").replace(")", ".)")),
   DS23: (a) => a.replace(/Bug: `app\/screens\/parts\.js:80` \(`case\.editMedicine`\)\./, "Bug: `app/screens/parts.js:80` (`case.editMedicine`), fixed on the web, 2026-12-01.").replace(/\*\*Hint wording: see Needs Apurva\.\*\*/, "**Hint:** \"Opens Prescribe.\" (new key `case.editMedicineHint`, sent by the backend like every other message, D-120)."),
-  DS31: (a) => a.replace("The web doesn't move focus back on close yet. We add it to the web too.", "Focus return is done on the web too (2026-12-01).").replace(/Swipe-down: \*\*see Needs Apurva\.\*\*/, "**No swipe-down in this release** (it is added later; open item o29, owner Design)."),
+  DS31: (a) => a.replace("The web doesn't move focus back on close yet. We add it to the web too.", "Focus return is done on the web too (2026-12-01).").replace(/Swipe-down: \*\*see Needs Apurva\.\*\*/, "A sheet closes with ✕, a tap outside or the phone's Back."),
 };
 function parseRow(line) { return line.split("|").slice(1, -1).map((c) => c.trim()); }
 export function dsDocs({ ROOT, quote, die }) {
@@ -252,10 +252,11 @@ export function dsDocs({ ROOT, quote, die }) {
   items.push({ id: "be-01", journey: "Backend wording", topic: "Missing text", q: "If the backend sends no text, does the app show the generic fallback or the reference wording?",
     a: [{ src: "D-120", text: "The generic fallback, \"Something went wrong. Try again.\" (`common.fallback`), when a message is missing or a call fails. The kit's wording ships inside the app only for a first open with no connection; after that the app uses the last wording it downloaded. Offline messages and the phone-number and OTP format errors are always app-side." },
       { src: "foundation/message-source.ts", text: "Each key is marked \"backend\" or \"app\" as plain data (`messageSource`)." }], refs: ["D-120"] });
-  const open = [
-    { id: "o28", journey: "Backend wording", topic: "Text format", q: "Does the backend send finished text, or templates with {placeholders} that the app fills in?", now: { src: "kit release 2026-12-01", text: "Build the screens against the keys in `messages.ts` and keep `{placeholders}` filled by the app, as the kit does today." }, who: "Backend team (owner: backend team)", refs: ["D-120"] },
-    { id: "o29", journey: "Design system (DS1–DS34)", topic: "Sheet", q: "Do sheets close with a swipe down? (DS31)", now: { src: "DS31", text: "First release: ✕, a tap outside and the phone's Back close a sheet. No swipe-down; it is added later." }, who: "Design (owner: Design)", refs: ["D-81"] },
-  ];
+  // backend question 2: the text format, decided 2026-12-02 (D-123); the earlier open items o28 / o29 are closed
+  items.push({ id: "be-02", journey: "Backend wording", topic: "Text format", q: "Does the backend send finished text, or templates with {placeholders} that the app fills in?",
+    a: [{ src: "D-123", text: "**Templates.** The backend sends each message as a template under its key in `messages.ts`, for example \"Prescription {n} of {total}\"; the app fills in the `{placeholders}`. The app downloads all wording when it opens and keeps the last copy, so the same template serves every case." },
+      { src: "D-123", text: "Counts: where the wording for 1 differs, it has its own key ending in `One` (for example `otp.triesLeftOne`, \"Wrong code. 1 try left.\"); the app picks that key when the number is 1. Keys and placeholders are the ones in this kit." }], refs: ["D-120", "D-123"] });
+  const open = [];
   return { items, open };
 }
 export const EXTRA_JOURNEYS = ["Design system (DS1–DS34)", "Backend wording"];

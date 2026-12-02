@@ -200,7 +200,9 @@ test('BYS-7 Rule 7: answers in DECIDED.md with our question id; open items in OP
     assert.ok(sec, `${id} in DECIDED.md`); assert.match(sec, new RegExp(`\\bDS${n}\\b`), `${id} quotes DS${n}`); assert.match(sec, /Source|\*\*[^*]+\*\*/, `${id} has a source`);
   }
   assert.match(d, /<a id="be-01"><\/a>/);
-  for (const id of ['o28', 'o29']) { const sec = o.split(`<a id="${id}"></a>`)[1]?.split('<a id="')[0]; assert.ok(sec, `${id} in OPEN.md`); assert.match(sec, /owner|Who answers|who/i, `${id} owner`); }
+  assert.match(d, /<a id="be-02"><\/a>/);   // the text format, decided 2026-12-02 (D-123)
+  // every item still in OPEN.md names who answers
+  for (const sec of o.split('<a id="').slice(1)) assert.match(sec, /Who answers/, `open item ${sec.slice(0, 8)} owner`);
   for (const id of ch.decided.added) assert.ok(d.includes(`<a id="${id}"></a>`), `changes.json decided.added ${id} is in DECIDED.md`);
 });
 
@@ -311,7 +313,8 @@ test('BYS-14 DECIDED / OPEN facts; the viewer renders the version at the top; th
   const be = d.split('<a id="be-01"></a>')[1].split('<a id="')[0];
   assert.match(be, /common\.fallback/); assert.match(be, /\*\*Source:\*\* D-120/);
   const sec = (id) => o.split(`<a id="${id}"></a>`)[1].split('<a id="')[0];
-  assert.match(sec('o28'), /\*\*Who answers:\*\* Backend team/); assert.match(sec('o29'), /\*\*Who answers:\*\* Design/);
+  const be2 = d.split('<a id="be-02"></a>')[1].split('<a id="')[0]; assert.match(be2, /\*\*Source:\*\* D-123/);
+  void sec;
   const { chromium } = createRequire(path.join(root, 'tests/package.json'))('playwright');
   const b = await chromium.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
   try {
@@ -323,7 +326,7 @@ test('BYS-14 DECIDED / OPEN facts; the viewer renders the version at the top; th
     assert.ok(t.inNav && t.top < 60, 'shown in the top bar on every page');
   } finally { await b.close(); }
   const post = readFileSync(path.join(root, 'docs/renders/2026-12-01-k2-kit-release/GROUP-POST.md'), 'utf8');
-  for (const re of [/duration\.toast = 10000/, /ds-01 … ds-34/, /be-01/, /o28/, /o29/, /panel → entry-panel, lk → link, adjust-row → lbl-row, helper → hint/, /9 copy keys deprecated/, /changes\//, /kit\.json and changes\.json/, /pictures\.md/, /Viewer → Start here → Download the whole kit \(\.zip\)/])
+  for (const re of [/duration\.toast = 10000/, /ds-01 … ds-34/, /be-01/, /be-02/, /D-123/, /panel → entry-panel, lk → link, adjust-row → lbl-row, helper → hint/, /9 copy keys deprecated/, /changes\//, /kit\.json and changes\.json/, /pictures\.md/, /Viewer → Start here → Download the whole kit \(\.zip\)/])
     assert.match(post, re);
   const n = [...blocks().values()].reduce((a, x) => a + (x.pictures || []).filter((p) => p.closeUp).length, 0);
   assert.match(post, new RegExp(`\\(${n}, generated from the prototype\\)`), 'close-up count in the post');
