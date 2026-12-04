@@ -1338,9 +1338,9 @@ Decisions: D-78 (the approved screens and app logic)
 <a id="home-27"></a>
 ### home-27 · What is the rule for "Profile page"?
 
-- **Profile page** (D-70: a page, not a sheet — task header with Back, no logo; content ported from the current app with design-system fixes, D-69; full redesign later): doctor name and role · prescriptions written today (D-111) · today's earnings (earned, incentive) · User manual · **Faster sign-in on/off** · **Log out** (destructive). During an open case Log out is replaced by "You can log out after this case is closed." Log out is the last item in the content (not pinned). Cards are 16 apart and Log out is 32 below the last card (D-111). The group label "Today's earnings" is 16 semibold, like the other group labels. Log out asks first in a **sheet**: "Log out? — You'll stop getting cases until you sign in again." · Log out · Stay signed in. — *Source: App logic §3.*
+- **Profile page** (D-70: a page, not a sheet — task header with Back, no logo; content ported from the current app with design-system fixes, D-69; full redesign later): doctor name and role · prescriptions written today (D-111) · today's earnings (earned, incentive) · User manual · **Faster sign-in on/off** · **Log out** (destructive). Profile opens only from Home, and Home always reopens an open case first, so Profile is never shown during a case and Log out is always there (D-124). Log out is the last item in the content (not pinned). Cards are 16 apart and Log out is 32 below the last card (D-111). The group label "Today's earnings" is 16 semibold, like the other group labels. Log out asks first in a **sheet**: "Log out? — You'll stop getting cases until you sign in again." · Log out · Stay signed in. — *Source: App logic §3.*
 
-Decisions: D-70, D-69, D-111
+Decisions: D-70, D-69, D-111, D-124
 
 <a id="home-28"></a>
 ### home-28 · What is the rule for "Faster sign-in toggle (D-70)"?

@@ -1078,7 +1078,7 @@ async function build() {
   // release files (decisions 1, 9, 10, 12, 13): kit.json, changes.json (this kit against the 10 Nov kit), CHANGES.md by version
   W("kit.json", JSON.stringify({ version: REL.version, previous: REL.previous, breaking: REL.breaking }, null, 1) + "\n");
   W("QA-CHECKLIST.md", "");   // listed now (changes.json paths), written below from CHANGES.md and qa.json
-  const PREV = JSON.parse(read(path.join(ROOT, "scripts/kit-changes/kit-2026-11-10.json")));
+  const PREV = JSON.parse(read(path.join(ROOT, `scripts/kit-changes/kit-${REL.previous}.json`)));   // the previous kit, as sent
   const NOW = KR.snapshotKit((f) => fs.existsSync(path.join(TMP, f)) ? fs.readFileSync(path.join(TMP, f)) : null, [...new Set([...listFiles(TMP), "CHANGES.md", "changes.json", "viewer/data.js"])]);
   const CH = KR.changesJson(ROOT, PREV, NOW, REL);
   if (CH.problems.length) die(`changes.json: ${CH.problems.join("; ")}`);
@@ -1394,7 +1394,7 @@ const VIEWER_JS = String.raw`// Hand-off kit viewer. Static: reads window.KIT fr
     const n = SCR.reduce((a, s) => a + s.states.length, 0);
     main.append($('<section><h1>Truemeds doctor app — hand-off kit</h1><p class="lede">How to use it: <b>Start with Screens. Tap anything. Check DECIDED before asking.</b></p>' +
       '<div class="card"><h3 style="margin-top:0">What is here</h3><ul class="plain">' +
-      '<li><b>Started from the 10 November kit?</b> Read <a href="../CHANGES.md">What changed since then</a> first, then test it with the <a href="../QA-CHECKLIST.md">QA checklist</a>.</li>' +
+      '<li><b>Started from an earlier kit?</b> Read <a href="../CHANGES.md">What changed since then</a> first, then test it with the <a href="../QA-CHECKLIST.md">QA checklist</a>.</li>' +
       "<li><b>Screens</b>: every state of every screen (" + SCR.length + " tabs, " + n + " states). Tap a part of the phone to see what it is, its colours, sizes, spacing and text.</li>" +
       "<li><b>Building blocks</b>: the reusable parts (button, field, notice…) with every version of each, and where each is used. Build these once, use them everywhere.</li>" +
       "<li><b>Foundation</b>: every design value (colour, size, gap, corner) by the name you use in code.</li>" +

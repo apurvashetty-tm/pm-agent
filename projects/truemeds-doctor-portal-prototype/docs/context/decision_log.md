@@ -1156,7 +1156,8 @@ From an external (ChatGPT) review, each point verified before acting.
 - **Retired:** `home_profile-case-open` ("Profile during a case"). Profile opens only from Home, and Home always reopens an open case first, so the screen can never show; Log out is always on Profile. 152 picture states. Copy key `profile.logoutBlocked` is no longer used (deprecated in the next kit).
 - **Why:** Apurva could not find the closed-case screens (they were in the kit, but its Calling tab listed 49 states A–Z by code, with case-page, sheet, finished and later states mixed in) and spotted the impossible Profile state.
 - **Parked (Apurva, same day):** shift hours and the 10-hour limit ("maximum 10 hours in the same day" and "working hours 7 AM – 11 PM" are two rules): a separate discussion; today's messages stay until then.
-- **Kit:** ships in the next kit version, after the release tooling can compare against the 2 Dec kit (today it only compares against 10 Nov).
+- **Kit 2026-12-04 (Apurva, 2026-12-04: "build the 2026-12-04 kit now"):** a new version, not an edit of 2 Dec (a sent version never changes; GitLab keeps `kit-2026-12-02`, the compare between tags shows the difference). Previous 2026-12-02, breaking: no. The whole kit is rebuilt and published; only these changes differ. The 9 keys deprecated on 2 Dec stay one more kit (removing them now would only confuse; the team hasn't started); `profile.logoutBlocked` joins them.
+- **Release tooling (same day):** each kit is compared with the previous kit as sent (`scripts/kit-changes/kit-<previous>.json`, taken once from git); CHANGES.md = a short new section (`notes-<version>.md`) on top of the previous CHANGES.md as sent (`history-<previous>.md`); QA-CHECKLIST.md covers every version with a `qa-<version>.json`, newest first.
 
 ## Design system changes made for this work
 

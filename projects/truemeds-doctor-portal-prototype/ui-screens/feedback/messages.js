@@ -120,7 +120,6 @@
   "offer.screenLockTrust": "Your screen lock stays on your phone",
   "offer.enableFailed": "Couldn’t turn on faster sign-in.",
   "offer.offline": "You’re offline. Check your connection.",
-  "profile.logoutBlocked": "You can log out after this case is closed.",
   "profile.logoutConfirm": "You’ll stop getting cases until you sign in again.",
   "case.callbackPickBoth": "Pick a date and a time.",
   "case.callbackPickDate": "Pick a date.",

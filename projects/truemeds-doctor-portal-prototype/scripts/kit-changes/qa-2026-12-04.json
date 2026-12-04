@@ -1,0 +1,6 @@
+{
+ "about": "Manual checks for the Must and Looks rows of the 2026-12-04 section of CHANGES.md (scripts/kit-changes/notes-2026-12-04.md). Same shape as qa-2026-12-02.json.",
+ "rows": {
+  "L2": { "states": ["home_profile"], "steps": "Open a case, then close the app and open it again: it reopens the case, never Home or Profile. Finish the case, Back to Home, tap Profile (top right).", "expect": "Profile ends with the red Log out button. There is no \"You can log out after this case is closed.\" notice anywhere, and no way to reach Profile while a case is open." }
+ }
+}

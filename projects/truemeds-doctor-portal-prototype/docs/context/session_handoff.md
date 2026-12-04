@@ -1220,3 +1220,10 @@ User identified missing HTML/native linkage. Inspected actual sign-in and OTP HT
 - **Not done:** `handoff/` is still the released 2 Dec kit, so `node scripts/build-handoff.mjs --check` reports it out of date until the next kit is built. The release tooling compares only against 10 Nov (`kit-2026-11-10.json`, `v1.json`, `since-v1.md`); the next kit needs it to compare against 2 Dec (a 2 Dec snapshot, a new CHANGES section, removing the 9 deprecated keys, deprecating `profile.logoutBlocked`, QA rows). Planned as one release run once the shift discussion lands.
 - **Checks:** `docs/renders/2026-12-03-case-groups/` (tools/final-checks.sh minus the kit checks; logs).
 
+## 2026-12-04 — Kit 2026-12-04 built (not released)
+
+- **Apurva:** a new version rather than editing 2 Dec; whole kit rebuilt; keep the 9 old keys for now.
+- **Kit:** `release.json` 2026-12-04 / previous 2026-12-02 / breaking false. changes.json against 2 Dec: state `home_profile-case-open` removed; `profile.logoutBlocked` deprecated (removed from ui-screens/feedback messages.json + metadata.json, kept in the kit's messages.ts); DECIDED `home-27` regenerated; Prescribe `d-notes-keyboard` records role `none` on 3 containers behind the sheet (measuring-browser difference, said so in CHANGES L3). Nothing else changed.
+- **Tooling:** baseline `scripts/kit-changes/kit-2026-12-02.json` + `history-2026-12-02.md` from main commit 255e9b2 (`docs/renders/2026-12-04-kit-release/tools/snapshot-2026-12-02.mjs`); `notes-2026-12-04.md`, `qa-2026-12-04.json`; `qa.json` → `qa-2026-12-02.json`; renames/merges only reported by the kit that made them (`blocks.json` `version`); release checks (`tests/codex/kit-release/`) read the previous kit from its commit (`PREVS`).
+- **Next (Apurva's yes each):** `scripts/deliver.sh open truemeds-doctor-portal-prototype --deploy` → merge → `deliver.sh merge` → `push-kit-gitlab.sh` (tag `kit-2026-12-04`) → group post `docs/renders/2026-12-04-kit-release/GROUP-POST.md`.
+

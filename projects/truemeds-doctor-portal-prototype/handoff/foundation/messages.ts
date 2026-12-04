@@ -119,7 +119,6 @@ export const messages = {
   "offer.screenLockTrust": "Your screen lock stays on your phone",
   "offer.enableFailed": "Couldn’t turn on faster sign-in.",
   "offer.offline": "You’re offline. Check your connection.",
-  "profile.logoutBlocked": "You can log out after this case is closed.",
   "profile.logoutConfirm": "You’ll stop getting cases until you sign in again.",
   "case.callbackPickBoth": "Pick a date and a time.",
   "case.callbackPickDate": "Pick a date.",
@@ -398,7 +397,8 @@ export const messages = {
   "offer.fingerprintLine": "Unlock the app with one touch, not an OTP.",
   "offer.screenLockLine": "Unlock the app with your PIN or pattern, not an OTP.",
   "unlock.notYou": "Not you?",
-  "unlock.switchAccount": "Switch account"
+  "unlock.switchAccount": "Switch account",
+  "profile.logoutBlocked": "You can log out after this case is closed."
 } as const;
 export type FeedbackMessageId = keyof typeof messages;
 export function message(id: FeedbackMessageId, values: Record<string, string | number> = {}): string {

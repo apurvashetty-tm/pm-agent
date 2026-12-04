@@ -1,15 +1,61 @@
 {
- "about": "The 9 copy keys removed since the 10 Nov kit (decision 10, F4). They stay in this kit's foundation/messages.ts with their 10 Nov wording, each marked deprecated here (and in foundation/message-source.ts / .json) with what replaces it, so the release breaks nothing in copy. They are removed in the next kit. Wording comes from scripts/kit-changes/v1.json; the kit build fails if a key here is back in ui-screens/feedback/messages.json or missing from v1.",
- "removeIn": "next kit",
+ "about": "Copy keys no longer in the source, kept in the kit's foundation/messages.ts with their last sent wording, each marked deprecated here (and in foundation/message-source.ts / .json) with what replaces it, so a release breaks nothing in copy. The 9 keys from the 2 Dec kit (decision 10, F4) are kept one more kit at Apurva's call (2026-12-04: the app team hasn't started, removing them now would only confuse); profile.logoutBlocked joined in the 2026-12-04 kit (D-124). Wording comes from scripts/kit-changes/v1.json; the kit build fails if a key here is back in ui-screens/feedback/messages.json or missing from v1.",
+ "removeIn": "a later kit",
  "keys": {
-  "home.adjust": { "replacedBy": ["home.quickPicks", "home.custom"], "note": "The Adjust label became two labels (D-106 / D-109)." },
-  "home.minimum": { "replacedBy": ["home.addHint"], "note": "The hint under the time picker." },
-  "home.expiredPending": { "replacedBy": [], "note": "No longer shown: an ended availability with a request still open goes straight to Requesting… (decision log, kit change H11)." },
-  "home.titleEnded": { "replacedBy": [], "note": "No longer shown: Home after availability ends shows the setup title (home.titleSetup)." },
-  "offer.faceIdLine": { "replacedBy": ["offer.faceIdSub"], "note": "The offer's subtitle line per method." },
-  "offer.fingerprintLine": { "replacedBy": ["offer.fingerprintSub"], "note": "The offer's subtitle line per method." },
-  "offer.screenLockLine": { "replacedBy": ["offer.screenLockSub"], "note": "The offer's subtitle line per method." },
-  "unlock.notYou": { "replacedBy": ["unlock.useOtp"], "note": "Leaving the unlock screen is now one link, \"Use OTP instead\"." },
-  "unlock.switchAccount": { "replacedBy": ["unlock.useOtp"], "note": "Leaving the unlock screen is now one link, \"Use OTP instead\"." }
+  "home.adjust": {
+   "replacedBy": [
+    "home.quickPicks",
+    "home.custom"
+   ],
+   "note": "The Adjust label became two labels (D-106 / D-109)."
+  },
+  "home.minimum": {
+   "replacedBy": [
+    "home.addHint"
+   ],
+   "note": "The hint under the time picker."
+  },
+  "home.expiredPending": {
+   "replacedBy": [],
+   "note": "No longer shown: an ended availability with a request still open goes straight to Requesting… (decision log, kit change H11)."
+  },
+  "home.titleEnded": {
+   "replacedBy": [],
+   "note": "No longer shown: Home after availability ends shows the setup title (home.titleSetup)."
+  },
+  "offer.faceIdLine": {
+   "replacedBy": [
+    "offer.faceIdSub"
+   ],
+   "note": "The offer's subtitle line per method."
+  },
+  "offer.fingerprintLine": {
+   "replacedBy": [
+    "offer.fingerprintSub"
+   ],
+   "note": "The offer's subtitle line per method."
+  },
+  "offer.screenLockLine": {
+   "replacedBy": [
+    "offer.screenLockSub"
+   ],
+   "note": "The offer's subtitle line per method."
+  },
+  "unlock.notYou": {
+   "replacedBy": [
+    "unlock.useOtp"
+   ],
+   "note": "Leaving the unlock screen is now one link, \"Use OTP instead\"."
+  },
+  "unlock.switchAccount": {
+   "replacedBy": [
+    "unlock.useOtp"
+   ],
+   "note": "Leaving the unlock screen is now one link, \"Use OTP instead\"."
+  },
+  "profile.logoutBlocked": {
+   "replacedBy": [],
+   "note": "No longer shown: Profile opens only from Home, and Home always reopens an open case first, so Log out is always on Profile (D-124; the state home_profile-case-open is removed)."
+  }
  }
 }

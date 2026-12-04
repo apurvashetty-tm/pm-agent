@@ -1,0 +1,4341 @@
+{
+ "about": "The 2 Dec kit (version 2026-12-02, as released; GitLab tag kit-2026-12-02), reduced by snapshotKit() in scripts/build-handoff.release.mjs. Taken from git 255e9b221af3a83d132b7ea5f040c02e1db86e38 (handoff/) by docs/renders/2026-12-04-kit-release/tools/snapshot-2026-12-02.mjs. Source for changes.json; never edit by hand.",
+ "commit": "255e9b221af3a83d132b7ea5f040c02e1db86e38",
+ "files": [
+  ".claude/skills/truemeds-native-ui/SKILL.md",
+  ".gitignore",
+  "AGENTS.md",
+  "CHANGES.md",
+  "CLAUDE.md",
+  "DECIDED.md",
+  "OPEN.md",
+  "QA-CHECKLIST.md",
+  "README.md",
+  "changes.json",
+  "changes/case.jpg",
+  "changes/faster-signin-offer.jpg",
+  "changes/home.jpg",
+  "changes/otp.jpg",
+  "changes/prescribe.jpg",
+  "changes/returning-unlock.jpg",
+  "changes/sign-in.jpg",
+  "components/actionbar.json",
+  "components/bar-caption.json",
+  "components/btn-pair.json",
+  "components/button.json",
+  "components/callback-notice.json",
+  "components/card.json",
+  "components/case-screen.json",
+  "components/case-scroll.json",
+  "components/case-skel.json",
+  "components/case-skeleton.json",
+  "components/case-toast.json",
+  "components/check.json",
+  "components/chip-grid.json",
+  "components/chip-group.json",
+  "components/chip.json",
+  "components/code-slot.json",
+  "components/col-heads.json",
+  "components/columns.json",
+  "components/consent.json",
+  "components/ct-details.json",
+  "components/ct-row.json",
+  "components/entry-band.json",
+  "components/entry-layout.json",
+  "components/entry-panel.json",
+  "components/field.json",
+  "components/group.json",
+  "components/header-edit.json",
+  "components/header-task--compact.json",
+  "components/header-task.json",
+  "components/header-viewer.json",
+  "components/hero-ic.json",
+  "components/hero-wrap.json",
+  "components/hint.json",
+  "components/home-bg.json",
+  "components/home-screen.json",
+  "components/icon.json",
+  "components/lbl-row.json",
+  "components/lbl.json",
+  "components/link.json",
+  "components/logo-header.json",
+  "components/muted.json",
+  "components/notice.json",
+  "components/offer-screen.json",
+  "components/open.json",
+  "components/option.json",
+  "components/otp-screen.json",
+  "components/otp-slots.json",
+  "components/overlay.json",
+  "components/pcb-body.json",
+  "components/pcb-text.json",
+  "components/pdb-expand-item.json",
+  "components/pdb-expand-label.json",
+  "components/pdb-expand-value.json",
+  "components/picker.json",
+  "components/pictures/button_busy.png",
+  "components/pictures/button_default.png",
+  "components/pictures/button_destructive-default.png",
+  "components/pictures/button_destructive-disabled.png",
+  "components/pictures/button_destructive-focus.png",
+  "components/pictures/button_destructive-pressed.png",
+  "components/pictures/button_disabled.png",
+  "components/pictures/button_inactive-account.png",
+  "components/pictures/button_on-dark-default.png",
+  "components/pictures/button_on-dark-disabled.png",
+  "components/pictures/button_on-dark-focus.png",
+  "components/pictures/button_on-dark-pressed.png",
+  "components/pictures/button_primary-busy.png",
+  "components/pictures/button_primary-default.png",
+  "components/pictures/button_primary-disabled.png",
+  "components/pictures/button_primary-focus.png",
+  "components/pictures/button_primary-pressed.png",
+  "components/pictures/button_quiet-busy.png",
+  "components/pictures/button_quiet-default.png",
+  "components/pictures/button_quiet-disabled.png",
+  "components/pictures/button_quiet-focus.png",
+  "components/pictures/button_quiet-pressed.png",
+  "components/pictures/button_secondary-default.png",
+  "components/pictures/button_secondary-disabled.png",
+  "components/pictures/button_secondary-focus.png",
+  "components/pictures/button_secondary-pressed.png",
+  "components/pictures/chip_default.png",
+  "components/pictures/chip_disabled.png",
+  "components/pictures/chip_focus.png",
+  "components/pictures/chip_pressed.png",
+  "components/pictures/chip_selected.png",
+  "components/pictures/entry-layout_default.png",
+  "components/pictures/field_default.png",
+  "components/pictures/field_disabled.png",
+  "components/pictures/field_error.png",
+  "components/pictures/field_focus.png",
+  "components/pictures/field_read-only-busy.png",
+  "components/pictures/field_read-only.png",
+  "components/pictures/link_default.png",
+  "components/pictures/link_disabled.png",
+  "components/pictures/link_focus.png",
+  "components/pictures/link_inline-default.png",
+  "components/pictures/logo-header_default.png",
+  "components/pictures/notice_error.png",
+  "components/pictures/notice_neutral.png",
+  "components/pictures/notice_warning.png",
+  "components/pictures/option_default.png",
+  "components/pictures/option_focus.png",
+  "components/pictures/option_pressed.png",
+  "components/pictures/otp-slots_default.png",
+  "components/pictures/otp-slots_disabled.png",
+  "components/pictures/otp-slots_error.png",
+  "components/pictures/otp-slots_filled.png",
+  "components/pictures/otp-slots_focus.png",
+  "components/pictures/pictures.md",
+  "components/pictures/row_default.png",
+  "components/pictures/row_disabled.png",
+  "components/pictures/row_focus.png",
+  "components/pictures/row_pressed.png",
+  "components/pictures/row_read-only.png",
+  "components/pictures/sheet_close-default.png",
+  "components/pictures/sheet_close-disabled.png",
+  "components/pictures/sheet_close-focus.png",
+  "components/pictures/sheet_close-pressed.png",
+  "components/pictures/sign-up-option_default.png",
+  "components/pictures/spinner_busy.png",
+  "components/pictures/srow_default.png",
+  "components/pictures/srow_focus.png",
+  "components/pictures/toggle_off-disabled.png",
+  "components/pictures/toggle_off.png",
+  "components/pictures/toggle_on-disabled.png",
+  "components/pictures/toggle_on.png",
+  "components/points.json",
+  "components/presets.json",
+  "components/profile-avatar.json",
+  "components/profile-body.json",
+  "components/profile-earnings-row.json",
+  "components/profile-label.json",
+  "components/profile-logout.json",
+  "components/profile-page.json",
+  "components/profile-row-label.json",
+  "components/profile-row.json",
+  "components/prompt-icon.json",
+  "components/prompt.json",
+  "components/ps-chips.json",
+  "components/ps-dur-field.json",
+  "components/ps-dur-panel.json",
+  "components/ps-dur-toggle.json",
+  "components/ps-dur-units.json",
+  "components/ps-dur-val.json",
+  "components/ps-grid.json",
+  "components/ps-helper.json",
+  "components/ps-keep.json",
+  "components/ps-rx-label.json",
+  "components/ps-section.json",
+  "components/ps-slot-key.json",
+  "components/ps-slot.json",
+  "components/ps-slots.json",
+  "components/ps-sub.json",
+  "components/ps-unit.json",
+  "components/pt-d.json",
+  "components/pt-t.json",
+  "components/pt-txt.json",
+  "components/readonly.json",
+  "components/reason-list.json",
+  "components/row.json",
+  "components/rs.json",
+  "components/rx-paper-address.json",
+  "components/rx-paper-body.json",
+  "components/rx-paper-clinic.json",
+  "components/rx-paper-doctor.json",
+  "components/rx-paper-hand-doctor.json",
+  "components/rx-paper-hand-head.json",
+  "components/rx-paper-hand-list.json",
+  "components/rx-paper-hand-med.json",
+  "components/rx-paper-hand-patient.json",
+  "components/rx-paper-hand-quals.json",
+  "components/rx-paper-hand-rx.json",
+  "components/rx-paper-hand-sign.json",
+  "components/rx-paper-hand.json",
+  "components/rx-paper-label.json",
+  "components/rx-paper-letterhead.json",
+  "components/rx-paper-med-details.json",
+  "components/rx-paper-med-name.json",
+  "components/rx-paper-med-note.json",
+  "components/rx-paper-med-number.json",
+  "components/rx-paper-med.json",
+  "components/rx-paper-medicines.json",
+  "components/rx-paper-patient-row.json",
+  "components/rx-paper-patient.json",
+  "components/rx-paper-quals.json",
+  "components/rx-paper-symbol.json",
+  "components/rx-paper-value.json",
+  "components/rx-paper.json",
+  "components/rx-stack.json",
+  "components/s1.json",
+  "components/scroll.json",
+  "components/section-title.json",
+  "components/sheet.json",
+  "components/shell-main.json",
+  "components/shell-screen.json",
+  "components/sign-up-option.json",
+  "components/spinner.json",
+  "components/srow.json",
+  "components/status-card.json",
+  "components/status-line.json",
+  "components/system-keyboard.json",
+  "components/tag.json",
+  "components/thumb.json",
+  "components/timer.json",
+  "components/toast.json",
+  "components/toggle.json",
+  "components/unlock-screen.json",
+  "components/until.json",
+  "components/value-display.json",
+  "components/wheel-band.json",
+  "components/wheel-item.json",
+  "components/wheel.json",
+  "foundation/brand/logo.json",
+  "foundation/brand/truemeds-for-doctors@1x.png",
+  "foundation/brand/truemeds-for-doctors@2x.png",
+  "foundation/brand/truemeds-for-doctors@3x.png",
+  "foundation/fonts/FONTS.md",
+  "foundation/fonts/OFL.txt",
+  "foundation/fonts/PlusJakartaSans-Bold.ttf",
+  "foundation/fonts/PlusJakartaSans-Medium.ttf",
+  "foundation/fonts/PlusJakartaSans-Regular.ttf",
+  "foundation/fonts/PlusJakartaSans-SemiBold.ttf",
+  "foundation/icons.ts",
+  "foundation/logo/truemeds-for-doctors.svg",
+  "foundation/message-source.json",
+  "foundation/message-source.ts",
+  "foundation/messages.ts",
+  "foundation/token-map.json",
+  "foundation/tokens.json",
+  "foundation/tokens.ts",
+  "kit.json",
+  "screens/case.json",
+  "screens/faster-signin-offer.json",
+  "screens/home.json",
+  "screens/otp.json",
+  "screens/pictures/a-back-blocked_w360.png",
+  "screens/pictures/a-back-blocked_w390.png",
+  "screens/pictures/a-confirm-busy_w360.png",
+  "screens/pictures/a-confirm-busy_w390.png",
+  "screens/pictures/a-confirm-failed_w360.png",
+  "screens/pictures/a-confirm-failed_w390.png",
+  "screens/pictures/a-leave-sheet_w360.png",
+  "screens/pictures/a-leave-sheet_w390.png",
+  "screens/pictures/a-load-failed_w360.png",
+  "screens/pictures/a-load-failed_w390.png",
+  "screens/pictures/a-loading_w360.png",
+  "screens/pictures/a-loading_w390.png",
+  "screens/pictures/a-long-content_w360.png",
+  "screens/pictures/a-long-content_w390.png",
+  "screens/pictures/a-no-medicines_w360.png",
+  "screens/pictures/a-no-medicines_w390.png",
+  "screens/pictures/a-notes-typing_w360.png",
+  "screens/pictures/a-notes-typing_w390.png",
+  "screens/pictures/a-offline-action_w360.png",
+  "screens/pictures/a-offline-action_w390.png",
+  "screens/pictures/a-offline_w360.png",
+  "screens/pictures/a-offline_w390.png",
+  "screens/pictures/a-order-details_w360.png",
+  "screens/pictures/a-order-details_w390.png",
+  "screens/pictures/a-release-failed_w360.png",
+  "screens/pictures/a-release-failed_w390.png",
+  "screens/pictures/a-releasing_w360.png",
+  "screens/pictures/a-releasing_w390.png",
+  "screens/pictures/a-rx-viewer-several_w360.png",
+  "screens/pictures/a-rx-viewer-several_w390.png",
+  "screens/pictures/a-rx-viewer_w360.png",
+  "screens/pictures/a-rx-viewer_w390.png",
+  "screens/pictures/a-scrolled_w360.png",
+  "screens/pictures/a-scrolled_w390.png",
+  "screens/pictures/a-top_w360.png",
+  "screens/pictures/a-top_w390.png",
+  "screens/pictures/c-callback-error_w360.png",
+  "screens/pictures/c-callback-error_w390.png",
+  "screens/pictures/c-callback-failed_w360.png",
+  "screens/pictures/c-callback-failed_w390.png",
+  "screens/pictures/c-callback-refused_w360.png",
+  "screens/pictures/c-callback-refused_w390.png",
+  "screens/pictures/c-callback_w360.png",
+  "screens/pictures/c-callback_w390.png",
+  "screens/pictures/c-skip-ha_w360.png",
+  "screens/pictures/c-skip-ha_w390.png",
+  "screens/pictures/d-alt-days_w360.png",
+  "screens/pictures/d-alt-days_w390.png",
+  "screens/pictures/d-cream_w360.png",
+  "screens/pictures/d-cream_w390.png",
+  "screens/pictures/d-default_w360.png",
+  "screens/pictures/d-default_w390.png",
+  "screens/pictures/d-disable-sheet_w360.png",
+  "screens/pictures/d-disable-sheet_w390.png",
+  "screens/pictures/d-disabled_w360.png",
+  "screens/pictures/d-disabled_w390.png",
+  "screens/pictures/d-discard-sheet_w360.png",
+  "screens/pictures/d-discard-sheet_w390.png",
+  "screens/pictures/d-drops_w360.png",
+  "screens/pictures/d-drops_w390.png",
+  "screens/pictures/d-duration-picker_w360.png",
+  "screens/pictures/d-duration-picker_w390.png",
+  "screens/pictures/d-error-dose_w360.png",
+  "screens/pictures/d-error-dose_w390.png",
+  "screens/pictures/d-error-other_w360.png",
+  "screens/pictures/d-error-other_w390.png",
+  "screens/pictures/d-every-x-hours_w360.png",
+  "screens/pictures/d-every-x-hours_w390.png",
+  "screens/pictures/d-food-selected_w360.png",
+  "screens/pictures/d-food-selected_w390.png",
+  "screens/pictures/d-header-white_w360.png",
+  "screens/pictures/d-header-white_w390.png",
+  "screens/pictures/d-inhaler_w360.png",
+  "screens/pictures/d-inhaler_w390.png",
+  "screens/pictures/d-injection-default_w360.png",
+  "screens/pictures/d-injection-default_w390.png",
+  "screens/pictures/d-monthly_w360.png",
+  "screens/pictures/d-monthly_w390.png",
+  "screens/pictures/d-notes-keyboard_w360.png",
+  "screens/pictures/d-notes-keyboard_w390.png",
+  "screens/pictures/d-rx-failed_w360.png",
+  "screens/pictures/d-rx-failed_w390.png",
+  "screens/pictures/d-scrolled_w360.png",
+  "screens/pictures/d-scrolled_w390.png",
+  "screens/pictures/d-sos-on_w360.png",
+  "screens/pictures/d-sos-on_w390.png",
+  "screens/pictures/d-sos-only_w360.png",
+  "screens/pictures/d-sos-only_w390.png",
+  "screens/pictures/d-syrup_w360.png",
+  "screens/pictures/d-syrup_w390.png",
+  "screens/pictures/d-weekly_w360.png",
+  "screens/pictures/d-weekly_w390.png",
+  "screens/pictures/e-availability-ended_w360.png",
+  "screens/pictures/e-availability-ended_w390.png",
+  "screens/pictures/e-callback-scheduled_w360.png",
+  "screens/pictures/e-callback-scheduled_w390.png",
+  "screens/pictures/g0-calling-pilot_w360.png",
+  "screens/pictures/g0-calling-pilot_w390.png",
+  "screens/pictures/g1-generic-confirm_w360.png",
+  "screens/pictures/g1-generic-confirm_w390.png",
+  "screens/pictures/g2-checking-ha_w360.png",
+  "screens/pictures/g2-checking-ha_w390.png",
+  "screens/pictures/g3b-after-hangup_w360.png",
+  "screens/pictures/g3b-after-hangup_w390.png",
+  "screens/pictures/g3b-forwarded_w360.png",
+  "screens/pictures/g3b-forwarded_w390.png",
+  "screens/pictures/home_active_w360.png",
+  "screens/pictures/home_active_w390.png",
+  "screens/pictures/home_add-failed_w360.png",
+  "screens/pictures/home_add-failed_w390.png",
+  "screens/pictures/home_add-wheel_w360.png",
+  "screens/pictures/home_add-wheel_w390.png",
+  "screens/pictures/home_added_w360.png",
+  "screens/pictures/home_added_w390.png",
+  "screens/pictures/home_adding_w360.png",
+  "screens/pictures/home_adding_w390.png",
+  "screens/pictures/home_end-confirmation_w360.png",
+  "screens/pictures/home_end-confirmation_w390.png",
+  "screens/pictures/home_idle-expired_w360.png",
+  "screens/pictures/home_idle-expired_w390.png",
+  "screens/pictures/home_limit-reached_w360.png",
+  "screens/pictures/home_limit-reached_w390.png",
+  "screens/pictures/home_logout-confirm_w360.png",
+  "screens/pictures/home_logout-confirm_w390.png",
+  "screens/pictures/home_manually-ended_w360.png",
+  "screens/pictures/home_manually-ended_w390.png",
+  "screens/pictures/home_near-expiry_w360.png",
+  "screens/pictures/home_near-expiry_w390.png",
+  "screens/pictures/home_no-cases_w360.png",
+  "screens/pictures/home_no-cases_w390.png",
+  "screens/pictures/home_offline_w360.png",
+  "screens/pictures/home_offline_w390.png",
+  "screens/pictures/home_outside-shift_w360.png",
+  "screens/pictures/home_outside-shift_w390.png",
+  "screens/pictures/home_profile-case-open_w360.png",
+  "screens/pictures/home_profile-case-open_w390.png",
+  "screens/pictures/home_profile_w360.png",
+  "screens/pictures/home_profile_w390.png",
+  "screens/pictures/home_released-inactive_w360.png",
+  "screens/pictures/home_released-inactive_w390.png",
+  "screens/pictures/home_request-failed_w360.png",
+  "screens/pictures/home_request-failed_w390.png",
+  "screens/pictures/home_requesting_w360.png",
+  "screens/pictures/home_requesting_w390.png",
+  "screens/pictures/home_setting_w360.png",
+  "screens/pictures/home_setting_w390.png",
+  "screens/pictures/home_setup-failed_w360.png",
+  "screens/pictures/home_setup-failed_w390.png",
+  "screens/pictures/home_setup-wheel_w360.png",
+  "screens/pictures/home_setup-wheel_w390.png",
+  "screens/pictures/home_stop-pending_w360.png",
+  "screens/pictures/home_stop-pending_w390.png",
+  "screens/pictures/home_unassigned_w360.png",
+  "screens/pictures/home_unassigned_w390.png",
+  "screens/pictures/home_unknown-result_w360.png",
+  "screens/pictures/home_unknown-result_w390.png",
+  "screens/pictures/offer_enable-failed_w360.png",
+  "screens/pictures/offer_enable-failed_w390.png",
+  "screens/pictures/offer_enabling_w360.png",
+  "screens/pictures/offer_enabling_w390.png",
+  "screens/pictures/offer_face-id_w360.png",
+  "screens/pictures/offer_face-id_w390.png",
+  "screens/pictures/offer_fingerprint_w360.png",
+  "screens/pictures/offer_fingerprint_w390.png",
+  "screens/pictures/offer_offline_w360.png",
+  "screens/pictures/offer_offline_w390.png",
+  "screens/pictures/offer_screen-lock_w360.png",
+  "screens/pictures/offer_screen-lock_w390.png",
+  "screens/pictures/offer_unavailable_w360.png",
+  "screens/pictures/offer_unavailable_w390.png",
+  "screens/pictures/otp_code-expired_w360.png",
+  "screens/pictures/otp_code-expired_w390.png",
+  "screens/pictures/otp_cooldown-reconciling_w360.png",
+  "screens/pictures/otp_cooldown-reconciling_w390.png",
+  "screens/pictures/otp_couldnt-verify_w360.png",
+  "screens/pictures/otp_couldnt-verify_w390.png",
+  "screens/pictures/otp_default_w360.png",
+  "screens/pictures/otp_default_w390.png",
+  "screens/pictures/otp_empty-tap_w360.png",
+  "screens/pictures/otp_empty-tap_w390.png",
+  "screens/pictures/otp_expired-and-resend-limited_w360.png",
+  "screens/pictures/otp_expired-and-resend-limited_w390.png",
+  "screens/pictures/otp_locked_w360.png",
+  "screens/pictures/otp_locked_w390.png",
+  "screens/pictures/otp_new-code-sent_w360.png",
+  "screens/pictures/otp_new-code-sent_w390.png",
+  "screens/pictures/otp_offline_w360.png",
+  "screens/pictures/otp_offline_w390.png",
+  "screens/pictures/otp_resend-available_w360.png",
+  "screens/pictures/otp_resend-available_w390.png",
+  "screens/pictures/otp_resend-failed_w360.png",
+  "screens/pictures/otp_resend-failed_w390.png",
+  "screens/pictures/otp_resending_w360.png",
+  "screens/pictures/otp_resending_w390.png",
+  "screens/pictures/otp_too-many-resends_w360.png",
+  "screens/pictures/otp_too-many-resends_w390.png",
+  "screens/pictures/otp_too-short_w360.png",
+  "screens/pictures/otp_too-short_w390.png",
+  "screens/pictures/otp_two-tries-left_w360.png",
+  "screens/pictures/otp_two-tries-left_w390.png",
+  "screens/pictures/otp_verifying_w360.png",
+  "screens/pictures/otp_verifying_w390.png",
+  "screens/pictures/otp_wrong-code_w360.png",
+  "screens/pictures/otp_wrong-code_w390.png",
+  "screens/pictures/s-10-medicines_w360.png",
+  "screens/pictures/s-10-medicines_w390.png",
+  "screens/pictures/s-medicine-disabled_w360.png",
+  "screens/pictures/s-medicine-disabled_w390.png",
+  "screens/pictures/s-optional-empty_w360.png",
+  "screens/pictures/s-optional-empty_w390.png",
+  "screens/pictures/s7a-calling_w360.png",
+  "screens/pictures/s7a-calling_w390.png",
+  "screens/pictures/s7b-still-on-call_w360.png",
+  "screens/pictures/s7b-still-on-call_w390.png",
+  "screens/pictures/s7d-result-missing-pilot_w360.png",
+  "screens/pictures/s7d-result-missing-pilot_w390.png",
+  "screens/pictures/s7d-result-missing_w360.png",
+  "screens/pictures/s7d-result-missing_w390.png",
+  "screens/pictures/s7d-unavailable-sheet_w360.png",
+  "screens/pictures/s7d-unavailable-sheet_w390.png",
+  "screens/pictures/s7e-leave-sheet_w360.png",
+  "screens/pictures/s7e-leave-sheet_w390.png",
+  "screens/pictures/s7f-submitted_w360.png",
+  "screens/pictures/s7f-submitted_w390.png",
+  "screens/pictures/sign-in_couldnt-send_w360.png",
+  "screens/pictures/sign-in_couldnt-send_w390.png",
+  "screens/pictures/sign-in_default_w360.png",
+  "screens/pictures/sign-in_default_w390.png",
+  "screens/pictures/sign-in_empty-tap_w360.png",
+  "screens/pictures/sign-in_empty-tap_w390.png",
+  "screens/pictures/sign-in_inactive_w360.png",
+  "screens/pictures/sign-in_inactive_w390.png",
+  "screens/pictures/sign-in_keyboard-open_w360.png",
+  "screens/pictures/sign-in_keyboard-open_w390.png",
+  "screens/pictures/sign-in_not-registered_w360.png",
+  "screens/pictures/sign-in_not-registered_w390.png",
+  "screens/pictures/sign-in_offline_w360.png",
+  "screens/pictures/sign-in_offline_w390.png",
+  "screens/pictures/sign-in_pasted-cleaned_w360.png",
+  "screens/pictures/sign-in_pasted-cleaned_w390.png",
+  "screens/pictures/sign-in_sending_w360.png",
+  "screens/pictures/sign-in_sending_w390.png",
+  "screens/pictures/sign-in_too-many-tries_w360.png",
+  "screens/pictures/sign-in_too-many-tries_w390.png",
+  "screens/pictures/sign-in_too-short_w360.png",
+  "screens/pictures/sign-in_too-short_w390.png",
+  "screens/pictures/sign-in_wrong-first-digit_w360.png",
+  "screens/pictures/sign-in_wrong-first-digit_w390.png",
+  "screens/pictures/t01-ready_w360.png",
+  "screens/pictures/t01-ready_w390.png",
+  "screens/pictures/t02-calling_w360.png",
+  "screens/pictures/t02-calling_w390.png",
+  "screens/pictures/t03-not-through_w360.png",
+  "screens/pictures/t03-not-through_w390.png",
+  "screens/pictures/t04-doctor-missed_w360.png",
+  "screens/pictures/t04-doctor-missed_w390.png",
+  "screens/pictures/t05-result-wait_w360.png",
+  "screens/pictures/t05-result-wait_w390.png",
+  "screens/pictures/t06-ended-early_w360.png",
+  "screens/pictures/t06-ended-early_w390.png",
+  "screens/pictures/t08a-valid-cat4_w360.png",
+  "screens/pictures/t08a-valid-cat4_w390.png",
+  "screens/pictures/t08b-valid-forward_w360.png",
+  "screens/pictures/t08b-valid-forward_w390.png",
+  "screens/pictures/t08c-confirm-blocked_w360.png",
+  "screens/pictures/t08c-confirm-blocked_w390.png",
+  "screens/pictures/t09-patient-unavailable_w360.png",
+  "screens/pictures/t09-patient-unavailable_w390.png",
+  "screens/pictures/t10a-confirmed_w360.png",
+  "screens/pictures/t10a-confirmed_w390.png",
+  "screens/pictures/t10b-forwarded_w360.png",
+  "screens/pictures/t10b-forwarded_w390.png",
+  "screens/pictures/t11-calling-transfer_w360.png",
+  "screens/pictures/t11-calling-transfer_w390.png",
+  "screens/pictures/t12-transfer-ready_w360.png",
+  "screens/pictures/t12-transfer-ready_w390.png",
+  "screens/pictures/t13-connecting-ha_w360.png",
+  "screens/pictures/t13-connecting-ha_w390.png",
+  "screens/pictures/t14-transferred_w360.png",
+  "screens/pictures/t14-transferred_w390.png",
+  "screens/pictures/t15-after-hangup_w360.png",
+  "screens/pictures/t15-after-hangup_w390.png",
+  "screens/pictures/t15-ha-no-join_w360.png",
+  "screens/pictures/t15-ha-no-join_w390.png",
+  "screens/pictures/t16-transfer-missed_w360.png",
+  "screens/pictures/t16-transfer-missed_w390.png",
+  "screens/pictures/t16b-transfer-missed-patient_w360.png",
+  "screens/pictures/t16b-transfer-missed-patient_w390.png",
+  "screens/pictures/t16c-transfer-missed-unknown_w360.png",
+  "screens/pictures/t16c-transfer-missed-unknown_w390.png",
+  "screens/pictures/t17-skip-ha-wait_w360.png",
+  "screens/pictures/t17-skip-ha-wait_w390.png",
+  "screens/pictures/unlock_cancelled_w360.png",
+  "screens/pictures/unlock_cancelled_w390.png",
+  "screens/pictures/unlock_face_w360.png",
+  "screens/pictures/unlock_face_w390.png",
+  "screens/pictures/unlock_fingerprint_w360.png",
+  "screens/pictures/unlock_fingerprint_w390.png",
+  "screens/pictures/unlock_pending_w360.png",
+  "screens/pictures/unlock_pending_w390.png",
+  "screens/pictures/unlock_platform-retry_w360.png",
+  "screens/pictures/unlock_platform-retry_w390.png",
+  "screens/pictures/unlock_screen-lock_w360.png",
+  "screens/pictures/unlock_screen-lock_w390.png",
+  "screens/pictures/unlock_unavailable_w360.png",
+  "screens/pictures/unlock_unavailable_w390.png",
+  "screens/prescribe.json",
+  "screens/returning-unlock.json",
+  "screens/sign-in.json",
+  "viewer/data.js",
+  "viewer/fonts/plus-jakarta-sans-latin-wght-italic.woff2",
+  "viewer/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  "viewer/index.html",
+  "viewer/shots/built-390_a-back-blocked.png",
+  "viewer/shots/built-390_a-confirm-busy.png",
+  "viewer/shots/built-390_a-confirm-failed.png",
+  "viewer/shots/built-390_a-leave-sheet.png",
+  "viewer/shots/built-390_a-load-failed.png",
+  "viewer/shots/built-390_a-loading.png",
+  "viewer/shots/built-390_a-long-content.png",
+  "viewer/shots/built-390_a-no-medicines.png",
+  "viewer/shots/built-390_a-notes-typing.png",
+  "viewer/shots/built-390_a-offline-action.png",
+  "viewer/shots/built-390_a-offline.png",
+  "viewer/shots/built-390_a-order-details.png",
+  "viewer/shots/built-390_a-release-failed.png",
+  "viewer/shots/built-390_a-releasing.png",
+  "viewer/shots/built-390_a-rx-viewer-several.png",
+  "viewer/shots/built-390_a-rx-viewer.png",
+  "viewer/shots/built-390_a-scrolled.png",
+  "viewer/shots/built-390_a-top.png",
+  "viewer/shots/built-390_c-callback-error.png",
+  "viewer/shots/built-390_c-callback-failed.png",
+  "viewer/shots/built-390_c-callback-refused.png",
+  "viewer/shots/built-390_c-callback.png",
+  "viewer/shots/built-390_c-skip-ha.png",
+  "viewer/shots/built-390_d-alt-days.png",
+  "viewer/shots/built-390_d-cream.png",
+  "viewer/shots/built-390_d-default.png",
+  "viewer/shots/built-390_d-disable-sheet.png",
+  "viewer/shots/built-390_d-disabled.png",
+  "viewer/shots/built-390_d-discard-sheet.png",
+  "viewer/shots/built-390_d-drops.png",
+  "viewer/shots/built-390_d-duration-picker.png",
+  "viewer/shots/built-390_d-error-dose.png",
+  "viewer/shots/built-390_d-error-other.png",
+  "viewer/shots/built-390_d-every-x-hours.png",
+  "viewer/shots/built-390_d-food-selected.png",
+  "viewer/shots/built-390_d-header-white.png",
+  "viewer/shots/built-390_d-inhaler.png",
+  "viewer/shots/built-390_d-injection-default.png",
+  "viewer/shots/built-390_d-monthly.png",
+  "viewer/shots/built-390_d-notes-keyboard.png",
+  "viewer/shots/built-390_d-rx-failed.png",
+  "viewer/shots/built-390_d-scrolled.png",
+  "viewer/shots/built-390_d-sos-on.png",
+  "viewer/shots/built-390_d-sos-only.png",
+  "viewer/shots/built-390_d-syrup.png",
+  "viewer/shots/built-390_d-weekly.png",
+  "viewer/shots/built-390_e-availability-ended.png",
+  "viewer/shots/built-390_e-callback-scheduled.png",
+  "viewer/shots/built-390_g0-calling-pilot.png",
+  "viewer/shots/built-390_g1-generic-confirm.png",
+  "viewer/shots/built-390_g2-checking-ha.png",
+  "viewer/shots/built-390_g3b-after-hangup.png",
+  "viewer/shots/built-390_g3b-forwarded.png",
+  "viewer/shots/built-390_home_active.png",
+  "viewer/shots/built-390_home_add-failed.png",
+  "viewer/shots/built-390_home_add-wheel.png",
+  "viewer/shots/built-390_home_added.png",
+  "viewer/shots/built-390_home_adding.png",
+  "viewer/shots/built-390_home_end-confirmation.png",
+  "viewer/shots/built-390_home_idle-expired.png",
+  "viewer/shots/built-390_home_limit-reached.png",
+  "viewer/shots/built-390_home_logout-confirm.png",
+  "viewer/shots/built-390_home_manually-ended.png",
+  "viewer/shots/built-390_home_near-expiry.png",
+  "viewer/shots/built-390_home_no-cases.png",
+  "viewer/shots/built-390_home_offline.png",
+  "viewer/shots/built-390_home_outside-shift.png",
+  "viewer/shots/built-390_home_profile-case-open.png",
+  "viewer/shots/built-390_home_profile.png",
+  "viewer/shots/built-390_home_released-inactive.png",
+  "viewer/shots/built-390_home_request-failed.png",
+  "viewer/shots/built-390_home_requesting.png",
+  "viewer/shots/built-390_home_setting.png",
+  "viewer/shots/built-390_home_setup-failed.png",
+  "viewer/shots/built-390_home_setup-wheel.png",
+  "viewer/shots/built-390_home_stop-pending.png",
+  "viewer/shots/built-390_home_unassigned.png",
+  "viewer/shots/built-390_home_unknown-result.png",
+  "viewer/shots/built-390_offer_enable-failed.png",
+  "viewer/shots/built-390_offer_enabling.png",
+  "viewer/shots/built-390_offer_face-id.png",
+  "viewer/shots/built-390_offer_fingerprint.png",
+  "viewer/shots/built-390_offer_offline.png",
+  "viewer/shots/built-390_offer_screen-lock.png",
+  "viewer/shots/built-390_offer_unavailable.png",
+  "viewer/shots/built-390_otp_code-expired.png",
+  "viewer/shots/built-390_otp_cooldown-reconciling.png",
+  "viewer/shots/built-390_otp_couldnt-verify.png",
+  "viewer/shots/built-390_otp_default.png",
+  "viewer/shots/built-390_otp_empty-tap.png",
+  "viewer/shots/built-390_otp_expired-and-resend-limited.png",
+  "viewer/shots/built-390_otp_locked.png",
+  "viewer/shots/built-390_otp_new-code-sent.png",
+  "viewer/shots/built-390_otp_offline.png",
+  "viewer/shots/built-390_otp_resend-available.png",
+  "viewer/shots/built-390_otp_resend-failed.png",
+  "viewer/shots/built-390_otp_resending.png",
+  "viewer/shots/built-390_otp_too-many-resends.png",
+  "viewer/shots/built-390_otp_too-short.png",
+  "viewer/shots/built-390_otp_two-tries-left.png",
+  "viewer/shots/built-390_otp_verifying.png",
+  "viewer/shots/built-390_otp_wrong-code.png",
+  "viewer/shots/built-390_s-10-medicines.png",
+  "viewer/shots/built-390_s-medicine-disabled.png",
+  "viewer/shots/built-390_s-optional-empty.png",
+  "viewer/shots/built-390_s7a-calling.png",
+  "viewer/shots/built-390_s7b-still-on-call.png",
+  "viewer/shots/built-390_s7d-result-missing-pilot.png",
+  "viewer/shots/built-390_s7d-result-missing.png",
+  "viewer/shots/built-390_s7d-unavailable-sheet.png",
+  "viewer/shots/built-390_s7e-leave-sheet.png",
+  "viewer/shots/built-390_s7f-submitted.png",
+  "viewer/shots/built-390_sign-in_couldnt-send.png",
+  "viewer/shots/built-390_sign-in_default.png",
+  "viewer/shots/built-390_sign-in_empty-tap.png",
+  "viewer/shots/built-390_sign-in_inactive.png",
+  "viewer/shots/built-390_sign-in_keyboard-open.png",
+  "viewer/shots/built-390_sign-in_not-registered.png",
+  "viewer/shots/built-390_sign-in_offline.png",
+  "viewer/shots/built-390_sign-in_pasted-cleaned.png",
+  "viewer/shots/built-390_sign-in_sending.png",
+  "viewer/shots/built-390_sign-in_too-many-tries.png",
+  "viewer/shots/built-390_sign-in_too-short.png",
+  "viewer/shots/built-390_sign-in_wrong-first-digit.png",
+  "viewer/shots/built-390_t01-ready.png",
+  "viewer/shots/built-390_t02-calling.png",
+  "viewer/shots/built-390_t03-not-through.png",
+  "viewer/shots/built-390_t04-doctor-missed.png",
+  "viewer/shots/built-390_t05-result-wait.png",
+  "viewer/shots/built-390_t06-ended-early.png",
+  "viewer/shots/built-390_t08a-valid-cat4.png",
+  "viewer/shots/built-390_t08c-confirm-blocked.png",
+  "viewer/shots/built-390_t09-patient-unavailable.png",
+  "viewer/shots/built-390_t10a-confirmed.png",
+  "viewer/shots/built-390_t10b-forwarded.png",
+  "viewer/shots/built-390_t13-connecting-ha.png",
+  "viewer/shots/built-390_t14-transferred.png",
+  "viewer/shots/built-390_t15-after-hangup.png",
+  "viewer/shots/built-390_t15-ha-no-join.png",
+  "viewer/shots/built-390_t16-transfer-missed.png",
+  "viewer/shots/built-390_t16b-transfer-missed-patient.png",
+  "viewer/shots/built-390_t16c-transfer-missed-unknown.png",
+  "viewer/shots/built-390_t17-skip-ha-wait.png",
+  "viewer/shots/built-390_unlock_cancelled.png",
+  "viewer/shots/built-390_unlock_face.png",
+  "viewer/shots/built-390_unlock_fingerprint.png",
+  "viewer/shots/built-390_unlock_pending.png",
+  "viewer/shots/built-390_unlock_platform-retry.png",
+  "viewer/shots/built-390_unlock_screen-lock.png",
+  "viewer/shots/built-390_unlock_unavailable.png",
+  "viewer/truemeds.css",
+  "viewer/viewer.js"
+ ],
+ "tokens": {
+  "color.content.primary": "\"#383A42\"",
+  "color.content.secondary": "\"#5B616E\"",
+  "color.content.tertiary": "\"#8E95A2\"",
+  "color.content.inverse": "\"#FFFFFF\"",
+  "color.content.disabled": "\"#B6BAC3\"",
+  "color.content.brand": "\"#1D5DCF\"",
+  "color.content.success": "\"#178755\"",
+  "color.content.warning": "\"#8C610C\"",
+  "color.content.error": "\"#D61212\"",
+  "color.content.accent": "\"#702BB6\"",
+  "color.content.placeholder": "\"#6B7280\"",
+  "color.content.successStrong": "\"#10603C\"",
+  "color.surface.primary": "\"#FFFFFF\"",
+  "color.surface.secondary": "\"#F7F8F8\"",
+  "color.surface.tertiary": "\"#EDEEF1\"",
+  "color.surface.inverse": "\"#5B616E\"",
+  "color.surface.brand.subtle": "\"#EBF8FF\"",
+  "color.surface.brand.muted": "\"#98D2FD\"",
+  "color.surface.brand.default": "\"#266CE1\"",
+  "color.surface.brand.alternate": "\"#1D5DCF\"",
+  "color.surface.brand.strong": "\"#0A2864\"",
+  "color.surface.brand.dark": "\"#091833\"",
+  "color.surface.interactive.hover": "\"#1D5DCF\"",
+  "color.surface.interactive.pressed": "\"#154DB5\"",
+  "color.surface.interactive.selected": "\"#266CE1\"",
+  "color.surface.interactive.disabled": "\"#D8DBDF\"",
+  "color.surface.accent.subtle": "\"#F7F0FF\"",
+  "color.surface.accent.muted": "\"#EBD6FF\"",
+  "color.surface.accent.medium": "\"#B26EF7\"",
+  "color.surface.accent.strong": "\"#7E26D7\"",
+  "color.surface.success.subtle": "\"#E8F3EE\"",
+  "color.surface.success.muted": "\"#B7DACA\"",
+  "color.surface.success.medium": "\"#64AF8D\"",
+  "color.surface.success.strong": "\"#178755\"",
+  "color.surface.warning.subtle": "\"#FFF7E8\"",
+  "color.surface.warning.muted": "\"#FFEDBC\"",
+  "color.surface.warning.medium": "\"#FFDB93\"",
+  "color.surface.warning.strong": "\"#E8A013\"",
+  "color.surface.error.subtle": "\"#FDE8E8\"",
+  "color.surface.error.muted": "\"#F9B6B6\"",
+  "color.surface.error.medium": "\"#F26262\"",
+  "color.surface.error.strong": "\"#D61212\"",
+  "color.surface.info.subtle": "\"#F7F8F8\"",
+  "color.surface.info.muted": "\"#EDEEF1\"",
+  "color.surface.info.medium": "\"#EDEEF1\"",
+  "color.surface.info.strong": "\"#5B616E\"",
+  "color.border.subtle": "\"#EDEEF1\"",
+  "color.border.default": "\"#D8DBDF\"",
+  "color.border.strong": "\"#8E95A2\"",
+  "color.border.disabled": "\"#EDEEF1\"",
+  "color.border.selected": "\"#266CE1\"",
+  "color.border.focus": "\"#266CE1\"",
+  "color.border.brand.subtle": "\"#98D2FD\"",
+  "color.border.brand.strong": "\"#266CE1\"",
+  "color.border.accent.subtle": "\"#EBD6FF\"",
+  "color.border.accent.strong": "\"#7E26D7\"",
+  "color.border.success.subtle": "\"#B7DACA\"",
+  "color.border.success.strong": "\"#10603C\"",
+  "color.border.warning.subtle": "\"#FFDB93\"",
+  "color.border.warning.strong": "\"#B57D0F\"",
+  "color.border.error.subtle": "\"#F9B6B6\"",
+  "color.border.error.strong": "\"#D61212\"",
+  "color.border.info.subtle": "\"#D8DBDF\"",
+  "color.border.info.strong": "\"#4A4E5A\"",
+  "color.feedback.error.content": "\"#D61212\"",
+  "color.feedback.error.surface": "\"#FDE8E8\"",
+  "color.feedback.error.border": "\"#F9B6B6\"",
+  "color.feedback.warning.content": "\"#8C610C\"",
+  "color.feedback.warning.surface": "\"#FFEDBC\"",
+  "color.feedback.warning.border": "\"#FFDB93\"",
+  "color.feedback.success.content": "\"#FFFFFF\"",
+  "color.feedback.success.surface": "\"#178755\"",
+  "color.feedback.success.border": "\"#10603C\"",
+  "color.feedback.info.content": "\"#FFFFFF\"",
+  "color.feedback.info.surface": "\"#5B616E\"",
+  "color.feedback.info.border": "\"#4A4E5A\"",
+  "space.none": "0",
+  "space.2xs": "2",
+  "space.xs": "4",
+  "space.sm": "8",
+  "space.md": "12",
+  "space.lg": "16",
+  "space.xl": "24",
+  "space.2xl": "32",
+  "space.3xl": "48",
+  "radius.none": "0",
+  "radius.2xs": "2",
+  "radius.xs": "4",
+  "radius.sm": "8",
+  "radius.md": "12",
+  "radius.lg": "16",
+  "radius.xl": "20",
+  "radius.2xl": "24",
+  "radius.3xl": "32",
+  "radius.full": "999",
+  "borderWidth.default": "1",
+  "borderWidth.thick": "2",
+  "focusRing.width": "2",
+  "focusRing.offset": "2",
+  "iconSize.sm": "16",
+  "iconSize.md": "20",
+  "iconSize.lg": "24",
+  "iconSize.xl": "32",
+  "iconTile.size": "64",
+  "target.min": "48",
+  "thumb.size": "48",
+  "controlHeight.lg": "56",
+  "spinner.size": "16",
+  "spinner.ring": "2",
+  "spinner.sizeLg": "18",
+  "check.size": "18",
+  "toggle.width": "36",
+  "toggle.height": "20",
+  "toggle.knob": "16",
+  "logoLockup.width": "166",
+  "layout.pageMax": "1280",
+  "layout.narrow": "720",
+  "layout.mobile": "420",
+  "layout.sidenav": "240",
+  "layout.sheetMax": "640",
+  "layout.textMax": "300",
+  "duration.fast": "150",
+  "duration.medium": "250",
+  "duration.spinner": "800",
+  "duration.pulse": "1200",
+  "duration.toast": "10000",
+  "easing.standard": "\"cubic-bezier(0.25, 0.1, 0.25, 1)\"",
+  "easing.sheet": "\"cubic-bezier(0.32, 0.72, 0, 1)\"",
+  "layer.raised": "2",
+  "layer.sticky": "10",
+  "layer.overlay": "900",
+  "layer.sheet": "901",
+  "layer.snackbar": "950",
+  "layer.toast": "1000",
+  "opacity.disabled": "50",
+  "pressed.dim": "0.92",
+  "sheet.maxHeight": "85",
+  "font.family": "\"Plus Jakarta Sans\"",
+  "font.weight.regular": "\"400\"",
+  "font.weight.medium": "\"500\"",
+  "font.weight.semibold": "\"600\"",
+  "font.weight.bold": "\"700\"",
+  "font.size.title.sm": "20",
+  "font.size.title.md": "24",
+  "font.size.title.lg": "32",
+  "font.size.title.xl": "40",
+  "font.size.body.4xs": "9",
+  "font.size.body.3xs": "10",
+  "font.size.body.2xs": "11",
+  "font.size.body.xs": "12",
+  "font.size.body.sm": "13",
+  "font.size.body.md": "14",
+  "font.size.body.lg": "16",
+  "font.size.body.xl": "18",
+  "font.lineHeight.3xs": "12",
+  "font.lineHeight.2xs": "14",
+  "font.lineHeight.xs": "16",
+  "font.lineHeight.sm": "20",
+  "font.lineHeight.md": "24",
+  "font.lineHeight.lg": "28",
+  "font.lineHeight.xl": "32",
+  "font.lineHeight.2xl": "40",
+  "font.lineHeight.3xl": "48",
+  "text.displayD1.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.displayD1.fontSize": "64",
+  "text.displayD1.lineHeight": "88",
+  "text.displayD1.fontWeight": "\"500\"",
+  "text.displayD2.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.displayD2.fontSize": "56",
+  "text.displayD2.lineHeight": "64",
+  "text.displayD2.fontWeight": "\"500\"",
+  "text.h1.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.h1.fontSize": "20",
+  "text.h1.lineHeight": "28",
+  "text.h1.fontWeight": "\"600\"",
+  "text.h2.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.h2.fontSize": "18",
+  "text.h2.lineHeight": "24",
+  "text.h2.fontWeight": "\"600\"",
+  "text.h3.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.h3.fontSize": "16",
+  "text.h3.lineHeight": "24",
+  "text.h3.fontWeight": "\"600\"",
+  "text.h1Web.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.h1Web.fontSize": "36",
+  "text.h1Web.lineHeight": "48",
+  "text.h1Web.fontWeight": "\"600\"",
+  "text.h2Web.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.h2Web.fontSize": "32",
+  "text.h2Web.lineHeight": "40",
+  "text.h2Web.fontWeight": "\"600\"",
+  "text.h3Web.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.h3Web.fontSize": "20",
+  "text.h3Web.lineHeight": "28",
+  "text.h3Web.fontWeight": "\"600\"",
+  "text.bodyXl.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.bodyXl.fontSize": "18",
+  "text.bodyXl.lineHeight": "24",
+  "text.bodyXl.fontWeight": "\"400\"",
+  "text.bodyXlStrong.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.bodyXlStrong.fontSize": "18",
+  "text.bodyXlStrong.lineHeight": "24",
+  "text.bodyXlStrong.fontWeight": "\"600\"",
+  "text.bodyLg.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.bodyLg.fontSize": "16",
+  "text.bodyLg.lineHeight": "24",
+  "text.bodyLg.fontWeight": "\"400\"",
+  "text.bodyLgStrong.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.bodyLgStrong.fontSize": "16",
+  "text.bodyLgStrong.lineHeight": "24",
+  "text.bodyLgStrong.fontWeight": "\"600\"",
+  "text.bodyMd.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.bodyMd.fontSize": "14",
+  "text.bodyMd.lineHeight": "20",
+  "text.bodyMd.fontWeight": "\"400\"",
+  "text.bodyMdStrong.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.bodyMdStrong.fontSize": "14",
+  "text.bodyMdStrong.lineHeight": "20",
+  "text.bodyMdStrong.fontWeight": "\"600\"",
+  "text.bodySm.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.bodySm.fontSize": "12",
+  "text.bodySm.lineHeight": "16",
+  "text.bodySm.fontWeight": "\"400\"",
+  "text.bodySmStrong.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.bodySmStrong.fontSize": "12",
+  "text.bodySmStrong.lineHeight": "16",
+  "text.bodySmStrong.fontWeight": "\"600\"",
+  "text.bodyXs.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.bodyXs.fontSize": "10",
+  "text.bodyXs.lineHeight": "14",
+  "text.bodyXs.fontWeight": "\"400\"",
+  "text.bodyXsStrong.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.bodyXsStrong.fontSize": "10",
+  "text.bodyXsStrong.lineHeight": "14",
+  "text.bodyXsStrong.fontWeight": "\"600\"",
+  "text.buttonLg.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.buttonLg.fontSize": "18",
+  "text.buttonLg.lineHeight": "24",
+  "text.buttonLg.fontWeight": "\"600\"",
+  "text.buttonMd.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.buttonMd.fontSize": "16",
+  "text.buttonMd.lineHeight": "24",
+  "text.buttonMd.fontWeight": "\"600\"",
+  "text.buttonSm.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.buttonSm.fontSize": "14",
+  "text.buttonSm.lineHeight": "16",
+  "text.buttonSm.fontWeight": "\"600\"",
+  "text.buttonXs.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.buttonXs.fontSize": "12",
+  "text.buttonXs.lineHeight": "16",
+  "text.buttonXs.fontWeight": "\"600\"",
+  "text.titleLg.fontFamily": "\"Plus Jakarta Sans\"",
+  "text.titleLg.fontSize": "32",
+  "text.titleLg.lineHeight": "40",
+  "text.titleLg.fontWeight": "\"600\"",
+  "shadow.primary.boxShadow": "\"0px 4px 17px 0px rgba(46, 119, 229, 0.10)\"",
+  "shadow.primary.ios.shadowColor": "\"rgb(46, 119, 229)\"",
+  "shadow.primary.ios.shadowOffset.width": "0",
+  "shadow.primary.ios.shadowOffset.height": "4",
+  "shadow.primary.ios.shadowOpacity": "0.1",
+  "shadow.primary.ios.shadowRadius": "8.5",
+  "shadow.primary.android.elevation": "4",
+  "shadow.secondary.boxShadow": "\"0px 4px 8px 0px rgba(46, 119, 229, 0.10)\"",
+  "shadow.secondary.ios.shadowColor": "\"rgb(46, 119, 229)\"",
+  "shadow.secondary.ios.shadowOffset.width": "0",
+  "shadow.secondary.ios.shadowOffset.height": "4",
+  "shadow.secondary.ios.shadowOpacity": "0.1",
+  "shadow.secondary.ios.shadowRadius": "4",
+  "shadow.secondary.android.elevation": "2",
+  "shadow.tertiary.boxShadow": "\"0px 1px 1px 0px rgba(46, 119, 229, 0.16)\"",
+  "shadow.tertiary.ios.shadowColor": "\"rgb(46, 119, 229)\"",
+  "shadow.tertiary.ios.shadowOffset.width": "0",
+  "shadow.tertiary.ios.shadowOffset.height": "1",
+  "shadow.tertiary.ios.shadowOpacity": "0.16",
+  "shadow.tertiary.ios.shadowRadius": "0.5",
+  "shadow.tertiary.android.elevation": "1",
+  "shadow.card.boxShadow": "\"0px 1px 17px 0px rgba(0, 0, 0, 0.05)\"",
+  "shadow.card.ios.shadowColor": "\"rgb(0, 0, 0)\"",
+  "shadow.card.ios.shadowOffset.width": "0",
+  "shadow.card.ios.shadowOffset.height": "1",
+  "shadow.card.ios.shadowOpacity": "0.05",
+  "shadow.card.ios.shadowRadius": "8.5",
+  "shadow.card.android.elevation": "4",
+  "shadow.header.boxShadow": "\"0px 1px 17px 0px rgba(0, 0, 0, 0.05)\"",
+  "shadow.header.ios.shadowColor": "\"rgb(0, 0, 0)\"",
+  "shadow.header.ios.shadowOffset.width": "0",
+  "shadow.header.ios.shadowOffset.height": "1",
+  "shadow.header.ios.shadowOpacity": "0.05",
+  "shadow.header.ios.shadowRadius": "8.5",
+  "shadow.header.android.elevation": "4",
+  "shadow.buttonSecondary.boxShadow": "\"0px 2px 2px 0px rgba(0, 0, 0, 0.08)\"",
+  "shadow.buttonSecondary.ios.shadowColor": "\"rgb(0, 0, 0)\"",
+  "shadow.buttonSecondary.ios.shadowOffset.width": "0",
+  "shadow.buttonSecondary.ios.shadowOffset.height": "2",
+  "shadow.buttonSecondary.ios.shadowOpacity": "0.08",
+  "shadow.buttonSecondary.ios.shadowRadius": "1",
+  "shadow.buttonSecondary.android.elevation": "1",
+  "shadow.bar.boxShadow": "\"0 -8px 24px 0 rgba(16, 24, 40, 0.10)\"",
+  "shadow.bar.ios.shadowColor": "\"rgb(16, 24, 40)\"",
+  "shadow.bar.ios.shadowOffset.width": "0",
+  "shadow.bar.ios.shadowOffset.height": "-8",
+  "shadow.bar.ios.shadowOpacity": "0.1",
+  "shadow.bar.ios.shadowRadius": "12",
+  "shadow.bar.android.elevation": "6",
+  "overlayOpacity.subtle": "0.3",
+  "overlayOpacity.default": "0.6",
+  "overlayOpacity.strong": "0.8",
+  "palette.grey.0": "\"#FFFFFF\"",
+  "palette.grey.50": "\"#F7F8F8\"",
+  "palette.grey.100": "\"#EDEEF1\"",
+  "palette.grey.200": "\"#D8DBDF\"",
+  "palette.grey.300": "\"#B6BAC3\"",
+  "palette.grey.400": "\"#8E95A2\"",
+  "palette.grey.500": "\"#6B7280\"",
+  "palette.grey.600": "\"#5B616E\"",
+  "palette.grey.700": "\"#4A4E5A\"",
+  "palette.grey.800": "\"#40444C\"",
+  "palette.grey.900": "\"#383A42\"",
+  "palette.blue.50": "\"#EBF8FF\"",
+  "palette.blue.100": "\"#98D2FD\"",
+  "palette.blue.200": "\"#67B0F9\"",
+  "palette.blue.300": "\"#4894F4\"",
+  "palette.blue.400": "\"#347EED\"",
+  "palette.blue.500": "\"#266CE1\"",
+  "palette.blue.600": "\"#1D5DCF\"",
+  "palette.blue.700": "\"#154DB5\"",
+  "palette.blue.800": "\"#103B91\"",
+  "palette.blue.900": "\"#0A2864\"",
+  "palette.blue.1200": "\"#091833\"",
+  "palette.purple.50": "\"#F7F0FF\"",
+  "palette.purple.100": "\"#EBD6FF\"",
+  "palette.purple.200": "\"#D1A5FD\"",
+  "palette.purple.300": "\"#B26EF7\"",
+  "palette.purple.400": "\"#9947EB\"",
+  "palette.purple.500": "\"#7E26D7\"",
+  "palette.purple.600": "\"#702BB6\"",
+  "palette.purple.700": "\"#612D95\"",
+  "palette.purple.800": "\"#542D7B\"",
+  "palette.purple.900": "\"#3D2456\"",
+  "palette.green.50": "\"#E8F3EE\"",
+  "palette.green.100": "\"#B7DACA\"",
+  "palette.green.200": "\"#94C8B1\"",
+  "palette.green.300": "\"#64AF8D\"",
+  "palette.green.400": "\"#459F77\"",
+  "palette.green.500": "\"#178755\"",
+  "palette.green.600": "\"#157B4D\"",
+  "palette.green.700": "\"#10603C\"",
+  "palette.green.800": "\"#0D4A2F\"",
+  "palette.green.900": "\"#0A3924\"",
+  "palette.red.50": "\"#FDE8E8\"",
+  "palette.red.100": "\"#F9B6B6\"",
+  "palette.red.200": "\"#F69393\"",
+  "palette.red.300": "\"#F26262\"",
+  "palette.red.400": "\"#EF4343\"",
+  "palette.red.500": "\"#EB1414\"",
+  "palette.red.600": "\"#D61212\"",
+  "palette.red.700": "\"#A70E0E\"",
+  "palette.red.800": "\"#810B0B\"",
+  "palette.red.900": "\"#630808\"",
+  "palette.red.950": "\"#4B0606\"",
+  "palette.yellow.50": "\"#FFF7E8\"",
+  "palette.yellow.100": "\"#FFEDBC\"",
+  "palette.yellow.200": "\"#FFDB93\"",
+  "palette.yellow.300": "\"#FFCA62\"",
+  "palette.yellow.400": "\"#FFC044\"",
+  "palette.yellow.500": "\"#FFB015\"",
+  "palette.yellow.600": "\"#E8A013\"",
+  "palette.yellow.700": "\"#B57D0F\"",
+  "palette.yellow.800": "\"#8C610C\"",
+  "palette.yellow.900": "\"#6B4A09\"",
+  "palette.yellow.950": "\"#533A08\"",
+  "palette.orange.50": "\"#FFF1E6\"",
+  "palette.orange.100": "\"#FFDCBD\"",
+  "palette.orange.200": "\"#FFC694\"",
+  "palette.orange.300": "\"#FFAB61\"",
+  "palette.orange.400": "\"#FF9A42\"",
+  "palette.orange.500": "\"#FF7E0D\"",
+  "palette.orange.600": "\"#DE7112\"",
+  "palette.orange.700": "\"#B35B0F\"",
+  "palette.orange.800": "\"#8E480B\"",
+  "palette.orange.900": "\"#6D3709\"",
+  "palette.orange.950": "\"#532B09\""
+ },
+ "messages": {
+  "signin.welcome": "Welcome, Doctor",
+  "signin.logoAlt": "truemeds for doctors",
+  "signin.subtitle": "Your partner in thoughtful, affordable care.",
+  "signin.phoneLabel": "Mobile number",
+  "signin.phonePlaceholder": "e.g. 98765 43210",
+  "signin.phonePrefix": "+91",
+  "signin.submitDefault": "Send OTP",
+  "signin.submitSending": "Sending OTP…",
+  "signin.submitWait": "Try again in {time}",
+  "signin.submitInactive": "Call Doctor Ops",
+  "signin.signup": "New to Truemeds? {link}",
+  "signin.signupLink": "Sign up",
+  "signin.smsHelper": "We’ll send you an OTP by SMS.",
+  "signin.empty": "Enter your mobile number.",
+  "signin.short": "Enter all 10 digits.",
+  "signin.long": "That’s more than 10 digits. Check the number.",
+  "signin.prefix": "Mobile numbers start with 6, 7, 8 or 9.",
+  "signin.notRegistered": "Number not registered with Truemeds. Already applied? We’ll contact you after approval.",
+  "signin.offline": "You’re offline. Check your connection.",
+  "signin.couldntSend": "Couldn’t send the OTP.",
+  "signin.tooMany": "Too many attempts on this number.",
+  "signin.inactive": "This account is inactive.",
+  "otp.empty": "Enter the 4-digit code.",
+  "otp.short": "Enter all 4 digits.",
+  "otp.wrong": "Wrong code.",
+  "otp.triesLeft": "Wrong code. {count} tries left.",
+  "otp.triesLeftOne": "Wrong code. 1 try left.",
+  "otp.expired": "This code has expired.",
+  "otp.newSent": "New code sent.",
+  "otp.couldntVerify": "Couldn’t check the code.",
+  "otp.tooManyResends": "You’ve asked for too many codes. Use the last one, or call Doctor Ops.",
+  "otp.locked": "Too many wrong tries. Try again in {time}, or call Doctor Ops.",
+  "otp.resendFailed": "Couldn’t send a new code.",
+  "otp.expiredAndLimited": "This code has expired. Request a new code in {time}, or call Doctor Ops.",
+  "otp.title": "Verify your number",
+  "otp.sentTo": "Sent to {number}",
+  "otp.change": "Change",
+  "otp.codeLabel": "4-digit verification code",
+  "otp.didntReceive": "Didn’t receive it?",
+  "otp.resendIn": "Resend in {time}",
+  "otp.resendCode": "Resend code",
+  "otp.resending": "Sending a new code…",
+  "otp.checking": "Checking…",
+  "otp.consent": "By selecting Verify & sign in, you agree to the {terms} and acknowledge the {privacy}.",
+  "otp.terms": "Terms & Conditions",
+  "otp.privacy": "Privacy Policy",
+  "otp.submit": "Verify & sign in",
+  "otp.submitBusy": "Verifying…",
+  "otp.callOps": "call Doctor Ops",
+  "placeholder.callOps": "This would call Doctor Ops",
+  "placeholder.whatsapp": "This would open WhatsApp support",
+  "placeholder.linkPending": "Link pending",
+  "home.setupFailed": "Couldn’t set availability. Your selection is saved.",
+  "home.addFailed": "Couldn’t add time.",
+  "home.requestFailed": "Couldn’t request a case.",
+  "home.offline": "You’re offline. Reconnect to request a case.",
+  "home.added": "Time added",
+  "home.endingSoon": "Availability ends soon. You can still request a case.",
+  "unlock.unavailable": "Faster sign-in isn’t available on this phone right now.",
+  "home.noCases": "No cases right now. Try again in a minute.",
+  "home.noCasesEnded": "No cases right now.",
+  "home.capReached": "You can be available for up to 10 hours at a time.",
+  "home.shiftEnds": "Cases are assigned until {time}.",
+  "home.shiftStarts": "Cases are assigned from {time}.",
+  "home.stopPending": "Finishing your last request. Availability ends after that.",
+  "home.idleExpired": "Your availability ended.\nSet it again to get new cases.",
+  "home.unknownResult": "Checking whether your case request went through…",
+  "home.manuallyEnded": "You ended your availability.\nSet it again to get new cases.",
+  "home.unassigned": "You’ve been unassigned from your last case.",
+  "home.releasedInactive": "Your last case was released because there was no activity.",
+  "case.loadFailed": "Couldn’t load this case.",
+  "case.offline": "You’re offline. Reconnect to call or confirm.",
+  "case.offlineAction": "No connection. Nothing was lost.",
+  "case.disabledMedicine": "Disabled: {reason}. Prescribing it will enable it again.",
+  "case.confirming": "Confirming…",
+  "case.confirmFailed": "Couldn’t confirm. Nothing was lost.",
+  "case.confirmBlocked": "Prescribe or disable {n} medicines first.",
+  "case.confirmBlockedOne": "Prescribe or disable 1 medicine first.",
+  "case.releaseFailed": "Couldn’t release this case. You’re still on it.",
+  "case.callbackFailed": "Couldn’t schedule the callback. Your chosen time is kept.",
+  "callback.notReached": "Couldn’t schedule the callback. The patient wasn’t reached.",
+  "rx.loadFailed": "Couldn’t load the prescription.",
+  "case.noMedicines": "No medicines on this order. Our Ops team will check it.",
+  "case.noPickup": "Patient didn’t pick up.",
+  "case.didntConnect": "Call didn’t connect.",
+  "call.notThrough": "Call didn’t go through.",
+  "call.doctorMissed": "You didn’t answer the call.",
+  "call.onCall": "On call…",
+  "call.onCallTransfer": "On call",
+  "call.resultWait": "Getting call result…",
+  "call.endedEarly": "Call too short to write a prescription.",
+  "call.resultMissing": "Couldn’t get the call result.",
+  "call.transferMissed": "The call ended before the transfer. The Health Advisor will call the patient back.",
+  "call.transferFailed": "Read the script, then end the call.",
+  "call.skipHa": "Health Advisor call will be skipped. End the call when you’re done.",
+  "call.scriptNeutral": "“I’m writing your prescription now. Our Health Advisor will help you with the next steps.”",
+  "call.checkingHa": "Checking for a Health Advisor…",
+  "call.connectingHa": "Transferring…",
+  "call.forwardedTell": "“I’ve written your prescription. Our Health Advisor will call you back to help with the next steps.”",
+  "call.stillOnCall": "Are you still on the call?",
+  "call.submittedTitle": "Waiting for the call record",
+  "call.submittedText": "Your prescription is saved. It isn’t confirmed until the call record arrives.",
+  "call.scriptCat4": "“I’m writing your prescription now. You can track your order in the Truemeds app.”",
+  "call.scriptTransfer": "“I’m writing your prescription now. Please stay on the line — I’ll connect you to our Health Advisor.”",
+  "call.scriptForward": "“I’m writing your prescription now. Our Health Advisor will call you to help with the next steps.”",
+  "call.transferMissedDoctor": "You ended the call before the transfer. Next time, stay on the line until the Health Advisor joins. They’ll call the patient back.",
+  "call.transferMissedPatient": "The patient ended the call before the transfer. The Health Advisor will call them back.",
+  "call.waitingForHangup": "Waiting for the call to end…",
+  "offer.fingerprintSub": "Use your fingerprint instead of waiting for an OTP.",
+  "offer.fingerprintPoint": "Sign in with one touch",
+  "offer.fingerprintTrust": "Your fingerprint stays on your phone",
+  "offer.faceIdSub": "Use Face ID instead of waiting for an OTP.",
+  "offer.faceIdPoint": "Sign in with a glance",
+  "offer.faceIdTrust": "Your Face ID stays on your phone",
+  "offer.screenLockSub": "Use your screen lock instead of an OTP.",
+  "offer.screenLockPoint": "Sign in with your PIN or pattern",
+  "offer.screenLockTrust": "Your screen lock stays on your phone",
+  "offer.enableFailed": "Couldn’t turn on faster sign-in.",
+  "offer.offline": "You’re offline. Check your connection.",
+  "profile.logoutBlocked": "You can log out after this case is closed.",
+  "profile.logoutConfirm": "You’ll stop getting cases until you sign in again.",
+  "case.callbackPickBoth": "Pick a date and a time.",
+  "case.callbackPickDate": "Pick a date.",
+  "case.callbackPickTime": "Pick a time.",
+  "prescribe.notesLabel": "Additional instructions (optional)",
+  "prescribe.notesHelper": "Printed on the prescription.",
+  "offer.title": "Skip OTPs next time",
+  "offer.pointNoWait": "No SMS to wait for.",
+  "offer.pointStored": "Truemeds never sees or stores it.",
+  "offer.pointChange": "Change it any time",
+  "offer.pointChangeLine": "Turn it off from your profile.",
+  "offer.submit": "Turn on faster sign-in",
+  "offer.submitBusy": "Turning on…",
+  "offer.retry": "Try again",
+  "offer.notNow": "Not now",
+  "offer.continue": "Continue",
+  "unlock.greeting": "Hello, Dr. {name}",
+  "unlock.subtitle": "Let’s check in on your patients today.",
+  "unlock.ready": "Ready when you are",
+  "unlock.submitFingerprint": "Unlock with fingerprint",
+  "unlock.submitFace": "Unlock with Face ID",
+  "unlock.submitScreenLock": "Unlock with screen lock",
+  "unlock.submitBusy": "Unlocking…",
+  "unlock.useOtp": "Use OTP instead",
+  "common.back": "Back",
+  "common.close": "Close",
+  "common.help": "Help",
+  "common.tryAgain": "Try again",
+  "common.fallback": "Something went wrong. Try again.",
+  "home.notifications": "Notifications",
+  "home.profile": "Profile",
+  "home.titleSetup": "Start taking cases",
+  "home.subSetup": "You can add time or stop anytime.",
+  "home.titleActive": "You can take cases",
+  "home.subActive": "Request a case now, or whenever you’re ready.",
+  "home.titleStopping": "Ending availability",
+  "home.subNoNewCases": "You won’t get new cases.",
+  "home.rxToday": "Prescriptions written today",
+  "home.timeRemaining": "Time remaining",
+  "home.addTime": "Add time",
+  "home.custom": "Custom",
+  "home.addHint": "Up to 10 hours in total",
+  "home.quickPicks": "Quick picks",
+  "home.hours": "Hours",
+  "home.minutes": "Minutes",
+  "home.presetMinutes": "{n} min",
+  "home.presetHour": "1 hour",
+  "home.presetHours": "{n} hours",
+  "home.setAvailability": "Set availability",
+  "home.availableUntil": "Available until {time}",
+  "home.setting": "Setting…",
+  "home.requestCase": "Request a case",
+  "home.requesting": "Requesting…",
+  "home.endAvailability": "End availability",
+  "home.ending": "Ending…",
+  "home.addTitle": "Add time",
+  "home.addSub": "Choose how much time to add.",
+  "home.addConfirm": "Add {duration}",
+  "home.durMinutes": "{m} min",
+  "home.durHours": "{h} h",
+  "home.durHoursMinutes": "{h} h {m} min",
+  "home.adding": "Adding…",
+  "home.cancel": "Cancel",
+  "home.endTitle": "End availability?",
+  "home.endSub": "You won’t get new cases after this. A case already assigned to you stays with you.",
+  "home.keepAvailable": "Keep available",
+  "profile.title": "Profile",
+  "profile.doctorName": "Dr. {name}",
+  "profile.earnings": "Today’s earnings",
+  "profile.earned": "Earned",
+  "profile.incentive": "Incentive",
+  "profile.amount": "₹{amount}",
+  "profile.userManual": "User manual",
+  "profile.fasterSignIn": "Faster sign-in",
+  "profile.logout": "Log out",
+  "profile.logoutTitle": "Log out?",
+  "profile.staySignedIn": "Stay signed in",
+  "case.patientMeta": "{age} · {gender}",
+  "case.orderMeta": "Order {id} · {total}",
+  "case.orderDetails": "Order details",
+  "case.viewRx": "View Rx",
+  "case.orderCreated": "Order created",
+  "case.expectedDelivery": "Expected delivery",
+  "case.payment": "Payment",
+  "case.medicinesTitle": "Medicines to prescribe",
+  "case.medicinesCount": "{n} medicines",
+  "case.medicinesCountOne": "1 medicine",
+  "case.qty": "Qty {n}",
+  "case.statusPrescribed": "Prescribed",
+  "case.statusPending": "Pending",
+  "case.statusDisabled": "Disabled",
+  "case.editMedicine": "Edit {name}",
+  "case.editMedicineHint": "Opens Prescribe.",
+  "case.notesTitle": "Notes & symptoms",
+  "case.symptomsLabel": "Chief complaints / symptoms",
+  "case.symptomsPlaceholder": "e.g., Fever since 2 days, sore throat, mild cough…",
+  "case.doctorNotesLabel": "Doctor notes",
+  "case.doctorNotesPlaceholder": "Clinical observations, instructions, internal notes…",
+  "case.callPatient": "Call patient",
+  "case.releaseCase": "Release case",
+  "case.releasing": "Releasing…",
+  "case.leaveTitle": "Leave this case?",
+  "case.leaveSub": "It goes back to the queue for another doctor.",
+  "case.stay": "Stay",
+  "case.loadingLabel": "Loading case",
+  "case.backBlocked": "Finish this case first. Then you can go back to Home.",
+  "case.scriptTitle": "End-of-call script",
+  "call.calling": "Calling {name}…",
+  "case.confirmPrescription": "Confirm prescription",
+  "case.requestNext": "Request next case",
+  "case.backToHome": "Back to Home",
+  "case.availabilityEnded": "Your availability has ended.",
+  "case.confirmedTitle": "Prescription confirmed",
+  "rx.title": "Prescription",
+  "rx.titleOf": "Prescription {n} of {total}",
+  "rx.previous": "Previous prescription",
+  "rx.next": "Next prescription",
+  "rx.previousShort": "Previous",
+  "rx.nextShort": "Next",
+  "rx.zoomOut": "Zoom out",
+  "rx.zoomIn": "Zoom in",
+  "rx.rotate": "Rotate",
+  "rx.reset": "Reset view",
+  "rx.hint": "Double-tap to zoom · Pinch to zoom · Drag to pan",
+  "rx.zoom": "{n}%",
+  "prescribe.disable": "Disable",
+  "prescribe.onPrescription": "On prescription",
+  "prescribe.howOften": "How often",
+  "prescribe.daily": "Daily",
+  "prescribe.everyXHours": "Every X hours",
+  "prescribe.altDays": "Alt days",
+  "prescribe.weekly": "Weekly",
+  "prescribe.monthly": "Monthly",
+  "prescribe.sosOnly": "SOS only",
+  "prescribe.dose": "Dose",
+  "prescribe.unitHint": "({unit})",
+  "prescribe.doseUnits": "Dose (units)",
+  "prescribe.doseIn": "Dose in {unit}",
+  "prescribe.other": "Other",
+  "prescribe.otherPlaceholder": "e.g. 7.5",
+  "prescribe.morning": "Morning",
+  "prescribe.afternoon": "Afternoon",
+  "prescribe.night": "Night",
+  "prescribe.keyMorning": "M",
+  "prescribe.keyAfternoon": "A",
+  "prescribe.keyNight": "N",
+  "prescribe.slotNone": "None",
+  "prescribe.slotAria": "{slot}: {dose}",
+  "prescribe.none": "none",
+  "prescribe.apply": "Apply",
+  "prescribe.every": "Every",
+  "prescribe.hoursChip": "{n} h",
+  "prescribe.hoursAria": "Every {n} hours",
+  "prescribe.timesADay": "{n} times a day, round the clock",
+  "prescribe.maxDoses": "Max doses a day",
+  "prescribe.alsoSos": "Also as needed (SOS)",
+  "prescribe.sosHelp": "Extra doses only when needed, on top of the schedule above.",
+  "prescribe.maxExtra": "Max extra doses a day",
+  "prescribe.duration": "Duration",
+  "prescribe.default": "Default",
+  "prescribe.changed": "Changed from default",
+  "prescribe.ongoing": "Ongoing",
+  "prescribe.ongoingValue": "Ongoing ({period})",
+  "prescribe.ongoingAria": "Ongoing, {period}",
+  "prescribe.days": "Days",
+  "prescribe.weeks": "Weeks",
+  "prescribe.months": "Months",
+  "prescribe.durationNumber": "Duration number",
+  "prescribe.durationUnit": "Duration unit",
+  "prescribe.food": "Food",
+  "prescribe.optional": "(optional)",
+  "prescribe.afterFood": "After food",
+  "prescribe.beforeFood": "Before food",
+  "prescribe.emptyStomach": "Empty stomach",
+  "prescribe.notesPlaceholder": "e.g. Stop if rash appears",
+  "prescribe.prescribe": "Prescribe",
+  "prescribe.doseError": "Choose a dose for at least one time of day.",
+  "prescribe.otherEmpty": "Enter the dose in {unit}.",
+  "prescribe.otherInvalid": "Use numbers only, e.g. 7.5 {unit}.",
+  "prescribe.disableTitle": "Disable {name}",
+  "prescribe.disableSub": "Select reason",
+  "prescribe.reasonRemote": "Can’t prescribe remotely",
+  "prescribe.reasonRemoteDesc": "Requires in-person consultation",
+  "prescribe.reasonContra": "Contraindicated for patient",
+  "prescribe.reasonContraDesc": "Allergy or known reaction",
+  "prescribe.reasonDuplicate": "Duplicate medication",
+  "prescribe.reasonDuplicateDesc": "Already on equivalent drug",
+  "prescribe.reasonDeclined": "Patient declined",
+  "prescribe.reasonDeclinedDesc": "Patient refused this medicine",
+  "prescribe.reasonStrength": "Wrong strength",
+  "prescribe.reasonStrengthDesc": "The ordered strength isn’t right",
+  "prescribe.discardTitle": "Discard changes?",
+  "prescribe.discardSub": "Your changes to this medicine won’t be saved.",
+  "prescribe.discard": "Discard",
+  "prescribe.keepEditing": "Keep editing",
+  "form.tablet": "Tablet",
+  "form.capsule": "Capsule",
+  "form.syrup": "Syrup",
+  "form.drops": "Drops",
+  "form.inhaler": "Inhaler",
+  "form.injection": "Injection",
+  "form.cream": "Cream",
+  "print.unit.tablet": "tablet",
+  "print.unit.tablets": "tablets",
+  "print.unit.capsule": "capsule",
+  "print.unit.capsules": "capsules",
+  "print.unit.ml": "ml",
+  "print.unit.drop": "drop",
+  "print.unit.drops": "drops",
+  "print.unit.puff": "puff",
+  "print.unit.puffs": "puffs",
+  "print.unit.dose": "dose",
+  "print.unit.doses": "doses",
+  "print.unit.units": "units",
+  "print.unit.time": "time",
+  "print.unit.times": "times",
+  "print.amount": "{n} {unit}",
+  "print.applyMAN": "Apply {man}",
+  "print.everyHours": "{dose} every {n} hours",
+  "print.altDays": "{dose} on alternate days",
+  "print.weekly": "{dose} once a week",
+  "print.monthly": "{dose} once a month",
+  "print.asNeeded": "{dose} as needed (max {max}/day)",
+  "print.plusSos": "{schedule} + SOS {dose} (max {max}/day)",
+  "print.applyAsNeeded": "Apply as needed (max {max}/day)",
+  "print.day": "day",
+  "print.days": "days",
+  "print.week": "week",
+  "print.weeks": "weeks",
+  "print.month": "month",
+  "print.months": "months",
+  "print.duration": "{n} {unit}",
+  "print.sep": " · ",
+  "case.medicinesTitleClosed": "Medicines",
+  "case.callAgain": "Call again",
+  "case.callback": "Callback",
+  "case.unavailable": "Unavailable",
+  "case.stillTalking": "Still talking",
+  "case.callEnded": "Call ended",
+  "case.unavailableTitle": "Patient unavailable",
+  "callback.title": "Schedule callback",
+  "callback.date": "Date",
+  "callback.time": "Time",
+  "callback.today": "Today",
+  "callback.tomorrow": "Tomorrow",
+  "callback.confirm": "Confirm callback",
+  "callback.scheduling": "Scheduling…",
+  "callback.scheduled": "Callback {day} at {time}",
+  "callback.dayToday": "today",
+  "callback.dayTomorrow": "tomorrow",
+  "unavailable.title": "Mark patient unavailable",
+  "unavailable.selectReason": "Select reason",
+  "unavailable.noAnswer": "Didn’t answer",
+  "unavailable.noAnswerDesc": "Rang with no answer, or the line was busy",
+  "unavailable.notReachable": "Not reachable",
+  "unavailable.notReachableDesc": "Phone switched off or out of coverage",
+  "unavailable.wrongNumber": "Wrong number",
+  "unavailable.wrongNumberDesc": "Invalid or not the patient’s number",
+  "case.confirmForward": "Confirm & forward",
+  "case.skipHa": "Skip HA",
+  "case.transferredTitle": "Transferred to Health Advisor",
+  "case.forwardedTitle": "Forwarded to Health Advisor",
+  "skipHa.title": "Skip the Health Advisor call",
+  "skipHa.selectReason": "Select reason",
+  "skipHa.declined": "Patient declined the Health Advisor call",
+  "skipHa.declinedDesc": "The patient didn’t want the call",
+  "skipHa.notRequired": "Clinically not required",
+  "skipHa.notRequiredDesc": "Health Advisor counselling isn’t needed",
+  "skipHa.repeat": "Repeat patient, familiar with the medicines",
+  "skipHa.repeatDesc": "Counselled in an earlier order",
+  "home.adjust": "Adjust duration",
+  "home.minimum": "Minimum 15 minutes",
+  "home.expiredPending": "Your last request is still active.",
+  "home.titleEnded": "Your availability has ended",
+  "offer.faceIdLine": "Unlock the app with a glance, not an OTP.",
+  "offer.fingerprintLine": "Unlock the app with one touch, not an OTP.",
+  "offer.screenLockLine": "Unlock the app with your PIN or pattern, not an OTP.",
+  "unlock.notYou": "Not you?",
+  "unlock.switchAccount": "Switch account"
+ },
+ "icons": {
+  "adjustments-horizontal": "b4d46360a78efc98",
+  "alert-circle": "ad235d319ce149c2",
+  "alert-triangle": "e226cfae080169ac",
+  "arrow-forward-up": "aeb77c583fb523e7",
+  "arrow-left": "b4a70f7921d56587",
+  "arrow-right": "f2bcce31c5541e18",
+  "arrow-up-right": "52950f669fcd93a2",
+  "arrows-exchange": "8802408af906a710",
+  "arrows-minimize": "5656612cec136c4c",
+  "bell": "012fb752d7872d4b",
+  "bolt": "940364a4c3a84700",
+  "book": "c6a330ec67d1aed6",
+  "building-store": "7addafc491982c1f",
+  "calendar": "2c9765324bdf16dd",
+  "calendar-time": "bbea277f92b97ec4",
+  "capsule": "f99520ed0071c856",
+  "chart-bar": "5e092f4352790276",
+  "check": "ca48656f6c17bc94",
+  "chevron-down": "af4c7a007fcdbb51",
+  "chevron-left": "80c025fdf4260106",
+  "chevron-right": "9b5e177b7a46dc6a",
+  "chevron-up": "59b742f78cfe8eb3",
+  "circle-check": "1b6b3a17ce202808",
+  "circle-x": "ab37739ac465d6d6",
+  "clipboard-check": "4166aa34d0b0b2cc",
+  "clipboard-list": "877f574720aa018d",
+  "clipboard-text": "c1fe0c58e2d71122",
+  "clock": "5139ef0298ab8a76",
+  "copy": "3970ec046da0796a",
+  "currency-rupee": "a37848a665489cd2",
+  "discount": "887d7fcf1d50bbe3",
+  "dots-vertical": "19fe7eb11706dd27",
+  "download": "1cc7ea08bd0aa431",
+  "external-link": "c3c971a31dfa252c",
+  "eye": "b4b059b5e14a8fbe",
+  "eye-drops": "dba9fc1bb2d7e4e9",
+  "eye-off": "d28c8681637c4f41",
+  "face-id": "d7f9359a9579fd5c",
+  "file-text": "bcad53a1965d7da8",
+  "filter": "d6b41236e5aaecfa",
+  "fingerprint": "7b8adc0ac91a8faf",
+  "first-aid-kit": "1f823a4eff7c6582",
+  "headset": "e8c0c0fdf0f58b29",
+  "help-circle": "e83bb07b2420ce8f",
+  "history": "38156a88be145210",
+  "home": "46c6561b792dd3c6",
+  "hourglass": "1bcb94364065b1e9",
+  "id": "d421c17d7204ba60",
+  "inbox": "3c1792bdaea125f8",
+  "info-circle": "4a1a33cb86470b01",
+  "inhaler": "3d4c80f1674bbde8",
+  "layout-dashboard": "c9cc51fef6ff21a7",
+  "list-details": "f36857d794abcea5",
+  "lock": "04e6683e0480c3c2",
+  "logout": "6415cccb2422a4ea",
+  "mail": "71ca42be18a74f41",
+  "map-pin": "402c6dc673f318e8",
+  "menu-2": "8448cbd42680c904",
+  "message": "efef3276cc378ee7",
+  "microphone": "85518565004112b4",
+  "microphone-off": "3a0eb36a79f4eb4e",
+  "minus": "89e40dc340ee74c5",
+  "notes": "81cf6c527736b3bf",
+  "ointment-tube": "9fb5f13858088f4b",
+  "package": "abe7db16701e20ca",
+  "pencil": "659b639710b50a19",
+  "phone": "378b5604c450bce6",
+  "phone-call": "b659db0d7e34a631",
+  "phone-off": "000d487d4ee269d6",
+  "phone-pause": "3c4659b48941bf24",
+  "phone-x": "b6ecfd3f7d27f587",
+  "pill": "4a7d9f5b59cd8510",
+  "player-track-next": "10cc576b57eabe12",
+  "plus": "0f7b025c64d54667",
+  "prescription": "246b0af28056b433",
+  "receipt": "443ab783dede7ab0",
+  "refresh": "1bd2414b02e71910",
+  "report-medical": "268c3660f30c4dcb",
+  "rotate-clockwise": "6167a1cf015f9149",
+  "search": "0dfd2661c7c37d97",
+  "settings": "6e99213efcaac2f0",
+  "share": "40e03d598db6db28",
+  "shopping-cart": "afb7167e82b7bddb",
+  "star": "99e4d75d3532eaa0",
+  "stethoscope": "0d0368f22a715a6e",
+  "syrup": "852e3027dc71be6c",
+  "table": "d841b99e09e5f1ba",
+  "tablet": "34be7f2fe150b681",
+  "trash": "db17a661d6b308b3",
+  "truck": "d32f8a2bd0984257",
+  "upload": "0d5e1715c7a84caa",
+  "user": "1d81f98cf797c8a8",
+  "user-check": "394a644f5a498970",
+  "user-circle": "6db1d1d6d3bf6216",
+  "user-plus": "c661a712dea2da76",
+  "users": "0c7b0d6900aa57bb",
+  "vaccine": "0129f0889acbf98f",
+  "volume-off": "76c1f7dd5327bccf",
+  "x": "ac61b162de87de8f"
+ },
+ "blocks": {
+  "actionbar": {
+   "parts": {
+    "container": {
+     "default": "fcb5205716090cc5"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "37357c412c6f77bc",
+   "pictures": []
+  },
+  "bar-caption": {
+   "parts": {
+    "container": {
+     "default": "dca5f409ebc5855b"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "5d77ecf235547821",
+   "pictures": []
+  },
+  "btn-pair": {
+   "parts": {
+    "container": {
+     "default": "540b0ff601a27c27"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "7b4edd236a0b61dd",
+   "pictures": []
+  },
+  "button": {
+   "parts": {
+    "container": {
+     "default": "8cb36d2d17904da5",
+     "busy": "46342ddbd03cd1f1",
+     "disabled": "a7cbb7bb382b855f",
+     "pressed": "59ecc72970648a40",
+     "focus": "b92c80ce0c0b8103",
+     "lg · primary · block · disabled": "3bc8f977a82e7c93",
+     "lg · primary · block": "9b503301074e44fb",
+     "lg · primary · block · busy · busy": "87ef29b060944fb1",
+     "primary · lg · block": "fef57c73ef8542a7",
+     "quiet · lg · block": "9baba65e958dc4cd",
+     "primary · lg · block · busy · busy": "7e015b7667a98848",
+     "quiet · lg · block · disabled": "a21a5cf9e914db80",
+     "lg · block · primary": "fef57c73ef8542a7",
+     "quiet · icon": "33c392210141cc69",
+     "secondary": "7e082b1216b99ad8",
+     "primary · lg · block · disabled": "a457915b4f0d0ebd",
+     "destructive · lg · block": "7e1ca81a9268fe22",
+     "secondary · disabled": "2cfed2d80158ebac",
+     "on-dark · icon": "c14ce7ec1f754e1b",
+     "secondary · lg": "87614508b58aebab",
+     "secondary · lg · disabled": "932bf59d4cc15781",
+     "destructive · lg": "5d0edb9d861e3035",
+     "destructive": "3f2cfa7d367dd737"
+    },
+    "label": {
+     "default": "05ab4a78454427fe",
+     "busy": "bef020565ee40dfa",
+     "disabled": "5b4156ae299a8ad0"
+    },
+    "turn-on-label": {
+     "default": "1db59d085812ca33"
+    },
+    "unlock-label": {
+     "default": "8bf51c6a6d49b1bf"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "8614b74009435beb",
+   "motion": "b5b5e7fa4dc269d8",
+   "pictures": [
+    "components/pictures/button_busy.png",
+    "components/pictures/button_default.png",
+    "components/pictures/button_destructive-default.png",
+    "components/pictures/button_destructive-disabled.png",
+    "components/pictures/button_destructive-focus.png",
+    "components/pictures/button_destructive-pressed.png",
+    "components/pictures/button_disabled.png",
+    "components/pictures/button_inactive-account.png",
+    "components/pictures/button_on-dark-default.png",
+    "components/pictures/button_on-dark-disabled.png",
+    "components/pictures/button_on-dark-focus.png",
+    "components/pictures/button_on-dark-pressed.png",
+    "components/pictures/button_primary-busy.png",
+    "components/pictures/button_primary-default.png",
+    "components/pictures/button_primary-disabled.png",
+    "components/pictures/button_primary-focus.png",
+    "components/pictures/button_primary-pressed.png",
+    "components/pictures/button_quiet-busy.png",
+    "components/pictures/button_quiet-default.png",
+    "components/pictures/button_quiet-disabled.png",
+    "components/pictures/button_quiet-focus.png",
+    "components/pictures/button_quiet-pressed.png",
+    "components/pictures/button_secondary-default.png",
+    "components/pictures/button_secondary-disabled.png",
+    "components/pictures/button_secondary-focus.png",
+    "components/pictures/button_secondary-pressed.png"
+   ]
+  },
+  "callback-notice": {
+   "parts": {
+    "container": {
+     "default": "de322a68bdbe58a8"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "card": {
+   "parts": {
+    "container": {
+     "default": "6bbf9daa07c66b78"
+    },
+    "div": {
+     "default": "d75805f5edf31e3b"
+    },
+    "pdb-order-expand": {
+     "default": "960f359917df1540"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "aa5137385a184810",
+   "pictures": []
+  },
+  "case-screen": {
+   "parts": {
+    "container": {
+     "default": "d2f0bdb4eb8a4b08"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "case-scroll": {
+   "parts": {
+    "container": {
+     "default": "e7b45b012a491d15"
+    },
+    "medicines-section": {
+     "default": "73ce70f94853785c"
+    },
+    "medicines-header": {
+     "default": "4c5cab2f63c51b88"
+    },
+    "medicines-count": {
+     "default": "85e51e2fcdc22e27"
+    },
+    "medicines-list": {
+     "default": "dc8e9d09cf2a52d2"
+    },
+    "notes-section": {
+     "default": "eb0da4cc0c185d30"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "case-skel": {
+   "parts": {
+    "container": {
+     "details": "1a03b897ce51e7eb",
+     "medicines": "bb6de4b21bd5225b",
+     "notes": "6d180d72b05774af",
+     "details · default": "1a03b897ce51e7eb"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "6acc71c0a436dcee",
+   "motion": "5ad1c2328ab0e437",
+   "pictures": []
+  },
+  "case-skeleton": {
+   "parts": {
+    "container": {
+     "default": "f10d3f29c4e59484"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "526e82b5e87288d5",
+   "motion": "5ad1c2328ab0e437",
+   "pictures": []
+  },
+  "case-toast": {
+   "parts": {
+    "container": {
+     "default": "23190c220a6adf42"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "check": {
+   "parts": {
+    "container": {
+     "default": "4c676277b0cf7a9c"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "86264c50223ddc09",
+   "pictures": []
+  },
+  "chip-grid": {
+   "parts": {
+    "container": {
+     "3": "461b0040f94118c9",
+     "3 · default": "461b0040f94118c9"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "7b4edd236a0b61dd",
+   "pictures": []
+  },
+  "chip-group": {
+   "parts": {
+    "container": {
+     "default": "866ca554239e8152"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "7b4edd236a0b61dd",
+   "pictures": []
+  },
+  "chip": {
+   "parts": {
+    "container": {
+     "lg": "0ac2757ae34f81dd",
+     "lg · selected": "f16fefc1c1f5dde3",
+     "lg · disabled": "130d53b532a210e3",
+     "lg · default": "0ac2757ae34f81dd"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "56deeba8c99fb8f5",
+   "pictures": [
+    "components/pictures/chip_default.png",
+    "components/pictures/chip_disabled.png",
+    "components/pictures/chip_focus.png",
+    "components/pictures/chip_pressed.png",
+    "components/pictures/chip_selected.png"
+   ]
+  },
+  "code-slot": {
+   "parts": {
+    "container": {
+     "default": "5981a6c35d261f31"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "526e82b5e87288d5",
+   "pictures": []
+  },
+  "col-heads": {
+   "parts": {
+    "container": {
+     "default": "a16689fef73284dd"
+    },
+    "span": {
+     "default": "82cd8c11c79d961c"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "08c2cdd010683129",
+   "pictures": []
+  },
+  "columns": {
+   "parts": {
+    "container": {
+     "default": "d059dd38821d1e87"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "9db846f7932f4621",
+   "pictures": []
+  },
+  "consent": {
+   "parts": {
+    "container": {
+     "default": "0f3aab4c72d910f1"
+    },
+    "a": {
+     "default": "3e0470882e861fe9"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ct-details": {
+   "parts": {
+    "container": {
+     "default": "8e4334f1e838589a"
+    },
+    "span": {
+     "default": "4d85af1b99543d7f"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ct-row": {
+   "parts": {
+    "container": {
+     "default": "6ba01a945380e3b4"
+    },
+    "ct-actions": {
+     "default": "da3ae176392afd8d"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "entry-band": {
+   "parts": {
+    "container": {
+     "default": "b957390fb9838580"
+    },
+    "row": {
+     "default": "9b4104e98c70fae8"
+    },
+    "logo": {
+     "default": "be04ab6d766d0422"
+    },
+    "title": {
+     "default": "879ef707978b7e01"
+    },
+    "sub": {
+     "default": "7ce449dab7aea997"
+    },
+    "b": {
+     "default": "1ea71e4aeeca32ab"
+    },
+    "actions": {
+     "default": "dc79c7e362d837d1"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "8696317aecf90cc4",
+   "pictures": []
+  },
+  "entry-layout": {
+   "parts": {
+    "screen": {
+     "default": "d4a154934f981c68"
+    },
+    "scroll": {
+     "default": "f7fd49ad78c9ea42"
+    },
+    "hero": {
+     "default": "13f62fdcbf2c59b0"
+    },
+    "title": {
+     "default": "ecbc50e088156c74"
+    },
+    "subtitle": {
+     "default": "355c04343f16e530"
+    },
+    "panel": {
+     "default": "ebcfdf7bf9caf8c4"
+    }
+   },
+   "layer": "template",
+   "stateSpec": "b4ee42de1aefc78c",
+   "pictures": [
+    "components/pictures/entry-layout_default.png"
+   ]
+  },
+  "entry-panel": {
+   "parts": {
+    "container": {
+     "default": "f048debb4fbdce53"
+    }
+   },
+   "layer": "template",
+   "stateSpec": "cc6a1b0abf3e997f",
+   "pictures": []
+  },
+  "field": {
+   "parts": {
+    "container": {
+     "default": "7714874717ee6a63",
+     "focus": "7714874717ee6a63",
+     "error": "7714874717ee6a63",
+     "read-only (busy)": "7714874717ee6a63",
+     "error · error": "c68d97ee1147ced3",
+     "disabled": "83e2d181a5a44b19",
+     "readonly": "cca5b11783426a93"
+    },
+    "label": {
+     "default": "cf3b215124988302",
+     "focus": "cf3b215124988302",
+     "error": "cf3b215124988302",
+     "read-only (busy)": "cf3b215124988302"
+    },
+    "control": {
+     "default": "81a568137644c003",
+     "focus": "5f72974507444df2",
+     "error": "731da51c5a5a01e7",
+     "read-only (busy)": "5f72974507444df2"
+    },
+    "prefix": {
+     "default": "eca6932cf9f06f8c",
+     "focus": "eca6932cf9f06f8c",
+     "error": "eca6932cf9f06f8c",
+     "read-only (busy)": "eca6932cf9f06f8c"
+    },
+    "input": {
+     "default": "98369f2e5e18478c",
+     "focus": "98369f2e5e18478c",
+     "error": "98369f2e5e18478c",
+     "read-only (busy)": "98369f2e5e18478c"
+    },
+    "helper": {
+     "default": "9d3951e8b126955e",
+     "focus": "9d3951e8b126955e",
+     "error": "fc9393d46057141e",
+     "read-only (busy)": "9d3951e8b126955e"
+    },
+    "symptoms-input": {
+     "disabled": "444066bf0f101735",
+     "default": "b9532d0acb4d7bb0",
+     "focus": "0785951de5f17b6d",
+     "read-only": "5a312994fce8c080"
+    },
+    "doctor-notes-input": {
+     "default": "7de6e118b4c6c269",
+     "read-only": "93f820f1dd34b410"
+    },
+    "ps-other": {
+     "error": "5264826954cc5ee2"
+    },
+    "ps-note": {
+     "default": "23ccf17ff7535495",
+     "focus": "0848648068730506"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "be7e50cf80857df5",
+   "pictures": [
+    "components/pictures/field_default.png",
+    "components/pictures/field_disabled.png",
+    "components/pictures/field_error.png",
+    "components/pictures/field_focus.png",
+    "components/pictures/field_read-only-busy.png",
+    "components/pictures/field_read-only.png"
+   ]
+  },
+  "group": {
+   "parts": {
+    "container": {
+     "default": "7c5f16f98a94e06b"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "526e82b5e87288d5",
+   "pictures": []
+  },
+  "header-edit": {
+   "parts": {
+    "container": {
+     "default": "93032905ef726081"
+    },
+    "text": {
+     "default": "a5ab4bd5eaba13ff"
+    },
+    "title": {
+     "default": "9978689c86479977"
+    },
+    "subtitle": {
+     "default": "ca39b2f2aa659c7b"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "5944ba1216f58ffc",
+   "pictures": []
+  },
+  "header-task--compact": {
+   "parts": {
+    "container": {
+     "default": "99c19b49cb17b24a"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "45a7f9ebbab8df96",
+   "pictures": []
+  },
+  "header-task": {
+   "parts": {
+    "container": {
+     "default": "fb321b40356a4344"
+    },
+    "row": {
+     "default": "e88b518aa0efe57d"
+    },
+    "title": {
+     "default": "0b4e718a7847427d"
+    },
+    "meta": {
+     "default": "95bce0b277c3c07d"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "50223d071e656bca",
+   "pictures": []
+  },
+  "header-viewer": {
+   "parts": {
+    "container": {
+     "default": "e03ef13988c39ad5"
+    },
+    "title": {
+     "default": "8df650a3dd6b83dd"
+    },
+    "tools": {
+     "default": "6f2eec8cc604c135"
+    },
+    "rx-zoom-label": {
+     "default": "09ecbb3a7559bd73"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "383f6b265da3bd6b",
+   "pictures": []
+  },
+  "hero-ic": {
+   "parts": {
+    "container": {
+     "default": "4c7755db9e5cf2ed"
+    }
+   },
+   "layer": "template",
+   "stateSpec": "cb2c2e4758dcf466",
+   "pictures": []
+  },
+  "hero-wrap": {
+   "parts": {
+    "container": {
+     "default": "e061fc5c919a0dec"
+    }
+   },
+   "layer": "template",
+   "stateSpec": "cec98df2454609f9",
+   "pictures": []
+  },
+  "hint": {
+   "parts": {
+    "container": {
+     "default": "f247a5f46cec38b2"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "5d77ecf235547821",
+   "pictures": []
+  },
+  "home-bg": {
+   "parts": {
+    "container": {
+     "default": "70f0209ddd0213fc"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "526e82b5e87288d5",
+   "pictures": []
+  },
+  "home-screen": {
+   "parts": {
+    "container": {
+     "default": "d7613bf2e2c37544"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "icon": {
+   "parts": {
+    "container": {
+     "16": "451eec916d872f1e",
+     "24": "1936bf80b6f85466",
+     "default": "3783652a057fbb0e"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "de50d6cabbdb7dde",
+   "pictures": []
+  },
+  "lbl-row": {
+   "parts": {
+    "container": {
+     "default": "e0bf1c8ab245c4d5"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "7b4edd236a0b61dd",
+   "pictures": []
+  },
+  "lbl": {
+   "parts": {
+    "container": {
+     "default": "89f7c67b3675a643"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "2fc2c6c9f73aff9f",
+   "pictures": []
+  },
+  "link": {
+   "parts": {
+    "container": {
+     "default": "e125c3ddfa9996b6"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "b7540431542bab4f",
+   "pictures": [
+    "components/pictures/link_default.png",
+    "components/pictures/link_disabled.png",
+    "components/pictures/link_focus.png",
+    "components/pictures/link_inline-default.png"
+   ]
+  },
+  "logo-header": {
+   "parts": {
+    "lockup": {
+     "default": "fe47157ca94184ff"
+    },
+    "row": {
+     "default": "19982bdff0d36bf0"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "9275632e2c29846d",
+   "pictures": [
+    "components/pictures/logo-header_default.png"
+   ]
+  },
+  "muted": {
+   "parts": {
+    "container": {
+     "default": "2a3920e56159f0c0"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "196172241a35eba2",
+   "pictures": []
+  },
+  "notice": {
+   "parts": {
+    "container": {
+     "neutral": "4d0095954e64b531",
+     "warning": "0618c5a586a9f384",
+     "error": "b49d813e55c08bc4",
+     "error · error": "7f756704cfcab457",
+     "default": "199bc2c9fb3148cb",
+     "neutral · question": "424db3c883e280fe"
+    },
+    "icon": {
+     "neutral": "649f5812776ce599",
+     "warning": "144d321e30e55c26",
+     "error": "f723b8a5dc1e12e4"
+    },
+    "text": {
+     "neutral": "6e4e6a98d575dc5d",
+     "warning": "cb1b172ea022fdda",
+     "error": "590652d724fdeb23"
+    },
+    "nt": {
+     "default": "6ef7537105393cb3"
+    },
+    "a": {
+     "default": "5143d38b0b6153f2"
+    },
+    "span": {
+     "default": "a8ee16b4abdd6e75"
+    },
+    "unlock-error": {
+     "default": "0f7df51a92ad8938"
+    },
+    "ps-disabled-text": {
+     "default": "0f7df51a92ad8938"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "169bf1804222b889",
+   "pictures": [
+    "components/pictures/notice_error.png",
+    "components/pictures/notice_neutral.png",
+    "components/pictures/notice_warning.png"
+   ]
+  },
+  "offer-screen": {
+   "parts": {
+    "container": {
+     "default": "42cf572541b8885c"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "open": {
+   "parts": {
+    "container": {
+     "default": "dc73b2a3ad4c8bf5"
+    },
+    "rx-overlay-body": {
+     "default": "5cb8f3ff87d6a1b6"
+    },
+    "rx-hint": {
+     "default": "5f4602ee1ffd1d4d"
+    },
+    "rx-doc-wrapper": {
+     "default": "44d7197d0fce86c1"
+    },
+    "ps-top": {
+     "default": "a950838efb31b308"
+    },
+    "ps-rx": {
+     "default": "8d238b449e83582a"
+    },
+    "ps-prints-text": {
+     "default": "851ad2bb7d34fbcb"
+    },
+    "ps-body": {
+     "default": "1ced9b98f355e8e6"
+    },
+    "ps-dynamic": {
+     "default": "18a938aeb16316c8"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "option": {
+   "parts": {
+    "container": {
+     "default": "4af8c93f07971cc8"
+    },
+    "title": {
+     "default": "fbd1113acfedb262"
+    },
+    "desc": {
+     "default": "7f3823871669e292"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "cc1af3e8621f3e9d",
+   "pictures": [
+    "components/pictures/option_default.png",
+    "components/pictures/option_focus.png",
+    "components/pictures/option_pressed.png"
+   ]
+  },
+  "otp-screen": {
+   "parts": {
+    "container": {
+     "default": "42cf572541b8885c"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "otp-slots": {
+   "parts": {
+    "container": {
+     "default": "ccd7669081195341"
+    },
+    "input": {
+     "error": "24533d4e8832262b",
+     "focus": "24533d4e8832262b",
+     "disabled": "ae6ade524ef3c679"
+    },
+    "slot": {
+     "default": "c88eec21e2377ba5"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "c9c44e0b378dede7",
+   "pictures": [
+    "components/pictures/otp-slots_default.png",
+    "components/pictures/otp-slots_disabled.png",
+    "components/pictures/otp-slots_error.png",
+    "components/pictures/otp-slots_filled.png",
+    "components/pictures/otp-slots_focus.png"
+   ]
+  },
+  "overlay": {
+   "parts": {
+    "container": {
+     "default": "6acc053442753ea1"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "a7b9c5658a8a9e41",
+   "motion": "ce31bf134b9b8189",
+   "pictures": []
+  },
+  "pcb-body": {
+   "parts": {
+    "container": {
+     "default": "5088cf89b8da9073"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "pcb-text": {
+   "parts": {
+    "container": {
+     "default": "c5aaf947833d0bfb"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "pdb-expand-item": {
+   "parts": {
+    "container": {
+     "default": "f5fa6524ee8084a5"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "24f0678c79785551",
+   "pictures": []
+  },
+  "pdb-expand-label": {
+   "parts": {
+    "container": {
+     "default": "9abf16a2e7aacd8e"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "pdb-expand-value": {
+   "parts": {
+    "container": {
+     "default": "935d657d77d1abb8"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "picker": {
+   "parts": {
+    "container": {
+     "default": "21a395fbb03af59d"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "526e82b5e87288d5",
+   "pictures": []
+  },
+  "points": {
+   "parts": {
+    "container": {
+     "default": "020507dbb17a745f"
+    },
+    "li": {
+     "default": "6dd68cce65c9d935"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "presets": {
+   "parts": {
+    "container": {
+     "default": "ab56a345593f523a"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "7b4edd236a0b61dd",
+   "pictures": []
+  },
+  "profile-avatar": {
+   "parts": {
+    "container": {
+     "default": "73c6ffc73f423db1"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "profile-body": {
+   "parts": {
+    "container": {
+     "default": "9fce8d5df08ab591"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "profile-earnings-row": {
+   "parts": {
+    "container": {
+     "default": "06a4e83c95aab687"
+    },
+    "div": {
+     "default": "58fabe526e75826e"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "profile-label": {
+   "parts": {
+    "container": {
+     "default": "651a31f6ac452b91"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "profile-logout": {
+   "parts": {
+    "container": {
+     "default": "8cf6915dc6a8869b"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "profile-page": {
+   "parts": {
+    "container": {
+     "default": "d76d3d950b8df3c7"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "profile-row-label": {
+   "parts": {
+    "container": {
+     "default": "708a266ef436d928"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "profile-row": {
+   "parts": {
+    "container": {
+     "default": "edb32ecf9992bf64"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "prompt-icon": {
+   "parts": {
+    "container": {
+     "default": "488e4da9a9a26307"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "prompt": {
+   "parts": {
+    "container": {
+     "default": "e282caef5e292fc2"
+    },
+    "ready": {
+     "default": "898d27394af496ad"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "ps-chips": {
+   "parts": {
+    "container": {
+     "default": "fa37e304f724465b"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-dur-field": {
+   "parts": {
+    "container": {
+     "default": "7857e66b33bcbcae"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-dur-panel": {
+   "parts": {
+    "container": {
+     "default": "0aeb8052e388589a"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-dur-toggle": {
+   "parts": {
+    "container": {
+     "default": "19ad64e298cac67f"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-dur-units": {
+   "parts": {
+    "container": {
+     "default": "ce92dc5ecd34122e"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-dur-val": {
+   "parts": {
+    "container": {
+     "default": "3037f9146ec94cbc"
+    },
+    "span": {
+     "default": "5bf2656e52644698"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-grid": {
+   "parts": {
+    "container": {
+     "default": "7257de00b8151c2d"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-helper": {
+   "parts": {
+    "container": {
+     "default": "e54d57e6bbb7b0cd"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-keep": {
+   "parts": {
+    "container": {
+     "default": "d80a2290a4a0e14d"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-rx-label": {
+   "parts": {
+    "container": {
+     "default": "1012c6da4f9e6c7e"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-section": {
+   "parts": {
+    "container": {
+     "default": "9b6eea5fdee0761a"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-slot-key": {
+   "parts": {
+    "container": {
+     "default": "a4e6f173d701e347"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-slot": {
+   "parts": {
+    "container": {
+     "default": "1a057ee4d49ad02e"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-slots": {
+   "parts": {
+    "container": {
+     "default": "0cef5161533d8946"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-sub": {
+   "parts": {
+    "container": {
+     "default": "a7bb572797186617"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "ps-unit": {
+   "parts": {
+    "container": {
+     "default": "3e3e7f7bdba74ba3"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "pt-d": {
+   "parts": {
+    "container": {
+     "default": "1f8c2aa1a7035ad2"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "5d77ecf235547821",
+   "pictures": []
+  },
+  "pt-t": {
+   "parts": {
+    "container": {
+     "default": "dc367e1f71010583"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "819012933fbb6e39",
+   "pictures": []
+  },
+  "pt-txt": {
+   "parts": {
+    "container": {
+     "default": "aeb25716aeab6402"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "526e82b5e87288d5",
+   "pictures": []
+  },
+  "readonly": {
+   "parts": {
+    "container": {
+     "default": "1cc4ad7821bfb589"
+    },
+    "medicines-count": {
+     "default": "85e51e2fcdc22e27"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "reason-list": {
+   "parts": {
+    "container": {
+     "default": "3968bfe859ee8b28"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "526e82b5e87288d5",
+   "pictures": []
+  },
+  "row": {
+   "parts": {
+    "container": {
+     "default": "84576ab8fd6c4916",
+     "readonly": "84576ab8fd6c4916"
+    },
+    "main": {
+     "default": "1116f14f2e17237f"
+    },
+    "title": {
+     "default": "39c2da89525ea165"
+    },
+    "line": {
+     "default": "888ac474e95c14df"
+    },
+    "fact": {
+     "default": "0a7fc45b2c72b963"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "1a705b01e61078a4",
+   "pictures": [
+    "components/pictures/row_default.png",
+    "components/pictures/row_disabled.png",
+    "components/pictures/row_focus.png",
+    "components/pictures/row_pressed.png",
+    "components/pictures/row_read-only.png"
+   ]
+  },
+  "rs": {
+   "parts": {
+    "container": {
+     "default": "ab730692b247ce6b"
+    },
+    "rp": {
+     "default": "581ccae00ff12b9b"
+    },
+    "rr": {
+     "default": "c615fd7b8f0ad2d2"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "rx-paper-address": {
+   "parts": {
+    "container": {
+     "default": "6f8e80c0b8dd5897"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-body": {
+   "parts": {
+    "container": {
+     "default": "c3a77917575b5b17"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-clinic": {
+   "parts": {
+    "container": {
+     "default": "b261d8be8cea5062"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-doctor": {
+   "parts": {
+    "container": {
+     "default": "d1041ebb5c1ad869"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-hand-doctor": {
+   "parts": {
+    "container": {
+     "default": "96767be2363db988"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-hand-head": {
+   "parts": {
+    "container": {
+     "default": "02efd2411cd7858e"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-hand-list": {
+   "parts": {
+    "container": {
+     "default": "5e67d6e95699bdaa"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-hand-med": {
+   "parts": {
+    "container": {
+     "default": "3ee306e113033a4d"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-hand-patient": {
+   "parts": {
+    "container": {
+     "default": "0b6e23e67ebf29a3"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-hand-quals": {
+   "parts": {
+    "container": {
+     "default": "908b6f1408c99a5f"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-hand-rx": {
+   "parts": {
+    "container": {
+     "default": "9cf8729521130cb6"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-hand-sign": {
+   "parts": {
+    "container": {
+     "default": "c651d912f348bd7f"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-hand": {
+   "parts": {
+    "container": {
+     "default": "565a2d6399da43ed"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-label": {
+   "parts": {
+    "container": {
+     "default": "3812802d2f1af6f7",
+     "gap": "d3c226cda448fb57"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-letterhead": {
+   "parts": {
+    "container": {
+     "default": "3b94b7c610a584bc"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-med-details": {
+   "parts": {
+    "container": {
+     "default": "5850efd62bab2335"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-med-name": {
+   "parts": {
+    "container": {
+     "default": "a226942cbfdf5edc"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-med-note": {
+   "parts": {
+    "container": {
+     "default": "fd0ee0e8e4c7cadf"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-med-number": {
+   "parts": {
+    "container": {
+     "default": "01171eadbef55e4e"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-med": {
+   "parts": {
+    "container": {
+     "default": "3d2e7811711d4cc4"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-medicines": {
+   "parts": {
+    "container": {
+     "default": "08459ff459c5111e"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-patient-row": {
+   "parts": {
+    "container": {
+     "default": "28fb9d0351364510"
+    },
+    "div": {
+     "default": "a035b86f090a0d2e"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-patient": {
+   "parts": {
+    "container": {
+     "default": "7db98f42411cd6ad"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-quals": {
+   "parts": {
+    "container": {
+     "default": "49a1e7296198b7c2"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-symbol": {
+   "parts": {
+    "container": {
+     "default": "cd2f7c2e4e3cdf44"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper-value": {
+   "parts": {
+    "container": {
+     "default": "450b0be8c2a9c6c9"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-paper": {
+   "parts": {
+    "container": {
+     "default": "ab79679703616c5d"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "rx-stack": {
+   "parts": {
+    "container": {
+     "default": "9289e29b8672768c"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "s1": {
+   "parts": {
+    "container": {
+     "default": "a76dfcf0c53de817"
+    },
+    "s1t": {
+     "default": "0b04d4eb55e01d1d"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "scroll": {
+   "parts": {
+    "container": {
+     "default": "83cc2a9b315ee08b"
+    }
+   },
+   "layer": "template",
+   "stateSpec": "70421f9846b2137c",
+   "pictures": []
+  },
+  "section-title": {
+   "parts": {
+    "container": {
+     "default": "a707d0b99869ec5c"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "819012933fbb6e39",
+   "pictures": []
+  },
+  "sheet": {
+   "parts": {
+    "container": {
+     "default": "d3bc9788a758676e"
+    },
+    "header": {
+     "default": "00a3906150f70f35"
+    },
+    "heading": {
+     "default": "b6de6c12d316d2f8"
+    },
+    "title": {
+     "default": "c7fdd9f7f0ec6caf"
+    },
+    "subtitle": {
+     "default": "da18670d9bc10632"
+    },
+    "close": {
+     "default": "b9b03aa34e97b7c9",
+     "disabled": "e28bd69f135753c1"
+    },
+    "body": {
+     "default": "ff7c88ea079cd573"
+    },
+    "actions": {
+     "default": "aacb0127ff60afef"
+    },
+    "label": {
+     "default": "0b07b3ca5995ebe3"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "7de146abd1cbefc3",
+   "motion": "f7a0053aff9ad0e0",
+   "pictures": [
+    "components/pictures/sheet_close-default.png",
+    "components/pictures/sheet_close-disabled.png",
+    "components/pictures/sheet_close-focus.png",
+    "components/pictures/sheet_close-pressed.png"
+   ]
+  },
+  "shell-main": {
+   "parts": {
+    "container": {
+     "default": "da6677339709340b"
+    }
+   },
+   "layer": "template",
+   "stateSpec": "526e82b5e87288d5",
+   "pictures": []
+  },
+  "shell-screen": {
+   "parts": {
+    "container": {
+     "default": "64b4d780c3f70884"
+    }
+   },
+   "layer": "template",
+   "stateSpec": "526e82b5e87288d5",
+   "pictures": []
+  },
+  "sign-up-option": {
+   "parts": {
+    "row": {
+     "default": "5ba2c29c5f0be1f8"
+    },
+    "container": {
+     "default": "1fd0f30837085766"
+    },
+    "link": {
+     "default": "1bb602c70c13778c",
+     "pressed": "8603ffc0df9d99b3",
+     "focus": "0f61f05ab8073f6e"
+    }
+   },
+   "layer": "app",
+   "pictures": [
+    "components/pictures/sign-up-option_default.png"
+   ]
+  },
+  "spinner": {
+   "parts": {
+    "ring": {
+     "default": "daf2026f7d6f4b9e"
+    },
+    "container": {
+     "default": "a02711a42ddb9cdf"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "ba782f7a461c4ea5",
+   "motion": "e764e65debf74f16",
+   "pictures": [
+    "components/pictures/spinner_busy.png"
+   ]
+  },
+  "srow": {
+   "parts": {
+    "container": {
+     "default": "88536b88da0623ff",
+     "link": "8400cafcd4afe763",
+     "link · inline": "a2354ac9204da82c"
+    },
+    "txt": {
+     "default": "9b026751d3cdcef6"
+    },
+    "label": {
+     "default": "f04e86152d3edb38"
+    },
+    "line": {
+     "default": "c3a927a78a262813"
+    },
+    "value": {
+     "default": "35df5d60c79e65df"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "6e970f680a4d5be6",
+   "pictures": [
+    "components/pictures/srow_default.png",
+    "components/pictures/srow_focus.png"
+   ]
+  },
+  "status-card": {
+   "parts": {
+    "container": {
+     "success": "bba9d27cc39bf933",
+     "neutral": "a6d42c4dab6b8335",
+     "warning": "0dd717592af020fc",
+     "success · default": "bba9d27cc39bf933"
+    },
+    "icon": {
+     "default": "545b1d236ab4a3b2"
+    },
+    "body": {
+     "default": "f5554b024cc2afe1"
+    },
+    "title": {
+     "default": "1bf7ba8ae41fd404"
+    },
+    "text": {
+     "default": "dddff74dd31f08d6"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "8e84ecf09b5a5e03",
+   "pictures": []
+  },
+  "status-line": {
+   "parts": {
+    "container": {
+     "default": "44e048222515e2e6"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "9a0c219bf1289e3d",
+   "motion": "70a74ba8f3ac9f45",
+   "pictures": []
+  },
+  "system-keyboard": {
+   "parts": {
+    "keyboard": {
+     "default": "98bb5010cc3ef391"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "tag": {
+   "parts": {
+    "container": {
+     "md · success · fixed": "25f66149e69f3428",
+     "md · warning · fixed": "bdfc8f2a06e1e9aa",
+     "md · neutral · fixed": "d1e420407bcb077b",
+     "md · success · fixed · default": "25f66149e69f3428"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "d0bb6f8881fd1929",
+   "pictures": []
+  },
+  "thumb": {
+   "parts": {
+    "container": {
+     "default": "7278a4237cda7388"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "9b8e531862a2d3ec",
+   "pictures": []
+  },
+  "timer": {
+   "parts": {
+    "container": {
+     "default": "88f69a6a4b9539ca"
+    }
+   },
+   "layer": "app",
+   "pictures": []
+  },
+  "toast": {
+   "parts": {
+    "container": {
+     "default": "bcc03d88af3d7220"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "cf40e36224f309ab",
+   "motion": "00f8606e02a1a2c2",
+   "pictures": []
+  },
+  "toggle": {
+   "parts": {
+    "container": {
+     "selected": "92a6578e67e1ba4d",
+     "default": "ce3e44beabed6b52"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "42d05614411a911c",
+   "motion": "594057a51ddaa6ed",
+   "pictures": [
+    "components/pictures/toggle_off-disabled.png",
+    "components/pictures/toggle_off.png",
+    "components/pictures/toggle_on-disabled.png",
+    "components/pictures/toggle_on.png"
+   ]
+  },
+  "unlock-screen": {
+   "parts": {
+    "container": {
+     "default": "0d1126bdc423d4cb"
+    }
+   },
+   "layer": "not-built",
+   "pictures": []
+  },
+  "until": {
+   "parts": {
+    "container": {
+     "default": "8eb5f56b85a8ff38"
+    },
+    "b": {
+     "default": "423bffbb48a023f9"
+    }
+   },
+   "layer": "atom",
+   "stateSpec": "40be8d74ce1f803f",
+   "pictures": []
+  },
+  "value-display": {
+   "parts": {
+    "container": {
+     "default": "382d4220c50ff6ee"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "08e84cfcb4aa9f3d",
+   "pictures": []
+  },
+  "wheel-band": {
+   "parts": {
+    "container": {
+     "default": "b6a7f524efc8d37d"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "fdfbfdb20b134dbc",
+   "pictures": []
+  },
+  "wheel-item": {
+   "parts": {
+    "container": {
+     "empty": "ba177ee4270fcfa7",
+     "selected": "7d7884ee1c11b1bc",
+     "default": "cc95e45f29b335e0",
+     "disabled": "7d7884ee1c11b1bc"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "4376b59408858c53",
+   "pictures": []
+  },
+  "wheel": {
+   "parts": {
+    "container": {
+     "default": "00d9593af70e6414"
+    }
+   },
+   "layer": "molecule",
+   "stateSpec": "0d6a216adbba3b8d",
+   "motion": "295bbf2b2d2dfd53",
+   "pictures": []
+  }
+ },
+ "screens": {
+  "case": {
+   "a-back-blocked": "17935351bc4e436a",
+   "a-confirm-busy": "0ff111ebd44cbc2a",
+   "a-confirm-failed": "3815b28f405c752e",
+   "a-leave-sheet": "4d1b5ba9f2c2d73f",
+   "a-load-failed": "f3acc9746f5e6ed2",
+   "a-loading": "50b242bfdf42d55a",
+   "a-long-content": "8fe9a2232faf2905",
+   "a-no-medicines": "3d393e47aa45e34a",
+   "a-notes-typing": "d38ffdbdde54d39c",
+   "a-offline": "47fc330f8ecf25be",
+   "a-offline-action": "f20eb1a2e6654253",
+   "a-order-details": "c298e24a19d2c557",
+   "a-release-failed": "18abb740114e1217",
+   "a-releasing": "6741246888572b2c",
+   "a-rx-viewer": "e867815f94abec5e",
+   "a-rx-viewer-several": "37e8b081b395e240",
+   "a-scrolled": "65ae60a40084685d",
+   "a-top": "36f0289403acddfb",
+   "c-callback": "7ca6d409ab4afdfa",
+   "c-callback-error": "e92f6c16df132031",
+   "c-callback-failed": "1b6b1369486cd5ea",
+   "c-callback-refused": "e198219792b8f823",
+   "c-skip-ha": "31d8bc6eadb75529",
+   "e-availability-ended": "a2c8017e92b1dc4b",
+   "e-callback-scheduled": "afbbef23009fe100",
+   "g0-calling-pilot": "ada9a93e50742a2b",
+   "g1-generic-confirm": "bedc412f5b1821dc",
+   "g2-checking-ha": "9c29480e3bf6eabc",
+   "g3b-after-hangup": "f5c2f0726a12d23b",
+   "g3b-forwarded": "60d3e1034bae92f8",
+   "s-10-medicines": "4ad1535edcfa1213",
+   "s-medicine-disabled": "1753d65ec0244d25",
+   "s-optional-empty": "09d7905afd8f2b48",
+   "s7a-calling": "3c87fccc13456143",
+   "s7b-still-on-call": "a34e80874f6bf41f",
+   "s7d-result-missing": "71c715bd2b2ebf8c",
+   "s7d-result-missing-pilot": "35829f134ab7e47d",
+   "s7d-unavailable-sheet": "c25494c7cbf98f3f",
+   "s7e-leave-sheet": "e50477c291d7fc6a",
+   "s7f-submitted": "90c30842232e6efa",
+   "t01-ready": "6bf6baa4b8bb2074",
+   "t02-calling": "ba65ec89f09573dd",
+   "t03-not-through": "106c8b4f5817ee1c",
+   "t04-doctor-missed": "595b2d117b01bbff",
+   "t05-result-wait": "4f01817fe0989d69",
+   "t06-ended-early": "ab49e602395e4f8e",
+   "t08a-valid-cat4": "631a25738c76e25f",
+   "t08b-valid-forward": "4f53cda18c2baa0c",
+   "t08c-confirm-blocked": "ed37cf3d1422fbc9",
+   "t09-patient-unavailable": "08d7110428442afd",
+   "t10a-confirmed": "c1fee86e3511d9ec",
+   "t10b-forwarded": "082d314399a3be29",
+   "t11-calling-transfer": "4f53cda18c2baa0c",
+   "t12-transfer-ready": "4f53cda18c2baa0c",
+   "t13-connecting-ha": "098a739dcbb6da6f",
+   "t14-transferred": "2c40f9c2e870f4f1",
+   "t15-after-hangup": "3ddbe5e201f5d81a",
+   "t15-ha-no-join": "7d180d40e5a34b1c",
+   "t16-transfer-missed": "fa6666ba27f3772b",
+   "t16b-transfer-missed-patient": "88bee651140e1df8",
+   "t16c-transfer-missed-unknown": "18fb89a9cf2f5fde",
+   "t17-skip-ha-wait": "e677144c0e354f58"
+  },
+  "faster-signin-offer": {
+   "offer_enable-failed": "f0fe838e6ea8a960",
+   "offer_enabling": "4ac6e3124c39bc9b",
+   "offer_face-id": "8783f354897cb818",
+   "offer_fingerprint": "4657563ccfa8a64c",
+   "offer_offline": "0d9e97d391296837",
+   "offer_screen-lock": "eb25c8603ef4d6a9",
+   "offer_unavailable": "722cbdeca560d748"
+  },
+  "home": {
+   "home_active": "7de46e5bbcbdcc6f",
+   "home_add-failed": "be598f5c4d004dc0",
+   "home_add-wheel": "295aa2289ecdca78",
+   "home_added": "256b0baaa1af814b",
+   "home_adding": "cc9fd34117d814f1",
+   "home_end-confirmation": "0c66c357ad048f94",
+   "home_idle-expired": "f3929fb906ca29fd",
+   "home_limit-reached": "a1cb5531190d17e7",
+   "home_logout-confirm": "46bdfd1362aa871d",
+   "home_manually-ended": "1f907edf27ea664b",
+   "home_near-expiry": "fc594d8c0b952d48",
+   "home_no-cases": "2e90198240c476db",
+   "home_offline": "94b4a3cd4dca2e1c",
+   "home_outside-shift": "319eb46484a34eae",
+   "home_profile": "d0efb9b26582372c",
+   "home_profile-case-open": "7f193e7824d9de6a",
+   "home_released-inactive": "b7759ce842ba163b",
+   "home_request-failed": "97bdf09007405cc3",
+   "home_requesting": "84ccc7f1dea95008",
+   "home_setting": "ef48c701e3ab575c",
+   "home_setup-failed": "e7775c8cb12944c4",
+   "home_setup-wheel": "b38eebfcf93e00dd",
+   "home_stop-pending": "ad86bfc01d009eec",
+   "home_unassigned": "789ac4c3b055e4fc",
+   "home_unknown-result": "f3fd4f963d7299c3"
+  },
+  "otp": {
+   "otp_code-expired": "521fe3713eb5694b",
+   "otp_cooldown-reconciling": "2b0d01917b39c2e2",
+   "otp_couldnt-verify": "722dbac0ffbaa77b",
+   "otp_default": "1d6fef488c659797",
+   "otp_empty-tap": "8e24068525a61ebd",
+   "otp_expired-and-resend-limited": "321535e2a71c4b3a",
+   "otp_locked": "aa79c584e36109ef",
+   "otp_new-code-sent": "2993642f19215f89",
+   "otp_offline": "9a6aed66b23baac1",
+   "otp_resend-available": "45910b8706a273a3",
+   "otp_resend-failed": "c615430ac2976032",
+   "otp_resending": "d7d3cff91a7427da",
+   "otp_too-many-resends": "b3bc85850e39f0db",
+   "otp_too-short": "1d7f6fb1edd340f9",
+   "otp_two-tries-left": "714730959592a0d8",
+   "otp_verifying": "098446d5e4ee1f59",
+   "otp_wrong-code": "2f1573a168f6d0b5"
+  },
+  "prescribe": {
+   "d-alt-days": "f69dcf0960a9e9ab",
+   "d-cream": "7c8cc0b688c7df2d",
+   "d-default": "46e5a9e7ff8cd1dc",
+   "d-disable-sheet": "f68b4e8414431300",
+   "d-disabled": "804091eedfbe522a",
+   "d-discard-sheet": "4ac63217984aa905",
+   "d-drops": "cf4013f1942e37a6",
+   "d-duration-picker": "9425fd33b7f4abfa",
+   "d-error-dose": "96a8944966152bfd",
+   "d-error-other": "f8c7ae8e452c2029",
+   "d-every-x-hours": "c0058f20d61dc4fe",
+   "d-food-selected": "991376c54abec6e3",
+   "d-header-white": "7fcae24be4d9cbef",
+   "d-inhaler": "d9401eed8763e129",
+   "d-injection-default": "018b1ced39d2c070",
+   "d-monthly": "4987e3d012e0584c",
+   "d-notes-keyboard": "5dffc36c60d65070",
+   "d-rx-failed": "972fc32d9254985d",
+   "d-scrolled": "ef5cfaf32e4d8adb",
+   "d-sos-on": "bb5cab71d02a7897",
+   "d-sos-only": "b4761f77e293c8e0",
+   "d-syrup": "9862903afa345975",
+   "d-weekly": "49ac8417b3a84d29"
+  },
+  "returning-unlock": {
+   "unlock_cancelled": "1f70dc9680bd12b4",
+   "unlock_face": "7792e21322821132",
+   "unlock_fingerprint": "e20b0f5c8f4908b0",
+   "unlock_pending": "ee82bbd18aabe39c",
+   "unlock_platform-retry": "52bffe20518d004e",
+   "unlock_screen-lock": "0bf9de310144d047",
+   "unlock_unavailable": "faa5b6d1d7f100db"
+  },
+  "sign-in": {
+   "sign-in_default": "44c3584ad0ba55ac",
+   "sign-in_keyboard-open": "c7cf455ff49b079e",
+   "sign-in_empty-tap": "51c6f4b455261876",
+   "sign-in_too-short": "52dee7e24338a46f",
+   "sign-in_wrong-first-digit": "024685f39b793942",
+   "sign-in_pasted-cleaned": "5213722e14916587",
+   "sign-in_sending": "ecb67a90692eee6d",
+   "sign-in_not-registered": "3fee68b5de3e8684",
+   "sign-in_offline": "f55de7183e4deb32",
+   "sign-in_couldnt-send": "0368e3eeeb1b842f",
+   "sign-in_too-many-tries": "3fbd2003bb69dbe7",
+   "sign-in_inactive": "d76f90765b267126"
+  }
+ },
+ "decided": {
+  "d01": "f40a34b3930c4df2",
+  "d02": "a8a91716945c91ce",
+  "d03": "c072d3d937f59291",
+  "d04": "c890e4e4cda2e781",
+  "d05": "96f7a08779cefadb",
+  "d06": "fd5e9b75b4e94ae3",
+  "d28": "7312108ee0031d57",
+  "o06": "a648e6d48772f9dd",
+  "o13": "e95897c055b430aa",
+  "o14": "d9ff6b36ddb157d1",
+  "o20": "ce6fc99403c7edb4",
+  "d29": "b17e2a7e584d84b1",
+  "d27": "c535681c382c84eb",
+  "d07": "151115baa2e175d1",
+  "d08": "c57ab809ba43c25d",
+  "d09": "14a1356f47d83a16",
+  "d10": "b41f0aa8bb20d66a",
+  "d11": "b25e59307b31a1bf",
+  "d12": "5633737ff7deb33c",
+  "d13": "ede5a584010aed90",
+  "d31": "654bf0df3b7ec931",
+  "d32": "14f075d4ea5a3abd",
+  "d30": "1f877e8938d70e9b",
+  "d14": "5e9ddda095ebc514",
+  "d15": "98428f7a285af1af",
+  "d16": "6bae8721429409b5",
+  "d17": "51da4d32a3f8de7e",
+  "d18": "e8d7df70b0aff8e2",
+  "d19": "e983389f59da2f22",
+  "d20": "06fbab302d3a5541",
+  "d21": "3259e692a73f9d19",
+  "d22": "71b889eb7cbf71b0",
+  "d23": "924828b6cfe1e60f",
+  "d24": "060d832a692e4fca",
+  "d25": "da51a9472738ea4c",
+  "d26": "cd6207587e597ba9",
+  "o01": "8858832f77a39a57",
+  "o02": "e96749eb236f6b98",
+  "o03": "27c8afca3dd838e5",
+  "o04": "0170b70820277474",
+  "o05": "60f7075bde454b97",
+  "o07": "240e3dd6450aa07e",
+  "o08": "bbd06537f3c386a6",
+  "o09": "e270b6cc0aba9b30",
+  "o10": "0d263494768496cb",
+  "o11": "b7da924f77b06d14",
+  "o15": "8cfdedde6177895a",
+  "o16": "ca9322d83afa645e",
+  "o17": "b6bd4c2269db6a07",
+  "o18": "895753ea4ced83de",
+  "o19": "5979668f94fbd344",
+  "o21": "8ca62ca0547939f8",
+  "o22": "4306bca23ed14370",
+  "o23": "c35fba798d504890",
+  "o24": "92ba8e0016ceefcd",
+  "o25": "e89e58cb09292754",
+  "o26": "9ba9e21635023d28",
+  "o12": "f42e3520c42fac61",
+  "otp-01": "aa534672fbc5311f",
+  "otp-02": "aa97b4560dc2525c",
+  "otp-03": "6994986120e91d68",
+  "otp-04": "3af3ce1e34e9a873",
+  "otp-05": "db45e27cee7f293b",
+  "otp-06": "a788681d88da3df7",
+  "otp-07": "7e7490c26bce3823",
+  "otp-08": "2b84cccaf7cd3648",
+  "otp-09": "45daa77e1df3960a",
+  "otp-10": "d7d905fd195f7689",
+  "otp-11": "6f284a4f063d3018",
+  "otp-12": "7e81a08462ebfb01",
+  "otp-13": "8ba95bd99238f99d",
+  "otp-14": "d7d537a69b72bf41",
+  "otp-15": "7f19046948d16b09",
+  "otp-16": "16138bdb206bd379",
+  "otp-17": "de6e1a70124332c9",
+  "otp-18": "45e6d1fdea90b838",
+  "otp-19": "fb7af4a03896c605",
+  "otp-20": "e41d21508d1074d7",
+  "otp-21": "59f71846229adb5e",
+  "otp-22": "c21ec2cd6b2442bf",
+  "otp-23": "7cbddd89c7422619",
+  "otp-24": "e7d85f7cf47ca8fb",
+  "otp-25": "85f9498ac29edd96",
+  "otp-26": "fdc0ce176465075c",
+  "otp-27": "a1289630e60dbccb",
+  "otp-28": "9751c80813389208",
+  "otp-29": "69609b2446198632",
+  "otp-30": "db59a3bd5ed4ee0c",
+  "otp-31": "e4d165354ca898b2",
+  "otp-32": "b5aff6fc53fec824",
+  "otp-33": "4102da65e3ba6b9e",
+  "otp-34": "92c5169edc969662",
+  "otp-35": "1e1a1d8939f076fc",
+  "otp-36": "c0cadc09cb532f7a",
+  "otp-37": "fc6344eebbad593c",
+  "otp-38": "a6793a985ca5b3ef",
+  "offer-01": "1db29cceb281f935",
+  "offer-02": "ecd0b836263f7cbf",
+  "offer-03": "c74d46327d7570c0",
+  "offer-04": "43daffb23b102bac",
+  "offer-05": "75774f8b2b94718e",
+  "offer-06": "37e17e2829238e1c",
+  "offer-07": "9823ab7ee5ae6aa6",
+  "offer-08": "e53be2e22d183e44",
+  "offer-09": "e7d58faf5b7220c4",
+  "offer-10": "5112efbf641abd5c",
+  "offer-11": "c5e213a31eb4d6a0",
+  "offer-12": "d946f434adff4ea6",
+  "offer-13": "eb99cc7f87e851ff",
+  "offer-14": "4d965f265597868c",
+  "offer-15": "160738794aef77ad",
+  "offer-16": "7da5f55613f18f7f",
+  "unlock-01": "7a5ee4813f87f05a",
+  "unlock-02": "84183fa115a0dbe6",
+  "unlock-03": "3fce1222e08464fc",
+  "unlock-04": "439a03d5f8b20615",
+  "unlock-05": "f5661ac1c736572f",
+  "unlock-06": "5122ea8266101905",
+  "unlock-07": "a1b36dbcce48f1c7",
+  "unlock-08": "04a421d674e595c1",
+  "unlock-09": "0471d043c0926ef3",
+  "unlock-10": "e1baa9e407d689d8",
+  "unlock-11": "d9371e0a23545239",
+  "home-01": "70bc0dfeaf446679",
+  "home-02": "7411f8fdaaff53f3",
+  "home-03": "31af0079a6f7ee29",
+  "home-04": "14fe0fbdb973c0f6",
+  "home-05": "b8afc944de3a6220",
+  "home-06": "2024289db8212634",
+  "home-07": "99d1b47b5185e59e",
+  "home-08": "da0c4c00a4410d07",
+  "home-09": "35a9ccd2f77a4d2f",
+  "home-10": "7f87547d92f161dd",
+  "home-11": "01c89f8198892457",
+  "home-12": "c48f5d698d82736f",
+  "home-13": "c7580b0ca89338b6",
+  "home-14": "7d1a4c4c537e1f03",
+  "home-15": "1d57cea2dbc8eff0",
+  "home-16": "c7af12fe1b893a5c",
+  "home-17": "1d4ad4ca39adc506",
+  "home-18": "1de2504e2fb80d6d",
+  "home-19": "dd229959dfded076",
+  "home-20": "18aee14c0059d165",
+  "home-21": "18076ae5d5396239",
+  "home-22": "23bdbada45d84b20",
+  "home-23": "5dc80aced00c5152",
+  "home-24": "35e3e05b847a54c6",
+  "home-25": "189b17648b446189",
+  "home-26": "c72f553b9e7d02f5",
+  "home-27": "b5cc111e2c81456c",
+  "home-28": "fe01682db431aa3b",
+  "home-29": "2ec1d72bd7cf0473",
+  "home-30": "27b409b06d994916",
+  "home-31": "3e2f12e24d839872",
+  "home-32": "9bf708ab9cd0141b",
+  "home-33": "6ed76459a49f0111",
+  "home-34": "e6cfc3b6c7bbc195",
+  "home-35": "81b3e273bd0486c4",
+  "home-36": "af588896b98d7152",
+  "home-37": "edd6c83435931406",
+  "home-38": "fad81b085d623c8a",
+  "home-39": "4eeaf565eb2896fa",
+  "home-40": "f007d2ea3f9d0105",
+  "home-41": "2281b61e3915b95f",
+  "home-42": "9e79add785c31435",
+  "home-43": "172eaf45c65f07b1",
+  "home-44": "80f67d98b4b2923d",
+  "home-45": "b42e69d502c80e31",
+  "home-46": "320081b9a31bb9a0",
+  "home-47": "db598adb7b71538e",
+  "home-48": "ccf5960447ea6ad2",
+  "home-49": "d4582412360b21b7",
+  "home-50": "0aa741a7ce63c213",
+  "home-51": "914f229e4dd29315",
+  "home-52": "6629e2ba78d6e331",
+  "home-53": "ad26f26978cb0a4d",
+  "home-54": "8855cf8212f58b26",
+  "home-55": "829138ad79433145",
+  "home-56": "47b39e074508502f",
+  "home-57": "df45a1e16aaab2b8",
+  "home-58": "38b62032bfd1cd95",
+  "case-01": "cd2618e53cae5feb",
+  "case-02": "0ee098634248a5d1",
+  "case-03": "63503139e6b02c0a",
+  "case-04": "6f27a2285933eeee",
+  "case-05": "51af8860a18f6d2c",
+  "case-06": "6776aebb036ea998",
+  "case-07": "66c0f091c36ab92f",
+  "case-08": "fe2a215449c1ce5b",
+  "case-09": "891f20492c3a124b",
+  "case-10": "041faa4e5eaaab54",
+  "case-11": "b76f6b1359a3f2dc",
+  "case-12": "a490b9f12134a23c",
+  "case-13": "09b7dc196764b8ae",
+  "case-14": "5e21a872f99832d9",
+  "case-15": "7350817b8e378717",
+  "case-16": "86a4692da85a0c23",
+  "case-17": "881d76e4a44125fa",
+  "case-18": "1d4f26ba4324e344",
+  "case-19": "960584b086ed5ce5",
+  "case-20": "f5e440ac37d6f99c",
+  "case-21": "6a192808afe26cf1",
+  "case-22": "0e98561753ce842b",
+  "case-23": "8d5f7abeea405c91",
+  "case-24": "aeef17b4a4e7e88f",
+  "case-25": "37377565df10d2f4",
+  "case-26": "779a90204fd50edd",
+  "case-27": "c2cbb1bc0a3de66d",
+  "case-28": "2d8aeb5de8d28152",
+  "case-29": "ce21e96999a310d0",
+  "case-30": "bfdfb586add4848f",
+  "case-31": "f39131c707b5efbf",
+  "case-32": "d132facb983e749e",
+  "case-33": "200dfed8dfa6b0a1",
+  "case-34": "40b84e3f499c18fc",
+  "case-35": "96fa83598d7cd0ae",
+  "case-36": "4ba01e604b985fe6",
+  "case-37": "2a1bb0e37193bf13",
+  "case-38": "ef037b387e6a5445",
+  "case-39": "d78373a1ae31770c",
+  "case-40": "be169b73cb374654",
+  "case-41": "362cb1f65a69ed12",
+  "case-42": "c959069f57233dab",
+  "case-43": "93b4637a6ffeb2d0",
+  "case-44": "2b6a63075ed32afd",
+  "case-45": "f470e55e18142ca5",
+  "case-46": "3a6da57ffce880cc",
+  "case-47": "45b7068c4965e410",
+  "case-48": "c181ab9d0b4692e4",
+  "case-49": "76a48ff2cb9841db",
+  "case-50": "ff5d48111d8a90d4",
+  "case-51": "0091c80e4b2ae809",
+  "case-52": "b8612445ecf298ed",
+  "case-53": "13742a256c51b775",
+  "case-54": "5a98ecf283cbc3c4",
+  "case-55": "fdc881d9f7350299",
+  "case-56": "edea00d20dc1c4cf",
+  "case-57": "f15dc61395f7025e",
+  "case-58": "734e0f0b4bafbbc6",
+  "case-59": "2105cb17af0fe5cf",
+  "case-60": "30d882ed53487f4e",
+  "case-61": "dfba6978a157f911",
+  "case-62": "3e179ab06cfee225",
+  "case-63": "b86353272c5768cb",
+  "case-64": "fc44dd7916653067",
+  "case-65": "8251c1a7635a3ea6",
+  "case-66": "92baa1fb12279537",
+  "case-67": "f83eb5d810ba98ae",
+  "case-68": "afaa5e2986cceb18",
+  "case-69": "122b2765f5a33512",
+  "case-70": "efdfbc41bb3d89d5",
+  "case-71": "d205ba72b523b85a",
+  "case-72": "b8b8bb76fa3d733e",
+  "case-73": "76e71dded16ff566",
+  "case-74": "13cc57ba7045493d",
+  "case-75": "1cabbf67460b9041",
+  "case-76": "e1fd2608f86d46a7",
+  "case-77": "4eab91469c7d84e1",
+  "case-78": "229a554a88fed9a4",
+  "case-79": "ebfc087e14d248e0",
+  "case-80": "967d0208c12c2371",
+  "case-81": "db1c805dd595753f",
+  "case-82": "c936ff1097d1e126",
+  "case-83": "bfdec7554152b8d3",
+  "case-84": "7f0f78bf139a769b",
+  "case-85": "79351ab23c0ec41a",
+  "case-86": "1d696176f96c2117",
+  "case-87": "ab04c8ef17d18e80",
+  "case-88": "3afac67ec6e5db0f",
+  "case-89": "0fb18963af94e55b",
+  "case-90": "683f7ec82bce77b0",
+  "case-91": "7977b7bc7521a74f",
+  "case-92": "cf4823a7253a8e8b",
+  "case-93": "680f68ddf4b7105c",
+  "case-94": "fc01224fe4bbd24c",
+  "case-95": "61ad0bb7b8b8d8ca",
+  "case-96": "b7be287c1ae45163",
+  "case-97": "d607d56baf741219",
+  "case-98": "a09ab0243c4c17ad",
+  "case-99": "75dad28d246b3bf9",
+  "case-100": "cae511b8770f8cea",
+  "case-101": "025617f575f1a6c4",
+  "case-102": "9218e34deca88477",
+  "case-103": "4d0f361a3297e584",
+  "case-104": "38277115ac7caf38",
+  "case-105": "67238960b4a26468",
+  "case-106": "1ecac2dcd1cb8e82",
+  "case-107": "7af24773f0c2c532",
+  "case-108": "ba8131de2bac0723",
+  "case-109": "0177a64ffa80d8da",
+  "case-110": "0d69e0473b541572",
+  "case-111": "b53a7d8681520f28",
+  "case-112": "cb73eb914f056d8c",
+  "case-113": "725ac9bc999133e8",
+  "case-114": "54e3d46ec8fc0010",
+  "case-115": "4874c080b95fcd52",
+  "case-116": "c507064fdd0aedfe",
+  "case-117": "ad326921310dd226",
+  "case-118": "c9ac49a6b476852b",
+  "case-119": "33dfa302feae4a55",
+  "case-120": "ef9033cb1172e71c",
+  "case-121": "e41b980cf0ebb944",
+  "case-122": "b0026e8902bec654",
+  "case-123": "7e0fb8aa616a2952",
+  "case-124": "d2c5533e85410c7e",
+  "case-125": "d5407da548bad58b",
+  "case-126": "23f2949c9961657c",
+  "case-127": "cd77409414d93589",
+  "case-128": "a0e787a3f368b51a",
+  "case-129": "44d596db7db93723",
+  "case-130": "abbd6f6f33aa4ace",
+  "case-131": "3d9bfb4040374ccf",
+  "case-132": "612a4815c840dee2",
+  "case-133": "ed04a8132704954f",
+  "case-134": "f4ae7e0dde78bb86",
+  "case-135": "6f7c5fd057d0936b",
+  "rx-01": "52edf2ed896266e0",
+  "rx-02": "8187ec2bee2fe457",
+  "rx-03": "65643938a7f8436d",
+  "rx-04": "d41a17631a0a3c43",
+  "rx-05": "a3e2d51777792895",
+  "rx-06": "d4a28bb5ceb52f69",
+  "rx-07": "e2959c46036e598d",
+  "rx-08": "af1bbfbfb232306b",
+  "rx-09": "1cc4bd5f7a255a5c",
+  "rx-10": "19f45fff1cf3bf46",
+  "rx-11": "55850fb4465a9f1e",
+  "rx-12": "46bf287f1ad64b4e",
+  "rx-13": "3d95fc0d1a833002",
+  "rx-14": "a879d7fad6d24921",
+  "rx-15": "3981d7ccfba2fe63",
+  "rx-16": "a0a396f765e25599",
+  "rx-17": "06034dfab4d3480a",
+  "rx-18": "f9b590d0969aca02",
+  "rx-19": "037272ccebcb8513",
+  "rx-20": "bfb0f717be65b84d",
+  "rx-21": "5f6159a2a3582bad",
+  "rx-22": "10bbae66ed279040",
+  "rx-23": "53997e3f258f3661",
+  "rx-24": "fdd7f76c717d0c0d",
+  "rx-25": "be980174f756dc03",
+  "rx-26": "eac4ea49ef918889",
+  "rx-27": "02b68de185a800c9",
+  "rx-28": "1d2c5959ded3b117",
+  "rx-29": "caf55e7a9d610886",
+  "rx-30": "799e77d6b8018d32",
+  "rx-31": "40a341500cd25cf3",
+  "rx-32": "3abecb73a636c0cc",
+  "rx-33": "54444ea276f59a36",
+  "rx-34": "4778f0ccf4afa53f",
+  "ds-01": "7dc22fe2fc0dfac3",
+  "ds-02": "c4aed62d19c7d9b6",
+  "ds-03": "797263ef5a8ffa83",
+  "ds-04": "253b00820b1f1c50",
+  "ds-05": "b643df77bb4510cf",
+  "ds-06": "30bedbab3cc8131d",
+  "ds-07": "3d4b90e480996da2",
+  "ds-08": "68db3f9a3e2487be",
+  "ds-09": "9577b9cec56db06a",
+  "ds-10": "62dce9e6ae9902e5",
+  "ds-11": "d92a8ea9f6e8ce49",
+  "ds-12": "7742e1d97f8e8e2f",
+  "ds-13": "9670630e50cb5a7c",
+  "ds-14": "b86e983db0139524",
+  "ds-15": "9b4d586327cffb28",
+  "ds-16": "af6b5e37ea10471e",
+  "ds-17": "857cc8342702f45f",
+  "ds-18": "72ca882cc0a86f60",
+  "ds-19": "a4258cb14a94d6c5",
+  "ds-20": "78e78e79f6ce8c47",
+  "ds-21": "10c30c46170b31d4",
+  "ds-22": "74bba1287266508e",
+  "ds-23": "58900cd513e35bd8",
+  "ds-24": "0976823674aa068b",
+  "ds-25": "7fac07b2d4145796",
+  "ds-26": "1194bf6af98b4e2d",
+  "ds-27": "74c815372e0207e6",
+  "ds-28": "1ce5c0395eed2988",
+  "ds-29": "b503df4df546a0d5",
+  "ds-30": "422d8c69ec4c112f",
+  "ds-31": "bb7d6f1d3678f9b6",
+  "ds-32": "4f2396f3bcc99329",
+  "ds-33": "536b8feaa4358ccf",
+  "ds-34": "96d0f85685a31a8e",
+  "be-01": "a5cb4332ea3d0585",
+  "be-02": "77f08b1d982ccf3c"
+ },
+ "pictures": {
+  "components/pictures/button_busy.png": "85f1f1517893c4ff",
+  "components/pictures/button_default.png": "5b9f3a9932e2d665",
+  "components/pictures/button_destructive-default.png": "0db3004f8a5d347d",
+  "components/pictures/button_destructive-disabled.png": "52b8d1ad44e42367",
+  "components/pictures/button_destructive-focus.png": "de0726def307c27e",
+  "components/pictures/button_destructive-pressed.png": "bbdca1883f822c53",
+  "components/pictures/button_disabled.png": "fe1f9d453ad989fd",
+  "components/pictures/button_inactive-account.png": "1d38343b0afd44bb",
+  "components/pictures/button_on-dark-default.png": "60c3a92c1bb556f7",
+  "components/pictures/button_on-dark-disabled.png": "3ff43b7cd25ae259",
+  "components/pictures/button_on-dark-focus.png": "70b73c8d0e5b6e0b",
+  "components/pictures/button_on-dark-pressed.png": "33c91374c30412ab",
+  "components/pictures/button_primary-busy.png": "692d82e3601b9300",
+  "components/pictures/button_primary-default.png": "25801a8d0b4189fa",
+  "components/pictures/button_primary-disabled.png": "9b992d92a6ee258a",
+  "components/pictures/button_primary-focus.png": "ef783afc7776c4fe",
+  "components/pictures/button_primary-pressed.png": "9085893ebdc25e39",
+  "components/pictures/button_quiet-busy.png": "47ff6d8b59696e2c",
+  "components/pictures/button_quiet-default.png": "3ccc67e603b9bbc4",
+  "components/pictures/button_quiet-disabled.png": "6b178fa7ebbd11d7",
+  "components/pictures/button_quiet-focus.png": "6bac1c0b783a354e",
+  "components/pictures/button_quiet-pressed.png": "93ea068fabd94bc8",
+  "components/pictures/button_secondary-default.png": "ca2ee185bfb5b5fc",
+  "components/pictures/button_secondary-disabled.png": "a4253acf9ae9f6b3",
+  "components/pictures/button_secondary-focus.png": "75aa7f7bb4fab5fd",
+  "components/pictures/button_secondary-pressed.png": "91981875f4020430",
+  "components/pictures/chip_default.png": "820e009d630fcf83",
+  "components/pictures/chip_disabled.png": "03ffce0d436ce1eb",
+  "components/pictures/chip_focus.png": "7ab97070c1de6253",
+  "components/pictures/chip_pressed.png": "b22d0f17f14b2d35",
+  "components/pictures/chip_selected.png": "424c90bb1917636a",
+  "components/pictures/entry-layout_default.png": "3115df111687827d",
+  "components/pictures/field_default.png": "b642436dfba2d4e7",
+  "components/pictures/field_disabled.png": "522c5989a08461d8",
+  "components/pictures/field_error.png": "de9be08f1de25e3e",
+  "components/pictures/field_focus.png": "4ff441bfd51d396f",
+  "components/pictures/field_read-only-busy.png": "7427c03594498eda",
+  "components/pictures/field_read-only.png": "a8b8750e2de1dc4f",
+  "components/pictures/link_default.png": "fa96265194426a35",
+  "components/pictures/link_disabled.png": "d30849c75802e102",
+  "components/pictures/link_focus.png": "fb1f415f0841a3b2",
+  "components/pictures/link_inline-default.png": "8765d621f8194d0a",
+  "components/pictures/logo-header_default.png": "019bfab047159d56",
+  "components/pictures/notice_error.png": "b7e41b855d9a0898",
+  "components/pictures/notice_neutral.png": "3d0cc2c5f5abedf9",
+  "components/pictures/notice_warning.png": "940290f21494c790",
+  "components/pictures/option_default.png": "e8127ef2ac7fb07a",
+  "components/pictures/option_focus.png": "38515d99788622f6",
+  "components/pictures/option_pressed.png": "a61bda24eeba40b7",
+  "components/pictures/otp-slots_default.png": "182b04252376dc95",
+  "components/pictures/otp-slots_disabled.png": "860198a013dd040e",
+  "components/pictures/otp-slots_error.png": "a8d99e5cda2f9bd5",
+  "components/pictures/otp-slots_filled.png": "6193c7931c7c578b",
+  "components/pictures/otp-slots_focus.png": "406e681a9b1b9cdb",
+  "components/pictures/row_default.png": "06ef605ba9de3b92",
+  "components/pictures/row_disabled.png": "1493ff2666843729",
+  "components/pictures/row_focus.png": "2b7cfdb65638d6cb",
+  "components/pictures/row_pressed.png": "e368299db8725e3f",
+  "components/pictures/row_read-only.png": "72d0ca81e275f3e8",
+  "components/pictures/sheet_close-default.png": "3e29310b5ee19d35",
+  "components/pictures/sheet_close-disabled.png": "6375b96dea9560b9",
+  "components/pictures/sheet_close-focus.png": "1e032524e344cb02",
+  "components/pictures/sheet_close-pressed.png": "8aa75239b30665b6",
+  "components/pictures/sign-up-option_default.png": "81ce5973aa812156",
+  "components/pictures/spinner_busy.png": "ce82c80ddd226a1c",
+  "components/pictures/srow_default.png": "bb4d17df94a1276f",
+  "components/pictures/srow_focus.png": "b2893ce57c252049",
+  "components/pictures/toggle_off-disabled.png": "a176e08735d8d594",
+  "components/pictures/toggle_off.png": "bef0f7dfd10e5054",
+  "components/pictures/toggle_on-disabled.png": "d6f064aaaeea3634",
+  "components/pictures/toggle_on.png": "2b3ef35411b7b287",
+  "screens/pictures/a-back-blocked_w360.png": "d2f13399c6173981",
+  "screens/pictures/a-back-blocked_w390.png": "e8d918eec9084838",
+  "screens/pictures/a-confirm-busy_w360.png": "cd7264982f1c9849",
+  "screens/pictures/a-confirm-busy_w390.png": "b759b82ed3e6ac10",
+  "screens/pictures/a-confirm-failed_w360.png": "6d2001b0fcf3da57",
+  "screens/pictures/a-confirm-failed_w390.png": "e05dddc30ce03ea2",
+  "screens/pictures/a-leave-sheet_w360.png": "7c1c06da9a204330",
+  "screens/pictures/a-leave-sheet_w390.png": "d7149a9436a186d5",
+  "screens/pictures/a-load-failed_w360.png": "3a5e8041516058d4",
+  "screens/pictures/a-load-failed_w390.png": "67ce7f89b6c3fe0a",
+  "screens/pictures/a-loading_w360.png": "4c6cb422a9f85978",
+  "screens/pictures/a-loading_w390.png": "605bd5aaf1bacf39",
+  "screens/pictures/a-long-content_w360.png": "fe468280ea9fc43c",
+  "screens/pictures/a-long-content_w390.png": "98ea8182d1689e07",
+  "screens/pictures/a-no-medicines_w360.png": "bfb2c9336774bb57",
+  "screens/pictures/a-no-medicines_w390.png": "5f22065da0a66b14",
+  "screens/pictures/a-notes-typing_w360.png": "c2d46927f1df8e54",
+  "screens/pictures/a-notes-typing_w390.png": "2c26dd1017252749",
+  "screens/pictures/a-offline-action_w360.png": "371d46202e1174f0",
+  "screens/pictures/a-offline-action_w390.png": "af6f989b90307652",
+  "screens/pictures/a-offline_w360.png": "0d26afbdea671047",
+  "screens/pictures/a-offline_w390.png": "df910d083e6a2925",
+  "screens/pictures/a-order-details_w360.png": "7f17030f0ff5a3b5",
+  "screens/pictures/a-order-details_w390.png": "cc9378bf5c72c204",
+  "screens/pictures/a-release-failed_w360.png": "612f006eb46398b2",
+  "screens/pictures/a-release-failed_w390.png": "7eb415354b684ff0",
+  "screens/pictures/a-releasing_w360.png": "e977c90125b7dafe",
+  "screens/pictures/a-releasing_w390.png": "107c6d70022c9312",
+  "screens/pictures/a-rx-viewer-several_w360.png": "e0e93dfd4d328d8a",
+  "screens/pictures/a-rx-viewer-several_w390.png": "73ae9a4f80f4af76",
+  "screens/pictures/a-rx-viewer_w360.png": "542860496913aa2b",
+  "screens/pictures/a-rx-viewer_w390.png": "5b851c26bc8b8df2",
+  "screens/pictures/a-scrolled_w360.png": "86c40a5c381047fe",
+  "screens/pictures/a-scrolled_w390.png": "b4cdfe33814c4cc7",
+  "screens/pictures/a-top_w360.png": "4d0dc3138de500f8",
+  "screens/pictures/a-top_w390.png": "7e614332e97df6d2",
+  "screens/pictures/c-callback-error_w360.png": "1358affc692e81b4",
+  "screens/pictures/c-callback-error_w390.png": "61d93ff5a933f388",
+  "screens/pictures/c-callback-failed_w360.png": "e67270bc663cd16d",
+  "screens/pictures/c-callback-failed_w390.png": "c86f269094f600b7",
+  "screens/pictures/c-callback-refused_w360.png": "83e6388b0d0eea0e",
+  "screens/pictures/c-callback-refused_w390.png": "50da0226d2dede13",
+  "screens/pictures/c-callback_w360.png": "ce710153fddb612a",
+  "screens/pictures/c-callback_w390.png": "d547a0dc46f63cd3",
+  "screens/pictures/c-skip-ha_w360.png": "ffa33df64e2b978f",
+  "screens/pictures/c-skip-ha_w390.png": "23c433476566489b",
+  "screens/pictures/d-alt-days_w360.png": "ec4d763451f1935b",
+  "screens/pictures/d-alt-days_w390.png": "11257e32ce6a595a",
+  "screens/pictures/d-cream_w360.png": "40cf9144cd14531c",
+  "screens/pictures/d-cream_w390.png": "cb2ab4c1435e9af5",
+  "screens/pictures/d-default_w360.png": "030fa90e6e27333d",
+  "screens/pictures/d-default_w390.png": "a8bf4097c7f85c52",
+  "screens/pictures/d-disable-sheet_w360.png": "700e4cd972cfa8ca",
+  "screens/pictures/d-disable-sheet_w390.png": "7863b42417af00d3",
+  "screens/pictures/d-disabled_w360.png": "aad357ac42ec916d",
+  "screens/pictures/d-disabled_w390.png": "a733dabaf2128f57",
+  "screens/pictures/d-discard-sheet_w360.png": "a07a5691609392f7",
+  "screens/pictures/d-discard-sheet_w390.png": "e4ce628722c4fb45",
+  "screens/pictures/d-drops_w360.png": "ce1851ce1dea4feb",
+  "screens/pictures/d-drops_w390.png": "a292a269826aa5b3",
+  "screens/pictures/d-duration-picker_w360.png": "3892d33dace9080a",
+  "screens/pictures/d-duration-picker_w390.png": "051d9a0b1b085c72",
+  "screens/pictures/d-error-dose_w360.png": "7a7a76bf3ced1aee",
+  "screens/pictures/d-error-dose_w390.png": "da3e32259f2a090b",
+  "screens/pictures/d-error-other_w360.png": "0f0611e30b977f62",
+  "screens/pictures/d-error-other_w390.png": "907302c553f7b3fc",
+  "screens/pictures/d-every-x-hours_w360.png": "95f9c2ea208176e7",
+  "screens/pictures/d-every-x-hours_w390.png": "70e577868a7dfc54",
+  "screens/pictures/d-food-selected_w360.png": "c0bc73d1f8f075da",
+  "screens/pictures/d-food-selected_w390.png": "879faa2d52b7b788",
+  "screens/pictures/d-header-white_w360.png": "030fa90e6e27333d",
+  "screens/pictures/d-header-white_w390.png": "a8bf4097c7f85c52",
+  "screens/pictures/d-inhaler_w360.png": "8e82889a153c71c4",
+  "screens/pictures/d-inhaler_w390.png": "fa147219e9f2aa6a",
+  "screens/pictures/d-injection-default_w360.png": "d316bd52369a8483",
+  "screens/pictures/d-injection-default_w390.png": "63e2f737faf34de7",
+  "screens/pictures/d-monthly_w360.png": "06a56da6099b9ff1",
+  "screens/pictures/d-monthly_w390.png": "0f94b623695d9d05",
+  "screens/pictures/d-notes-keyboard_w360.png": "49fc58767326b416",
+  "screens/pictures/d-notes-keyboard_w390.png": "635bdfbfa37876b6",
+  "screens/pictures/d-rx-failed_w360.png": "46b90e1bf8d5f697",
+  "screens/pictures/d-rx-failed_w390.png": "48fe9090f3aa0a90",
+  "screens/pictures/d-scrolled_w360.png": "d044b008e15e15f6",
+  "screens/pictures/d-scrolled_w390.png": "50e000bea2c8d0b3",
+  "screens/pictures/d-sos-on_w360.png": "2c3f4d6b2d885115",
+  "screens/pictures/d-sos-on_w390.png": "d1e1cee1c3b61f17",
+  "screens/pictures/d-sos-only_w360.png": "0f3a378b6d498732",
+  "screens/pictures/d-sos-only_w390.png": "eaf1de32aeb6e5fb",
+  "screens/pictures/d-syrup_w360.png": "efe206317bb2f1c4",
+  "screens/pictures/d-syrup_w390.png": "fc13085241485cb5",
+  "screens/pictures/d-weekly_w360.png": "1374f789dcb5a077",
+  "screens/pictures/d-weekly_w390.png": "fca705b77bd78eea",
+  "screens/pictures/e-availability-ended_w360.png": "a8d0830e785c53a8",
+  "screens/pictures/e-availability-ended_w390.png": "5ab6a3ed7aa1b1fa",
+  "screens/pictures/e-callback-scheduled_w360.png": "bf830328d97dae77",
+  "screens/pictures/e-callback-scheduled_w390.png": "42863bb4bd12f41c",
+  "screens/pictures/g0-calling-pilot_w360.png": "20096ed6b02bbb4f",
+  "screens/pictures/g0-calling-pilot_w390.png": "0119fbca2b9dac44",
+  "screens/pictures/g1-generic-confirm_w360.png": "b66848853e18cefa",
+  "screens/pictures/g1-generic-confirm_w390.png": "04b489d77f406018",
+  "screens/pictures/g2-checking-ha_w360.png": "bc5338785bb68cc1",
+  "screens/pictures/g2-checking-ha_w390.png": "ad83463dfac42dc5",
+  "screens/pictures/g3b-after-hangup_w360.png": "89fc227e8e0598c3",
+  "screens/pictures/g3b-after-hangup_w390.png": "8fdc53469baf56dc",
+  "screens/pictures/g3b-forwarded_w360.png": "5424e856bd0af2d9",
+  "screens/pictures/g3b-forwarded_w390.png": "58d27bcaa3e3f17d",
+  "screens/pictures/home_active_w360.png": "05da0e628979ed92",
+  "screens/pictures/home_active_w390.png": "bce8656378bcc54a",
+  "screens/pictures/home_add-failed_w360.png": "b8733bb1a2eaddad",
+  "screens/pictures/home_add-failed_w390.png": "b49884ba670d1cf5",
+  "screens/pictures/home_add-wheel_w360.png": "4ea1fbb4a08da22e",
+  "screens/pictures/home_add-wheel_w390.png": "039fd78af165e6b9",
+  "screens/pictures/home_added_w360.png": "33fac6930d17ffd3",
+  "screens/pictures/home_added_w390.png": "f4c8287d599dc7ca",
+  "screens/pictures/home_adding_w360.png": "3a8adc4e6dd8b8e0",
+  "screens/pictures/home_adding_w390.png": "299137fdac266f4d",
+  "screens/pictures/home_end-confirmation_w360.png": "ad69c70c63e054d2",
+  "screens/pictures/home_end-confirmation_w390.png": "77f787c43ae8ef51",
+  "screens/pictures/home_idle-expired_w360.png": "3bd98face1920aa3",
+  "screens/pictures/home_idle-expired_w390.png": "dce792ab6508a585",
+  "screens/pictures/home_limit-reached_w360.png": "d1ac9e503ea5368f",
+  "screens/pictures/home_limit-reached_w390.png": "d1302ecaea883095",
+  "screens/pictures/home_logout-confirm_w360.png": "81b9320d77da9605",
+  "screens/pictures/home_logout-confirm_w390.png": "627c42acc576f29b",
+  "screens/pictures/home_manually-ended_w360.png": "422a40226e3c4604",
+  "screens/pictures/home_manually-ended_w390.png": "880def4d9bde3d87",
+  "screens/pictures/home_near-expiry_w360.png": "2e8a5a0c5df7ab6a",
+  "screens/pictures/home_near-expiry_w390.png": "e16174fc79617418",
+  "screens/pictures/home_no-cases_w360.png": "9161460f09c76a75",
+  "screens/pictures/home_no-cases_w390.png": "a131e483eef56f7b",
+  "screens/pictures/home_offline_w360.png": "3b6cbbb144d699fc",
+  "screens/pictures/home_offline_w390.png": "0d5798498de8bb5f",
+  "screens/pictures/home_outside-shift_w360.png": "d5b4d1f2ad30c1c6",
+  "screens/pictures/home_outside-shift_w390.png": "8726079782244ae9",
+  "screens/pictures/home_profile-case-open_w360.png": "87e7fdbc526d90ab",
+  "screens/pictures/home_profile-case-open_w390.png": "aa2c4ba4baa44230",
+  "screens/pictures/home_profile_w360.png": "d410410e7113571d",
+  "screens/pictures/home_profile_w390.png": "31b08999de025ba1",
+  "screens/pictures/home_released-inactive_w360.png": "ebd09a0a658f494e",
+  "screens/pictures/home_released-inactive_w390.png": "c866cb6f101dfd34",
+  "screens/pictures/home_request-failed_w360.png": "53a6fa0f01513ca2",
+  "screens/pictures/home_request-failed_w390.png": "098fa735069132f0",
+  "screens/pictures/home_requesting_w360.png": "f91bb163e7987b53",
+  "screens/pictures/home_requesting_w390.png": "6ea483c49710ba87",
+  "screens/pictures/home_setting_w360.png": "a1fc52126f7c122f",
+  "screens/pictures/home_setting_w390.png": "afd54e1c42a813bb",
+  "screens/pictures/home_setup-failed_w360.png": "ae0e1f941dcf33fb",
+  "screens/pictures/home_setup-failed_w390.png": "c2926dffb3068e87",
+  "screens/pictures/home_setup-wheel_w360.png": "80a65b512aa34f0c",
+  "screens/pictures/home_setup-wheel_w390.png": "f844782c8f20c5d8",
+  "screens/pictures/home_stop-pending_w360.png": "9836fa17014e78d8",
+  "screens/pictures/home_stop-pending_w390.png": "482cff215e7826fd",
+  "screens/pictures/home_unassigned_w360.png": "069adf91910d2967",
+  "screens/pictures/home_unassigned_w390.png": "4dad62c927decbdd",
+  "screens/pictures/home_unknown-result_w360.png": "5876d4eee4483cda",
+  "screens/pictures/home_unknown-result_w390.png": "9e440f6bf48cccb6",
+  "screens/pictures/offer_enable-failed_w360.png": "37b6fec919bb9bee",
+  "screens/pictures/offer_enable-failed_w390.png": "18041756be3a6c0f",
+  "screens/pictures/offer_enabling_w360.png": "cd8ec5264a6d1c77",
+  "screens/pictures/offer_enabling_w390.png": "e67d184336593efb",
+  "screens/pictures/offer_face-id_w360.png": "a8cd147c9356851f",
+  "screens/pictures/offer_face-id_w390.png": "68570062d0763908",
+  "screens/pictures/offer_fingerprint_w360.png": "266085a70f2f0b7b",
+  "screens/pictures/offer_fingerprint_w390.png": "f03b601c7c1c36e7",
+  "screens/pictures/offer_offline_w360.png": "487902fb1e89944d",
+  "screens/pictures/offer_offline_w390.png": "fa4a87e8bc82441e",
+  "screens/pictures/offer_screen-lock_w360.png": "e8ac20ee6e75f574",
+  "screens/pictures/offer_screen-lock_w390.png": "c32ccbe849068a9b",
+  "screens/pictures/offer_unavailable_w360.png": "77581dc778331e16",
+  "screens/pictures/offer_unavailable_w390.png": "74806234a78e1b79",
+  "screens/pictures/otp_code-expired_w360.png": "1e98ada4aace5acf",
+  "screens/pictures/otp_code-expired_w390.png": "953db958b20df4f8",
+  "screens/pictures/otp_cooldown-reconciling_w360.png": "46cdccdecdf768cc",
+  "screens/pictures/otp_cooldown-reconciling_w390.png": "2585b51b1cc0c2cf",
+  "screens/pictures/otp_couldnt-verify_w360.png": "1d23f82dd7078d79",
+  "screens/pictures/otp_couldnt-verify_w390.png": "fb794cb205f51a50",
+  "screens/pictures/otp_default_w360.png": "52314428ad027bc8",
+  "screens/pictures/otp_default_w390.png": "72c398bff0c511fc",
+  "screens/pictures/otp_empty-tap_w360.png": "6c345351d8fc5263",
+  "screens/pictures/otp_empty-tap_w390.png": "058883a42b8237d7",
+  "screens/pictures/otp_expired-and-resend-limited_w360.png": "cf928dd16bfc0617",
+  "screens/pictures/otp_expired-and-resend-limited_w390.png": "749b849d1a48fa1c",
+  "screens/pictures/otp_locked_w360.png": "dd01c39e72a76433",
+  "screens/pictures/otp_locked_w390.png": "2cf1d0f0b287dd5e",
+  "screens/pictures/otp_new-code-sent_w360.png": "b6517c860f733eed",
+  "screens/pictures/otp_new-code-sent_w390.png": "a7aab2119eb7d13a",
+  "screens/pictures/otp_offline_w360.png": "e91d2bb62bb55ee4",
+  "screens/pictures/otp_offline_w390.png": "2a961a86baaf93e1",
+  "screens/pictures/otp_resend-available_w360.png": "ba3f11bd4ec87aed",
+  "screens/pictures/otp_resend-available_w390.png": "2b88f3896b155b30",
+  "screens/pictures/otp_resend-failed_w360.png": "ff6eae624ec512ed",
+  "screens/pictures/otp_resend-failed_w390.png": "e6fa1d03a6096605",
+  "screens/pictures/otp_resending_w360.png": "b9fcb48808a72068",
+  "screens/pictures/otp_resending_w390.png": "4cacc71b64e0a4cb",
+  "screens/pictures/otp_too-many-resends_w360.png": "382750bdadb0e338",
+  "screens/pictures/otp_too-many-resends_w390.png": "51dff3618a11a26a",
+  "screens/pictures/otp_too-short_w360.png": "5b37859da892f2fa",
+  "screens/pictures/otp_too-short_w390.png": "bdaefc20258ea60f",
+  "screens/pictures/otp_two-tries-left_w360.png": "c1bccbf6bdcb2153",
+  "screens/pictures/otp_two-tries-left_w390.png": "c67fb08fa32aa7ff",
+  "screens/pictures/otp_verifying_w360.png": "4f5d527b2fa6b8dc",
+  "screens/pictures/otp_verifying_w390.png": "60511ff6b4e6099c",
+  "screens/pictures/otp_wrong-code_w360.png": "ebda2528d7475c18",
+  "screens/pictures/otp_wrong-code_w390.png": "9b2e68d267f680f7",
+  "screens/pictures/s-10-medicines_w360.png": "edc03367ade0bd6d",
+  "screens/pictures/s-10-medicines_w390.png": "90447acd700a2658",
+  "screens/pictures/s-medicine-disabled_w360.png": "5ed0430f82deb123",
+  "screens/pictures/s-medicine-disabled_w390.png": "50f484d51156d82b",
+  "screens/pictures/s-optional-empty_w360.png": "352b9a250563e770",
+  "screens/pictures/s-optional-empty_w390.png": "9f7431b3ac9d25ac",
+  "screens/pictures/s7a-calling_w360.png": "4b1efbd80bda8c5d",
+  "screens/pictures/s7a-calling_w390.png": "049fdf0cd1633271",
+  "screens/pictures/s7b-still-on-call_w360.png": "1100c457071c743b",
+  "screens/pictures/s7b-still-on-call_w390.png": "b6f1d37eac505652",
+  "screens/pictures/s7d-result-missing-pilot_w360.png": "5d7f1759f02bf544",
+  "screens/pictures/s7d-result-missing-pilot_w390.png": "2b472694b5c1f6f7",
+  "screens/pictures/s7d-result-missing_w360.png": "cbd8c7b747b315d5",
+  "screens/pictures/s7d-result-missing_w390.png": "8de3f750a63d4538",
+  "screens/pictures/s7d-unavailable-sheet_w360.png": "8e915cd26bdff761",
+  "screens/pictures/s7d-unavailable-sheet_w390.png": "16a6ffd684e30e78",
+  "screens/pictures/s7e-leave-sheet_w360.png": "7c1c06da9a204330",
+  "screens/pictures/s7e-leave-sheet_w390.png": "d7149a9436a186d5",
+  "screens/pictures/s7f-submitted_w360.png": "0ed8cb61fdda2a1a",
+  "screens/pictures/s7f-submitted_w390.png": "934e9d43317f8a34",
+  "screens/pictures/sign-in_couldnt-send_w360.png": "77c8081c666a11f3",
+  "screens/pictures/sign-in_couldnt-send_w390.png": "0b76ceab0b38e664",
+  "screens/pictures/sign-in_default_w360.png": "9405ae9084737d03",
+  "screens/pictures/sign-in_default_w390.png": "3115df111687827d",
+  "screens/pictures/sign-in_empty-tap_w360.png": "a72ade81ca10f32a",
+  "screens/pictures/sign-in_empty-tap_w390.png": "55a1f8d2c98b9a97",
+  "screens/pictures/sign-in_inactive_w360.png": "64c6a9c947216b00",
+  "screens/pictures/sign-in_inactive_w390.png": "ea948447ac53494a",
+  "screens/pictures/sign-in_keyboard-open_w360.png": "4d8ce393f774a583",
+  "screens/pictures/sign-in_keyboard-open_w390.png": "6287fb82f052a484",
+  "screens/pictures/sign-in_not-registered_w360.png": "640c825d2f752852",
+  "screens/pictures/sign-in_not-registered_w390.png": "e07170ff3ca9bd6b",
+  "screens/pictures/sign-in_offline_w360.png": "0ee5d426ccabb053",
+  "screens/pictures/sign-in_offline_w390.png": "5d27284104ae2c8d",
+  "screens/pictures/sign-in_pasted-cleaned_w360.png": "981345bec6f88558",
+  "screens/pictures/sign-in_pasted-cleaned_w390.png": "f7c0dec9b2676919",
+  "screens/pictures/sign-in_sending_w360.png": "ca55528d9dce4899",
+  "screens/pictures/sign-in_sending_w390.png": "cbb21df6c79f2199",
+  "screens/pictures/sign-in_too-many-tries_w360.png": "815ebbdb6c6e74bb",
+  "screens/pictures/sign-in_too-many-tries_w390.png": "fcb7712785ed2ef4",
+  "screens/pictures/sign-in_too-short_w360.png": "5930483cd16a4676",
+  "screens/pictures/sign-in_too-short_w390.png": "ed41d1084531512c",
+  "screens/pictures/sign-in_wrong-first-digit_w360.png": "f147378f48ac72ef",
+  "screens/pictures/sign-in_wrong-first-digit_w390.png": "835ea26118bcdf0f",
+  "screens/pictures/t01-ready_w360.png": "4d0dc3138de500f8",
+  "screens/pictures/t01-ready_w390.png": "7e614332e97df6d2",
+  "screens/pictures/t02-calling_w360.png": "4b1efbd80bda8c5d",
+  "screens/pictures/t02-calling_w390.png": "049fdf0cd1633271",
+  "screens/pictures/t03-not-through_w360.png": "e9ebb413f5688712",
+  "screens/pictures/t03-not-through_w390.png": "e985b3aa7dce6bbb",
+  "screens/pictures/t04-doctor-missed_w360.png": "c90e96086c07cf60",
+  "screens/pictures/t04-doctor-missed_w390.png": "8616305f072e201d",
+  "screens/pictures/t05-result-wait_w360.png": "42b8cab2e345db8d",
+  "screens/pictures/t05-result-wait_w390.png": "73d012b268eb22ff",
+  "screens/pictures/t06-ended-early_w360.png": "589f249fe8f23b6f",
+  "screens/pictures/t06-ended-early_w390.png": "4e4564219a1522d2",
+  "screens/pictures/t08a-valid-cat4_w360.png": "da4191204e2aa777",
+  "screens/pictures/t08a-valid-cat4_w390.png": "8ff63682b1ff88ca",
+  "screens/pictures/t08b-valid-forward_w360.png": "73028e5f6d63428d",
+  "screens/pictures/t08b-valid-forward_w390.png": "d3ea2f5b7de8d3ae",
+  "screens/pictures/t08c-confirm-blocked_w360.png": "d2b9ec7717e90f04",
+  "screens/pictures/t08c-confirm-blocked_w390.png": "9dbd191712e7bd4a",
+  "screens/pictures/t09-patient-unavailable_w360.png": "424f6eed86fd37c1",
+  "screens/pictures/t09-patient-unavailable_w390.png": "aa452fcc4f2f6f88",
+  "screens/pictures/t10a-confirmed_w360.png": "40ad053bc9dab3b2",
+  "screens/pictures/t10a-confirmed_w390.png": "55ec2e2b58b7601c",
+  "screens/pictures/t10b-forwarded_w360.png": "927cec491435b314",
+  "screens/pictures/t10b-forwarded_w390.png": "c869c2e5cbce03c9",
+  "screens/pictures/t11-calling-transfer_w360.png": "fae5d2de042fed2e",
+  "screens/pictures/t11-calling-transfer_w390.png": "7d3c2095d04c38d0",
+  "screens/pictures/t12-transfer-ready_w360.png": "860109eb006e05a5",
+  "screens/pictures/t12-transfer-ready_w390.png": "a21bcdbcd7b54430",
+  "screens/pictures/t13-connecting-ha_w360.png": "c89ba11f619bfba7",
+  "screens/pictures/t13-connecting-ha_w390.png": "a5c2d4d0799d4afb",
+  "screens/pictures/t14-transferred_w360.png": "346ce901bb2207b4",
+  "screens/pictures/t14-transferred_w390.png": "6fdf6a98ed8d9f90",
+  "screens/pictures/t15-after-hangup_w360.png": "89fc227e8e0598c3",
+  "screens/pictures/t15-after-hangup_w390.png": "8fdc53469baf56dc",
+  "screens/pictures/t15-ha-no-join_w360.png": "5424e856bd0af2d9",
+  "screens/pictures/t15-ha-no-join_w390.png": "58d27bcaa3e3f17d",
+  "screens/pictures/t16-transfer-missed_w360.png": "c7f45306ba47d2b3",
+  "screens/pictures/t16-transfer-missed_w390.png": "827307ad27667a56",
+  "screens/pictures/t16b-transfer-missed-patient_w360.png": "7506a02dec7bbec1",
+  "screens/pictures/t16b-transfer-missed-patient_w390.png": "843f083a1ef0c6b3",
+  "screens/pictures/t16c-transfer-missed-unknown_w360.png": "cbb968560abab734",
+  "screens/pictures/t16c-transfer-missed-unknown_w390.png": "e9c104fbcf4201d0",
+  "screens/pictures/t17-skip-ha-wait_w360.png": "edc94e227f8c7975",
+  "screens/pictures/t17-skip-ha-wait_w390.png": "ea51249f8ae53a1a",
+  "screens/pictures/unlock_cancelled_w360.png": "895f46f38387588a",
+  "screens/pictures/unlock_cancelled_w390.png": "a0e5646437c0d722",
+  "screens/pictures/unlock_face_w360.png": "bda53d11123d581a",
+  "screens/pictures/unlock_face_w390.png": "862fd4e6892e06a1",
+  "screens/pictures/unlock_fingerprint_w360.png": "895f46f38387588a",
+  "screens/pictures/unlock_fingerprint_w390.png": "a0e5646437c0d722",
+  "screens/pictures/unlock_pending_w360.png": "1fdd4fb1807be518",
+  "screens/pictures/unlock_pending_w390.png": "732dfe98c6a19404",
+  "screens/pictures/unlock_platform-retry_w360.png": "895f46f38387588a",
+  "screens/pictures/unlock_platform-retry_w390.png": "a0e5646437c0d722",
+  "screens/pictures/unlock_screen-lock_w360.png": "43a5dcac82c7876a",
+  "screens/pictures/unlock_screen-lock_w390.png": "c2ca26379b7818a9",
+  "screens/pictures/unlock_unavailable_w360.png": "a91cd45213c9a28b",
+  "screens/pictures/unlock_unavailable_w390.png": "51f6df2cc13b70bb"
+ }
+}

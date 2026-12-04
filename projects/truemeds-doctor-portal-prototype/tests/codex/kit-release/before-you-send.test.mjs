@@ -1,6 +1,7 @@
 // The app team's "Before you send a kit" list (docs/inputs/app-team/2026-11-29-handoff-kit-change-rules.md), ticked
 // automatically against handoff/ (run k2, 2026-12-01). Independent of the kit build: the previous kit is read straight
-// from git (65cabc7, the deploy-1 merge that shipped the 2026-11-10 kit), the new kit from handoff/ and its zip.
+// from git (the commit that shipped kit.json's "previous": 65cabc7 for 2026-11-10, 255e9b2 for 2026-12-02), the new kit from
+// handoff/ and its zip. FIRST = the 2026-12-02 release, which made the block renames and merges; later kits only keep them deprecated.
 //   node --test tests/codex/kit-release/before-you-send.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -16,7 +17,10 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const K = path.join(root, 'handoff');
 const read = (f) => readFileSync(path.join(K, f), 'utf8');
 const json = (f) => JSON.parse(read(f));
-const PREV = '65cabc7';
+const kit = json('kit.json'), ch = json('changes.json');
+const PREVS = { '2026-11-10': '65cabc7', '2026-12-02': '255e9b2' };
+const PREV = PREVS[kit.previous];
+const FIRST = kit.previous === '2026-11-10';
 const git = (...a) => execFileSync('git', a, { cwd: root, maxBuffer: 1 << 28 }).toString();
 const prevFiles = git('ls-tree', '-r', '--name-only', PREV, '--', 'handoff/').trim().split('\n').map((f) => f.replace(/^handoff\//, ''));
 const prevRead = (f) => git('show', `${PREV}:./handoff/${f}`);
@@ -24,7 +28,6 @@ const list = (d, base = d) => readdirSync(d, { withFileTypes: true }).flatMap((e
 const nowFiles = list(K);
 const objectOf = (src, name) => { const at = src.indexOf(`export const ${name} = `); assert.ok(at >= 0, `export const ${name}`); const from = src.indexOf('{', at), to = src.indexOf('\n} as const;', from); return JSON.parse(src.slice(from, to + 2)); };
 const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o)) { if (k.startsWith('_')) continue; const n = p ? `${p}.${k}` : k; if (v && typeof v === 'object' && !Array.isArray(v)) flat(v, n, out); else out[n] = JSON.stringify(v); } return out; };
-const kit = json('kit.json'), ch = json('changes.json');
 const isBlockFile = (f) => /^components\/[^/]+\.json$/.test(f);
 const isPicture = (f) => /^(?:components|screens)\/pictures\/.+\.png$|^viewer\/shots\//.test(f);
 const blocks = () => new Map(nowFiles.filter(isBlockFile).map((f) => [path.basename(f, '.json'), json(f)]));
@@ -47,11 +50,11 @@ test('BYS-1 Rule 1: folder and file names unchanged (every path the import reads
   const retired = new Set([...ch.blocks.removed, ...ch.blocks.renamed.map((r) => r.from)].map((b) => `components/${b}.json`));
   const gone = prevFiles.filter((f) => !nowFiles.includes(f) && !isPicture(f));
   assert.deepEqual(gone.filter((f) => !retired.has(f)), [], 'only retired block files may go (listed in changes.json)');
-  for (const f of retired) assert.ok(prevFiles.includes(f), `retired block existed in 2026-11-10: ${f}`);
+  for (const f of retired) assert.ok(prevFiles.includes(f), `retired block existed in ${kit.previous}: ${f}`);
   assert.deepEqual(ch.paths.removed, [], 'changes.json paths.removed');
   const added = nowFiles.filter((f) => !prevFiles.includes(f) && !isPicture(f) && !isBlockFile(f) && !f.startsWith('viewer/downloads/'));
   for (const f of added) assert.ok(ch.paths.added.includes(f), `new path announced in changes.json: ${f}`);
-  const top = read('CHANGES.md').split(/^## /m)[0];
+  const top = FIRST ? read('CHANGES.md').split(/^## /m)[0] : read('CHANGES.md');
   assert.match(top, /No folder and no foundation file was renamed or moved\. \*\*Block files did change:\*\* 4 renamed and 14 merged/, 'CHANGES.md says what moved, at the top (rule 1)');
   // pictures: a 10 Nov picture may go only with its removed state or retired block
   for (const f of prevFiles.filter((x) => isPicture(x) && !nowFiles.includes(x))) {
@@ -60,12 +63,13 @@ test('BYS-1 Rule 1: folder and file names unchanged (every path the import reads
   }
 });
 
-test('BYS-2 Rule 2: kit.json has a new version, previous 2026-11-10, breaking set', () => {
+test('BYS-2 Rule 2: kit.json has a new version, previous = a kit that was sent, breaking set', () => {
   assert.deepEqual(Object.keys(kit).sort(), ['breaking', 'previous', 'version']);
   assert.match(kit.version, /^\d{4}-\d{2}-\d{2}(?:\.\d+)?$/);
-  assert.equal(kit.previous, '2026-11-10');
+  assert.ok(PREV, `previous ${kit.previous} is a sent kit with a known commit`);
   assert.ok(kit.version > kit.previous, 'newer than previous');
-  assert.equal(prevFiles.includes('kit.json'), false, 'the 2026-11-10 kit had no kit.json');
+  if (FIRST) assert.equal(prevFiles.includes('kit.json'), false, 'the 2026-11-10 kit had no kit.json');
+  else assert.equal(JSON.parse(prevRead('kit.json')).version, kit.previous, 'previous kit.json names that version');
   const sent = new Set([...git('show', `${PREV}:./handoff/CHANGES.md`).matchAll(/^## (\S+)/gm)].map((m) => m[1]));
   assert.ok(!sent.has(kit.version), `version never sent before (${[...sent]})`);
   assert.equal(kit.version, JSON.parse(readFileSync(path.join(root, 'scripts/kit-changes/release.json'), 'utf8')).version, 'kit.json = the release record');
@@ -82,7 +86,7 @@ test('BYS-3 Rule 3: CHANGES.md one section per version, newest first; changes.js
   assert.equal(heads[0], kit.version); assert.ok(heads.includes('2026-11-10'), '10 Nov history restored');
   const hist = md.slice(md.indexOf('\n## 2026-11-10'));
   assert.ok((hist.match(/^### Generation \d+/gm) || []).length === 19, 'all 19 sections of the 10 Nov CHANGES.md restored');
-  const top = md.split(/^## /m)[0];
+  const top = FIRST ? md.split(/^## /m)[0] : md;   // later kits keep the 2 Dec announcement inside its own section
   assert.match(top, /`changes\/`/, 'changes/ folder announced at the top');
   assert.match(top, /[Cc]lose-up pictures only where a state looks different/, 'picture rule announced at the top');
   for (const g of ['tokens', 'messages', 'icons', 'blocks', 'screens', 'decided']) assert.ok(ch[g] && typeof ch[g] === 'object', `changes.json ${g}`);
@@ -118,9 +122,9 @@ test('BYS-3b changes.json matches the two kits (recomputed here from git and han
 });
 
 test('BYS-4 Rule 4: renames old → new, deprecated, breaking true; merges with part maps; nothing removed silently', () => {
-  assert.equal(kit.breaking, true);
   const B = blocks();
-  assert.equal(ch.blocks.renamed.length, 4); assert.equal(ch.blocks.merged.length, 14);
+  if (FIRST) { assert.equal(kit.breaking, true); assert.equal(ch.blocks.renamed.length, 4); assert.equal(ch.blocks.merged.length, 14); }
+  else { assert.equal(kit.breaking, false, 'nothing renamed or removed since the previous kit'); assert.deepEqual(ch.blocks.renamed, []); assert.deepEqual(ch.blocks.merged, []); assert.deepEqual(ch.blocks.removed, []); }
   for (const r of ch.blocks.renamed) {
     assert.equal(r.deprecated, true, `${r.from} deprecated`); assert.ok(r.removeIn, `${r.from} removeIn`);
     assert.ok(B.has(r.to), `rename target ${r.to} exists`); assert.ok(!B.has(r.from), `no file under the old name ${r.from}`);
@@ -131,7 +135,7 @@ test('BYS-4 Rule 4: renames old → new, deprecated, breaking true; merges with 
     assert.ok(Object.keys(m.parts).length, `${m.from} part map`);
     for (const to of Object.values(m.parts)) { const [b, p] = to.split('.'); assert.equal(b, m.to); assert.ok(B.get(b)?.parts?.[p], `${m.from} → ${to}`); }
   }
-  assert.deepEqual(ch.tokens.removed, []); assert.deepEqual(ch.icons.removed, []); assert.deepEqual(ch.messages.removed, [], 'no copy key removed (the 9 stay, deprecated)');
+  assert.deepEqual(ch.tokens.removed, []); assert.deepEqual(ch.icons.removed, []); assert.deepEqual(ch.messages.removed, [], 'no copy key removed (deprecated keys stay in messages.ts)');
   assert.deepEqual(ch.tokens.renamed, []); assert.deepEqual(ch.messages.renamed, []);
 });
 
@@ -141,17 +145,19 @@ test('BYS-4b No stub files: no block file under an old name, no empty block spec
   for (const [name, b] of blocks()) { assert.equal(b.block, name); assert.ok(Object.keys(b.parts || {}).length > 0, `${name} has parts`); assert.ok((b.usedIn || []).length > 0, `${name} is used somewhere`); }
 });
 
-test('BYS-4c Deprecations: 9 copy keys kept with what replaces them; 4 block names; all listed in changes.json', () => {
+test('BYS-4c Deprecations: the deprecated copy keys kept with what replaces them; 4 block names; all listed in changes.json', () => {
   const mn = objectOf(read('foundation/messages.ts'), 'messages');
   const src = json('foundation/message-source.json');
-  assert.equal(ch.messages.deprecated.length, 9);
+  const MD = JSON.parse(readFileSync(path.join(root, 'scripts/kit-changes/messages-deprecated.json'), 'utf8'));
+  assert.equal(ch.messages.deprecated.length, Object.keys(MD.keys).length);
   for (const d of ch.messages.deprecated) {
     assert.ok(d.key in mn, `${d.key} still in messages.ts`); assert.ok(Array.isArray(d.replacedBy)); assert.ok(d.replacedBy.length || /No longer shown/.test(d.note), `${d.key}: replacement or "no longer shown"`);
     for (const r of d.replacedBy) assert.ok(r in mn, `${d.key} → ${r} exists`);
     assert.ok(src.deprecated[d.key], `${d.key} deprecated in message-source.json`);
   }
   assert.deepEqual(ch.deprecated.messages.map((d) => d.name).sort(), ch.messages.deprecated.map((d) => d.key).sort());
-  assert.deepEqual(ch.deprecated.blocks.map((d) => d.name).sort(), ch.blocks.renamed.map((r) => r.from).sort());
+  const BJ = JSON.parse(readFileSync(path.join(root, 'scripts/kit-changes/blocks.json'), 'utf8'));
+  assert.deepEqual(ch.deprecated.blocks.map((d) => d.name).sort(), BJ.renamed.map((r) => r.from).sort());
 });
 
 test('BYS-5 Rule 5: tokens.ts, messages.ts, icons.ts (and message-source.ts) are plain data', () => {
@@ -214,8 +220,10 @@ test('BYS-8 Rule 8: the viewer and the zip show the same version', () => {
   assert.deepEqual(JSON.parse(zipRead(z, 'kit.json').toString()), kit, 'zip kit.json = kit.json');
   assert.equal(zipRead(z, 'viewer/data.js').toString(), data, 'zip viewer = viewer');
   assert.equal(zipRead(z, 'changes.json').toString(), read('changes.json'));
-  assert.ok(existsSync(path.join(root, 'docs/renders/2026-12-01-k2-kit-release/GROUP-POST.md')), 'group post drafted');
-  assert.match(readFileSync(path.join(root, 'docs/renders/2026-12-01-k2-kit-release/GROUP-POST.md'), 'utf8'), new RegExp(`Kit ${kit.version.replace('.', '\\.')} \\(previous ${kit.previous}\\) · breaking: ${kit.breaking ? 'yes' : 'no'}`));
+  const posts = readdirSync(path.join(root, 'docs/renders')).map((d) => path.join(root, 'docs/renders', d, 'GROUP-POST.md')).filter(existsSync);
+  const post = posts.find((f) => readFileSync(f, 'utf8').includes(`Kit ${kit.version} `));
+  assert.ok(post, 'group post drafted for this version');
+  assert.match(readFileSync(post, 'utf8'), new RegExp(`Kit ${kit.version.replace('.', '\\.')} \\(previous ${kit.previous}\\) · breaking: ${kit.breaking ? 'yes' : 'no'}`));
 });
 
 // ---- stricter checks (Codex review 2026-12-02, findings 9–11) ----
@@ -224,7 +232,7 @@ const prevBlobs = Object.fromEntries(git('ls-tree', '-r', PREV, '--', 'handoff/'
 
 test('BYS-9 CHANGES.md history: every section of the 10 Nov CHANGES.md is restored with its body', () => {
   const md = read('CHANGES.md'), hist = md.slice(md.indexOf('\n## 2026-11-10'));
-  const old = prevRead('CHANGES.md').split(/^## /m).slice(1);
+  const old = git('show', `${PREVS['2026-11-10']}:./handoff/CHANGES.md`).split(/^## /m).slice(1);   // the 10 Nov kit as sent
   assert.equal(old.length, 19);
   for (const [i, sec] of old.entries()) {
     const nl = sec.indexOf('\n'), body = sec.slice(nl).replace(/^### /gm, '#### ').trim();
@@ -232,6 +240,15 @@ test('BYS-9 CHANGES.md history: every section of the 10 Nov CHANGES.md is restor
     assert.ok(hist.includes(`### Generation ${old.length - i} · ${sec.slice(0, nl).trim()}`), `section ${i + 1} heading`);
     assert.ok(hist.includes(body), `10 Nov section ${i + 1} restored verbatim`);
   }
+});
+
+test('BYS-9b CHANGES.md keeps the previous kit\'s CHANGES.md as sent, under its own version heading', () => {
+  if (FIRST) return;
+  const md = read('CHANGES.md'), sent = prevRead('CHANGES.md');
+  const from = sent.indexOf(`\n## ${kit.previous}\n`);
+  assert.ok(from >= 0, `previous CHANGES.md has ## ${kit.previous}`);
+  const mine = md.slice(md.indexOf(`\n## ${kit.previous}\n`));
+  for (const line of sent.slice(from).split('\n').filter((l) => l.trim() && !/^Previous: /.test(l))) assert.ok(mine.includes(line), `kept: ${line.slice(0, 80)}`);
 });
 
 test('BYS-10 changes.json: token values, block part-states, screen pictures and decided ids recomputed from git', () => {
@@ -262,8 +279,9 @@ test('BYS-10 changes.json: token values, block part-states, screen pictures and 
 test('BYS-11 renames, merges and deprecations: exact sets, every old part mapped, no duplicates', () => {
   const B = JSON.parse(readFileSync(path.join(root, 'scripts/kit-changes/blocks.json'), 'utf8'));
   const MD = JSON.parse(readFileSync(path.join(root, 'scripts/kit-changes/messages-deprecated.json'), 'utf8'));
-  assert.deepEqual(ch.blocks.renamed.map((r) => `${r.from}>${r.to}`).sort(), B.renamed.map((r) => `${r.from}>${r.to}`).sort());
-  assert.deepEqual(ch.blocks.merged.map((m) => `${m.from}>${m.to}`).sort(), B.merged.map((m) => `${m.from}>${m.to}`).sort());
+  const own = FIRST ? B : { renamed: [], merged: [] };   // renames and merges belong to the 2026-12-02 kit
+  assert.deepEqual(ch.blocks.renamed.map((r) => `${r.from}>${r.to}`).sort(), own.renamed.map((r) => `${r.from}>${r.to}`).sort());
+  assert.deepEqual(ch.blocks.merged.map((m) => `${m.from}>${m.to}`).sort(), own.merged.map((m) => `${m.from}>${m.to}`).sort());
   for (const m of [...ch.blocks.renamed, ...ch.blocks.merged]) {
     assert.ok(Object.keys(m.parts).length > 0, `${m.from}: part map not empty`);
     const oldParts = Object.keys(JSON.parse(prevRead(`components/${m.from}.json`)).parts || {});
@@ -271,7 +289,7 @@ test('BYS-11 renames, merges and deprecations: exact sets, every old part mapped
   }
   const keys = ch.messages.deprecated.map((d) => d.key);
   assert.equal(new Set(keys).size, keys.length, 'no duplicate deprecation');
-  assert.deepEqual([...keys].sort(), Object.keys(MD.keys).sort(), 'exactly the 9 keys of messages-deprecated.json');
+  assert.deepEqual([...keys].sort(), Object.keys(MD.keys).sort(), 'exactly the keys of messages-deprecated.json');
 });
 
 test('BYS-12 foundation files: nothing but exported data (and the message() helper); message-source .ts = .json', () => {

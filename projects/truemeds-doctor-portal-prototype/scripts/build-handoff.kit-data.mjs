@@ -182,7 +182,7 @@ const APP_KEYS = new Set(["signin.empty", "signin.short", "signin.long", "signin
 export function kitMessages(ROOT, messagesTs, current, die) {
   const D = J(ROOT, "scripts/kit-changes/messages-deprecated.json"), v1 = J(ROOT, "scripts/kit-changes/v1.json").messages;
   const keys = Object.keys(D.keys);
-  if (keys.length !== 9) die("kit data: messages-deprecated.json must list the 9 removed keys");
+  if (!keys.length) die("kit data: messages-deprecated.json lists no keys");
   for (const k of keys) { if (k in current) die(`kit data: deprecated key ${k} is back in messages.json`); if (typeof v1[k] !== "string") die(`kit data: ${k} has no 10 Nov wording`); }
   const at = messagesTs.indexOf("\n} as const;");
   if (at < 0) die("kit data: messages.ts shape changed");

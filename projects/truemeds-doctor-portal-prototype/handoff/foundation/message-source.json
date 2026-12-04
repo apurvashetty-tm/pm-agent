@@ -120,7 +120,6 @@
   "offer.screenLockTrust": "backend",
   "offer.enableFailed": "backend",
   "offer.offline": "app",
-  "profile.logoutBlocked": "backend",
   "profile.logoutConfirm": "backend",
   "case.callbackPickBoth": "backend",
   "case.callbackPickDate": "backend",
@@ -399,7 +398,8 @@
   "offer.fingerprintLine": "backend",
   "offer.screenLockLine": "backend",
   "unlock.notYou": "backend",
-  "unlock.switchAccount": "backend"
+  "unlock.switchAccount": "backend",
+  "profile.logoutBlocked": "backend"
  },
  "deprecated": {
   "home.adjust": {
@@ -408,59 +408,64 @@
     "home.custom"
    ],
    "note": "The Adjust label became two labels (D-106 / D-109).",
-   "removeIn": "next kit"
+   "removeIn": "a later kit"
   },
   "home.minimum": {
    "replacedBy": [
     "home.addHint"
    ],
    "note": "The hint under the time picker.",
-   "removeIn": "next kit"
+   "removeIn": "a later kit"
   },
   "home.expiredPending": {
    "replacedBy": [],
    "note": "No longer shown: an ended availability with a request still open goes straight to Requesting… (decision log, kit change H11).",
-   "removeIn": "next kit"
+   "removeIn": "a later kit"
   },
   "home.titleEnded": {
    "replacedBy": [],
    "note": "No longer shown: Home after availability ends shows the setup title (home.titleSetup).",
-   "removeIn": "next kit"
+   "removeIn": "a later kit"
   },
   "offer.faceIdLine": {
    "replacedBy": [
     "offer.faceIdSub"
    ],
    "note": "The offer's subtitle line per method.",
-   "removeIn": "next kit"
+   "removeIn": "a later kit"
   },
   "offer.fingerprintLine": {
    "replacedBy": [
     "offer.fingerprintSub"
    ],
    "note": "The offer's subtitle line per method.",
-   "removeIn": "next kit"
+   "removeIn": "a later kit"
   },
   "offer.screenLockLine": {
    "replacedBy": [
     "offer.screenLockSub"
    ],
    "note": "The offer's subtitle line per method.",
-   "removeIn": "next kit"
+   "removeIn": "a later kit"
   },
   "unlock.notYou": {
    "replacedBy": [
     "unlock.useOtp"
    ],
    "note": "Leaving the unlock screen is now one link, \"Use OTP instead\".",
-   "removeIn": "next kit"
+   "removeIn": "a later kit"
   },
   "unlock.switchAccount": {
    "replacedBy": [
     "unlock.useOtp"
    ],
    "note": "Leaving the unlock screen is now one link, \"Use OTP instead\".",
-   "removeIn": "next kit"
+   "removeIn": "a later kit"
+  },
+  "profile.logoutBlocked": {
+   "replacedBy": [],
+   "note": "No longer shown: Profile opens only from Home, and Home always reopens an open case first, so Log out is always on Profile (D-124; the state home_profile-case-open is removed).",
+   "removeIn": "a later kit"
   }
  }
 }

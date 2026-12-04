@@ -1,5 +1,5 @@
 {
- "version": "2026-12-02",
- "previous": "2026-11-10",
- "breaking": true
+ "version": "2026-12-04",
+ "previous": "2026-12-02",
+ "breaking": false
 }

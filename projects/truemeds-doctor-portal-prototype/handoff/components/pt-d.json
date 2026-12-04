@@ -94,8 +94,7 @@
   "offer_screen-lock",
   "offer_unavailable",
   "home_logout-confirm",
-  "home_profile",
-  "home_profile-case-open"
+  "home_profile"
  ],
  "states": {
   "default": [

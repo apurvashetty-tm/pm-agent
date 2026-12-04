@@ -14,7 +14,8 @@ import crypto from "node:crypto";
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex").slice(0, 16);
 const J = (ROOT, f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
 export const RELEASE_FILES = (ROOT) => [
-  "scripts/build-handoff.release.mjs", "scripts/build-closeups.mjs", "scripts/kit-changes/release.json", "scripts/kit-changes/kit-2026-11-10.json", "scripts/kit-changes/history-2026-11-10.md", "scripts/kit-changes/qa.json",
+  "scripts/build-handoff.release.mjs", "scripts/build-closeups.mjs", "scripts/kit-changes/release.json", "scripts/kit-changes/kit-2026-11-10.json", "scripts/kit-changes/history-2026-11-10.md",
+  ...fs.readdirSync(path.join(ROOT, "scripts/kit-changes")).filter((f) => /^(?:kit-|history-|notes-|qa-)\d{4}-\d{2}-\d{2}\.(?:json|md)$/.test(f)).map((f) => `scripts/kit-changes/${f}`),
   ...fs.readdirSync(path.join(ROOT, "scripts/kit-changes/closeups")).map((f) => `scripts/kit-changes/closeups/${f}`),
 ].map((f) => path.join(ROOT, f));
 export const release = (ROOT) => J(ROOT, "scripts/kit-changes/release.json");
@@ -139,6 +140,7 @@ export function changesJson(ROOT, prev, now, rel) {
   const B = J(ROOT, "scripts/kit-changes/blocks.json"), MD = J(ROOT, "scripts/kit-changes/messages-deprecated.json");
   const renamedFrom = new Set(B.renamed.map((r) => r.from)), mergedFrom = new Set(B.merged.map((m) => m.from));
   const renamedTo = new Set(B.renamed.map((r) => r.to));
+  const sameKit = B.version === rel.version;   // the renames and merges belong to the kit that made them (2026-12-02); later kits only keep them deprecated
   const blockChanged = [];
   for (const name of Object.keys(now.blocks).filter((k) => k in prev.blocks).sort()) {
     const a = prev.blocks[name].parts, b = now.blocks[name].parts;
@@ -168,9 +170,9 @@ export function changesJson(ROOT, prev, now, rel) {
   const pic = (f) => /^(?:components|screens)\/pictures\/.+\.png$|^viewer\/shots\//.test(f) || /^components\/[^/]+\.json$/.test(f);
   const out = {
     version: rel.version, previous: rel.previous, breaking: rel.breaking,
-    about: "Generated with the kit: this kit compared with the 10 Nov kit (version 2026-11-10, as sent). Names are the names used in code: tokens = paths in foundation/tokens.ts (tokens.<name>), messages = keys in foundation/messages.ts, icons = keys in foundation/icons.ts, blocks = components/<block>.json, screens = state ids in screens/<screen>.json, decided = ids in DECIDED.md. Deprecated names stay in this kit and are removed in the next one.",
+    about: `Generated with the kit: this kit compared with the previous kit (version ${rel.previous}, as sent). Names are the names used in code: tokens = paths in foundation/tokens.ts (tokens.<name>), messages = keys in foundation/messages.ts, icons = keys in foundation/icons.ts, blocks = components/<block>.json, screens = state ids in screens/<screen>.json, decided = ids in DECIDED.md. Deprecated names stay in this kit and are removed in the next one.`,
     paths: { added: now.files.filter((f) => !prev.files.includes(f) && !pic(f)), removed: prev.files.filter((f) => !now.files.includes(f) && !pic(f)),
-      note: "Kit files added or removed, other than block files and pictures. No folder and no foundation file was renamed or moved; block files (components/<block>.json) did change: see blocks.renamed and blocks.merged (old files gone, no stub files)." },
+      note: sameKit ? "Kit files added or removed, other than block files and pictures. No folder and no foundation file was renamed or moved; block files (components/<block>.json) did change: see blocks.renamed and blocks.merged (old files gone, no stub files)." : `Kit files added or removed since ${rel.previous}, other than block files and pictures.` },
     tokens: { added: added(prev.tokens, now.tokens), removed: removed(prev.tokens, now.tokens), renamed: [], changed: tokChanged },
     messages: { added: added(prev.messages, now.messages), removed: removed(prev.messages, now.messages), renamed: [], changed: msgChanged,
       deprecated: deprecatedKeys.map((k) => ({ key: k, replacedBy: MD.keys[k].replacedBy, note: MD.keys[k].note, removeIn: MD.removeIn })) },
@@ -178,8 +180,8 @@ export function changesJson(ROOT, prev, now, rel) {
     blocks: {
       added: added(prev.blocks, now.blocks).filter((k) => !renamedTo.has(k)),
       removed: removed(prev.blocks, now.blocks).filter((k) => !renamedFrom.has(k)),
-      renamed: B.renamed.map((r) => ({ from: r.from, to: r.to, deprecated: true, removeIn: r.removeIn, parts: r.parts, ...(r.note ? { note: r.note } : {}) })),
-      merged: B.merged.map((m) => ({ from: m.from, to: m.to, parts: m.parts, why: m.why })),
+      renamed: !sameKit ? [] : B.renamed.map((r) => ({ from: r.from, to: r.to, deprecated: true, removeIn: r.removeIn, parts: r.parts, ...(r.note ? { note: r.note } : {}) })),
+      merged: !sameKit ? [] : B.merged.map((m) => ({ from: m.from, to: m.to, parts: m.parts, why: m.why })),
       changed: blockChanged,
       fields: { about: "Fields new in the block specs of this kit.", layer: fieldBlocks("layer"), stateSpec: fieldBlocks("stateSpec"), motion: fieldBlocks("motion"), pictures: picChanged },
     },
@@ -192,7 +194,7 @@ export function changesJson(ROOT, prev, now, rel) {
   // checks: a renamed / merged block has no file; merged names are reported as removed; the 9 keys are still in messages.ts
   const problems = [];
   for (const n of [...renamedFrom, ...mergedFrom]) if (n in now.blocks) problems.push(`old block name still has a file: ${n}`);
-  for (const n of mergedFrom) if (!out.blocks.removed.includes(n)) problems.push(`merged block not in blocks.removed: ${n}`);
+  for (const n of mergedFrom) if (n in prev.blocks && !out.blocks.removed.includes(n)) problems.push(`merged block not in blocks.removed: ${n}`);
   for (const k of deprecatedKeys) if (!(k in now.messages)) problems.push(`deprecated key missing from messages.ts: ${k}`);
   if (out.messages.removed.length) problems.push(`copy keys removed without deprecation: ${out.messages.removed.join(", ")}`);
   if (out.tokens.removed.length || out.icons.removed.length) problems.push(`tokens / icons removed: ${[...out.tokens.removed, ...out.icons.removed].join(", ")}`);
@@ -203,6 +205,7 @@ export function changesJson(ROOT, prev, now, rel) {
 // CHANGES.md: announcement, then one section per version, newest first.
 // ---------------------------------------------------------------------------------------------------------------------
 export function changesMdRelease(ROOT, rel, sinceV1Body, ch, closeUpCount) {
+  if (rel.version !== "2026-12-02") return changesMdNext(ROOT, rel, ch);
   const n = (a) => a.length;
   const top = [
     "# CHANGES", "",
@@ -232,32 +235,49 @@ export function changesMdRelease(ROOT, rel, sinceV1Body, ch, closeUpCount) {
   return [...top, "### Screens, wording and values since 2026-11-10", "", body.trimEnd(), "", hist, ""].join("\n");
 }
 
+// Kits after 2026-12-02: a short section from scripts/kit-changes/notes-<version>.md, then the previous kit's CHANGES.md as sent
+// (scripts/kit-changes/history-<previous>.md, taken once from git), so nothing already sent is rewritten.
+function changesMdNext(ROOT, rel, ch) {
+  const notes = fs.readFileSync(path.join(ROOT, `scripts/kit-changes/notes-${rel.version}.md`), "utf8").trimEnd();
+  const hist = fs.readFileSync(path.join(ROOT, `scripts/kit-changes/history-${rel.previous}.md`), "utf8").trimEnd();
+  const removedStates = ch.screens.removed, addedStates = ch.screens.added;
+  return ["# CHANGES", "",
+    `**Kit ${rel.version}** · previous ${rel.previous} · **breaking: ${rel.breaking ? "yes" : "no"}**. One section per version below, newest first. Started from an earlier kit? Apply every Must and Looks row from that kit's version up; \`QA-CHECKLIST.md\` tests them.`, "",
+    `## ${rel.version}`, "",
+    `Previous: ${rel.previous}. Breaking: ${rel.breaking ? "yes" : "no"}. As data: \`changes.json\` (this kit against ${rel.previous}).`, "",
+    "### Changes", "", notes, "",
+    `States added: ${addedStates.map((x) => `\`${x}\``).join(", ") || "none"}. Removed: ${removedStates.map((x) => `\`${x}\``).join(", ") || "none"}.`, "",
+    hist, ""].join("\n");
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // QA-CHECKLIST.md: every Must / Looks row of this version's CHANGES.md as a manual test, from scripts/kit-changes/qa.json.
 // Rows are read from the generated CHANGES.md text (same sections, same sequence); states must be real picture states.
 // ---------------------------------------------------------------------------------------------------------------------
 export const QA_PROTOTYPE = "?s=";
 export function qaChecklist(ROOT, rel, changesText, tabOf, die) {
-  const Q = J(ROOT, "scripts/kit-changes/qa.json").rows;
-  const mine = changesText.split(/^## /m).find((x) => x.startsWith(`${rel.version}\n`));
-  if (!mine) die(`QA checklist: no section ${rel.version} in CHANGES.md`);
+  // every version in CHANGES.md that has its own qa-<version>.json, newest first (2026-12-04 onwards: the 2 Dec checks stay)
+  const versions = [...changesText.matchAll(/^## (\d{4}-\d{2}-\d{2})$/gm)].map((m) => m[1]).filter((v) => fs.existsSync(path.join(ROOT, `scripts/kit-changes/qa-${v}.json`)));
+  if (!versions.includes(rel.version)) die(`QA checklist: no section ${rel.version} in CHANGES.md, or no scripts/kit-changes/qa-${rel.version}.json`);
+  const problems = [];
   const sections = [];
-  let cur = null;
-  for (const line of mine.split("\n")) {
-    const h = line.match(/^### (.+)$/);
-    if (h) { cur = { title: h[1].replace(/\s*\(design system answers[^)]*\)/, "").replace(/^Screens, wording and values since .*$/, ""), rows: [] }; sections.push(cur); continue; }
-    const r = line.match(/^\| ([A-Z]\d+) \| (.+) \| (Must|Looks|No work) \|$/);
-    if (r && cur) cur.rows.push({ id: r[1], change: r[2], kind: r[3] });
+  for (const version of versions) {
+    const Q = J(ROOT, `scripts/kit-changes/qa-${version}.json`).rows;
+    const mine = changesText.split(/^## /m).find((x) => x.startsWith(`${version}\n`));
+    let cur = null; const ids = new Set();
+    for (const line of mine.split("\n")) {
+      const h = line.match(/^### (.+)$/);
+      if (h) { cur = { version, Q, title: h[1].replace(/\s*\(design system answers[^)]*\)/, "").replace(/^Screens, wording and values since .*$/, ""), rows: [] }; sections.push(cur); continue; }
+      const r = line.match(/^\| ([A-Z]\d+) \| (.+) \| (Must|Looks|No work) \|$/);
+      if (r && cur) { cur.rows.push({ id: r[1], change: r[2], kind: r[3] }); ids.add(r[1]); }
+    }
+    for (const k of Object.keys(Q)) if (!ids.has(k)) problems.push(`qa-${version}.json has ${k}, which is not a row of CHANGES.md ${version}`);
   }
   const used = sections.filter((x) => x.rows.length);
-  const all = used.flatMap((x) => x.rows);
-  const problems = [];
-  const ids = new Set(all.map((r) => r.id));
-  for (const k of Object.keys(Q)) if (!ids.has(k)) problems.push(`qa.json has ${k}, which is not a row of CHANGES.md ${rel.version}`);
   const cell = (t) => String(t).replace(/\|/g, "\\|").replace(/\n/g, " ");
   const counts = { Must: 0, Looks: 0, skipped: [] };
   const L = ["# QA checklist", "",
-    `**Kit ${rel.version}** · previous ${rel.previous}. A manual test for every **Must** and **Looks** row in \`CHANGES.md\` (${rel.version} section), in the same sections and sequence. Run it on your app after applying the changes.`, "",
+    `**Kit ${rel.version}** · previous ${rel.previous}. A manual test for every **Must** and **Looks** row in \`CHANGES.md\`, newest version first (${versions.join(", ")}), in the same sections and sequence. Run it on your app after applying the changes; a team that started from a later kit skips the older sections.`, "",
     "**How to use it.** One row per change (a row with several checks has one line per check: K3a, K3b…). Reach the state the way the doctor would (**How to reach it**), compare with **What you should see**, and tick **Pass** (☐ → ☑) in your copy. **Looks** rows are spacing or size: compare your screen with that state's picture in the kit viewer at the same width (390, or 360).", "",
     "**See it.** *kit: <state>* opens the kit viewer at that state (picture, spacing, text; works from the unzipped kit folder). *prototype* gives the state to add to the web prototype's address: the hosted kit's address without `/kit`, then `?s=<state>`; it opens that state with a panel beside it. The numbers are points, as in the kit.", "",
     "Some checks need help from the backend team (a changed text, shift hours, a Super Doctor unassigning a case, a failure). Accessibility checks use the phone's screen reader (TalkBack or VoiceOver) and its text-size setting.", ""];
@@ -266,7 +286,7 @@ export function qaChecklist(ROOT, rel, changesText, tabOf, die) {
     for (const r of sec.rows) {
       if (r.kind === "No work") { counts.skipped.push(r.id); continue; }
       counts[r.kind]++;
-      const q = Q[r.id];
+      const q = sec.Q[r.id];
       if (!q) { problems.push(`${r.id} (${r.kind}) has no entry in qa.json`); continue; }
       const list = Array.isArray(q) ? q : [q];
       list.forEach((c, i) => {
@@ -279,7 +299,7 @@ export function qaChecklist(ROOT, rel, changesText, tabOf, die) {
       });
     }
     if (!rows.length) continue;
-    L.push(`## ${sec.title || "Screens"}`, "", "| # | Check (what changed) | How to reach it | What you should see | See it | Kind | Pass |", "|---|---|---|---|---|---|---|", ...rows, "");
+    L.push(`## ${sec.version} · ${sec.title || "Screens"}`, "", "| # | Check (what changed) | How to reach it | What you should see | See it | Kind | Pass |", "|---|---|---|---|---|---|---|", ...rows, "");
   }
   L.push(`**Not tested here (No work: a file or part was renamed, nothing to see in the app):** ${counts.skipped.join(", ") || "none"}.`, "");
   if (problems.length) die(`QA checklist: ${problems.join("; ")}`);

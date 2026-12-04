@@ -729,15 +729,6 @@
     "retain": "—",
     "copy": "approved (Apurva, 2026-10-26, D-66)"
   },
-  "profile.logoutBlocked": {
-    "pattern": "N1",
-    "trigger": "Profile opened while a case is open",
-    "slot": "notice in the Profile sheet, in place of Log out",
-    "next": "close the case, then Log out",
-    "clear": "case closed",
-    "retain": "—",
-    "copy": "ported from the current app (D-69); \"order\" → \"case\" to match the app's terms"
-  },
   "profile.logoutConfirm": {
     "pattern": "none",
     "trigger": "Log out tapped in Profile",

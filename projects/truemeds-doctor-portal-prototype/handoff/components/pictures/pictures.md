@@ -1,6 +1,6 @@
 # Pictures of the building blocks
 
-Generated with the kit 2026-12-02. **Close-ups only where a state looks different, on blocks the doctor can tap** (button, chip, toggle, field, OTP boxes, list rows, option row, link, the sheet ✕): 59 pictures, generated from the prototype at 2× with 8 px around the block (pressed and focus forced with the app's own CSS, never drawn). Blocks that never change (text, icons, logo, layout) have no close-up: the screen pictures in `screens/pictures/` show them.
+Generated with the kit 2026-12-04. **Close-ups only where a state looks different, on blocks the doctor can tap** (button, chip, toggle, field, OTP boxes, list rows, option row, link, the sheet ✕): 59 pictures, generated from the prototype at 2× with 8 px around the block (pressed and focus forced with the app's own CSS, never drawn). Blocks that never change (text, icons, logo, layout) have no close-up: the screen pictures in `screens/pictures/` show them.
 
 Each block spec lists its pictures under `pictures` (`closeUp: true`, the prototype state it was taken from, what was forced or set). Every state of every block is written down in the block spec's `stateSpec`, pictured or not.
 

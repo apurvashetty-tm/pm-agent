@@ -1,16 +1,30 @@
 # CHANGES
 
-**Kit 2026-12-02** · previous 2026-11-10 · **breaking: yes** (4 blocks renamed, 14 merged; old names listed in `changes.json`). One section per version below, newest first.
+**Kit 2026-12-04** · previous 2026-12-02 · **breaking: no**. One section per version below, newest first. Started from an earlier kit? Apply every Must and Looks row from that kit's version up; `QA-CHECKLIST.md` tests them.
 
-**New in this kit, read first:**
+## 2026-12-04
+
+Previous: 2026-12-02. Breaking: no. As data: `changes.json` (this kit against 2026-12-02).
+
+### Changes
+
+| # | Change | Kind |
+|---|---|---|
+| L1 | **Screens tabs follow the case journey** in the viewer, in the same groups and sequence as the prototype's Jump to a state: Case, Prescribe, Call · Cat4, Call · Pilot, Case finished (Request next case · Back to Home), Case sheets, Transfer (later). The Calling tab is gone. Screen files and state ids are unchanged: `screens/case.json` still holds every case and calling state (D-124). | No work |
+| L2 | **State removed: `home_profile-case-open`** ("Profile during a case"). It can't happen: Profile opens only from Home, and Home always reopens an open case first. Profile always ends with Log out; if you built the "You can log out after this case is closed." notice on Profile, remove it (D-124). | Must |
+| L3 | Copy key `profile.logoutBlocked` is deprecated (still in `messages.ts`, removed in a later kit). The 9 keys deprecated in the 2 Dec kit stay one more kit too. No other text, design value, icon or block changed. Also regenerated: `DECIDED.md` `home-27` (the Profile rule, D-124 added) and, on Prescribe `d-notes-keyboard`, the three layout containers behind the open sheet now record screen-reader role `none` (a difference in the measuring browser; the screen and its behaviour are unchanged, nothing to build). | No work |
+
+States added: none. Removed: `home_profile-case-open`.
+
+## 2026-12-02
+
+Previous: 2026-11-10. Breaking: yes. As data: that kit's `changes.json` (GitLab tag `kit-2026-12-02`).
+
+**New in the 2 Dec kit, read first:**
 - `kit.json` (the version) and `changes.json` (every change below as data, generated with the kit) are new at the root. No folder and no foundation file was renamed or moved. **Block files did change:** 4 renamed and 14 merged; their old files are gone, with no stub files (old → new, with part maps, in `changes.json` → `blocks`).
 - The `changes/` folder holds before / after pictures of each screen that changed. It stays in the kit.
 - **Close-up pictures only where a state looks different, on blocks the doctor can tap** (59 in `components/pictures/`, generated from the prototype); every state of every block is still written down in its spec. Blocks that never change (text, icons, logo, layout): see the screen pictures. The list: `components/pictures/pictures.md`.
 - **Testing what changed:** `QA-CHECKLIST.md` gives every Must and Looks row below as a manual check (how to reach it in the app, what you should see, a link to the state in the viewer, a box to tick).
-
-## 2026-12-02
-
-Previous: 2026-11-10. Breaking: yes. As data: `changes.json`.
 
 ### Kit release (design system answers, DS1–DS34)
 

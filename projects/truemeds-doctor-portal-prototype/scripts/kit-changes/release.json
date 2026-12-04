@@ -1,6 +1,6 @@
 {
  "about": "The kit's version (decision 1 of docs/proposals/2026-12-01-kit-release-final.md; app team rule 2). version = the release date; a second kit on the same day gets a counter (2026-12-02.2). Change version here if the kit is released on another day, then rebuild (node scripts/build-handoff.mjs). Never reuse a version that was sent.",
- "version": "2026-12-02",
- "previous": "2026-11-10",
- "breaking": true
+ "version": "2026-12-04",
+ "previous": "2026-12-02",
+ "breaking": false
 }
