@@ -91,7 +91,6 @@ Executable inventory: 303 cases, counted from [INVENTORY.tsv](INVENTORY.tsv). Di
 | S-360-home_no-cases | ?s=home_no-cases opens built content | app/state-map.js:588; plan v3.2 B4 |
 | S-360-home_offline | ?s=home_offline opens built content | app/state-map.js:599; plan v3.2 B4 |
 | S-360-home_profile | ?s=home_profile opens built content | app/state-map.js:610; plan v3.2 B4 |
-| S-360-home_profile-case-open | ?s=home_profile-case-open opens built content | app/state-map.js:621; plan v3.2 B4 |
 | S-360-home_request-failed | ?s=home_request-failed opens built content | app/state-map.js:634; plan v3.2 B4 |
 | S-360-home_requesting | ?s=home_requesting opens built content | app/state-map.js:645; plan v3.2 B4 |
 | S-360-home_setting | ?s=home_setting opens built content | app/state-map.js:656; plan v3.2 B4 |
@@ -186,7 +185,6 @@ Executable inventory: 303 cases, counted from [INVENTORY.tsv](INVENTORY.tsv). Di
 | S-390-home_no-cases | ?s=home_no-cases opens built content | app/state-map.js:588; plan v3.2 B4 |
 | S-390-home_offline | ?s=home_offline opens built content | app/state-map.js:599; plan v3.2 B4 |
 | S-390-home_profile | ?s=home_profile opens built content | app/state-map.js:610; plan v3.2 B4 |
-| S-390-home_profile-case-open | ?s=home_profile-case-open opens built content | app/state-map.js:621; plan v3.2 B4 |
 | S-390-home_request-failed | ?s=home_request-failed opens built content | app/state-map.js:634; plan v3.2 B4 |
 | S-390-home_requesting | ?s=home_requesting opens built content | app/state-map.js:645; plan v3.2 B4 |
 | S-390-home_setting | ?s=home_setting opens built content | app/state-map.js:656; plan v3.2 B4 |

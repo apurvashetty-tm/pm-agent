@@ -7,7 +7,7 @@ Final control selected by Apurva on 2026-10-13: **wheel**. Tap/stepper alternati
 - `setup-wheel` — initial setup, with “Minimum 15 minutes” once (picture `home_setup-wheel`).
 - `active` — active Home (picture `home_active`).
 - `add-wheel` — add-time sheet; no repeated minimum reminder (picture `home_add-wheel`).
-- The other Home states and the Profile pages (`profile`, `profile-case-open`, `logout-confirm`) are listed in `../README.md`.
+- The other Home states and the Profile pages (`profile`, `logout-confirm`) are listed in `../README.md`.
 
 Pictures: `home_<state>_w360.png` / `_w390.png` in this folder, rendered from `home.html`. The 2026-10-13 pictures and their approval manifest are in `docs/_superseded/ui-screens-2026-10-13/home/`.
 

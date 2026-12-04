@@ -1,0 +1,10 @@
+handoff/ is OUT OF DATE — run: node scripts/build-handoff.mjs
+  source changed: scripts/build-handoff.mjs
+  source changed: scripts/build-handoff.when.mjs
+  source changed: app/state-map.js
+  source changed: app/screens/home.js
+  source gone: ui-screens/home/home_profile-case-open_w360.png
+  source gone: ui-screens/home/home_profile-case-open_w390.png
+  quoted rule changed in appLogic
+  DECIDED.md would change
+exit 1

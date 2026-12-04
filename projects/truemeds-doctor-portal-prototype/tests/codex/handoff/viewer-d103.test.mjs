@@ -16,7 +16,11 @@ const { chromium } = createRequire(path.join(root, 'tests/package.json'))('playw
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'app/state-map.js'), 'utf8'), sandbox);
 const oracle = sandbox.window.TM_STATE_MAP.pictures;
-const labels = ['Sign-in', 'OTP', 'Faster sign-in offer', 'Returning unlock', 'Home', 'Case', 'Prescribe', 'Calling'];
+// D-124: the case folder is split into the jump list's case groups (app/review/state-names.js, groups with `kit`), in that order.
+const { STATE_GROUPS } = await import(pathToFileURL(path.join(root, 'app/review/state-names.js')).href);
+const caseGroups = STATE_GROUPS.filter(g => g.kit);
+const labels = ['Sign-in', 'OTP', 'Faster sign-in offer', 'Returning unlock', 'Home', caseGroups[0].kit.name, 'Prescribe', ...caseGroups.slice(1).map(g => g.kit.name)];
+const caseTab = id => caseGroups.find(g => id in g.ids)?.kit.name;
 const later = new Set(['t08b-valid-forward', 't11-calling-transfer', 't12-transfer-ready']);
 const forbidden = /\b(?:F1|F2|N1|W1|L1)\b|\[(?:RECOMMENDED|PROPOSED|LOCKED)\]|§|Design rules|Rule for this state|Tokens used in this state|Approved reference|\bbox\s+\d+\s*[×x]\s*\d+/i;
 let browser, page, kit;
@@ -57,7 +61,7 @@ function localFile(href) {
   return resolved;
 }
 
-test('H25: all eight live screen tabs reach every approved state exactly once', { timeout: 120000 }, async () => {
+test('H25: every live screen tab reaches every approved state exactly once', { timeout: 120000 }, async () => {
   await route('#start');
   assert.deepEqual(await page.locator('nav.v-top button').allTextContents(), ['Start here', 'Foundation', 'Building blocks', 'Screens']);
   await page.locator('nav.v-top button').getByText('Screens', { exact: true }).click();
@@ -67,7 +71,7 @@ test('H25: all eight live screen tabs reach every approved state exactly once', 
     const matches = all.filter(x => x.state.id === item.id);
     assert.equal(matches.length, 1, `${item.id} reachable once`);
     const folder = item.picture.split('/')[0];
-    const expected = folder === 'case' ? (item.calling.length ? 'Calling' : 'Case') : ({ 'sign-in': 'Sign-in', otp: 'OTP', 'faster-signin-offer': 'Faster sign-in offer', 'returning-unlock': 'Returning unlock', home: 'Home', prescribe: 'Prescribe' })[folder];
+    const expected = folder === 'case' ? caseTab(item.id) : ({ 'sign-in': 'Sign-in', otp: 'OTP', 'faster-signin-offer': 'Faster sign-in offer', 'returning-unlock': 'Returning unlock', home: 'Home', prescribe: 'Prescribe' })[folder];
     assert.equal(matches[0].screen.name, expected, item.id);
   }
   for (const label of labels) {
@@ -76,6 +80,8 @@ test('H25: all eight live screen tabs reach every approved state exactly once', 
     await button.click();
     const screen = kit.screens.find(s => s.name === label);
     assert.ok(screen, label);
+    const group = caseGroups.find(g => g.kit.name === label);
+    if (group) assert.deepEqual(screen.states.map(x => x.id), Object.keys(group.ids).filter(id => oracle.some(o => o.id === id)), `${label}: the jump list's order`);
     assert.equal(await page.locator('.chips button').count(), screen.states.length, label);
     for (let i = 0; i < screen.states.length; i++) {
       await page.locator('.chips button').nth(i).click();

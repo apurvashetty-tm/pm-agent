@@ -1,16 +1,12 @@
 // Hand-off kit: the viewer's screen tabs and, for every approved state, its plain name and the "When this shows" lines
 // (what causes it · what happens next), in plain words, written from ui-screens/app-logic.md and docs/feedback-state-map.md.
 // Configuration, not facts: the facts (elements, tokens, copy, answers) are generated. A state missing here fails the build.
-import fs from "node:fs";
-import path from "node:path";
-import vm from "node:vm";
-import { fileURLToPath } from "node:url";
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const ctx = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, "app/state-map.js"), "utf8"), ctx);
-// Calling = the case-folder states the state map ties to a calling stage; Case = the rest of the case folder.
-const CALLING = new Set(ctx.window.TM_STATE_MAP.pictures.filter((p) => p.picture.startsWith("case/") && (p.calling || []).length).map((p) => p.id));
+// The case folder's tabs and their order come from the prototype's jump list (app/review/state-names.js, groups with `kit`),
+// so the kit and Jump to a state show the case journey the same way (D-124). Each case state is in exactly one group.
+import { STATE_GROUPS } from "../app/review/state-names.js";
+const caseTab = (g) => { const order = Object.keys(g.ids); const set = new Set(order);
+  return { screen: "case", tab: g.kit.tab, name: g.kit.name, filter: (id) => set.has(id), order }; };
+const KIT_GROUPS = STATE_GROUPS.filter((g) => g.kit);
 
 export const TABS = [
   { screen: "sign-in", tab: "sign-in", name: "Sign-in" },
@@ -18,9 +14,9 @@ export const TABS = [
   { screen: "faster-signin-offer", tab: "offer", name: "Faster sign-in offer" },
   { screen: "returning-unlock", tab: "unlock", name: "Returning unlock" },
   { screen: "home", tab: "home", name: "Home" },
-  { screen: "case", tab: "case", name: "Case", filter: (id) => !CALLING.has(id) },
+  caseTab(KIT_GROUPS[0]),
   { screen: "prescribe", tab: "prescribe", name: "Prescribe" },
-  { screen: "case", tab: "calling", name: "Calling", filter: (id) => CALLING.has(id) },
+  ...KIT_GROUPS.slice(1).map(caseTab),
 ];
 
 const W = (name, shows, next) => ({ name, shows, next });
@@ -100,7 +96,6 @@ export const WHEN = {
   "home_idle-expired": W("Availability ended", "The availability time ran out while the doctor wasn't on a case.", "A notice at the top says it ended; the picker is back so they can set availability again. Today's count stays."),
   "home_manually-ended": W("Ended by the doctor", "The doctor ended availability.", "A notice at the top confirms it; the picker is back to set availability again."),
   home_profile: W("Profile", "The doctor opened Profile from Home.", "Name, prescriptions written today, today's earnings, User manual, Faster sign-in on / off and Log out. Back returns to Home."),
-  "home_profile-case-open": W("Profile during a case", "Profile was opened while a case is still open.", "Log out is replaced by “You can log out after this case is closed.”"),
   "home_logout-confirm": W("Log out?", "Log out was tapped in Profile.", "A sheet asks to confirm: Log out signs the doctor out (no more cases until they sign in again); Stay signed in closes it."),
 
   // Case page (not tied to a call stage)

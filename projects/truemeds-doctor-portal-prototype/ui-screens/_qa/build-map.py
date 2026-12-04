@@ -105,7 +105,6 @@ LABELS = {
     'home/home_unassigned': 'Unassigned by a Super Doctor (top notice, D-117)',
     'home/home_released-inactive': 'Case released for inactivity (top notice, D-118)',
     'home/home_profile': 'Profile page: name, earnings, faster sign-in, Log out',
-    'home/home_profile-case-open': 'Profile with a case open: Log out replaced by text',
     'home/home_logout-confirm': 'Log out sheet: Log out / Stay signed in',
     # prescribe
     'prescribe/d-default': 'Prescribe one medicine: schedule, dose, On prescription line',
@@ -225,7 +224,7 @@ SECTIONS = {
                       'home/home_added']),
         ('End or expiry', ['home/home_end-confirmation', 'home/home_stop-pending', 'home/home_expired-pending',
                            'home/home_idle-expired', 'home/home_manually-ended']),
-        ('Profile and Log out', ['home/home_profile', 'home/home_profile-case-open', 'home/home_logout-confirm']),
+        ('Profile and Log out', ['home/home_profile', 'home/home_logout-confirm']),
     ],
     3: [
         ('Case page', ['case/a-top', 'case/a-order-details', 'case/a-scrolled', 'case/a-long-content',
@@ -548,7 +547,7 @@ def main():
     lines.append(f'- Plan section 5 tokens that match no picture: {len(unmatched)}' + (f' ({unmatched})' if unmatched else ' (none).'))
     lines.append('- Named twice in plan section 5 (shown once, at the step that names it exactly): ' + ' '.join(dup_lines) if dup_lines else '- Named twice in plan section 5: none.')
     lines.append('- Behaviour-only states (in feedback-state-map, no picture, not on the map): ' + ', '.join(behaviour) + '.')
-    lines.append('- Picture triggers that live in a later step (picture shown in step 3, trigger in steps 5-6): `case/a-back-blocked`, `case/a-confirm-busy`, `case/a-confirm-failed`. `home/home_profile-case-open` needs an open case.')
+    lines.append('- Picture triggers that live in a later step (picture shown in step 3, trigger in steps 5-6): `case/a-back-blocked`, `case/a-confirm-busy`, `case/a-confirm-failed`.')
     lines.append('')
     lines.append('## Self-check')
     lines.append('')

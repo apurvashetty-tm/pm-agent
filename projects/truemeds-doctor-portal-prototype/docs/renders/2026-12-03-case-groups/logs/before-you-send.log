@@ -1,0 +1,26 @@
+✔ BYS-1 Rule 1: folder and file names unchanged (every path the import reads, and every 2026-11-10 file except retired blocks) (1.875417ms)
+✔ BYS-2 Rule 2: kit.json has a new version, previous 2026-11-10, breaking set (9.877166ms)
+✔ BYS-3 Rule 3: CHANGES.md one section per version, newest first; changes.json has every group (0.38525ms)
+✔ BYS-3b changes.json matches the two kits (recomputed here from git and handoff/) (311.018625ms)
+✔ BYS-4 Rule 4: renames old → new, deprecated, breaking true; merges with part maps; nothing removed silently (11.108542ms)
+✔ BYS-4b No stub files: no block file under an old name, no empty block spec (9.62975ms)
+✔ BYS-4c Deprecations: 9 copy keys kept with what replaces them; 4 block names; all listed in changes.json (0.395708ms)
+✔ BYS-5 Rule 5: tokens.ts, messages.ts, icons.ts (and message-source.ts) are plain data (1.324583ms)
+✔ BYS-6 Rule 6 (as decided, decision 7): states and layers on every block; close-ups where a state looks different (14.183375ms)
+✔ BYS-7 Rule 7: answers in DECIDED.md with our question id; open items in OPEN.md with an owner (3.69675ms)
+✔ BYS-8 Rule 8: the viewer and the zip show the same version (11.950458ms)
+✔ BYS-9 CHANGES.md history: every section of the 10 Nov CHANGES.md is restored with its body (10.789125ms)
+✔ BYS-10 changes.json: token values, block part-states, screen pictures and decided ids recomputed from git (1217.959125ms)
+✔ BYS-11 renames, merges and deprecations: exact sets, every old part mapped, no duplicates (159.663417ms)
+✔ BYS-12 foundation files: nothing but exported data (and the message() helper); message-source .ts = .json (1.467542ms)
+✔ BYS-13 states, layers and pictures: layer map, every measured state written, pictures.md covers every state, close-ups from real states (23.122292ms)
+✔ BYS-14 DECIDED / OPEN facts; the viewer renders the version at the top; the group post states the release facts (1005.529167ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2914.901625
+exit 0

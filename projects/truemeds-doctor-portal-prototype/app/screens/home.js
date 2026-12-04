@@ -47,7 +47,6 @@ const FIXTURES = {
   unassigned: { left: 30, unassigned: true },   // D-117: a Super Doctor took the open case away; availability keeps running
   "released-inactive": { left: 30, inactive: true },   // D-118: the backend released the case after 10 min without activity
   profile: { left: 30, page: "profile" },
-  "profile-case-open": { left: 30, page: "profile", caseOpen: true },
   "logout-confirm": { left: 30, page: "profile", sheet: "logout" },
 };
 export const STATES = Object.keys(FIXTURES).map((k) => `home_${k}`);
@@ -78,7 +77,6 @@ function applyFixture(fx, mode) {
   const patch = { rxToday: rx, ended: fx.ended || null, stopping: !!fx.stopping, request: fx.request ? { at: now } : null, openCase: null, unassigned: !!fx.unassigned, inactive: !!fx.inactive };
   patch.avail = fx.setup ? null : { endsAt: now + fx.left * MIN };
   resetWork(patch);
-  if (fx.caseOpen) openCase(store.get().scenario || "cat4", "normal");
 }
 
 export function render(host, id, { mode, params = {} }) {
@@ -283,7 +281,6 @@ export function render(host, id, { mode, params = {} }) {
         footer(a)));
   }
   function profilePage() {
-    const caseOpen = !!work().openCase;
     const auth = storageFor(mode).get("auth");
     const number = (auth && auth.number) || PICTURE_NUMBER;
     const enabled = live ? fasterState(number, { db: storageFor(mode) }).enabled : true;
@@ -309,8 +306,7 @@ export function render(host, id, { mode, params = {} }) {
           h("button", { class: "profile-row", type: "button", onclick: toPlaceholder }, h("span", { class: "profile-row-label" }, icon("book"), MSG("profile.userManual")), icon("chevron-right")),
           noLock ? null : h("label", { class: "profile-row" }, h("span", { class: "profile-row-label" }, icon("fingerprint"), MSG("profile.fasterSignIn")), toggle)),
         ui.profileError ? notice(ui.profileError === "unavailable" ? "warning" : "error", MSG(ui.profileError === "unavailable" ? "unlock.unavailable" : "offer.enableFailed")) : null,
-        h("div", { class: "profile-logout" }, caseOpen ? notice("neutral", MSG("profile.logoutBlocked"))
-          : btn(MSG("profile.logout"), "tm-btn--destructive tm-btn--lg tm-btn--block", () => openSheet("logout"), { "data-logout": "" }))));
+        h("div", { class: "profile-logout" }, btn(MSG("profile.logout"), "tm-btn--destructive tm-btn--lg tm-btn--block", () => openSheet("logout"), { "data-logout": "" }))));
   }
 
   // ---------- draw ----------
@@ -409,7 +405,7 @@ export function render(host, id, { mode, params = {} }) {
       draw();
     }, "phonePromptDelay");
   }
-  function toProfile() { saveCurrent({ saved: snapshot() }); push(null, { s: work().openCase ? "home_profile-case-open" : "home_profile", live: true }); }
+  function toProfile() { saveCurrent({ saved: snapshot() }); push(null, { s: "home_profile", live: true }); }
   function toPlaceholder() { saveCurrent({ saved: snapshot() }); push(null, { s: "placeholder", text: "placeholder.linkPending" }); }   // Help / bell / User manual: blank page [OPEN DECISION] (D-88)
   function profileBack() { if (depth() > 1) { setScreenBack(null); navBack(); } else { resetNav(); push(null, { s: "home_active", live: true }); } }
 

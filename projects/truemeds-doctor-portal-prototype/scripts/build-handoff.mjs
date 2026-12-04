@@ -1212,6 +1212,7 @@ function viewerData(screens, blocks, tokenIndex, dt, sizes = {}) {
   const tabs = TABS.map((t) => {
     const src = screens.find((s) => s.screen === t.screen);
     const states = src.states.filter((s) => !t.filter || t.filter(s.id));
+    if (t.order) states.sort((a, b) => t.order.indexOf(a.id) - t.order.indexOf(b.id));
     const ids = new Set(states.map((s) => s.id));
     // tokens used on this tab (Foundation filter); raw values for its states
     const used = new Map();

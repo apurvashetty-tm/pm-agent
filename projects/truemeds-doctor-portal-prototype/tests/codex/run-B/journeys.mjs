@@ -55,9 +55,6 @@ add('B-reopen', 'reload restores open case, medicine changes and typed notes', '
   assert.equal(await d.root().locator('#doctor-notes-input').inputValue(), 'Synthetic note surviving reopen');
   assert.equal(await d.root().locator('#symptoms-input').inputValue(), 'Synthetic symptom'); await d.text('Prescribed');
 }, { scenario:'cat4' });
-add('B-open-profile', 'Profile forbids logout while case open', 'home_profile-case-open', '75,77', async d => {
-  await d.msg('profile.logoutBlocked'); await d.buttons([], ['Log out']); await d.click('Back'); await d.p.goto(d.base); await d.buttons(['Call patient']);
-});
 add('B-background', 'clock survives background/reload during a call; no OTP overlay', 'g0-calling-pilot', '77,119; plan v3.2 B8,B12', async d => {
   const other = await d.context.newPage(); await other.goto('about:blank'); await d.ff(ms('gate') + ms('pollingInterval'));
   await d.p.bringToFront(); await d.p.reload(); await d.p.waitForTimeout(200);

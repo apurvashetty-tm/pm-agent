@@ -78,7 +78,7 @@ The calling states follow app-logic §5 (D-58 points 14–25, D-63, D-64). The r
 
 ## Home: Profile
 
-Profile is a page (D-70): a task header with Back and the title "Profile", then the name and role, Today's earnings, User manual, Faster sign-in (on/off), and Log out last in the content. States: `home_profile`, `home_profile-case-open` (Log out replaced by the notice that it is available after the case is closed), `home_logout-confirm` (sheet "Log out?" with Stay signed in). The name, role and earnings are prototype data.
+Profile is a page (D-70): a task header with Back and the title "Profile", then the name and role, Today's earnings, User manual, Faster sign-in (on/off), and Log out last in the content. States: `home_profile`, `home_logout-confirm` (sheet "Log out?" with Stay signed in). The name, role and earnings are prototype data.
 
 ## How to open a state
 

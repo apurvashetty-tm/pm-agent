@@ -17,7 +17,6 @@ export const RETIRED = ["call.forwarded-after-hangup", "case.end-call-first", "c
 // Picture owners follow plan v3 §5 (one owner per picture). ↗ = trigger arrives in a later step.
 const STEP_BY_PICTURE = {
   "a-back-blocked": [3, 5], "a-confirm-busy": [3, 5], "a-confirm-failed": [3, 5], "s-medicine-disabled": [3, 4],
-  "home_profile-case-open": [2, 3],
   "s7d-result-missing-pilot": [6], "c-skip-ha": [6],
   "t08b-valid-forward": [9], "t11-calling-transfer": [9], "t12-transfer-ready": [9],
 };

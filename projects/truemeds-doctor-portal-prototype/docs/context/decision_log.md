@@ -1151,6 +1151,13 @@ From an external (ChatGPT) review, each point verified before acting.
 - **Counts:** where the wording for 1 differs, it keeps its own key ending in `One` (for example `otp.triesLeftOne`), as the kit has it; no key changes.
 - **Kit:** DECIDED `be-02`; the open item on text format is closed. Apurva tells the backend team.
 
+### D-124 · Case screens grouped by journey; "Profile during a case" retired — 2026-12-03 · **Apurva**
+- **Decision (Apurva: "Yes, regroup"):** the case screens are listed in the same groups, in the order a doctor meets them, in the prototype's Jump to a state and in the kit viewer: **Case page** · **Prescribe** · **Call · Cat4** · **Call · Pilot** · **Case finished** (Request next case · Back to Home: prescription confirmed, forwarded, transferred, patient unavailable, callback scheduled, availability ended during the case) · **Case sheets** · **Transfer (later)** (version A). Plain names, no state codes. One source: `app/review/state-names.js` (groups with `kit`); the kit build reads it (`scripts/build-handoff.when.mjs`).
+- **Retired:** `home_profile-case-open` ("Profile during a case"). Profile opens only from Home, and Home always reopens an open case first, so the screen can never show; Log out is always on Profile. 152 picture states. Copy key `profile.logoutBlocked` is no longer used (deprecated in the next kit).
+- **Why:** Apurva could not find the closed-case screens (they were in the kit, but its Calling tab listed 49 states A–Z by code, with case-page, sheet, finished and later states mixed in) and spotted the impossible Profile state.
+- **Parked (Apurva, same day):** shift hours and the 10-hour limit ("maximum 10 hours in the same day" and "working hours 7 AM – 11 PM" are two rules): a separate discussion; today's messages stay until then.
+- **Kit:** ships in the next kit version, after the release tooling can compare against the 2 Dec kit (today it only compares against 10 Nov).
+
 ## Design system changes made for this work
 
 ### D-60 · Secondary button without drop shadow (design system) — 2026-10-24 · **REVERTED same day**

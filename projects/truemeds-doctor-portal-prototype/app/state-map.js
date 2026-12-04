@@ -640,19 +640,6 @@ window.TM_STATE_MAP = {
    "notes": []
   },
   {
-   "id": "home_profile-case-open",
-   "kind": "picture",
-   "picture": "home/home_profile-case-open",
-   "step": 2,
-   "lookAhead": [
-    3
-   ],
-   "version": "B",
-   "calling": [],
-   "behaviour": null,
-   "notes": []
-  },
-  {
    "id": "home_released-inactive",
    "kind": "picture",
    "picture": "home/home_released-inactive",
